@@ -1,0 +1,100 @@
+{
+  "name": "Effet : En avant !",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Ce Pokémon gagne un nombre de PV temporaires égal à son STAB, doublé si le K.O. a été infligé avec une attaque super efficace, et ses Capacités EOT sont rechargées.</p><p>Le choix demandé à l'application indique si le K.O. a été infligé avec une attaque super efficace.</p><p>Appliqué par le Trait @UUID[Compendium.pe.feats.Item.ptnPLdTIqfUUsDKQ]{En avant !}.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "enAvant",
+        "prompt": "En avant ! : déclencheur",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "K.O. ou attaque super efficace",
+            "value": 1
+          },
+          {
+            "label": "K.O. avec une attaque super efficace (PV temporaires doublés)",
+            "value": 2
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "TempHP",
+        "value": "@actor.system.stab * {item|flags.pe.rulesSelections.enAvant}",
+        "removeOnDelete": false,
+        "predicate": []
+      },
+      {
+        "key": "ResetUses",
+        "period": "eot",
+        "itemTypes": [
+          "move"
+        ],
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-en-avant",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-end"
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "K0D2PrZ0lFZC62ix",
+  "folder": "Nz7rigKswlUFdx3H",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!K0D2PrZ0lFZC62ix"
+}

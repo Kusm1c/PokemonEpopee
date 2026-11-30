@@ -1,0 +1,82 @@
+[
+ {
+  "_id": "TWMWSGsosGFwe02z",
+  "_key": "!items!TWMWSGsosGFwe02z",
+  "name": "Arme Vivante",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "In addition to being a Pokémon, Honedge and its evolutionary relatives also count as equipment and may be used as such if the Pokémon is willing. Honedge may be used as a Small Melee Weapon. Doublade may be used as two Small Melee Weapons; when one is held in each hand, the user gains +2 to Evasion. Aegislash may be used as a Small Melee Weapon and a Light Shield. When Fainted, these Pokémon may still be used as inanimate pieces of equipment, but all rolls made with them take a -2 penalty.\\n\\nIf the Living Weapon is also being used as an active Pokémon, the Wielder and the Living Weapon use the Wielder’s Movement Speed to shift during each of their turns, and the total amount Shifted during the round cannot exceed the Wielder’s Movement Speed.\\n\\nWhile wielded, the Living Weapon may impart its wielder benefits as if it were a Simple or Fine Weapon, as long as the wielder has the requisite Combat Skill Rank. A Honedge counts as a Simple Weapon and grants the Adept Move Wounding Strike. A Doublade counts as a Simple Weapon and Grants the Adept Move Double Swipe. An Aegislash counts as a Fine Weapon and grants the Adept Move Wounding Strike and the Master Move Bleed!. While used as a Living Weapon, the Pokémon also adds these Moves to its own Move List, so long as their wielder qualifies to access them.\\n\\nEither the Living Weapon or the Wielder can disengage as a Rapid Action during their turn to Shift and attack separately. Re-engaging is a Standard Action that may be taken by either party. While Wielded, a Living Weapon cannot benefit from its No Guard Ability, and an Aegislash is automatically in Blade forme.",
+    "set": "In addition to being a Pokémon, Honedge and its evolutionary relatives also count as equipment and may be used as such if the Pokémon is willing. Honedge may be used as a Small Melee Weapon. Doublade may be used as two Small Melee Weapons; when one is held in each hand, the user gains +10 to Évasion (ÉVA). Aegislash may be used as a Small Melee Weapon and a Light Shield. When Fainted, these Pokémon may still be used as inanimate pieces of equipment, but all rolls made with them take a -2 penalty.\\n\\nIf the Living Weapon is also being used as an active Pokémon, the Wielder and the Living Weapon use the Wielder’s Movement Speed to shift during each of their turns, and the total amount Shifted during the round cannot exceed the Wielder’s Movement Speed.\\n\\nWhile wielded, the Living Weapon may impart its wielder benefits as if it were a Simple or Fine Weapon, as long as the wielder has the requisite Combat Skill Rank. A Honedge counts as a Simple Weapon and grants the Adept Move Wounding Strike. A Doublade counts as a Simple Weapon and Grants the Adept Move Double Swipe. An Aegislash counts as a Fine Weapon and grants the Adept Move Wounding Strike and the Master Move Bleed!. While used as a Living Weapon, the Pokémon also adds these Moves to its own Move List, so long as their wielder qualifies to access them.\\n\\nEither the Living Weapon or the Wielder can disengage as a Rapid Action during their turn to Shift and attack separately. Re-engaging is a Standard Action that may be taken by either party. While Wielded, a Living Weapon cannot benefit from its No Guard Ability, and an Aegislash is automatically in Blade forme."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "77fEVlIy87KrANwC",
+  "_key": "!items!77fEVlIy87KrANwC",
+  "name": "Caméléon",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Pokémon with Blender are capable of changing their color to match their surroundings. As a Shift Action, they may increase their Evasion by +2 against Melee attacks and by +4 against Ranged attacks until the end of their next turn. This Capability may be performed At-Will.",
+    "set": "Pokémon with Blender are capable of changing their color to match their surroundings. As a Shift Action, they may increase their Évasion (ÉVA) by +10 against Melee attacks and by +20 against Ranged attacks until the end of their next turn. This Capability may be performed At-Will."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ZRme14ZKXtdxknem",
+  "_key": "!items!ZRme14ZKXtdxknem",
+  "name": "Inflatable",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "A Pokémon with the capability Inflatable can expand its size up to 125% of its normal size as a Standard Action. While Inflated, a Pokémon does not change its weight. When Inflated, Pokémon gain a -1 Penalty to Evasion, but become Blocking Terrain; you may not target through an Inflated Pokémon. Returning to normal size is a Shift Action. If a Pokémon learns the Move Growth or Stockpile and does not have the Inflatable Capability, they gain Inflatable. A Pokémon under the effects of Minimize may not become Inflated, and an Inflated Pokémon may not use the Move Minimize.",
+    "set": "A Pokémon with the capability Inflatable can expand its size up to 125% of its normal size as a Standard Action. While Inflated, a Pokémon does not change its weight. When Inflated, Pokémon gain a -5 Penalty to Évasion (ÉVA), but become Blocking Terrain; you may not target through an Inflated Pokémon. Returning to normal size is a Shift Action. If a Pokémon learns the Move Growth or Stockpile and does not have the Inflatable Capability, they gain Inflatable. A Pokémon under the effects of Minimize may not become Inflated, and an Inflated Pokémon may not use the Move Minimize."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "eNlTKVakIiBf5xXg",
+  "_key": "!items!eNlTKVakIiBf5xXg",
+  "name": "Shadow Meld",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Gengar can melt into shadows to remain unseen as a Standard Action. While doing so, Gengar receives a +4 bonus to Stealth rolls, gains +1 to its evasion, and can travel along a surface as if completely flat. Gengar may also “ride” along on a living creature’s shadow, moving along with it as the creature moves. Gengar may not use Standard Actions while melded into shadow. Reforming is a Shift Action.",
+    "set": "Gengar can melt into shadows to remain unseen as a Standard Action. While doing so, Gengar receives a +4 bonus to Stealth rolls, gains +5 to its Évasion (ÉVA), and can travel along a surface as if completely flat. Gengar may also “ride” along on a living creature’s shadow, moving along with it as the creature moves. Gengar may not use Standard Actions while melded into shadow. Reforming is a Shift Action."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "fMjX7EV6NN5Iu5a5",
+  "_key": "!items!fMjX7EV6NN5Iu5a5",
+  "name": "Shrinkable",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "A Pokémon with the capability Shrinkable can shrink its size up to 25% of its normal size as a Standard Action, but this does not change its weight. While Shrunken, a Pokémon may not perform Standard Actions except to return to normal size, and gains a +4 bonus to Evasion. Using Shrinkable is not the same as using the Move Minimize, but if a Pokémon learns the Move Minimize and does not have the Shrinkable Capability, they gain Shrinkable.",
+    "set": "A Pokémon with the capability Shrinkable can shrink its size up to 25% of its normal size as a Standard Action, but this does not change its weight. While Shrunken, a Pokémon may not perform Standard Actions except to return to normal size, and gains a +20 bonus to Évasion (ÉVA). Using Shrinkable is not the same as using the Move Minimize, but if a Pokémon learns the Move Minimize and does not have the Shrinkable Capability, they gain Shrinkable."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]

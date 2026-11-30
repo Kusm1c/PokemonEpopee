@@ -1,0 +1,616 @@
+[
+ {
+  "_id": "7ONCRb4qPRR2sTs8",
+  "_key": "!items!7ONCRb4qPRR2sTs8",
+  "name": "Adorable Fashion",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Fashionista Skill: Charm\nThe holder may activate this item once a Scene as a Free Action to gain +2 Evasion for one full round.",
+    "set": "Fashionista Skill: Charm\nThe holder may activate this item once a Scene as a Free Action to gain +10 Évasion (ÉVA) for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "KgQZKNtaNmbRMcPU",
+  "_key": "!items!KgQZKNtaNmbRMcPU",
+  "name": "Bright Powder",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+2 to Speed Evasion. Cannot be used by Trainers.",
+    "set": "+10 to Évasion (ÉVA). Cannot be used by Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UMdkTlXSn3oQykbK",
+  "_key": "!items!UMdkTlXSn3oQykbK",
+  "name": "Focus (Evasion)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "RCS7oBuPsdRIZg8v",
+  "_key": "!items!RCS7oBuPsdRIZg8v",
+  "name": "King's Rock",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Attacks cause Flinch on a roll of 19+. This does not stack with any abilities, moves, or effects that extend flinch rate. Head Item for Trainers. Evolves Poliwhirl, Slowpoke.",
+    "set": "Attacks cause Flinch on a roll of 90+. This does not stack with any abilities, moves, or effects that extend flinch rate. Head Item for Trainers. Evolves Poliwhirl, Slowpoke."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wvMbVsGQoKsRWXn6",
+  "_key": "!items!wvMbVsGQoKsRWXn6",
+  "name": "Large Melee",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:weapon"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "damage-base",
+      "value": 2,
+      "label": "large-melee"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:weapon"
+      ],
+      "label": "large-melee",
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:weapon"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "damage-base",
+      "value": 2,
+      "label": "large-melee"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:weapon"
+      ],
+      "label": "large-melee",
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Two-handed weapon raise the AC of the Attack by +1,\nand raise the Damage Base by +2.",
+    "set": "Two-handed weapon raise the AC of the Attack by +5,\nand raise the Damage Base by +2."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "QTGHP70R6HB5w6YL",
+  "_key": "!items!QTGHP70R6HB5w6YL",
+  "name": "Lax Incense",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+1 to all Stat Evasions. Cannot be used by Trainers.",
+    "set": "+5 to Évasion (ÉVA). Cannot be used by Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "TcN7uuVjUE20mWNg",
+  "_key": "!items!TcN7uuVjUE20mWNg",
+  "name": "Long Ranged",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:weapon"
+      ],
+      "selectors": [
+       "attack-roll",
+       "damage-base"
+      ],
+      "hideIfDisabled": false,
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:weapon"
+      ],
+      "selectors": [
+       "attack-roll"
+      ],
+      "hideIfDisabled": false,
+      "value": 5
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:weapon"
+      ],
+      "selectors": [
+       "damage-base"
+      ],
+      "hideIfDisabled": false,
+      "value": 1
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Long Range Weapons raise the AC of the Attack by\n+1, have a range of 12 meters, and raise the Damage\nBase by +1. Long Range Weapons can’t target Pokémon\nor Trainers that are closer than 4 meters from the user",
+    "set": "Long Range Weapons raise the AC of the Attack by\n+5, have a range of 12 meters, and raise the Damage\nBase by +1. Long Range Weapons can’t target Pokémon\nor Trainers that are closer than 4 meters from the user"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ckQ8TcdPzRlOZq2O",
+  "_key": "!items!ckQ8TcdPzRlOZq2O",
+  "name": "Luck Incense",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Grants +1 Bonus to all Accuracy Rolls. A roll of 1 always misses. Cannot be used by Trainers.",
+    "set": "Grants +5 Bonus to all Accuracy Rolls. A roll of 1 always misses. Cannot be used by Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "horp5SPziquIVMF5",
+  "_key": "!items!horp5SPziquIVMF5",
+  "name": "Rare Leek",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When held by a Farfetch’d, this rare Leek increase the holder’s critical range by 2. Rare Leeks are Wielded. Cannot be used by Trainers.",
+    "set": "When held by a Farfetch’d, this rare Leek increase the holder’s critical range by 10. Rare Leeks are Wielded. Cannot be used by Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "DnWPPBYKgwKyovxF",
+  "_key": "!items!DnWPPBYKgwKyovxF",
+  "name": "Razor Claw",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The holder’s damaging attacks have their Critical Hit Range extended by +1. Evolves Sneasel.",
+    "set": "The holder’s damaging attacks have their Critical Hit Range extended by +5. Evolves Sneasel."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "amyGa2iDJk9KgbQM",
+  "_key": "!items!amyGa2iDJk9KgbQM",
+  "name": "Shield",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "A Shield is an Off-Hand defensive item held in one hand or braced to an arm. Shields grant +1 Evasion. They may be readied as a Standard Action to instead grant +4 Evasion and 10 Damage Reduction until the end of your next turn, but also cause you to become Slowed for that duration. If used Two-Handed, shields can also function as a Small Melee Weapon.",
+    "set": "A Shield is an Off-Hand defensive item held in one hand or braced to an arm. Shields grant +5 Évasion (ÉVA). They may be readied as a Standard Action to instead grant +20 Évasion (ÉVA) and 10 Damage Reduction until the end of your next turn, but also cause you to become Slowed for that duration. If used Two-Handed, shields can also function as a Small Melee Weapon."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "NMifK3flozHvSJ3q",
+  "_key": "!items!NMifK3flozHvSJ3q",
+  "name": "Spritz Spray",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "A drug that improves reflexes at the cost of mental focus. The user of Spritz gains +5 initiative and +1 Evasion for the next 5 rounds of combat but suffers a -3 penalty to Perception and Focus checks for the next hour.",
+    "set": "A drug that improves reflexes at the cost of mental focus. The user of Spritz gains +5 initiative and +5 Évasion (ÉVA) for the next 5 rounds of combat but suffers a -3 penalty to Perception and Focus checks for the next hour."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "AT2gaIwem67KxHGi",
+  "_key": "!items!AT2gaIwem67KxHGi",
+  "name": "Stat Booster",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Stat Boosters have a chosen Stat, either Attack, Defense, Special Attack, Special Defense, Speed, Evasion, or Accuracy. These items cause the default Stage of their linked Stat to be +1 Combat Stage instead of 0, or simply +1 for Accuracy and Evasion. Accessory Item for Trainers.",
+    "set": "Stat Boosters have a chosen Stat, either Attack, Defense, Special Attack, Special Defense, Speed, Evasion, or Accuracy. These items cause the default Stage of their linked Stat to be +1 Combat Stage instead of 0, or simply +1 for Accuracy and +5 for Évasion (ÉVA). Accessory Item for Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Yx4lm7zJf4fhgzGb",
+  "_key": "!items!Yx4lm7zJf4fhgzGb",
+  "name": "Stat Booster (Accuracy)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Grants the holder +1 Accuracy. Accessory Item for Trainers.",
+    "set": "Grants the holder +5 Précision (PRE). Accessory Item for Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0brhQceJnMPR1A1E",
+  "_key": "!items!0brhQceJnMPR1A1E",
+  "name": "Stat Booster (Evasion)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Grants the holder +1 Evasion. Accessory Item for Trainers.",
+    "set": "Grants the holder +5 Évasion (ÉVA). Accessory Item for Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "tBTtUE0klWedbaPz",
+  "_key": "!items!tBTtUE0klWedbaPz",
+  "name": "Stat Booster (Evasion)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Grants the holder +1 Evasion. Accessory Item for Trainers.",
+    "set": "Grants the holder +5 Évasion (ÉVA). Accessory Item for Trainers."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "6N5HBBtiM8Zk6CpG",
+  "_key": "!items!6N5HBBtiM8Zk6CpG",
+  "name": "Sting Grenade",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Throwing a Sting Grenade is an AC 4 Ranged Blast 3 attack that can be made at a target within your Poké Ball throwing range. Upon connecting, the Sting Grenade releases dozens of hard rubber balls around it, causing pain to the targets but no damage. Those targets take a -3 penalty to all rolls and to their evasion until the start of your next turn.",
+    "set": "Throwing a Sting Grenade is an AC 4 Ranged Blast 3 attack that can be made at a target within your Poké Ball throwing range. Upon connecting, the Sting Grenade releases dozens of hard rubber balls around it, causing pain to the targets but no damage. Those targets take a -3 penalty to all rolls and -15 to their Évasion (ÉVA) until the start of your next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "63KzlkFNt1nrxRSz",
+  "_key": "!items!63KzlkFNt1nrxRSz",
+  "name": "Sweet Confection",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user may trade in this Snack’s Food Buff to gain +4 Evasion until the end of their next turn. If the user prefers Sweet Food, they gain +4 Accuracy as well. If the user dislikes Sweet Food, they become Enraged.",
+    "set": "The user may trade in this Snack’s Food Buff to gain +20 Évasion (ÉVA) until the end of their next turn. If the user prefers Sweet Food, they gain +4 Accuracy as well. If the user dislikes Sweet Food, they become Enraged."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]

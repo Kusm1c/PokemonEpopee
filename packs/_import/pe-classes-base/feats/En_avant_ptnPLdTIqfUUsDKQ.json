@@ -1,0 +1,58 @@
+{
+  "name": "En avant !",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Chaque fois que votre Pokémon met K.O. un Pokémon adverse ou le touche avec une attaque super efficace, il gagne un nombre de PV temporaires égal à son STAB et réinitialise le temps de recharge de ses Capacités EOT.</p><p>Mettre K.O. avec une attaque super efficace donne deux fois plus de PV temporaires.</p><blockquote><p><em>Tu connais ton Pokémon et tu sais tirer parti de ses forces pour vaincre tous vos ennemis.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.oUSTSfnfKBXLFAeN",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "en-avant",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Topdresseur"
+  },
+  "_id": "ptnPLdTIqfUUsDKQ",
+  "folder": "YrO2T2bLM5VRrZxS",
+  "sort": 100000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ptnPLdTIqfUUsDKQ"
+}

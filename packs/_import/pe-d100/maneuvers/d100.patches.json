@@ -1,0 +1,162 @@
+[
+ {
+  "_id": "y7uyBGncotyLp8zg",
+  "_key": "!items!y7uyBGncotyLp8zg",
+  "name": "Dirty Trick - Blind",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 2,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "ME8qqh1JURLFk2Rz",
+  "_key": "!items!ME8qqh1JURLFk2Rz",
+  "name": "Dirty Trick - Hinder",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 2,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "IFZGvIfd3Usmdktc",
+  "_key": "!items!IFZGvIfd3Usmdktc",
+  "name": "Dirty Trick - Low Blow",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 2,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "Sh5xpkv0W9OVpuFO",
+  "_key": "!items!Sh5xpkv0W9OVpuFO",
+  "name": "Disarm",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 6,
+    "set": 25
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "ewrsBKgEodXb9DpI",
+  "_key": "!items!ewrsBKgEodXb9DpI",
+  "name": "Grapple",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 4,
+    "set": 15
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "fNywVmxXfZLzYE9p",
+  "_key": "!items!fNywVmxXfZLzYE9p",
+  "name": "Manipulate - Bon Mot",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 2,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "QlxxTMsMrFMXw5UC",
+  "_key": "!items!QlxxTMsMrFMXw5UC",
+  "name": "Manipulate - Flirt",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 2,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "9YhszSRMgofcjRNg",
+  "_key": "!items!9YhszSRMgofcjRNg",
+  "name": "Manipulate - Terrorize",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 2,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "tKMu4se1zg3wmwPG",
+  "_key": "!items!tKMu4se1zg3wmwPG",
+  "name": "Push",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 4,
+    "set": 15
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "dCy0llmgJuPwi2h9",
+  "_key": "!items!dCy0llmgJuPwi2h9",
+  "name": "Trip",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": 6,
+    "set": 25
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ }
+]

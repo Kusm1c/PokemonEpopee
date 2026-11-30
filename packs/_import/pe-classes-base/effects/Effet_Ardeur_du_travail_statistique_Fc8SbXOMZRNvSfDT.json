@@ -1,0 +1,111 @@
+{
+  "name": "Effet : Ardeur du travail (statistique)",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+2 permanent à la statistique de base choisie. Un effet par Moment d'Éclat.</p><p>Variante compétence : @UUID[Compendium.pe.effects.Item.dQk8PR03GgzSuM2j]{Effet : Ardeur du travail (compétence)}.</p><p>Trait : @UUID[Compendium.pe.feats.Item.LO3eNNR1EJmO4vVi]{Ardeur du travail}.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ardeurStatistique",
+        "prompt": "Statistique augmentée de +2",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "PV",
+            "value": "system.modifiers.baseStats.hp.mod"
+          },
+          {
+            "label": "Attaque",
+            "value": "system.modifiers.baseStats.atk.mod"
+          },
+          {
+            "label": "Défense",
+            "value": "system.modifiers.baseStats.def.mod"
+          },
+          {
+            "label": "Attaque Spéciale",
+            "value": "system.modifiers.baseStats.spatk.mod"
+          },
+          {
+            "label": "Défense Spéciale",
+            "value": "system.modifiers.baseStats.spdef.mod"
+          },
+          {
+            "label": "Vitesse",
+            "value": "system.modifiers.baseStats.spd.mod"
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "{item|flags.pe.rulesSelections.ardeurStatistique}",
+        "value": 2,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-ardeur-du-travail-statistique",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "Fc8SbXOMZRNvSfDT",
+  "folder": "Nz7rigKswlUFdx3H",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Fc8SbXOMZRNvSfDT"
+}

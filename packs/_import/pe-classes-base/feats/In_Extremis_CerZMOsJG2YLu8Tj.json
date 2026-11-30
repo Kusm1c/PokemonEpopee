@@ -1,0 +1,60 @@
+{
+  "name": "In Extremis",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>1/jour, vous pouvez appliquer l'effet d'un Vœu de Jirachi au jet d'un autre personnage que vous, sans en avoir besoin ni en consommer un.</p><blockquote><p><em>Tes camarades sont sous ta responsabilité, et tu comptes bien les mener à bon port quitte à forcer le destin.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.l4p05yXG18mVdd3E",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "in-extremis",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "3 Traits de \"Ranger\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Ranger"
+  },
+  "_id": "CerZMOsJG2YLu8Tj",
+  "folder": "loEBj6Kv7M8CPjX9",
+  "sort": 500000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!CerZMOsJG2YLu8Tj"
+}

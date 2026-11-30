@@ -1,0 +1,60 @@
+{
+  "name": "Coup Parfait",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Après une Capacité ayant réussi un Coup Critique, un personnage allié de votre choix gagne +1 Modification de Statistique positive de votre choix, sauf en Évasion (ÉVA) ou en Précision (PRE).</p><blockquote><p><em>Dès que tu vois une ouverture, tu n'hésites pas une seconde avant de la saisir et de changer le cours du combat.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.AZg8VGi4GmV7VuIl",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "coup-parfait",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "3 Traits de \"Intello\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Intello"
+  },
+  "_id": "sYMMWi8DL98TscWL",
+  "folder": "mjPNTBWpGghqptUG",
+  "sort": 500000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!sYMMWi8DL98TscWL"
+}

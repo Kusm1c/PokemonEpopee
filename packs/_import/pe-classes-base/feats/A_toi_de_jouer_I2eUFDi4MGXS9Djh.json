@@ -1,0 +1,60 @@
+{
+  "name": "À toi de jouer !",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>1/scène, par une action, vous pouvez viser un Pokémon avec À toi de jouer !.</p><p>À toi de jouer ! : le Pokémon gagne les Talents Cérébro-Force et Filtre.</p><blockquote><p><em>Ton Pokémon est crucial pour la victoire : tu mises toutes tes chances dessus pour remporter le combat.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.xX6yyz0tVN64PBdc",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "à-toi-de-jouer",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "3 Traits de \"Topdresseur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Topdresseur"
+  },
+  "_id": "I2eUFDi4MGXS9Djh",
+  "folder": "YrO2T2bLM5VRrZxS",
+  "sort": 500000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!I2eUFDi4MGXS9Djh"
+}

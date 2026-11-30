@@ -1,0 +1,60 @@
+{
+  "name": "Entrée Maîtrisée",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Lors d'une sortie de Poké Ball ou d'un changement de position dans l'initiative, l'un de vos Pokémon peut lancer Bluff immédiatement.</p><p>Vous apprenez Bluff. Avec un Entraînement, vous pouvez apprendre Bluff à l'un de vos Pokémon.</p><blockquote><p><em>Tout le monde doit savoir que toi et tes Pokémon êtes là : se faire remarquer est toujours le début d'un grand succès !</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.YWFFDr5Ul470Pnyp",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "entrée-maîtrisée",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "3 Traits de \"Coordinateur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Coordinateur"
+  },
+  "_id": "rkntZijyaZKL75lY",
+  "folder": "BZRCS38NOePLIPpr",
+  "sort": 500000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!rkntZijyaZKL75lY"
+}

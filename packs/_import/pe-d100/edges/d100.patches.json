@@ -1,0 +1,23 @@
+[
+ {
+  "_id": "5vx2u15hCXc2RFtM",
+  "_key": "!items!5vx2u15hCXc2RFtM",
+  "name": "Bad Mood",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.rules.1.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ }
+]

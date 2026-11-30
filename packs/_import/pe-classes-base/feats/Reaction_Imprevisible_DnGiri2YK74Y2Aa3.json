@@ -1,0 +1,66 @@
+{
+  "name": "Réaction Imprévisible",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Avant de déterminer si la Capacité d'un adversaire touche, vous pouvez :</p><ul><li>si la Capacité cible quelqu'un d'autre que vous, retirer autant de vos Modifications de Statistique positives que vous le souhaitez pour augmenter la difficulté du jet de précision de l'attaque de +5 par MdS retirée ;</li><li>si la Capacité vous cible, retirer autant de vos Modifications de Statistique positives que vous le souhaitez pour gagner 1 Fragment de PV en PV temporaires par MdS retirée.</li></ul><blockquote><p><em>Tu sais prendre les coups, et surtout réagir à ces coups pour en tirer avantage.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.tv71wOmIjYSsNWth",
+        "allowduplicate": false,
+        "predicate": []
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.YifD0yykQGFkNnd1",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "réaction-imprévisible",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Combattant\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Combattant"
+  },
+  "_id": "DnGiri2YK74Y2Aa3",
+  "folder": "vrIBXwozk9NpKFIN",
+  "sort": 300000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!DnGiri2YK74Y2Aa3"
+}

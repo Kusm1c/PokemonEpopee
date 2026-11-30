@@ -1,0 +1,174 @@
+{
+  "name": "Ferveur Exaltée",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Tant que l'un de vos Pokémon a sa Loyauté au maximum, ses 6 statistiques de base et ses jets de compétence sont augmentés de +1.</p><blockquote><p><em>La loyauté de tes Pokémon n'est plus à remettre en cause, et la puissance du lien qui vous unit vous rend plus forts.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.hp.mod",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "{actor|system.loyalty.checked}",
+              "{actor|system.loyalty.unlocked}"
+            ]
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null,
+        "scope": "party"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.atk.mod",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "{actor|system.loyalty.checked}",
+              "{actor|system.loyalty.unlocked}"
+            ]
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null,
+        "scope": "party"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.def.mod",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "{actor|system.loyalty.checked}",
+              "{actor|system.loyalty.unlocked}"
+            ]
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null,
+        "scope": "party"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spatk.mod",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "{actor|system.loyalty.checked}",
+              "{actor|system.loyalty.unlocked}"
+            ]
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null,
+        "scope": "party"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spdef.mod",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "{actor|system.loyalty.checked}",
+              "{actor|system.loyalty.unlocked}"
+            ]
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null,
+        "scope": "party"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.modifiers.baseStats.spd.mod",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "{actor|system.loyalty.checked}",
+              "{actor|system.loyalty.unlocked}"
+            ]
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null,
+        "scope": "party"
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Ferveur Exaltée",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "{actor|system.loyalty.checked}",
+              "{actor|system.loyalty.unlocked}"
+            ]
+          }
+        ],
+        "hideIfDisabled": false,
+        "scope": "party"
+      }
+    ],
+    "enabled": true,
+    "slug": "ferveur-exaltée",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "2 Traits de \"Éleveur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Éleveur"
+  },
+  "_id": "5e8Fbcqy3impRMFA",
+  "folder": "pCIpqvTfu3Dgpxsr",
+  "sort": 400000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!5e8Fbcqy3impRMFA"
+}

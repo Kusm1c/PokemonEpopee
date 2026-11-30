@@ -1,0 +1,86 @@
+{
+  "name": "À toi de jouer !",
+  "type": "move",
+  "img": "/systems/pe/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>1/scène : le Pokémon ciblé gagne les Talents Cérébro-Force et Filtre.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.I2eUFDi4MGXS9Djh]{À toi de jouer !}.</em></p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "uuid": "Compendium.pe.effects.Item.eEeCECQR0CsxPVzz",
+        "affects": "target",
+        "selectors": [
+          "{item|id}-damage-received"
+        ],
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "à-toi-de-jouer",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "Compendium.pe.effects.Item.eEeCECQR0CsxPVzz",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Soutien"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "type": "Normal",
+    "category": "Status",
+    "damageBase": "--",
+    "frequency": "Scene - Standard Action",
+    "ac": "0",
+    "range": "Range 15",
+    "contestType": "",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "acquisition": "natural",
+    "common": false,
+    "commonLoyalty": 0,
+    "contestAppeal": 0,
+    "contestTags": [],
+    "automation": []
+  },
+  "_id": "xX6yyz0tVN64PBdc",
+  "folder": "JXMqPwelfP4nGvcq",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!xX6yyz0tVN64PBdc"
+}

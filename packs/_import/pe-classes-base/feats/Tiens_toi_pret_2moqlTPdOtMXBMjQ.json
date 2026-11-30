@@ -1,0 +1,60 @@
+{
+  "name": "Tiens-toi prêt !",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Par une Action de Dresseur, vous pouvez désigner une cible que vous voyez : vos Pokémon et tous ceux de vos alliés gagnent +10 en Initiative et +2 à tous leurs modes de déplacement. Cet effet dure indéfiniment tant que le Pokémon s'est déplacé vers la cible ce tour-ci ou a lancé une attaque l'incluant comme cible.</p><p>Dans le cas contraire, l'effet prend fin pour ce Pokémon.</p><p>Vous ne pouvez avoir qu'une seule cible prioritaire.</p><blockquote><p><em>Toi et ton Pokémon savez qui est la menace principale et ne comptez pas la perdre de vue.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.GVWpGt2ZCfRysbhx",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "tiens-toi-prêt",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "2 Traits de \"Topdresseur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Topdresseur"
+  },
+  "_id": "2moqlTPdOtMXBMjQ",
+  "folder": "YrO2T2bLM5VRrZxS",
+  "sort": 400000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!2moqlTPdOtMXBMjQ"
+}

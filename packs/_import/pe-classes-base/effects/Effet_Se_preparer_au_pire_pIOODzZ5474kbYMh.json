@@ -1,0 +1,102 @@
+{
+  "name": "Effet : Se préparer au pire",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Donne à ce Pokémon les Talents Anticipation, Prédiction et Fouille, sans limite de fréquence. À n'utiliser qu'au déclenchement du Trait : après un jet d'initiative de ce Pokémon, ou lorsqu'il réussit un Coup Critique, sur une cible à portée du Talent.</p><p>À poser sur chaque Pokémon du Dresseur qui possède le Trait @UUID[Compendium.pe.feats.Item.2JIlZpqmb4lxjemk]{Se préparer au pire}.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.abilities.Item.ecHI9zYQZG8UWvuz",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "At-Will - Free Action"
+          }
+        }
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.abilities.Item.QpPR5Ekvn9utWUTq",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "At-Will - Free Action"
+          }
+        }
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.abilities.Item.W64GEtQ6ZO7uxZCa",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "At-Will - Free Action"
+          }
+        }
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-se-préparer-au-pire",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "pIOODzZ5474kbYMh",
+  "folder": "Nz7rigKswlUFdx3H",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!pIOODzZ5474kbYMh"
+}

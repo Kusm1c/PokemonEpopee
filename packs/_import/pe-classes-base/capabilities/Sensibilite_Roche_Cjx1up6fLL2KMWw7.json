@@ -1,0 +1,60 @@
+{
+  "name": "Sensibilité (Roche)",
+  "type": "capability",
+  "img": "/systems/pe/static/css/images/types2/RockIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+10 à tous vos jets de compétence lorsque vous interagissez avec des Pokémon, des objets ou un environnement associés au type Roche.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Sensibilité (Roche) — interaction liée au type Roche ?",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": 10,
+        "predicate": [
+          "manual"
+        ],
+        "hideIfDisabled": false,
+        "slug": "sensibilite-roche"
+      }
+    ],
+    "enabled": true,
+    "slug": "sensibilité-roche",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    }
+  },
+  "_id": "Cjx1up6fLL2KMWw7",
+  "folder": "SbJET79CpO5Uy7WY",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Cjx1up6fLL2KMWw7"
+}

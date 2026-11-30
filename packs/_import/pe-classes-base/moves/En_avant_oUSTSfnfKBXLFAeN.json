@@ -1,0 +1,86 @@
+{
+  "name": "En avant !",
+  "type": "move",
+  "img": "/systems/pe/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>À utiliser lorsque l'un de vos Pokémon met K.O. un Pokémon adverse ou le touche avec une attaque super efficace : ciblez ce Pokémon. Il gagne un nombre de PV temporaires égal à son STAB, doublé sur un K.O. infligé avec une attaque super efficace, et ses Capacités EOT sont rechargées.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.ptnPLdTIqfUUsDKQ]{En avant !}.</em></p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "uuid": "Compendium.pe.effects.Item.K0D2PrZ0lFZC62ix",
+        "affects": "target",
+        "selectors": [
+          "{item|id}-damage-received"
+        ],
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "en-avant",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "Compendium.pe.effects.Item.K0D2PrZ0lFZC62ix",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Soutien"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "type": "Normal",
+    "category": "Status",
+    "damageBase": "--",
+    "frequency": "At-Will - Standard Action",
+    "ac": "0",
+    "range": "Range 15",
+    "contestType": "",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "acquisition": "natural",
+    "common": false,
+    "commonLoyalty": 0,
+    "contestAppeal": 0,
+    "contestTags": [],
+    "automation": []
+  },
+  "_id": "oUSTSfnfKBXLFAeN",
+  "folder": "JXMqPwelfP4nGvcq",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oUSTSfnfKBXLFAeN"
+}

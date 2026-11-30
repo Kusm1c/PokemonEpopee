@@ -1,0 +1,107 @@
+{
+  "name": "Manipulation de l'Attention",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Par une Action de Dresseur, vous pouvez utiliser, ou faire utiliser immédiatement à l'un de vos Pokémon, l'une des Capacités suivantes, chacune 1/jour :</p><ul><li>Par Ici</li><li>Attraction</li><li>À la Queue</li><li>Après Vous</li><li>Passe-Cadeau</li></ul><p>Ces Capacités ne comptent pas comme apprises, ni par vous ni par vos Pokémon.</p><blockquote><p><em>Détourner l'attention est ta spécialité, que ce soit être sous les feux des projecteurs ou illuminer quelqu'un d'autre.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.NLoyrd8nOVQxDlHt",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "Daily - Standard Action"
+          }
+        }
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.0VI0E6oSQYULcSUU",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "Daily - Standard Action"
+          }
+        }
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.sUpu5RPeGLR5K7iU",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "Daily - Standard Action"
+          }
+        }
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.x8xJKEwM5Zp3jqGw",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "Daily - Standard Action"
+          }
+        }
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.cNPdpBY2B66rSxoU",
+        "allowduplicate": false,
+        "predicate": [],
+        "overwrites": {
+          "system": {
+            "frequency": "Daily - Standard Action"
+          }
+        }
+      }
+    ],
+    "enabled": true,
+    "slug": "manipulation-de-lattention",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Coordinateur"
+  },
+  "_id": "cUEVt1oP8vfNDfP9",
+  "folder": "BZRCS38NOePLIPpr",
+  "sort": 100000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!cUEVt1oP8vfNDfP9"
+}

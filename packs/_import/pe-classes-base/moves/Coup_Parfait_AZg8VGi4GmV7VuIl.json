@@ -1,0 +1,86 @@
+{
+  "name": "Coup Parfait",
+  "type": "move",
+  "img": "/systems/pe/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Après une Capacité ayant réussi un Coup Critique : ciblez un personnage allié, il gagne +1 MdS dans la statistique de votre choix (hors Évasion (ÉVA) et Précision (PRE)).</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.sYMMWi8DL98TscWL]{Coup Parfait}.</em></p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "uuid": "Compendium.pe.effects.Item.7glnJxCYSnCOxaPI",
+        "affects": "target",
+        "selectors": [
+          "{item|id}-damage-received"
+        ],
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "coup-parfait",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "Compendium.pe.effects.Item.7glnJxCYSnCOxaPI",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Soutien"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "type": "Normal",
+    "category": "Status",
+    "damageBase": "--",
+    "frequency": "At-Will - Standard Action",
+    "ac": "0",
+    "range": "Range 15",
+    "contestType": "",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "acquisition": "natural",
+    "common": false,
+    "commonLoyalty": 0,
+    "contestAppeal": 0,
+    "contestTags": [],
+    "automation": []
+  },
+  "_id": "AZg8VGi4GmV7VuIl",
+  "folder": "JXMqPwelfP4nGvcq",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!AZg8VGi4GmV7VuIl"
+}

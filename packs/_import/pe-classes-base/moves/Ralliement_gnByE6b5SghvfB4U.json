@@ -1,0 +1,74 @@
+{
+  "name": "Ralliement",
+  "type": "move",
+  "img": "/systems/pe/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>1/scène : indiquez un point de ralliement à 9 m ou moins de vous. Les Dresseurs et Pokémon alliés peuvent s'y rendre sans utiliser leur Action de Déplacement ; à 4 m ou moins de ce point, ils continuent de se déplacer librement tant qu'ils restent à cette portée.</p><p>Les usages du Trait se décomptent sur cette Capacité.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.clTXwE9MhcXb4Lom]{Ralliement}.</em></p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "ralliement",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "type": "Normal",
+    "category": "Status",
+    "damageBase": "--",
+    "frequency": "Scene - Standard Action",
+    "ac": "0",
+    "range": "Self",
+    "contestType": "",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "acquisition": "natural",
+    "common": false,
+    "commonLoyalty": 0,
+    "contestAppeal": 0,
+    "contestTags": [],
+    "automation": []
+  },
+  "_id": "gnByE6b5SghvfB4U",
+  "folder": "JXMqPwelfP4nGvcq",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gnByE6b5SghvfB4U"
+}

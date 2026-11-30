@@ -1,0 +1,60 @@
+{
+  "name": "Coordination Psychique",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Lorsque vous ou un allié lancez une Capacité, tous les alliés qui auraient été touchés par celle-ci peuvent utiliser leur Action de Déplacement gratuitement, si elle leur permet de sortir de la zone d'effet ou de la portée de la Capacité.</p><p>3/jour, en utilisant votre Action de Commandement, vous pouvez permettre à l'un de vos alliés de se déplacer gratuitement comme s'il utilisait son Action de Déplacement.</p><blockquote><p><em>Tu connais tes alliés, et à force de travailler ensemble, tu sais comment les guider et leur donner la place d'agir en combat.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.IYcquVhhIcUqd2Fh",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "coordination-psychique",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "2 Traits de \"Télépathe\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Télépathe"
+  },
+  "_id": "fUfP9o5ojcdB6qbC",
+  "folder": "SuNSE8T8QhVW35jV",
+  "sort": 400000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!fUfP9o5ojcdB6qbC"
+}

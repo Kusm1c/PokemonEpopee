@@ -1,0 +1,74 @@
+{
+  "name": "Puissance Autoritaire",
+  "type": "move",
+  "img": "/systems/pe/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>À la fin de votre tour, si vous n'avez pas utilisé votre Action de Commandement pour donner son tour à un Pokémon : gagnez +1 MdS dans 4 statistiques aléatoires. Tirage : [[/r 4d8]].</p><p>Correspondance du d8 :</p><ul><li>1 : PV</li><li>2 : Attaque</li><li>3 : Défense</li><li>4 : Attaque Spéciale</li><li>5 : Défense Spéciale</li><li>6 : Vitesse</li><li>7 : Précision (PRE)</li><li>8 : Évasion (ÉVA)</li></ul><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.vhD7zTRmETN8T8c3]{Puissance Autoritaire}.</em></p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "puissance-autoritaire",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "type": "Normal",
+    "category": "Status",
+    "damageBase": "--",
+    "frequency": "At-Will - Standard Action",
+    "ac": "0",
+    "range": "Self",
+    "contestType": "",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "acquisition": "natural",
+    "common": false,
+    "commonLoyalty": 0,
+    "contestAppeal": 0,
+    "contestTags": [],
+    "automation": []
+  },
+  "_id": "3cHpj05Y2uvksbQF",
+  "folder": "JXMqPwelfP4nGvcq",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!3cHpj05Y2uvksbQF"
+}

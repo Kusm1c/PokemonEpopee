@@ -1,0 +1,53 @@
+[
+ {
+  "_id": "0ErdEammXLOX0UpC",
+  "_key": "!items!0ErdEammXLOX0UpC",
+  "name": "Accuracy Training",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ChoiceSet",
+      "choices": "flags.pe.disabledOptions",
+      "prompt": "Choose which move to Reduce AC",
+      "adjustName": true,
+      "flag": "accuracyTraining"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "{item|flags.pe.rulesSelections.accuracyTraining}-attack",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ChoiceSet",
+      "choices": "flags.pe.disabledOptions",
+      "prompt": "Choose which move to Reduce AC",
+      "adjustName": true,
+      "flag": "accuracyTraining"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "{item|flags.pe.rulesSelections.accuracyTraining}-attack",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Pick a Move with an AC of 3 or higher; the AC of the target Move is permanently lowered by 1. This Poké Edge may be taken up to three times, each time selecting a different Move.\n<blockquote>The automation prompt does not check whether a move is a valid target, please be sure to check this yourself!</blockquote>",
+    "set": "Pick a Move with an AC of 3 or higher; the AC of the target Move is permanently lowered by 5. This Poké Edge may be taken up to three times, each time selecting a different Move.\n<blockquote>The automation prompt does not check whether a move is a valid target, please be sure to check this yourself!</blockquote>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]

@@ -1,0 +1,53 @@
+{
+  "name": "Dévotion Indéfectible",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Les Actions de Protection de vos Pokémon ne consomment pas leur Action de Déplacement.</p><p>Lorsque l'un de vos Pokémon subit une attaque super efficace, il lance 1d20. Si le résultat est inférieur ou égal à sa Loyauté, les dégâts avant application des Défenses sont réduits de son STAB.</p><blockquote><p><em>Tes Pokémon te connaissent et savent anticiper tes demandes pour réagir au quart de tour en cas d'urgence, qu'importe la situation.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "dévotion-indéfectible",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "3 Traits de \"Éleveur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Éleveur"
+  },
+  "_id": "asyABnseHQPUts5f",
+  "folder": "pCIpqvTfu3Dgpxsr",
+  "sort": 500000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!asyABnseHQPUts5f"
+}

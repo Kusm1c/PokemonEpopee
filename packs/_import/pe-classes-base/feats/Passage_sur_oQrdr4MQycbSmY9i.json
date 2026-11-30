@@ -1,0 +1,72 @@
+{
+  "name": "Passage sûr",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+20 à tous les jets de compétence liés au voyage et aux actions d'activité.</p><blockquote><p><em>Tu sais toujours trouver des chemins pour naviguer de façon sécurisée et efficace dans les environnements sauvages, sans déranger les espèces locales.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Passage sûr — jet lié au voyage ou à une activité ?",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": 20,
+        "predicate": [
+          {
+            "or": [
+              "travel",
+              "manual"
+            ]
+          }
+        ],
+        "hideIfDisabled": false,
+        "slug": "passage-sur"
+      }
+    ],
+    "enabled": true,
+    "slug": "passage-sûr",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Ranger\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Ranger"
+  },
+  "_id": "oQrdr4MQycbSmY9i",
+  "folder": "loEBj6Kv7M8CPjX9",
+  "sort": 200000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oQrdr4MQycbSmY9i"
+}

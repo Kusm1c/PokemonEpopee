@@ -1,0 +1,60 @@
+{
+  "name": "Joie Exubérante",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>3/jour, vous pouvez faire appel à votre approche singulière des concours pour influencer le déroulé d'une interaction :</p><ul><li>Quand un allié proche de vous fait un jet de Ruse, Charme, Culture Pokémon, Intimidation ou Intuition, vous pouvez réaliser le jet à sa place.</li><li>Vous pouvez utiliser librement une compétence parmi Ruse, Charme, Culture Pokémon, Intimidation ou Intuition quand vous devez réaliser un jet d'une autre de ces compétences.</li></ul><blockquote><p><em>Ta connaissance des interactions sociales t'aide à influencer les discussions autour de toi et à en tirer le meilleur en toutes situations.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.YZGGwqfKyRQnoNcJ",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "joie-exubérante",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "2 Traits de \"Coordinateur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Coordinateur"
+  },
+  "_id": "QvoPzA0maQkVudKu",
+  "folder": "BZRCS38NOePLIPpr",
+  "sort": 400000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!QvoPzA0maQkVudKu"
+}

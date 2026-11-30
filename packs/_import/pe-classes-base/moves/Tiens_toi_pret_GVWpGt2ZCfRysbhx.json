@@ -1,0 +1,86 @@
+{
+  "name": "Tiens-toi prêt !",
+  "type": "move",
+  "img": "/systems/pe/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Désignez une cible prioritaire que vous voyez, puis ciblez vos Pokémon et ceux de vos alliés : ils gagnent +10 en Initiative et +2 à tous leurs modes de déplacement tant qu'ils se déplacent vers la cible ou l'attaquent. Vous ne pouvez avoir qu'une seule cible prioritaire.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.2moqlTPdOtMXBMjQ]{Tiens-toi prêt !}.</em></p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ApplyEffect",
+        "uuid": "Compendium.pe.effects.Item.uyZvRmaLOV9lC555",
+        "affects": "target",
+        "selectors": [
+          "{item|id}-damage-received"
+        ],
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "tiens-toi-prêt",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "Compendium.pe.effects.Item.uyZvRmaLOV9lC555",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Soutien"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "type": "Normal",
+    "category": "Status",
+    "damageBase": "--",
+    "frequency": "At-Will - Standard Action",
+    "ac": "0",
+    "range": "Range 15",
+    "contestType": "",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "acquisition": "natural",
+    "common": false,
+    "commonLoyalty": 0,
+    "contestAppeal": 0,
+    "contestTags": [],
+    "automation": []
+  },
+  "_id": "GVWpGt2ZCfRysbhx",
+  "folder": "JXMqPwelfP4nGvcq",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!GVWpGt2ZCfRysbhx"
+}

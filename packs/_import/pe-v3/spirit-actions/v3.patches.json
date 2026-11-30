@@ -1,0 +1,34 @@
+[
+ {
+  "_id": "Sb72t2uSXWhUn8Cx",
+  "_key": "!items!Sb72t2uSXWhUn8Cx",
+  "name": "Quick Dodge",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When being targeted for an attack and having determined it has hit, raise your evasion by +2, and recalculate the hit.",
+    "set": "When being targeted for an attack and having determined it has hit, raise your Évasion (ÉVA) by +10, and recalculate the hit."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "oPR55qikB6pJGfrb",
+  "_key": "!items!oPR55qikB6pJGfrb",
+  "name": "Speedy Maneuver",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When being targeted for an attack before having determined it has hit, raise your evasion by +4.",
+    "set": "When being targeted for an attack before having determined it has hit, raise your Évasion (ÉVA) by +20."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]

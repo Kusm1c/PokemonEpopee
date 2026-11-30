@@ -1,0 +1,473 @@
+[
+ {
+  "_id": "XLGCJDfkKi1nHPLr",
+  "_key": "!items!XLGCJDfkKi1nHPLr",
+  "name": "Effect: Acid Storm",
+  "_ops": [
+   {
+    "path": "system.rules.1.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "epkSS2waHGQnfOxM",
+  "_key": "!items!epkSS2waHGQnfOxM",
+  "name": "Effect: Aiming Down The Sights",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "hKDt3x8jXspwaFA2",
+  "_key": "!items!hKDt3x8jXspwaFA2",
+  "name": "Effect: Beam Cannon",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 3,
+    "set": 15
+   },
+   {
+    "path": "system.rules.1.value",
+    "expect": 3,
+    "set": 15
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "fXsxr8akxM4wQfdy",
+  "_key": "!items!fXsxr8akxM4wQfdy",
+  "name": "Effect: Blistering Heat",
+  "_ops": [
+   {
+    "path": "system.rules.5.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.rules.7.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "OfTEYe9myW3JWve8",
+  "_key": "!items!OfTEYe9myW3JWve8",
+  "name": "Effect: Brightest Flame",
+  "_ops": [
+   {
+    "path": "system.rules.0.range",
+    "expect": "18",
+    "set": "85"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "GeViS4FLUZheGYB2",
+  "_key": "!items!GeViS4FLUZheGYB2",
+  "name": "Effect: Brutal",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.rules.1.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "DrzQrsJTYAVYfae3",
+  "_key": "!items!DrzQrsJTYAVYfae3",
+  "name": "Effect: Choking Cloud",
+  "_ops": [
+   {
+    "path": "system.rules.1.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.rules.2.range",
+    "expect": "20",
+    "set": "95"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "6qF9MzHQZJAeRBr6",
+  "_key": "!items!6qF9MzHQZJAeRBr6",
+  "name": "Effect: Desiccating Heat",
+  "_ops": [
+   {
+    "path": "system.rules.2.range",
+    "expect": "17",
+    "set": "80"
+   },
+   {
+    "path": "system.rules.5.range",
+    "expect": "17",
+    "set": "80"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "lwfzwWniBPCUy4Lm",
+  "_key": "!items!lwfzwWniBPCUy4Lm",
+  "name": "Effect: Hailstorm",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.rules.2.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.rules.3.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "ed6GkfPq9AmYTTnf",
+  "_key": "!items!ed6GkfPq9AmYTTnf",
+  "name": "Effect: Hardened",
+  "_ops": [
+   {
+    "path": "system.rules.1.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.rules.2.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "UqeBPxezR8kKEmdD",
+  "_key": "!items!UqeBPxezR8kKEmdD",
+  "name": "Effect: Neutrino Superabundance",
+  "_ops": [
+   {
+    "path": "system.rules.4.range",
+    "expect": "17",
+    "set": "80"
+   },
+   {
+    "path": "system.rules.5.range",
+    "expect": "17",
+    "set": "80"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "Jphgqcq54ao72CpW",
+  "_key": "!items!Jphgqcq54ao72CpW",
+  "name": "Effect: Pinpoint Strike",
+  "_ops": [
+   {
+    "path": "system.rules.1.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "HHodtA0Q2paOQZUM",
+  "_key": "!items!HHodtA0Q2paOQZUM",
+  "name": "Effect: Powerful Friend",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "K3TwnRkMysI9iP29",
+  "_key": "!items!K3TwnRkMysI9iP29",
+  "name": "Effect: Radshower",
+  "_ops": [
+   {
+    "path": "system.rules.4.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.rules.5.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "WGGiQ8Oay55WeEjz",
+  "_key": "!items!WGGiQ8Oay55WeEjz",
+  "name": "Effect: Smoggy",
+  "_ops": [
+   {
+    "path": "system.rules.1.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "kdMo2CqufGgmJUyg",
+  "_key": "!items!kdMo2CqufGgmJUyg",
+  "name": "Effect: Snowy",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "d8214x5aNOxtEyxX",
+  "_key": "!items!d8214x5aNOxtEyxX",
+  "name": "Effect: Surge of Spirit",
+  "_ops": [
+   {
+    "path": "system.rules.8.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "bHFPSVqFwplErRwk",
+  "_key": "!items!bHFPSVqFwplErRwk",
+  "name": "Effect: Trick Shot",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 3,
+    "set": 15
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "S6HPnUwePesar48A",
+  "_key": "!items!S6HPnUwePesar48A",
+  "name": "Effect: Vicious (Crit Range)",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "lyGTa3a3oLvpX3t9",
+  "_key": "!items!lyGTa3a3oLvpX3t9",
+  "name": "Effect: Whiteout",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.rules.2.range",
+    "expect": "18",
+    "set": "85"
+   },
+   {
+    "path": "system.rules.3.range",
+    "expect": "18",
+    "set": "85"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "iMEih8csttUKHcVd",
+  "_key": "!items!iMEih8csttUKHcVd",
+  "name": "Ephemeral Effect: Hyper Mode CR/ER",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.rules.1.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "SgiJbGy3r8sNvZOt",
+  "_key": "!items!SgiJbGy3r8sNvZOt",
+  "name": "Ordre : Résilience",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "value": 5,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "value": 5,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "value": 5,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Inspired Order",
+      "hideIfDisabled": false,
+      "selectors": "save-check",
+      "value": 10
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "value": 5,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Inspired Order",
+      "hideIfDisabled": false,
+      "selectors": "save-check",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ }
+]

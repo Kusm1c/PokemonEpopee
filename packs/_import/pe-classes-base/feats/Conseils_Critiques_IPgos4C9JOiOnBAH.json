@@ -1,0 +1,60 @@
+{
+  "name": "Conseils Critiques",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>3/jour, par une Action de Dresseur, augmentez de +10 le taux de critique de tous vos Pokémon jusqu'à la fin de la manche.</p><blockquote><p><em>En remarquant et pointant les faiblesses dans les défenses des adversaires, tu aides à concentrer les efforts du groupe pour vaincre toutes les menaces.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.KlatGOHvcLttY7zp",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "conseils-critiques",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Intello\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Intello"
+  },
+  "_id": "IPgos4C9JOiOnBAH",
+  "folder": "mjPNTBWpGghqptUG",
+  "sort": 300000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!IPgos4C9JOiOnBAH"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Ranger",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Archétype :</strong> Expert</p><p><strong>Compétences de Classe :</strong> Survie, Charme, Commandement, Acrobaties, Intuition, Athlétisme, Discrétion, Technologie</p><p><strong>Gameplay :</strong></p><ul><li>Sauvetage et interventions d'urgence</li><li>Étude de l'environnement</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.jmNvH276o0SkxjhD]{Paré à tout}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.oQrdr4MQycbSmY9i]{Passage sûr}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.clTXwE9MhcXb4Lom]{Ralliement}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.yOBGhd7r5oNLGtnr]{Calmant}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.CerZMOsJG2YLu8Tj]{In Extremis}</li></ul>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "ranger",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Classe",
+      "Expert"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": ""
+  },
+  "_id": "axgSWlO6XijNJ0u3",
+  "folder": "loEBj6Kv7M8CPjX9",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!axgSWlO6XijNJ0u3"
+}

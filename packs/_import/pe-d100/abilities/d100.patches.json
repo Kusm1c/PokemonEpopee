@@ -1,0 +1,66 @@
+[
+ {
+  "_id": "tZqCQEp1Y7W3J3TG",
+  "_key": "!items!tZqCQEp1Y7W3J3TG",
+  "name": "Poison Touch",
+  "_ops": [
+   {
+    "path": "system.rules.0.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "l1zthf1EjKeMd3R7",
+  "_key": "!items!l1zthf1EjKeMd3R7",
+  "name": "Serene Grace",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "fqivRgdWsOTnf0Vq",
+  "_key": "!items!fqivRgdWsOTnf0Vq",
+  "name": "Stench",
+  "_ops": [
+   {
+    "path": "system.rules.0.range",
+    "expect": "18",
+    "set": "85"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "z8xkCPTGTlVWDMqC",
+  "_key": "!items!z8xkCPTGTlVWDMqC",
+  "name": "Super Luck",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ }
+]

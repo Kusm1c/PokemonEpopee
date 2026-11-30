@@ -1,0 +1,89 @@
+{
+  "name": "Sensibilité Esthétique",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Acquérez l'Aptitude Esthétique de l'un des 5 styles de concours. Si vous l'avez déjà, doublez ses effets.</p><p>Ce Trait peut être choisi plusieurs fois, pour obtenir l'Aptitude Esthétique d'un style de concours différent.</p><p><strong>Esthétique</strong> : tous vos Pokémon gagnent +STAB à leurs jets de dégâts avec les attaques de ce style.</p><blockquote><p><em>Quand on parle de concours, il y a 5 styles essentiels pour performer : Sang-Froid, Robustesse, Beauté, Intelligence et Grâce. Quel est le tien ?</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "sensibiliteEsthetique",
+        "prompt": "Style de concours",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "Sang-Froid",
+            "value": "Compendium.pe.capabilities.Item.ksQR9GWTbXIXXchC"
+          },
+          {
+            "label": "Robustesse",
+            "value": "Compendium.pe.capabilities.Item.JR9Izw8JzvyDlWHL"
+          },
+          {
+            "label": "Beauté",
+            "value": "Compendium.pe.capabilities.Item.QQDJVkV22sC4naL0"
+          },
+          {
+            "label": "Intelligence",
+            "value": "Compendium.pe.capabilities.Item.PwTlZ6grtrxeBjDb"
+          },
+          {
+            "label": "Grâce",
+            "value": "Compendium.pe.capabilities.Item.bOoXZmW5bqQxwwHf"
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "{item|flags.pe.rulesSelections.sensibiliteEsthetique}",
+        "allowduplicate": true,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "sensibilité-esthétique",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Coordinateur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Coordinateur"
+  },
+  "_id": "ENVdnqnsSVQ75bSy",
+  "folder": "BZRCS38NOePLIPpr",
+  "sort": 300000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ENVdnqnsSVQ75bSy"
+}

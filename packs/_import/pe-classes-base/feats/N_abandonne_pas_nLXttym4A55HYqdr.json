@@ -1,0 +1,68 @@
+{
+  "name": "N'abandonne pas !",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Chaque fois que votre Pokémon rate une attaque, la prochaine fois qu'il utilise cette Capacité sur la même cible, il gagne +10 à son jet de précision. Ce bonus se cumule tant que votre Pokémon continue de rater la même cible avec la même Capacité.</p><p>Dès que votre Pokémon touche la cible avec cette Capacité, le bonus de N'abandonne pas ! est remis à zéro.</p><blockquote><p><em>Tu devines pourquoi les attaques de ton Pokémon échouent et sais le guider dans la bonne direction pour réussir.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "N'abandonne pas ! (+10 par échec sur cette cible)",
+        "selectors": [
+          "attack-roll"
+        ],
+        "value": 10,
+        "predicate": [
+          "manual"
+        ],
+        "hideIfDisabled": false,
+        "variable": true,
+        "scope": "party"
+      }
+    ],
+    "enabled": true,
+    "slug": "nabandonne-pas",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Topdresseur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Topdresseur"
+  },
+  "_id": "nLXttym4A55HYqdr",
+  "folder": "YrO2T2bLM5VRrZxS",
+  "sort": 300000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nLXttym4A55HYqdr"
+}

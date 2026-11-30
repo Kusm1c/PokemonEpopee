@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "name": "Intello",
+  "folder": "C3cvGkimmDyhKK7m",
+  "_id": "mjPNTBWpGghqptUG",
+  "sorting": "m",
+  "sort": 500000,
+  "color": "#8e44ad",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!mjPNTBWpGghqptUG"
+}

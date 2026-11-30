@@ -1,0 +1,55 @@
+{
+  "name": "Télépathe",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Archétypes :</strong> Bestiole, Expert</p><p><strong>Compétences de Classe :</strong> Discrétion, Occulte, Perception, Concentration, Combat, Charme, Ruse, Intuition</p><p><strong>Gameplay :</strong></p><ul><li>Capacités télékinésiques</li><li>Communication télépathique</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.cfMlL6bLL1rqlzc0]{Toucher Mental}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.G3vjsOZMA0S0KQRr]{Sensibilité Élémentaire}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.eiDWRjCzMLOitvwI]{Téléguidage}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.fUfP9o5ojcdB6qbC]{Coordination Psychique}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.hXSyIVJdmYPKS9aG]{Suggestion}</li></ul>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "télépathe",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Classe",
+      "Bestiole",
+      "Expert"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": ""
+  },
+  "_id": "ZhsEX9jJdda6MrRk",
+  "folder": "SuNSE8T8QhVW35jV",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ZhsEX9jJdda6MrRk"
+}

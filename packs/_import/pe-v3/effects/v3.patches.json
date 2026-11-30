@@ -1,0 +1,5207 @@
+[
+ {
+  "_id": "2sDUz702fnA57uLm",
+  "_key": "!items!2sDUz702fnA57uLm",
+  "name": "Accuracy +1",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Accuracy +1",
+    "set": "Précision +1 MdS"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) +1 MdS.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "qd3ks0VbFiQ7il4K",
+  "_key": "!items!qd3ks0VbFiQ7il4K",
+  "name": "Accuracy +2",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 2
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Accuracy +2",
+    "set": "Précision +2 MdS"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) +2 MdS.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "tqo4qXcZGSXqcHkZ",
+  "_key": "!items!tqo4qXcZGSXqcHkZ",
+  "name": "Accuracy -1",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": -1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Accuracy -1",
+    "set": "Précision -1 MdS"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) -1 MdS.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "FYbU92RK29nPEEfq",
+  "_key": "!items!FYbU92RK29nPEEfq",
+  "name": "Accuracy -2",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": -2
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Accuracy -2",
+    "set": "Précision -2 MdS"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) -2 MdS.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "g2QutQJutABxFIw6",
+  "_key": "!items!g2QutQJutABxFIw6",
+  "name": "Aveuglé",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "selectors": [
+       "attack-roll"
+      ],
+      "value": -6,
+      "predicate": [
+       {
+        "not": "capability:blindsense"
+       }
+      ]
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       {
+        "not": "capability:blindsense"
+       }
+      ],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "n0i3MCx60S9DRIDI",
+  "_key": "!items!n0i3MCx60S9DRIDI",
+  "name": "Effect: Allure",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WwkHKAosnhprNpkJ",
+  "_key": "!items!WwkHKAosnhprNpkJ",
+  "name": "Effect: Ambush",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": -2
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.xE6uIFWZoYXAZQxA"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.xE6uIFWZoYXAZQxA"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) -2 MdS.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "V7sP1gSelAHT3Ky9",
+  "_key": "!items!V7sP1gSelAHT3Ky9",
+  "name": "Effect: Arcane Empowerment",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.spatk.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.spatk.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+1 Sp.Atk CS, +1 Accuracy",
+    "set": "+1 Sp.Atk CS, +1 MdS Précision (PRE)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "2hOqQJ1n8z6UPYwa",
+  "_key": "!items!2hOqQJ1n8z6UPYwa",
+  "name": "Effect: Arcane Enforcement",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.def.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.spdef.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.def.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.spdef.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+1 Def CS, +1 Sp.Def CS, Evasion +2",
+    "set": "+1 Def CS, +1 Sp.Def CS, Évasion (ÉVA) +10"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "fXsxr8akxM4wQfdy",
+  "_key": "!items!fXsxr8akxM4wQfdy",
+  "name": "Effect: Blistering Heat",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:grass"
+      ],
+      "mode": "add",
+      "path": "system.modifiers.capabilities.all",
+      "phase": "afterDerived",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:grass"
+      ],
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "afterDerived",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "fire-damage-base",
+      "value": 2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "ice-damage-base",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": {
+       "nor": [
+        "self:types:fire",
+        "self:types:grass"
+       ]
+      },
+      "hideIfDisabled": false,
+      "selectors": [
+       "attack",
+       "save-check"
+      ],
+      "value": -2
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "affects": "target",
+      "selectors": [
+       "fire-damage-received",
+       "steel-damage-received"
+      ],
+      "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+      "range": "90",
+      "value": ""
+     },
+     {
+      "key": "EphemeralEffect",
+      "predicate": [
+       "target:types:water"
+      ],
+      "affects": "target",
+      "selectors": "fire-damage-received",
+      "uuid": "Compendium.pe.effects.Item.YirEcq7HUwGSPBBO"
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       "move:category:physical"
+      ],
+      "affects": "target",
+      "selectors": "steel-damage-received",
+      "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+      "range": "90",
+      "value": ""
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:grass"
+      ],
+      "mode": "add",
+      "path": "system.modifiers.capabilities.all",
+      "phase": "afterDerived",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:grass"
+      ],
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "afterDerived",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "fire-damage-base",
+      "value": 2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "ice-damage-base",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": {
+       "nor": [
+        "self:types:fire",
+        "self:types:grass"
+       ]
+      },
+      "hideIfDisabled": false,
+      "selectors": [
+       "attack",
+       "save-check"
+      ],
+      "value": -10
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "affects": "target",
+      "selectors": [
+       "fire-damage-received",
+       "steel-damage-received"
+      ],
+      "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+      "range": "90",
+      "value": ""
+     },
+     {
+      "key": "EphemeralEffect",
+      "predicate": [
+       "target:types:water"
+      ],
+      "affects": "target",
+      "selectors": "fire-damage-received",
+      "uuid": "Compendium.pe.effects.Item.YirEcq7HUwGSPBBO"
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       "move:category:physical"
+      ],
+      "affects": "target",
+      "selectors": "steel-damage-received",
+      "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+      "range": "90",
+      "value": ""
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "GeViS4FLUZheGYB2",
+  "_key": "!items!GeViS4FLUZheGYB2",
+  "name": "Effect: Brutal",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Brutal Pokémon increase the Critical-Hit and Effect Range of all attacks by +1.",
+    "set": "Brutal Pokémon increase the Critical-Hit and Effect Range of all attacks by +5."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "hLb7ocQlqnlM7BE7",
+  "_key": "!items!hLb7ocQlqnlM7BE7",
+  "name": "Effect: Coil",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.atk.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.def.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.atk.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.def.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+1 Atk CS, +1 Def CS, +1 Accuracy",
+    "set": "+1 Atk CS, +1 Def CS, +1 MdS Précision (PRE)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "93cE7dCUpOcBP4ci",
+  "_key": "!items!93cE7dCUpOcBP4ci",
+  "name": "Effect: Cone of Force",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Evasion -2",
+    "set": "Évasion (ÉVA) -10"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "DRFfwfDbPONNVBE0",
+  "_key": "!items!DRFfwfDbPONNVBE0",
+  "name": "Effect: Decoy",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ZlTAJ7wtshgov2B4",
+  "_key": "!items!ZlTAJ7wtshgov2B4",
+  "name": "Effect: Deluge",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "fire-damage-base",
+       "fire-damage"
+      ],
+      "value": -999,
+      "label": "Can't Activate Fire Moves!"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "water-damage-base",
+      "value": 3
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "upgrade",
+      "path": "system.modifiers.capabilities.overland",
+      "phase": "afterDerived",
+      "value": "@actor.system.capabilities.swim - @actor.system.capabilities.overland",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:physical",
+       "target:distance:4+"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -3,
+      "label": "+4 Distance to Target (Rain)"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": {
+       "not": "ability:damp"
+      },
+      "hideIfDisabled": false,
+      "selectors": "water-damage-dice",
+      "value": "1d10",
+      "label": "Damp (Deluge)"
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "fire-damage-base",
+       "fire-damage"
+      ],
+      "value": -999,
+      "label": "Can't Activate Fire Moves!"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "water-damage-base",
+      "value": 3
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "upgrade",
+      "path": "system.modifiers.capabilities.overland",
+      "phase": "afterDerived",
+      "value": "@actor.system.capabilities.swim - @actor.system.capabilities.overland",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:physical",
+       "target:distance:4+"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -15,
+      "label": "+4 Distance to Target (Rain)"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": {
+       "not": "ability:damp"
+      },
+      "hideIfDisabled": false,
+      "selectors": "water-damage-dice",
+      "value": "1d10",
+      "label": "Damp (Deluge)"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "YQYxjFgbTbujbgNj",
+  "_key": "!items!YQYxjFgbTbujbgNj",
+  "name": "Effect: Dust Bowl",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "fire-damage-base",
+       "electric-damage-base"
+      ],
+      "value": -3
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "self:types:rock",
+        "self:types:ground"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "afterDerived",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:special",
+       "target:distance:4+"
+      ],
+      "label": "+4 Distance to Target (Sand)",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -3
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "self:types:rock",
+        "self:types:ground"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "afterDerived",
+      "value": 10,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "fire-damage-base",
+       "electric-damage-base"
+      ],
+      "value": -3
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "self:types:rock",
+        "self:types:ground"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "afterDerived",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:special",
+       "target:distance:4+"
+      ],
+      "label": "+4 Distance to Target (Sand)",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -15
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "self:types:rock",
+        "self:types:ground"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "afterDerived",
+      "value": 10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "DkBFKH0w90KHOHYf",
+  "_key": "!items!DkBFKH0w90KHOHYf",
+  "name": "Effect: Duststorm",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "fire-damage-base",
+       "electric-damage-base"
+      ],
+      "value": -2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "self:types:rock",
+        "self:types:ground"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "afterDerived",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:special",
+       "target:distance:4+"
+      ],
+      "label": "+4 Distance to Target (Sand)",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "nor": [
+        "self:types:ground",
+        "self:types:rock"
+       ]
+      },
+      "mode": "subtract",
+      "path": "system.modifiers.capabilities.all",
+      "phase": "afterDerived",
+      "value": 1,
+      "priority": 999
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "nor": [
+        "self:types:ground",
+        "self:types:rock"
+       ]
+      },
+      "mode": "subtract",
+      "path": "system.modifiers.capabilities.fly",
+      "phase": "afterDerived",
+      "value": 2,
+      "priority": 999
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "nor": [
+        "self:types:ground",
+        "self:types:rock"
+       ]
+      },
+      "mode": "subtract",
+      "path": "system.modifiers.capabilities.levitate",
+      "phase": "afterDerived",
+      "value": 2,
+      "priority": 999
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "fire-damage-base",
+       "electric-damage-base"
+      ],
+      "value": -2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "self:types:rock",
+        "self:types:ground"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "afterDerived",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:special",
+       "target:distance:4+"
+      ],
+      "label": "+4 Distance to Target (Sand)",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -5
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "nor": [
+        "self:types:ground",
+        "self:types:rock"
+       ]
+      },
+      "mode": "subtract",
+      "path": "system.modifiers.capabilities.all",
+      "phase": "afterDerived",
+      "value": 1,
+      "priority": 999
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "nor": [
+        "self:types:ground",
+        "self:types:rock"
+       ]
+      },
+      "mode": "subtract",
+      "path": "system.modifiers.capabilities.fly",
+      "phase": "afterDerived",
+      "value": 2,
+      "priority": 999
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "nor": [
+        "self:types:ground",
+        "self:types:rock"
+       ]
+      },
+      "mode": "subtract",
+      "path": "system.modifiers.capabilities.levitate",
+      "phase": "afterDerived",
+      "value": 2,
+      "priority": 999
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MPgTZ8QcPNal4lC3",
+  "_key": "!items!MPgTZ8QcPNal4lC3",
+  "name": "Effect: Flash",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -1",
+    "set": "Précision (PRE) -1 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "9it55X2p1cDzEqpQ",
+  "_key": "!items!9it55X2p1cDzEqpQ",
+  "name": "Effect: Flutter",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 15,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Zg1mu7XntZ0YInPU",
+  "_key": "!items!Zg1mu7XntZ0YInPU",
+  "name": "Effect: Focused",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "value": 2,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Focused Training",
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "value": 2,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Focused Pokémon gain a +1 bonus to Accuracy Rolls and +2 to Skill Checks.",
+    "set": "Focused Pokémon gain +1 MdS Précision (PRE) and +2 to Skill Checks."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "R0EiIRvMNmY77vhW",
+  "_key": "!items!R0EiIRvMNmY77vhW",
+  "name": "Effect: G-Max Tartness",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Evasion -1",
+    "set": "Évasion (ÉVA) -5"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ed6GkfPq9AmYTTnf",
+  "_key": "!items!ed6GkfPq9AmYTTnf",
+  "name": "Effect: Hardened",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "override",
+      "path": "system.modifiers.hardened",
+      "phase": "applyAEs",
+      "value": "true",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        1
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        1
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        5
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        5
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        9
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.resistanceSteps.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "override",
+      "path": "system.modifiers.hardened",
+      "phase": "applyAEs",
+      "value": "true",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        1
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        1
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        5
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        5
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.health.injuries}",
+        9
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.resistanceSteps.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "oy9yit4Z1FNnQZSo",
+  "_key": "!items!oy9yit4Z1FNnQZSo",
+  "name": "Effect: Helper",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains a +1 Bonus to Accuracy and Skill Checks until the end of the user’s next turn.",
+    "set": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains +1 MdS Précision (PRE) and a +1 Bonus to Skill Checks until the end of the user’s next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "BnEsFJWtYoNcHsvN",
+  "_key": "!items!BnEsFJWtYoNcHsvN",
+  "name": "Effect: Helping Hand",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 10
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+2 Accuracy on next attack and +10 damage",
+    "set": "+2 MdS Précision (PRE) on next attack and +10 damage"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wKlB25Mu17lmwpKB",
+  "_key": "!items!wKlB25Mu17lmwpKB",
+  "name": "Effect: Hidden",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 2,
+      "path": "system.modifiers.evasion.physical.mod",
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 2,
+      "path": "system.modifiers.evasion.special.mod",
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 2,
+      "path": "system.modifiers.evasion.speed.mod",
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "TokenImage",
+      "alpha": 0.6
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 10,
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "TokenImage",
+      "alpha": 0.6
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "While Hidden, you gain a +2 to Evasion against single target attacks.",
+    "set": "While Hidden, you gain a +10 to Évasion (ÉVA) against single target attacks."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "g0Dr7ZmsyNb8ne4U",
+  "_key": "!items!g0Dr7ZmsyNb8ne4U",
+  "name": "Effect: Hone Claws",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.atk.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.atk.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+1 Atk CS, +1 Accuracy",
+    "set": "+1 Atk CS, +1 MdS Précision (PRE)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "kSiliSDfQ3w7MNPW",
+  "_key": "!items!kSiliSDfQ3w7MNPW",
+  "name": "Effect: Hopeful",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 2,
+      "label": "Hopeful"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 5,
+      "label": "Hopeful"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 5,
+      "label": "Hopeful"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) +2 MdS, +2 aux jets de compétence, +5 aux dégâts et à la Réduction de dégâts.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "dyk9GIGBhVo3NGGZ",
+  "_key": "!items!dyk9GIGBhVo3NGGZ",
+  "name": "Effect: Inflated",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "subtract",
+      "value": 1,
+      "path": "system.modifiers.evasion.physical.mod"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "subtract",
+      "value": 1,
+      "path": "system.modifiers.evasion.special.mod"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "subtract",
+      "value": 1,
+      "path": "system.modifiers.evasion.speed.mod"
+     },
+     {
+      "key": "TokenImage",
+      "scale": 1.25
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": -5,
+      "path": "system.secondaryStats.esquive.mod.mod"
+     },
+     {
+      "key": "TokenImage",
+      "scale": 1.25
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "When Inflated, Pokémon gain a -1 Penalty to Evasion, but become Blocking Terrain; you may not target through an Inflated Pokemon",
+    "set": "When Inflated, Pokémon gain a -5 Penalty to Évasion (ÉVA), but become Blocking Terrain; you may not target through an Inflated Pokemon"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "C5YgcvxK8CyqLXji",
+  "_key": "!items!C5YgcvxK8CyqLXji",
+  "name": "Effect: Inspired",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "value": 1,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "value": 1,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "value": 1,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Inspired Training",
+      "hideIfDisabled": false,
+      "selectors": "save-check",
+      "value": 2
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "value": 5,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Inspired Training",
+      "hideIfDisabled": false,
+      "selectors": "save-check",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Inspired Pokémon gain a +1 bonus to Evasion and +2 to Save Checks. ",
+    "set": "Inspired Pokémon gain a +5 bonus to Évasion (ÉVA) and +2 to Save Checks. "
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "NLLlGOUIm42a4Ifr",
+  "_key": "!items!NLLlGOUIm42a4Ifr",
+  "name": "Effect: Invisible",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "RollOption",
+      "option": "condition:cannot-attack"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.physical.mod"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.special.mod"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.speed.mod"
+     },
+     {
+      "key": "TokenImage",
+      "alpha": 0.3
+     }
+    ],
+    "set": [
+     {
+      "key": "RollOption",
+      "option": "condition:cannot-attack"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 20,
+      "path": "system.secondaryStats.esquive.mod.mod"
+     },
+     {
+      "key": "TokenImage",
+      "alpha": 0.3
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "While Invisible, you gain a +4 to Evasion and may not perform Attacks. ",
+    "set": "While Invisible, you gain a +20 to Évasion (ÉVA) and may not perform Attacks. "
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "RzJizJiENgnmhr5x",
+  "_key": "!items!RzJizJiENgnmhr5x",
+  "name": "Effect: Leaf Tornado",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "-1 Accuracy",
+    "set": "-1 MdS Précision (PRE)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wRtj45jcqtCRKdv5",
+  "_key": "!items!wRtj45jcqtCRKdv5",
+  "name": "Effect: Minimize",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.physical.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.special.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.speed.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "TokenImage",
+      "scale": 0.6
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 20,
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "TokenImage",
+      "scale": 0.6
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains 4 Evasion, and the user's size is lowered to Small for the remainder of the Encounter",
+    "set": "The user gains 20 Évasion (ÉVA), and the user's size is lowered to Small for the remainder of the Encounter"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "gH0wbGOtZTQcmfY5",
+  "_key": "!items!gH0wbGOtZTQcmfY5",
+  "name": "Effect: Mirror Shot",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -2",
+    "set": "Précision (PRE) -2 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "cFMPuhlcnYbpHTMD",
+  "_key": "!items!cFMPuhlcnYbpHTMD",
+  "name": "Effect: Mud Bomb",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -1",
+    "set": "Précision (PRE) -1 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "BAUfU4XZQ6FG68MN",
+  "_key": "!items!BAUfU4XZQ6FG68MN",
+  "name": "Effect: Mud-Slap",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -1",
+    "set": "Précision (PRE) -1 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "dZ06WIu0DfK78NlS",
+  "_key": "!items!dZ06WIu0DfK78NlS",
+  "name": "Effect: Muddy Water",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -1",
+    "set": "Précision (PRE) -1 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "dvdW23rD3i0jBRye",
+  "_key": "!items!dvdW23rD3i0jBRye",
+  "name": "Effect: Mudslide",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Evasion -1",
+    "set": "Évasion (ÉVA) -5"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "30yB0jRw6hebL9Zo",
+  "_key": "!items!30yB0jRw6hebL9Zo",
+  "name": "Effect: Night Daze",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -1",
+    "set": "Précision (PRE) -1 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "nDEV77l0d4x7pnIz",
+  "_key": "!items!nDEV77l0d4x7pnIz",
+  "name": "Effect: Octazooka",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -1",
+    "set": "Précision (PRE) -1 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "iEqWJwbrNV48sAXB",
+  "_key": "!items!iEqWJwbrNV48sAXB",
+  "name": "Effect: Omen",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) -2 MdS.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "2NoKcxn3JITM6W68",
+  "_key": "!items!2NoKcxn3JITM6W68",
+  "name": "Effect: Overleveled (10-15 levels)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -10
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": -10
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -10
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+2 AC and -10 damage on all attacks",
+    "set": "+10 AC and -10 damage on all attacks"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "uDktIvF9lxWbztc6",
+  "_key": "!items!uDktIvF9lxWbztc6",
+  "name": "Effect: Overleveled (15+ levels)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": -4
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -20
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": -20
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -20
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+4 AC and -20 damage on all attacks",
+    "set": "+20 AC and -20 damage on all attacks"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "6DECoenDdxGNv3y8",
+  "_key": "!items!6DECoenDdxGNv3y8",
+  "name": "Effect: Overleveled (5-10 Levels)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": -1
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -5
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": -5
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+1 AC and -5 damage on all attacks",
+    "set": "+5 AC and -5 damage on all attacks"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Jphgqcq54ao72CpW",
+  "_key": "!items!Jphgqcq54ao72CpW",
+  "name": "Effect: Pinpoint Strike",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -5,
+      "label": "Pinpoint Strike"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.mod.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage",
+      "value": -5,
+      "label": "Pinpoint Strike"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "HHodtA0Q2paOQZUM",
+  "_key": "!items!HHodtA0Q2paOQZUM",
+  "name": "Effect: Powerful Friend",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trained Pokémon get additional bonuses while above 0 Spirit:\n>> Effect Range +1\n>> All Movement Capabilities +1\n>> Initiative Bonus +5",
+    "set": "Trained Pokémon get additional bonuses while above 0 Spirit:\n>> Effect Range +5\n>> All Movement Capabilities +1\n>> Initiative Bonus +5"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ivcFORwpOWT0PAwd",
+  "_key": "!items!ivcFORwpOWT0PAwd",
+  "name": "Effect: Rainy",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "fire-damage-base",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "water-damage-base",
+      "value": 2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "electric-attack",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "fire-damage-base",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "water-damage-base",
+      "value": 2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "electric-attack",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "eR9gulcKs9v9SF8V",
+  "_key": "!items!eR9gulcKs9v9SF8V",
+  "name": "Effect: Sage's Wards (Lucky Chant)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Lucky Chant: +1 Accuracy",
+    "set": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Lucky Chant: +1 MdS Précision (PRE)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "mHxISV2xM8XfmSIJ",
+  "_key": "!items!mHxISV2xM8XfmSIJ",
+  "name": "Effect: Sage's Wards (Safeguard)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Safeguard: +1 Evasion",
+    "set": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Safeguard: +5 Évasion (ÉVA)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WhF3JNuRUGCCx4Xt",
+  "_key": "!items!WhF3JNuRUGCCx4Xt",
+  "name": "Effect: Shadow Meld",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 1,
+      "path": "system.modifiers.evasion.physical.mod",
+      "predicate": [
+       "species:gengar"
+      ]
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 1,
+      "path": "system.modifiers.evasion.special.mod",
+      "predicate": [
+       "species:gengar"
+      ]
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 1,
+      "path": "system.modifiers.evasion.speed.mod",
+      "predicate": [
+       "species:gengar"
+      ]
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.skills.stealth.modifier.mod",
+      "predicate": [
+       "species:gengar"
+      ]
+     },
+     {
+      "key": "TokenImage",
+      "tint": "#222224"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 5,
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "predicate": [
+       "species:gengar"
+      ]
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.skills.stealth.modifier.mod",
+      "predicate": [
+       "species:gengar"
+      ]
+     },
+     {
+      "key": "TokenImage",
+      "tint": "#222224"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Gengar receives a +4 Bonus to Stealth rolls and +1 to its Evasion",
+    "set": "Gengar receives a +4 Bonus to Stealth rolls and +5 to its Évasion (ÉVA)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "62RHRRQy95VDenV0",
+  "_key": "!items!62RHRRQy95VDenV0",
+  "name": "Effect: Shadow Mist",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.wqzPWKMbwvOWLVoI"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -10,
+      "priority": null
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.wqzPWKMbwvOWLVoI"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Evasion -2",
+    "set": "Évasion (ÉVA) -10"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UOwQkZpkwdU7kCHU",
+  "_key": "!items!UOwQkZpkwdU7kCHU",
+  "name": "Effect: Shell Cannon",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.capabilities.overland",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.capabilities.swim",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null,
+      "predicate": []
+     },
+     {
+      "key": "FlatModifier",
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 4,
+      "predicate": []
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.capabilities.overland",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.capabilities.swim",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null,
+      "predicate": []
+     },
+     {
+      "key": "FlatModifier",
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 4,
+      "predicate": []
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "4xDmk34vaAEEZ9qi",
+  "_key": "!items!4xDmk34vaAEEZ9qi",
+  "name": "Effect: Shelter",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.def.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.spdef.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.def.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.stats.spdef.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "+1 Def CS, +1 Sp.Def CS, Evasion +2",
+    "set": "+1 Def CS, +1 Sp.Def CS, Évasion (ÉVA) +10"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "dBg5buuImguROMaE",
+  "_key": "!items!dBg5buuImguROMaE",
+  "name": "Effect: Shield",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 15,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "B5dNUIb1u2nz14T4",
+  "_key": "!items!B5dNUIb1u2nz14T4",
+  "name": "Effect: Shrinkable",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.physical.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.special.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 4,
+      "path": "system.modifiers.evasion.speed.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "TokenImage",
+      "scale": 0.25
+     },
+     {
+      "key": "RollOption",
+      "option": "condition:cannot-attack"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "value": 20,
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "predicate": [],
+      "phase": "applyAEs"
+     },
+     {
+      "key": "TokenImage",
+      "scale": 0.25
+     },
+     {
+      "key": "RollOption",
+      "option": "condition:cannot-attack"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "While Shrunken, a Pokémon may not perform Standard Actions except to return to normal size, and gains a +4 bonus to Evasion.",
+    "set": "While Shrunken, a Pokémon may not perform Standard Actions except to return to normal size, and gains a +20 bonus to Évasion (ÉVA)."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MlJSSeAT9abuLZ3G",
+  "_key": "!items!MlJSSeAT9abuLZ3G",
+  "name": "Effect: Sing (Miss)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -10,
+      "priority": null
+     },
+     {
+      "key": "GrantItem",
+      "predicate": [],
+      "allowDuplicate": false,
+      "uuid": "Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "c7ZNDXTlYlsS6RNW",
+  "_key": "!items!c7ZNDXTlYlsS6RNW",
+  "name": "Effect: Snow Cloak (Hail)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains an extra +1 Evasion while in Hail or snowy terrain. \n\n@UUID[Compendium.pe.abilities.Item.XGOKQvMtgXTgrckF]",
+    "set": "The user gains an extra +5 Évasion (ÉVA) while in Hail or snowy terrain. \n\n@UUID[Compendium.pe.abilities.Item.XGOKQvMtgXTgrckF]"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "HYaM8gqE57Ud6kPB",
+  "_key": "!items!HYaM8gqE57Ud6kPB",
+  "name": "Effect: Spinning Dance",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": 80
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": 80
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": 80
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": 80
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "o6ScOYInR7tlYlA9",
+  "_key": "!items!o6ScOYInR7tlYlA9",
+  "name": "Effect: Splash",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "value": 2,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "value": 2,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "value": 2,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "value": 10,
+      "predicate": [],
+      "phase": "applyAEs",
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Splash +2 Evasion",
+    "set": "Splash +10 Évasion (ÉVA)"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "pMSied2gA79y0msm",
+  "_key": "!items!pMSied2gA79y0msm",
+  "name": "Effect: Stardust Crunch",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Evasion -1",
+    "set": "Évasion (ÉVA) -5"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "G3Dm3BBBe6vN0391",
+  "_key": "!items!G3Dm3BBBe6vN0391",
+  "name": "Effect: Stench",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": -2
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "n3v7hO3picQOgFNY",
+  "_key": "!items!n3v7hO3picQOgFNY",
+  "name": "Effect: Supersonic (Miss)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": -2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Accuracy -2",
+    "set": "Précision (PRE) -2 MdS"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "d8214x5aNOxtEyxX",
+  "_key": "!items!d8214x5aNOxtEyxX",
+  "name": "Effect: Surge of Spirit",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageBonus.physical.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageBonus.special.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        1
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "phase": "applyAEs",
+      "value": 2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        2
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.saveChecks.mod",
+      "phase": "applyAEs",
+      "value": 2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 5
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageBonus.physical.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageBonus.special.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.physical.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.damageReduction.special.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.initiative.mod",
+      "phase": "applyAEs",
+      "value": 0
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        1
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.skillBonus.mod",
+      "phase": "applyAEs",
+      "value": 2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        2
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.saveChecks.mod",
+      "phase": "applyAEs",
+      "value": 2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.secondaryStats.precision.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 5
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "gte": [
+        "{actor|system.spirit.value}",
+        3
+       ]
+      },
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ciADvbrPLkN1ZMKb",
+  "_key": "!items!ciADvbrPLkN1ZMKb",
+  "name": "Effect: Sweet Scent",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Evasion -2",
+    "set": "Évasion (ÉVA) -10"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "19B5NNc6NhocDrms",
+  "_key": "!items!19B5NNc6NhocDrms",
+  "name": "Effect: Take Aim",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Précision (PRE) +1 MdS.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Ct7Pl8Mzx72DkXpN",
+  "_key": "!items!Ct7Pl8Mzx72DkXpN",
+  "name": "Effect: Teamwork",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Teamwork",
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 2
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Teamwork",
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>+10 aux jets de précision.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "L76G6hMXT01pms8o",
+  "_key": "!items!L76G6hMXT01pms8o",
+  "name": "Effect: Thunderstorm",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "fire-damage-base",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "water-damage-base",
+      "value": 2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "electric-attack",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:water"
+      ],
+      "mode": "upgrade",
+      "path": "system.modifiers.capabilities.overland",
+      "phase": "afterDerived",
+      "value": "@actor.system.capabilities.swim - @actor.system.capabilities.overland",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:physical",
+       "target:distance:4+"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -1,
+      "label": "+4 Distance to Target (Rain)"
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "fire-damage-base",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "water-damage-base",
+      "value": 2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "electric-attack",
+      "value": 5
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:water"
+      ],
+      "mode": "upgrade",
+      "path": "system.modifiers.capabilities.overland",
+      "phase": "afterDerived",
+      "value": "@actor.system.capabilities.swim - @actor.system.capabilities.overland",
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:category:physical",
+       "target:distance:4+"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -5,
+      "label": "+4 Distance to Target (Rain)"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bHFPSVqFwplErRwk",
+  "_key": "!items!bHFPSVqFwplErRwk",
+  "name": "Effect: Trick Shot",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 15,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Trick Shot",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -2
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 15,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Trick Shot",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -10
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wznfaAte7p4woIZq",
+  "_key": "!items!wznfaAte7p4woIZq",
+  "name": "Effect: Victory Star",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "attack-roll"
+      ],
+      "value": 2,
+      "label": "Victory Star"
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "attack-roll"
+      ],
+      "value": 10,
+      "label": "Victory Star"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>+10 aux jets de précision.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "azrDBZG5il1ybXfH",
+  "_key": "!items!azrDBZG5il1ybXfH",
+  "name": "Effect: Warrior of Light",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 2
+     },
+     {
+      "key": "TokenLight",
+      "value": {
+       "alpha": 0.5,
+       "angle": 360,
+       "bright": 1,
+       "coloration": 1,
+       "dim": 1,
+       "attenuation": 0.5,
+       "luminosity": 0.5,
+       "saturation": 0,
+       "contrast": 0,
+       "shadows": 0,
+       "animation": {
+        "type": "radialrainbow",
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+       },
+       "darkness": {
+        "min": 0,
+        "max": 1
+       },
+       "color": "#fff6c7"
+      }
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 10
+     },
+     {
+      "key": "TokenLight",
+      "value": {
+       "alpha": 0.5,
+       "angle": 360,
+       "bright": 1,
+       "coloration": 1,
+       "dim": 1,
+       "attenuation": 0.5,
+       "luminosity": 0.5,
+       "saturation": 0,
+       "contrast": 0,
+       "shadows": 0,
+       "animation": {
+        "type": "radialrainbow",
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+       },
+       "darkness": {
+        "min": 0,
+        "max": 1
+       },
+       "color": "#fff6c7"
+      }
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Applies +2 to Accuracy Checks",
+    "set": "Applies +10 to Accuracy Checks"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bgGko3Z6ezgaNV6F",
+  "_key": "!items!bgGko3Z6ezgaNV6F",
+  "name": "Effet : Réaction Imprévisible (autre cible)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "<p>La difficulté des jets de précision contre ce personnage augmente de +2 par Modification de Statistique positive retirée par le Combattant.</p><p>Retirez l'effet une fois l'attaque résolue ; il expire de lui-même à la fin du tour. Le Combattant retire lui-même ses MdS sur sa fiche.</p><p>Appliqué par le Trait @UUID[Compendium.pe.feats.Item.DnGiri2YK74Y2Aa3]{Réaction Imprévisible}.</p>",
+    "set": "<p>La difficulté des jets de précision contre ce personnage augmente de +5 par Modification de Statistique positive retirée par le Combattant.</p><p>Retirez l'effet une fois l'attaque résolue ; il expire de lui-même à la fin du tour. Le Combattant retire lui-même ses MdS sur sa fiche.</p><p>Appliqué par le Trait @UUID[Compendium.pe.feats.Item.DnGiri2YK74Y2Aa3]{Réaction Imprévisible}.</p>"
+   },
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ChoiceSet",
+      "flag": "reactionImprevisibleAutre",
+      "prompt": "Nombre de MdS positives retirées par le Combattant",
+      "adjustName": false,
+      "choices": [
+       {
+        "label": "1 MdS",
+        "value": 1
+       },
+       {
+        "label": "2 MdS",
+        "value": 2
+       },
+       {
+        "label": "3 MdS",
+        "value": 3
+       },
+       {
+        "label": "4 MdS",
+        "value": 4
+       },
+       {
+        "label": "5 MdS",
+        "value": 5
+       },
+       {
+        "label": "6 MdS",
+        "value": 6
+       }
+      ],
+      "predicate": []
+     },
+     {
+      "key": "FlatModifier",
+      "label": "Réaction Imprévisible",
+      "selectors": [
+       "evasion"
+      ],
+      "value": "{item|flags.pe.rulesSelections.reactionImprevisibleAutre} * 2",
+      "predicate": [],
+      "hideIfDisabled": false
+     }
+    ],
+    "set": [
+     {
+      "key": "ChoiceSet",
+      "flag": "reactionImprevisibleAutre",
+      "prompt": "Nombre de MdS positives retirées par le Combattant",
+      "adjustName": false,
+      "choices": [
+       {
+        "label": "1 MdS",
+        "value": 1
+       },
+       {
+        "label": "2 MdS",
+        "value": 2
+       },
+       {
+        "label": "3 MdS",
+        "value": 3
+       },
+       {
+        "label": "4 MdS",
+        "value": 4
+       },
+       {
+        "label": "5 MdS",
+        "value": 5
+       },
+       {
+        "label": "6 MdS",
+        "value": 6
+       }
+      ],
+      "predicate": []
+     },
+     {
+      "key": "FlatModifier",
+      "label": "Réaction Imprévisible",
+      "selectors": [
+       "evasion"
+      ],
+      "value": "{item|flags.pe.rulesSelections.reactionImprevisibleAutre} * 5",
+      "predicate": [],
+      "hideIfDisabled": false
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "fRleASN88UKiuYYY",
+  "_key": "!items!fRleASN88UKiuYYY",
+  "name": "Effet: Voile Sable (Tempête de Sable)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "L'utilisateur gagne +1 MdS d'Esquive sous la Tempête de Sable ou terrain sableux. \n\n@UUID[Compendium.pe.abilities.Item.Ewr9Oh7DddMKcWLZ]",
+    "set": "L'utilisateur gagne +5 en Évasion (ÉVA) sous la Tempête de Sable ou terrain sableux. \n\n@UUID[Compendium.pe.abilities.Item.Ewr9Oh7DddMKcWLZ]"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "EvuwQUS2zC8pLW1e",
+  "_key": "!items!EvuwQUS2zC8pLW1e",
+  "name": "Evasion +1",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Evasion +1",
+    "set": "Évasion +5"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Évasion (ÉVA) +5 : la difficulté des jets de précision contre ce personnage augmente d'autant.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "vBiex63aqzArKYpm",
+  "_key": "!items!vBiex63aqzArKYpm",
+  "name": "Evasion +2",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Evasion +2",
+    "set": "Évasion +10"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Évasion (ÉVA) +10 : la difficulté des jets de précision contre ce personnage augmente d'autant.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "dchJyUBRJ6WVuOi1",
+  "_key": "!items!dchJyUBRJ6WVuOi1",
+  "name": "Evasion -1",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Evasion -1",
+    "set": "Évasion -5"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Évasion (ÉVA) -5 : la difficulté des jets de précision contre ce personnage diminue d'autant.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0zUf2fY6a4H2dyXS",
+  "_key": "!items!0zUf2fY6a4H2dyXS",
+  "name": "Evasion -2",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "subtract",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": -10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "name",
+    "expect": "Evasion -2",
+    "set": "Évasion -10"
+   },
+   {
+    "path": "system.effect",
+    "expect": "",
+    "set": "<p>Évasion (ÉVA) -10 : la difficulté des jets de précision contre ce personnage diminue d'autant.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "L7TTW78qp2h4tJw8",
+  "_key": "!items!L7TTW78qp2h4tJw8",
+  "name": "Form Change: Morpeko Full Belly",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "path": "system.modifiers.acBonus.mod",
+      "mode": "add",
+      "value": 2,
+      "predicate": [],
+      "phase": "applyAEs"
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.stage.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "SgiJbGy3r8sNvZOt",
+  "_key": "!items!SgiJbGy3r8sNvZOt",
+  "name": "Ordre : Résilience",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Un Ordre Résilient augmente l'Esquive de +5 et les jets de statut de +10.",
+    "set": "Un Ordre Résilient augmente l'Évasion (ÉVA) de +5 et les jets de statut de +10."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bgmIrNI1jJHTVwVN",
+  "_key": "!items!bgmIrNI1jJHTVwVN",
+  "name": "Total Blindness",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "selectors": [
+       "attack-roll"
+      ],
+      "value": -10,
+      "predicate": [
+       {
+        "not": "capability:blindsense"
+       }
+      ]
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "selectors": [
+       "attack-roll"
+      ],
+      "value": -50,
+      "predicate": [
+       {
+        "not": "capability:blindsense"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Total Blindness is more than just obscured vision; it’s total and complete sightlessness, such as experienced in a completely dark cave or building interior. Total Blindness has the same disadvantages as Blindness, and more. Totally Blinded Pokémon or Trainers have no awareness of the map, and must declare any shifts as distance relative to them. Totally Blinded targets receive a -10 total Penalty to Accuracy Rolls, and cannot use Moves with Priority or as Interrupts. When making a Shift action, they must declare if they are moving Slowly or Quickly; moving Slowly restricts Movement as if Slowed. Moving Quickly has no Movement Penalty, but if the user attempts to Shift into Blocking Terrain, Rough Terrain, or Slow Terrain, they become Tripped. Pokémon or Trainers with Blindesense cannot be Totally Blinded.",
+    "set": "Total Blindness is more than just obscured vision; it’s total and complete sightlessness, such as experienced in a completely dark cave or building interior. Total Blindness has the same disadvantages as Blindness, and more. Totally Blinded Pokémon or Trainers have no awareness of the map, and must declare any shifts as distance relative to them. Totally Blinded targets receive a -50 total Penalty to Accuracy Rolls, and cannot use Moves with Priority or as Interrupts. When making a Shift action, they must declare if they are moving Slowly or Quickly; moving Slowly restricts Movement as if Slowed. Moving Quickly has no Movement Penalty, but if the user attempts to Shift into Blocking Terrain, Rough Terrain, or Slow Terrain, they become Tripped. Pokémon or Trainers with Blindesense cannot be Totally Blinded."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]

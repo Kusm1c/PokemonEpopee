@@ -1,0 +1,60 @@
+{
+  "name": "Suggestion",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Par une Action de Dresseur, vous implantez subtilement une pensée dans l'esprit de la cible, qui persiste pendant 10 minutes tant que vous êtes conscient et à X m ou moins de la cible, où X vaut 5 × votre rang de Concentration.</p><ul><li>La cible ne sait pas exactement pourquoi ni comment cette pensée lui est venue ; elle suppose naturellement en être l'auteur, et son cerveau s'efforce d'y parvenir de la manière la plus logique possible.</li><li>La cible ne donne pas nécessairement suite à la suggestion, surtout si celle-ci va à l'encontre de sa nature.</li><li>Utiliser la suggestion pour implanter une pensée spécifique peut amener la cible à réfléchir à un sujet précis, faisant remonter à la surface des pensées liées à ce sujet.</li></ul><blockquote><p><em>Ta puissance psychique est telle que tu es capable d'influencer les pensées des gens et leurs perceptions.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.NRJvt1V8CXTzEBER",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "suggestion-pe",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "3 Traits de \"Télépathe\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Télépathe"
+  },
+  "_id": "hXSyIVJdmYPKS9aG",
+  "folder": "SuNSE8T8QhVW35jV",
+  "sort": 500000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!hXSyIVJdmYPKS9aG"
+}

@@ -1,0 +1,16 @@
+{
+  "_id": "Qy7Cft4o4FAbHQ8G",
+  "_key": "!items!Qy7Cft4o4FAbHQ8G",
+  "name": "Télépathe",
+  "_ops": [
+    {
+      "path": "system.effect",
+      "expect": "Un Pokémon avec l'Aptitude Télépathe peut lire les pensées de surface des gens et Pokémons à X mètres de lui, où X est 5 * le rang de Concentration. Un Pokémon ou Dresseur avec Télépathe peut projeter ses pensées à l'esprit de Y Dresseurs ou Pokémons ou Y est le rang de Concentration. Cela laisse des résidus psychiques.",
+      "set": "<p>Un Pokémon ou un Dresseur avec l'Aptitude Télépathe peut créer un canal de communication mentale avec d'autres personnages dans un rayon de X m, où X vaut 5 × son rang de Concentration. Ce canal permet au télépathe de projeter des pensées simples vers les destinataires du canal.</p><p>Un jet de Concentration peut être demandé si des facteurs rendent la télépathie difficile, comme un grand nombre de cibles ou des esprits réfractaires à la connexion. Cela laisse des résidus psychiques.</p><p>Une cible réfractaire à la télépathie réalise un jet opposé de Concentration.</p>"
+    },
+    {
+      "path": "system.schema.version",
+      "set": 0.116
+    }
+  ]
+}

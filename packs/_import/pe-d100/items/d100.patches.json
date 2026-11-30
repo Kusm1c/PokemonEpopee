@@ -1,0 +1,50 @@
+[
+ {
+  "_id": "RCS7oBuPsdRIZg8v",
+  "_key": "!items!RCS7oBuPsdRIZg8v",
+  "name": "King's Rock",
+  "_ops": [
+   {
+    "path": "system.rules.0.range",
+    "expect": "19",
+    "set": "90"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "horp5SPziquIVMF5",
+  "_key": "!items!horp5SPziquIVMF5",
+  "name": "Rare Leek",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 2,
+    "set": 10
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ },
+ {
+  "_id": "DnWPPBYKgwKyovxF",
+  "_key": "!items!DnWPPBYKgwKyovxF",
+  "name": "Razor Claw",
+  "_ops": [
+   {
+    "path": "system.rules.0.value",
+    "expect": 1,
+    "set": 5
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.116
+   }
+  ]
+ }
+]

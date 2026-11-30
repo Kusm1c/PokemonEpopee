@@ -1,0 +1,95 @@
+{
+  "name": "Effet : Exercice Fougueux",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Cochez le bonus dans la fenêtre du jet de compétence ou du jet de précision à augmenter : il vaut la Loyauté du Pokémon.</p><p>Appliqué par le Trait @UUID[Compendium.pe.feats.Item.mLXpVl06brWYwJlu]{Exercice Fougueux}.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Exercice Fougueux — bonus de Loyauté ?",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": "@actor.system.loyalty.checked",
+        "predicate": [
+          "manual"
+        ],
+        "hideIfDisabled": false,
+        "slug": "exercice-fougueux-competence"
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Exercice Fougueux — bonus de Loyauté ?",
+        "selectors": [
+          "attack-roll"
+        ],
+        "value": "@actor.system.loyalty.checked",
+        "predicate": [
+          "manual"
+        ],
+        "hideIfDisabled": false,
+        "slug": "exercice-fougueux-precision"
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-exercice-fougueux",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-end"
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "nGxryllfP3pbgob9",
+  "folder": "Nz7rigKswlUFdx3H",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nGxryllfP3pbgob9"
+}

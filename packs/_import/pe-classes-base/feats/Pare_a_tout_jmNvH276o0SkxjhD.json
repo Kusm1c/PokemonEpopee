@@ -1,0 +1,71 @@
+{
+  "name": "Paré à tout",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>3/jour, lorsqu'un allié rate un jet de compétence, vous pouvez lancer ce même jet avec un bonus de +20 pour remplacer son résultat.</p><blockquote><p><em>Tu as l'habitude de faire face à toutes les situations, et tu sais rebondir en cas d'échec, qu'importe la difficulté.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Paré à tout — jet repris pour un allié ?",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": 20,
+        "predicate": [
+          "manual"
+        ],
+        "hideIfDisabled": false,
+        "slug": "pare-a-tout"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.pKdqqo94MGnwEnQk",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "paré-à-tout",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Ranger"
+  },
+  "_id": "jmNvH276o0SkxjhD",
+  "folder": "loEBj6Kv7M8CPjX9",
+  "sort": 100000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!jmNvH276o0SkxjhD"
+}

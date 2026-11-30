@@ -1,0 +1,60 @@
+{
+  "name": "Puissance Autoritaire",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>À la fin de votre tour, si vous n'utilisez pas votre Action de Commandement pour donner son tour à un Pokémon, vous gagnez +1 Modification de Statistique dans 4 statistiques aléatoires (4d8 pour les déterminer) :</p><ul><li>1 : PV</li><li>2 : Attaque</li><li>3 : Défense</li><li>4 : Attaque Spéciale</li><li>5 : Défense Spéciale</li><li>6 : Vitesse</li><li>7 : Précision (PRE)</li><li>8 : Évasion (ÉVA)</li></ul><blockquote><p><em>Si tes Pokémon sont tes compagnons, tu n'as pas forcément besoin d'eux pour vaincre tes adversaires, et cela te rend toujours plus fort.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.3cHpj05Y2uvksbQF",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "puissance-autoritaire",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "2 Traits de \"Combattant\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Combattant"
+  },
+  "_id": "vhD7zTRmETN8T8c3",
+  "folder": "vrIBXwozk9NpKFIN",
+  "sort": 400000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!vhD7zTRmETN8T8c3"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Sous les feux des projecteurs",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Au début de votre tour, vous pouvez réaliser l'une des actions suivantes :</p><ul><li>Échanger votre initiative avec celle d'un autre Dresseur allié, avec son accord. Si vous déplacez ainsi votre propre initiative alors que c'est votre tour, celui-ci prend fin.</li><li>Échanger l'initiative de l'un de vos Pokémon avec celle d'un Pokémon allié, avec l'accord de ce Pokémon ou de son Dresseur.</li></ul><blockquote><p><em>Il est temps de changer de rythme, tu inverses les positions de chacun pour créer la meilleure harmonie possible.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.9GiBgLpKpwkvSkmg",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "sous-les-feux-des-projecteurs",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Coordinateur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Coordinateur"
+  },
+  "_id": "CTPJylo6as0PPQ2R",
+  "folder": "BZRCS38NOePLIPpr",
+  "sort": 200000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!CTPJylo6as0PPQ2R"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Exercice Fougueux",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>3/jour, vous pouvez augmenter le résultat d'un jet de compétence ou de précision de l'un de vos Pokémon d'un montant égal à sa Loyauté.</p><blockquote><p><em>Tu connais tes Pokémon et ces derniers sont prêts à se dépasser pour toi en cas de besoin.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.w3zWfakjy3tNn9dg",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "exercice-fougueux",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "Compendium.pe.effects.Item.nGxryllfP3pbgob9",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Éleveur"
+  },
+  "_id": "mLXpVl06brWYwJlu",
+  "folder": "pCIpqvTfu3Dgpxsr",
+  "sort": 100000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!mLXpVl06brWYwJlu"
+}

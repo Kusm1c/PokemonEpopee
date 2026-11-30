@@ -1,0 +1,53 @@
+{
+  "name": "Ardeur du travail",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Chaque fois que l'un de vos Pokémon développe un Moment d'Éclat, il gagne de façon permanente +2 à l'une de ses 6 statistiques principales, ou un rang dans une compétence.</p><p>Rétroactif : à l'acquisition de ce Trait, appliquez-le aux Moments d'Éclat déjà acquis.</p><blockquote><p><em>Les moments forts passés avec tes Pokémon forment des souvenirs inoubliables qui vous entraînent à être toujours meilleurs.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "ardeur-du-travail",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "Compendium.pe.effects.Item.Fc8SbXOMZRNvSfDT",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Éleveur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Éleveur"
+  },
+  "_id": "LO3eNNR1EJmO4vVi",
+  "folder": "pCIpqvTfu3Dgpxsr",
+  "sort": 200000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!LO3eNNR1EJmO4vVi"
+}

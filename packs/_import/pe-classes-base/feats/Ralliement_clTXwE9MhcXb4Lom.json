@@ -1,0 +1,60 @@
+{
+  "name": "Ralliement",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>1/scène, vous pouvez rallier vos équipiers.</p><ul><li>Tous les Dresseurs et Pokémon alliés peuvent se déplacer sans utiliser leur Action de Déplacement vers un point de ralliement que vous indiquez, à 9 m ou moins de vous. Les personnages à 4 m ou moins du point de ralliement pendant le déplacement peuvent continuer de se déplacer librement tant qu'ils restent à cette portée.</li></ul><blockquote><p><em>Les autres t'écoutent et tu sais te faire entendre. En cas d'urgence, tu sais les guider vers le meilleur endroit où être.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.gnByE6b5SghvfB4U",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "ralliement",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Ranger\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Ranger"
+  },
+  "_id": "clTXwE9MhcXb4Lom",
+  "folder": "loEBj6Kv7M8CPjX9",
+  "sort": 300000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!clTXwE9MhcXb4Lom"
+}

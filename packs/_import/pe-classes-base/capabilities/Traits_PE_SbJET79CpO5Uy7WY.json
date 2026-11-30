@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "name": "Traits PE",
+  "folder": null,
+  "_id": "SbJET79CpO5Uy7WY",
+  "sorting": "a",
+  "sort": 0,
+  "color": "#4b98d2",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!SbJET79CpO5Uy7WY"
+}

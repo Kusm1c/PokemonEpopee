@@ -1,0 +1,70 @@
+{
+  "name": "Toucher Mental",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>3/jour, par une Action de Dresseur, vous pouvez gagner l'Aptitude Télépathe pendant 10 minutes.</p><p>(Télépathe : un Pokémon ou un Dresseur avec l'Aptitude Télépathe peut créer un canal de communication mentale avec d'autres personnages dans un rayon de X m, où X vaut 5 × son rang de Concentration. Ce canal permet au télépathe de projeter des pensées simples vers les destinataires du canal.</p><p>Un jet de Concentration peut être demandé si des facteurs rendent la télépathie difficile, comme un grand nombre de cibles ou des esprits réfractaires à la connexion. Cela laisse des résidus psychiques.</p><p>Une cible réfractaire à la télépathie réalise un jet opposé de Concentration.)</p><p>Vous apprenez les Capacités suivantes :</p><ul><li>Choc Mental</li><li>Télékinésie</li></ul><blockquote><p><em>Un lien psychique te relie à tous les êtres vivants et te permet des actions impossibles pour le commun des mortels.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.wGfMIdaCB5sim3hx",
+        "allowduplicate": false,
+        "predicate": []
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.8SwtCsUUCbHbGWo6",
+        "allowduplicate": false,
+        "predicate": []
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.qxHWkyXLDPYHsEtp",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "toucher-mental",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Télépathe"
+  },
+  "_id": "cfMlL6bLL1rqlzc0",
+  "folder": "SuNSE8T8QhVW35jV",
+  "sort": 100000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!cfMlL6bLL1rqlzc0"
+}

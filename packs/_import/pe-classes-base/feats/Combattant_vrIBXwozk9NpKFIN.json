@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "name": "Combattant",
+  "folder": "C3cvGkimmDyhKK7m",
+  "_id": "vrIBXwozk9NpKFIN",
+  "sorting": "m",
+  "sort": 600000,
+  "color": "#7f8c8d",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!vrIBXwozk9NpKFIN"
+}

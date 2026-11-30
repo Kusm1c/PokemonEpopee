@@ -1,0 +1,153 @@
+{
+  "name": "Connaissances Studieuses",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Augmente de +20 les résultats de vos jets de Concentration et de 2 compétences de Connaissance.</p><blockquote><p><em>Tu as peut-être passé un peu trop de temps à étudier, mais maintenant tu es un spécialiste du sujet et tu comptes bien le faire savoir à tous.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Connaissances Studieuses (Concentration)",
+        "selectors": [
+          "skill-focus"
+        ],
+        "value": 20,
+        "predicate": [],
+        "hideIfDisabled": false,
+        "slug": "connaissances-studieuses-concentration"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "connaissancesStudieuses1",
+        "prompt": "Première compétence de Connaissance (+20)",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "generalEd",
+            "value": "generalEd"
+          },
+          {
+            "label": "medicineEd",
+            "value": "medicineEd"
+          },
+          {
+            "label": "occultEd",
+            "value": "occultEd"
+          },
+          {
+            "label": "pokemonEd",
+            "value": "pokemonEd"
+          },
+          {
+            "label": "techEd",
+            "value": "techEd"
+          },
+          {
+            "label": "perception",
+            "value": "perception"
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "connaissancesStudieuses2",
+        "prompt": "Seconde compétence de Connaissance (+20)",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "generalEd",
+            "value": "generalEd"
+          },
+          {
+            "label": "medicineEd",
+            "value": "medicineEd"
+          },
+          {
+            "label": "occultEd",
+            "value": "occultEd"
+          },
+          {
+            "label": "pokemonEd",
+            "value": "pokemonEd"
+          },
+          {
+            "label": "techEd",
+            "value": "techEd"
+          },
+          {
+            "label": "perception",
+            "value": "perception"
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Connaissances Studieuses (1re compétence)",
+        "selectors": [
+          "skill-{item|flags.pe.rulesSelections.connaissancesStudieuses1}"
+        ],
+        "value": 20,
+        "predicate": [],
+        "hideIfDisabled": false,
+        "slug": "connaissances-studieuses-1"
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Connaissances Studieuses (2e compétence)",
+        "selectors": [
+          "skill-{item|flags.pe.rulesSelections.connaissancesStudieuses2}"
+        ],
+        "value": 20,
+        "predicate": [],
+        "hideIfDisabled": false,
+        "slug": "connaissances-studieuses-2"
+      }
+    ],
+    "enabled": true,
+    "slug": "connaissances-studieuses",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "2 Traits de \"Intello\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Intello"
+  },
+  "_id": "fQgiwt6r0Et5w0yb",
+  "folder": "mjPNTBWpGghqptUG",
+  "sort": 400000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!fQgiwt6r0Et5w0yb"
+}

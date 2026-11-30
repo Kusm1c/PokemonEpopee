@@ -1,0 +1,60 @@
+{
+  "name": "Sensibilité (Feu)",
+  "type": "capability",
+  "img": "/systems/pe/static/css/images/types2/FireIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+10 à tous vos jets de compétence lorsque vous interagissez avec des Pokémon, des objets ou un environnement associés au type Feu.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Sensibilité (Feu) — interaction liée au type Feu ?",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": 10,
+        "predicate": [
+          "manual"
+        ],
+        "hideIfDisabled": false,
+        "slug": "sensibilite-feu"
+      }
+    ],
+    "enabled": true,
+    "slug": "sensibilité-feu",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    }
+  },
+  "_id": "5vkYUYqwXczEBZS6",
+  "folder": "SbJET79CpO5Uy7WY",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!5vkYUYqwXczEBZS6"
+}

@@ -1,0 +1,112 @@
+{
+  "name": "Effet : Réaction Imprévisible (autre cible)",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>La difficulté des jets de précision contre ce personnage augmente de +5 par Modification de Statistique positive retirée par le Combattant.</p><p>Retirez l'effet une fois l'attaque résolue ; il expire de lui-même à la fin du tour. Le Combattant retire lui-même ses MdS sur sa fiche.</p><p>Appliqué par le Trait @UUID[Compendium.pe.feats.Item.DnGiri2YK74Y2Aa3]{Réaction Imprévisible}.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "reactionImprevisibleAutre",
+        "prompt": "Nombre de MdS positives retirées par le Combattant",
+        "adjustName": false,
+        "choices": [
+          {
+            "label": "1 MdS",
+            "value": 1
+          },
+          {
+            "label": "2 MdS",
+            "value": 2
+          },
+          {
+            "label": "3 MdS",
+            "value": 3
+          },
+          {
+            "label": "4 MdS",
+            "value": 4
+          },
+          {
+            "label": "5 MdS",
+            "value": 5
+          },
+          {
+            "label": "6 MdS",
+            "value": 6
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Réaction Imprévisible",
+        "selectors": [
+          "evasion"
+        ],
+        "value": "{item|flags.pe.rulesSelections.reactionImprevisibleAutre} * 5",
+        "predicate": [],
+        "hideIfDisabled": false
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-réaction-imprévisible-autre-cible",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-end"
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "bgGko3Z6ezgaNV6F",
+  "folder": "Nz7rigKswlUFdx3H",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bgGko3Z6ezgaNV6F"
+}

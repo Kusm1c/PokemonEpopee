@@ -1,0 +1,159 @@
+{
+  "name": "Effet : Ardeur du travail (compétence)",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+1 rang permanent dans la compétence choisie. Un effet par Moment d'Éclat.</p><p>Variante statistique : @UUID[Compendium.pe.effects.Item.Fc8SbXOMZRNvSfDT]{Effet : Ardeur du travail (statistique)}.</p><p>Trait : @UUID[Compendium.pe.feats.Item.LO3eNNR1EJmO4vVi]{Ardeur du travail}.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ardeurCompetence",
+        "prompt": "Compétence gagnant un rang",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "acrobatics",
+            "value": "acrobatics"
+          },
+          {
+            "label": "athletics",
+            "value": "athletics"
+          },
+          {
+            "label": "combat",
+            "value": "combat"
+          },
+          {
+            "label": "dexterity",
+            "value": "dexterity"
+          },
+          {
+            "label": "stealth",
+            "value": "stealth"
+          },
+          {
+            "label": "survival",
+            "value": "survival"
+          },
+          {
+            "label": "generalEd",
+            "value": "generalEd"
+          },
+          {
+            "label": "medicineEd",
+            "value": "medicineEd"
+          },
+          {
+            "label": "occultEd",
+            "value": "occultEd"
+          },
+          {
+            "label": "pokemonEd",
+            "value": "pokemonEd"
+          },
+          {
+            "label": "techEd",
+            "value": "techEd"
+          },
+          {
+            "label": "perception",
+            "value": "perception"
+          },
+          {
+            "label": "charm",
+            "value": "charm"
+          },
+          {
+            "label": "command",
+            "value": "command"
+          },
+          {
+            "label": "focus",
+            "value": "focus"
+          },
+          {
+            "label": "guile",
+            "value": "guile"
+          },
+          {
+            "label": "intimidate",
+            "value": "intimidate"
+          },
+          {
+            "label": "intuition",
+            "value": "intuition"
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.skills.{item|flags.pe.rulesSelections.ardeurCompetence}.value.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-ardeur-du-travail-compétence",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "dQk8PR03GgzSuM2j",
+  "folder": "Nz7rigKswlUFdx3H",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!dQk8PR03GgzSuM2j"
+}

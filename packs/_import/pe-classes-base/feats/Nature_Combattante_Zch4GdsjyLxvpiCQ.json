@@ -1,0 +1,69 @@
+{
+  "name": "Nature Combattante",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+STAB à vos jets de dégâts.</p><p>Vous apprenez la Capacité suivante :</p><ul><li>Rengorgement</li></ul><blockquote><p><em>Se battre fait partie de ta nature, et tu n'hésiteras pas une seconde à montrer au monde tout ce que tu as appris.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Nature Combattante (STAB)",
+        "selectors": [
+          "damage-roll"
+        ],
+        "value": "@actor.system.stab",
+        "predicate": [],
+        "hideIfDisabled": false,
+        "slug": "nature-combattante"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.gCofXErMduyn6zwf",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "nature-combattante",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Combattant"
+  },
+  "_id": "Zch4GdsjyLxvpiCQ",
+  "folder": "vrIBXwozk9NpKFIN",
+  "sort": 100000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Zch4GdsjyLxvpiCQ"
+}

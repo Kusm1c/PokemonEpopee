@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "name": "Éleveur",
+  "folder": "C3cvGkimmDyhKK7m",
+  "_id": "pCIpqvTfu3Dgpxsr",
+  "sorting": "m",
+  "sort": 200000,
+  "color": "#27ae60",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!pCIpqvTfu3Dgpxsr"
+}

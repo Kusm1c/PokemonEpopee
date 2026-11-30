@@ -1,0 +1,55 @@
+{
+  "name": "Éleveur",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Archétypes :</strong> Dresseur, Expert</p><p><strong>Compétences de Classe :</strong> Médecine, Culture Pokémon, Intuition, Habileté, Survie, Perception, Discrétion, Athlétisme</p><p><strong>Gameplay :</strong></p><ul><li>Aide</li><li>Gestion de la Loyauté</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.mLXpVl06brWYwJlu]{Exercice Fougueux}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.LO3eNNR1EJmO4vVi]{Ardeur du travail}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.EwRmPy3U7goZDgjW]{Motivation Solaire}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.5e8Fbcqy3impRMFA]{Ferveur Exaltée}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.asyABnseHQPUts5f]{Dévotion Indéfectible}</li></ul>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "éleveur",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Classe",
+      "Dresseur",
+      "Expert"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": ""
+  },
+  "_id": "0mWqu8r5eulwDsUR",
+  "folder": "pCIpqvTfu3Dgpxsr",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!0mWqu8r5eulwDsUR"
+}

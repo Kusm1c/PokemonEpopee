@@ -1,0 +1,2913 @@
+[
+ {
+  "_id": "cfEVhUqlfUCCL4FF",
+  "_key": "!items!cfEVhUqlfUCCL4FF",
+  "name": "10, 000, 000 Volt Thunderbolt",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Critical Hit on 17+. Requires Thunderbolt.",
+    "set": "Critical Hit on 80+. Requires Thunderbolt."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "JtVhKjrnr8wc4BAH",
+  "_key": "!items!JtVhKjrnr8wc4BAH",
+  "name": "Ancient Power",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user has each of its stats raised by 1 Combat Stage on 19+.",
+    "set": "The user has each of its stats raised by 1 Combat Stage on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "rfFmMC7BlgtCXFQX",
+  "_key": "!items!rfFmMC7BlgtCXFQX",
+  "name": "Aqua Cutter",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Aqua Cutter is a Critical Hit on 17+",
+    "set": "Aqua Cutter is a Critical Hit on 80+"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "jJtmV7xAHo1xz9b3",
+  "_key": "!items!jJtmV7xAHo1xz9b3",
+  "name": "Arcane Empowerment [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: The user gains +1 Special Attack, and increase the user's Accuracy by +1.\nLimitation: None\n",
+    "set": "Effect: The user gains +1 Special Attack, and increase the user's Précision (PRE) by +1 MdS.\nLimitation: None\n"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "NBDpOAlm8SyzGbM7",
+  "_key": "!items!NBDpOAlm8SyzGbM7",
+  "name": "Arcane Enforcement [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: The user gains +1 Defense and Special Defense Combat Stages. The user also gains +2 Evasion.\nLimitation: None",
+    "set": "Effect: The user gains +1 Defense and Special Defense Combat Stages. The user also gains +10 Évasion (ÉVA).\nLimitation: None"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MiqLyoLfAGa8keCu",
+  "_key": "!items!MiqLyoLfAGa8keCu",
+  "name": "Arcane Fury",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Arcane Fury's Targets become Vulnerable on 19+.",
+    "set": "Arcane Fury's Targets become Vulnerable on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "5tMneV1YLxv83bsb",
+  "_key": "!items!5tMneV1YLxv83bsb",
+  "name": "Asteroid Shot",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Asteroid Shot Burns the target on a 19+.",
+    "set": "Asteroid Shot Burns the target on a 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ZrdXA6xJsioGzhbB",
+  "_key": "!items!ZrdXA6xJsioGzhbB",
+  "name": "Atomic Punch",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Atomic Punch Paralyzes the target on 18+. This Move is affected by Iron Fist.",
+    "set": "Atomic Punch Paralyzes the target on 85+. This Move is affected by Iron Fist."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Vw24aXumiUVNg0CF",
+  "_key": "!items!Vw24aXumiUVNg0CF",
+  "name": "Attack Order",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Attack Order is a Critical Hit on 18+.",
+    "set": "Attack Order is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UqFpnMAAoEOqvUDj",
+  "_key": "!items!UqFpnMAAoEOqvUDj",
+  "name": "Aurora Beam",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Aurora Beam lowers the target's Attack 1 Combat Stage on 18+. *Grants: Freezer",
+    "set": "Aurora Beam lowers the target's Attack 1 Combat Stage on 85+. *Grants: Freezer"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "yFPrElmyn059pWTH",
+  "_key": "!items!yFPrElmyn059pWTH",
+  "name": "Axe Kick",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Confuses the target on 17+.",
+    "set": "Confuses the target on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "l11d9pMx6BuKFj6j",
+  "_key": "!items!l11d9pMx6BuKFj6j",
+  "name": "Barb Barrage",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Poisoned on a 17+. Once a Scene, if Barb Barrage's target has a Status Condition, you may choose to not roll for Five Strike. Instead, treat Barb Barrage as though it automatically rolled an 8 for Five Strike.",
+    "set": "The target is Poisoned on an 80+. Once a Scene, if Barb Barrage's target has a Status Condition, you may choose to not roll for Five Strike. Instead, treat Barb Barrage as though it automatically rolled an 8 for Five Strike."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "pdMBizDfPChOyey6",
+  "_key": "!items!pdMBizDfPChOyey6",
+  "name": "Bash!",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bash! lowers the target's Initiative to 0 for 1 full round on 15+.",
+    "set": "Bash! lowers the target's Initiative to 0 for 1 full round on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "8aqszN69WWvUfFrL",
+  "_key": "!items!8aqszN69WWvUfFrL",
+  "name": "Bitter Malice",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "On a 19+, legal targets hit by Bitter Malice are Stuck and Trapped until the end of their next turn. On a hit, lower the Attack of all legal targets by 1 Combat Stage.",
+    "set": "On a 90+, legal targets hit by Bitter Malice are Stuck and Trapped until the end of their next turn. On a hit, lower the Attack of all legal targets by 1 Combat Stage."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MHFAubnAook0gcH3",
+  "_key": "!items!MHFAubnAook0gcH3",
+  "name": "Bleakwind Storm",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target loses -1 Speed Combat Stage on 17+. If the target is in Rainy Weather, Bleakwind Storm cannot miss.",
+    "set": "The target loses -1 Speed Combat Stage on 80+. If the target is in Rainy Weather, Bleakwind Storm cannot miss."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "OaCO337ux9X8zQ2s",
+  "_key": "!items!OaCO337ux9X8zQ2s",
+  "name": "Blizzard",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Blizzard Freezes all legal target on 15+. If the target is in Hailing Weather, Blizzard cannot miss.",
+    "set": "Blizzard Freezes all legal target on 70+. If the target is in Hailing Weather, Blizzard cannot miss."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0NNdNCEiI7PSJsiN",
+  "_key": "!items!0NNdNCEiI7PSJsiN",
+  "name": "Bolt Strike",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bolt Strike Paralyzes the target on 17+.",
+    "set": "Bolt Strike Paralyzes the target on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "1nn2idBRjplah2Ph",
+  "_key": "!items!1nn2idBRjplah2Ph",
+  "name": "Bone Club",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bone Club Flinches the target on 18+.",
+    "set": "Bone Club Flinches the target on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ttL8PRerkMtAJOVR",
+  "_key": "!items!ttL8PRerkMtAJOVR",
+  "name": "Bounce",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user first Shifts, gaining a +1 Bonus to Movement Speed and to their Jump Capabilities. After the user Shifts, they may attack with Bounce. The target becomes Vulnerable, and is Paralyzed on 16+. Grants +1 to High Jump.",
+    "set": "The user first Shifts, gaining a +1 Bonus to Movement Speed and to their Jump Capabilities. After the user Shifts, they may attack with Bounce. The target becomes Vulnerable, and is Paralyzed on 75+. Grants +1 to High Jump."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "5h0l5eITZN4LdYqj",
+  "_key": "!items!5h0l5eITZN4LdYqj",
+  "name": "Bubble",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bubble lowers the target's Speed by 1 Combat Stage on 16+.",
+    "set": "Bubble lowers the target's Speed by 1 Combat Stage on 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0O3ntZlEtOYU7vqT",
+  "_key": "!items!0O3ntZlEtOYU7vqT",
+  "name": "Bubble Beam",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bubble Beam lowers the target's Speed by 1 Combat Stage on 18+.",
+    "set": "Bubble Beam lowers the target's Speed by 1 Combat Stage on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MkQLfqYsti5jwzTm",
+  "_key": "!items!MkQLfqYsti5jwzTm",
+  "name": "Bubblebeam",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bubblebeam lowers the target's Speed by 1 Combat Stage on 18+.",
+    "set": "Bubblebeam lowers the target's Speed by 1 Combat Stage on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "e6iWUraE813j6eXu",
+  "_key": "!items!e6iWUraE813j6eXu",
+  "name": "Bug Buzz",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bug Buzz lowers the Special Defense of all legal targets by 1 Combat Stage on 19+.",
+    "set": "Bug Buzz lowers the Special Defense of all legal targets by 1 Combat Stage on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "vR404l0bXvL04MoT",
+  "_key": "!items!vR404l0bXvL04MoT",
+  "name": "Bullseye",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Bullseye is a Critical Hit on 16+.\nLimitation: Ranged Weapons Only",
+    "set": "Bullseye is a Critical Hit on 75+.\nLimitation: Ranged Weapons Only"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "JD9UxijVqtHd9J9z",
+  "_key": "!items!JD9UxijVqtHd9J9z",
+  "name": "Calmant",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "<p>Lorsqu'un adversaire en combat rate un jet de précision alors que vous ou l'un de vos Pokémon lui êtes adjacent, il réalise un jet de statut de DD 75. Sur un échec, utilisez cette Capacité sur lui : il devient Confus.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.yOBGhd7r5oNLGtnr]{Calmant}.</em></p>",
+    "set": "<p>Lorsqu'un adversaire en combat rate un jet de précision alors que vous ou l'un de vos Pokémon lui êtes adjacent, il réalise un jet de statut de DD 75. Sur un échec, utilisez cette Capacité sur lui : elle ne peut pas rater, il devient Confus.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.yOBGhd7r5oNLGtnr]{Calmant}.</em></p>"
+   },
+   {
+    "path": "system.ac",
+    "expect": "0",
+    "set": "--"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "1hV6Us5CKYvbuEjA",
+  "_key": "!items!1hV6Us5CKYvbuEjA",
+  "name": "Caustic Breath",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The Targets Defense and Special Defense are lowered by 1 CS on a 17+.",
+    "set": "The Targets Defense and Special Defense are lowered by 1 CS on an 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Y4ZEuPq2fnFkDFy7",
+  "_key": "!items!Y4ZEuPq2fnFkDFy7",
+  "name": "Chatter",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Chatter confuses the target on 16+.",
+    "set": "Chatter confuses the target on 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "TN4Y0oZczDHYKE0l",
+  "_key": "!items!TN4Y0oZczDHYKE0l",
+  "name": "Cheap Shot",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": "5",
+    "set": "--"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wGfMIdaCB5sim3hx",
+  "_key": "!items!wGfMIdaCB5sim3hx",
+  "name": "Choc Mental",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.pLKjxFPUOZQHAcXH",
+      "range": "95",
+      "value": "",
+      "affects": "target"
+     }
+    ],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.pLKjxFPUOZQHAcXH",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "zGKvNAhdvuPO5Bxo",
+  "_key": "!items!zGKvNAhdvuPO5Bxo",
+  "name": "Circle Throw",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Pushed 6 meters minus their Weight Class. The target is also Tripped on 15+.",
+    "set": "The target is Pushed 6 meters minus their Weight Class. The target is also Tripped on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "dVOBGUNJD3agvaPT",
+  "_key": "!items!dVOBGUNJD3agvaPT",
+  "name": "Combat Torque",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Paralyzed on 18+.",
+    "set": "The target is Paralyzed on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "3OX8RnzncrOWV3Xs",
+  "_key": "!items!3OX8RnzncrOWV3Xs",
+  "name": "Cone of Force",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Cone of Force Pushes all targets 2 meters, and lowers their Evasion by 2 for 1 full round.\\nLimitation: Melee Weapons Only",
+    "set": "Cone of Force Pushes all targets 2 meters, and lowers their Évasion (ÉVA) by 10 for 1 full round.\\nLimitation: Melee Weapons Only"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "b1toUoLQY3BbeQJ5",
+  "_key": "!items!b1toUoLQY3BbeQJ5",
+  "name": "Coupe-Vent",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effet de Préparation : Le lanceur ne peut pas se déplacer ce tour-ci. Le lanceur déclenche un tourbillon autour de lui, lui conférant un bonus de +2 à l'Esquive jusqu'à la fin de son prochain tour et détruisant tout Brouillard (ou Écran de Fumée) ainsi que tous les Pièges de Terrain sur toutes les cases où il se trouve et sur toutes les cases adjacentes. <br><br>Effet de Résolution : Le lanceur attaque avec Coupe-Vent. Coupe-Vent est un Coup Critique sur 85+.",
+    "set": "Effet de Préparation : Le lanceur ne peut pas se déplacer ce tour-ci. Le lanceur déclenche un tourbillon autour de lui, lui conférant un bonus de +10 à l'Évasion (ÉVA) jusqu'à la fin de son prochain tour et détruisant tout Brouillard (ou Écran de Fumée) ainsi que tous les Pièges de Terrain sur toutes les cases où il se trouve et sur toutes les cases adjacentes. <br><br>Effet de Résolution : Le lanceur attaque avec Coupe-Vent. Coupe-Vent est un Coup Critique sur 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "tknAJB26ncveIhY7",
+  "_key": "!items!tknAJB26ncveIhY7",
+  "name": "Crabhammer",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Crabhammer is a Critical Hit on 18+.",
+    "set": "Crabhammer is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "FUT3S0b75wJUZQrh",
+  "_key": "!items!FUT3S0b75wJUZQrh",
+  "name": "Cross Chop",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Cross Chop is a Critical Hit on 16+.",
+    "set": "Cross Chop is a Critical Hit on 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "5uY1ltFWijN07CKe",
+  "_key": "!items!5uY1ltFWijN07CKe",
+  "name": "Crunch",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Crunch lowers the target's Defense by 1 Combat Stage on 17+.",
+    "set": "Crunch lowers the target's Defense by 1 Combat Stage on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "pWHQNlyG1FYQmAJP",
+  "_key": "!items!pWHQNlyG1FYQmAJP",
+  "name": "Crushing Flames",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user is suppressed. On a roll of 16+, the target is Confused.",
+    "set": "The user is suppressed. On a roll of 75+, the target is Confused."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "M9VSBteeyEya9Qcf",
+  "_key": "!items!M9VSBteeyEya9Qcf",
+  "name": "Dark Pulse",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Dark Pulse Flinches the target on 17+.",
+    "set": "Dark Pulse Flinches the target on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "BHmRIX70tqHROfdN",
+  "_key": "!items!BHmRIX70tqHROfdN",
+  "name": "Double Team",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains 3 activations of Double Team. The user may either activate Double Team when being targeted by an attack to increase their Evasion by 2 against that attack or when making an attack to increase their Accuracy by 2 for that attack.",
+    "set": "The user gains 3 activations of Double Team. The user may either activate Double Team when being targeted by an attack to increase their Évasion (ÉVA) by 10 against that attack or when making an attack to increase their Accuracy by 2 for that attack."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "sEpnYIBn1Bkm9ZXd",
+  "_key": "!items!sEpnYIBn1Bkm9ZXd",
+  "name": "Dragon Breath",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Dragon Breath Paralyzes the target on 15+.",
+    "set": "Dragon Breath Paralyzes the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ocMZ5Ntq5UZkCUHI",
+  "_key": "!items!ocMZ5Ntq5UZkCUHI",
+  "name": "Dragon Cheer",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user and allies within range become Pumped. While Pumped, the user's Critical Range is extended by 2, or 18+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end.\n\nDragon-Types instead gain the Dragon Cheer effect, extending their Critical Range by 4, or 16+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end.",
+    "set": "The user and allies within range become Pumped. While Pumped, the user's Critical Range is extended by 10, or 85+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end.\n\nDragon-Types instead gain the Dragon Cheer effect, extending their Critical Range by 20, or 75+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "jvtENU2Q9nhemWwU",
+  "_key": "!items!jvtENU2Q9nhemWwU",
+  "name": "Dragon Rush",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Pushed 3 Meters. Dragon Rush Flinches the target on 17+.",
+    "set": "The target is Pushed 3 Meters. Dragon Rush Flinches the target on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "fQxEojo3sSwnLk1q",
+  "_key": "!items!fQxEojo3sSwnLk1q",
+  "name": "Dragon Tail",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Pushed 6 meters minus their Weight Class. The target is also Tripped on 15+.",
+    "set": "The target is Pushed 6 meters minus their Weight Class. The target is also Tripped on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "CyMarrube3yoGcuy",
+  "_key": "!items!CyMarrube3yoGcuy",
+  "name": "Drill Run",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Drill Run is a Critical Hit on 18+.",
+    "set": "Drill Run is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "VZYf1f6nsz9bp7vw",
+  "_key": "!items!VZYf1f6nsz9bp7vw",
+  "name": "Earth Power",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Earth Power lowers the Special Defense of all Legal Targets 1 Combat Stage on 16+.",
+    "set": "Earth Power lowers the Special Defense of all Legal Targets 1 Combat Stage on 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "xEwozu4vSNVgqbUm",
+  "_key": "!items!xEwozu4vSNVgqbUm",
+  "name": "Empathy Pulse",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Empathy Pulse lowers the target’s Special Attack 1 Combat Stage on 18+, and is a Critical Hit on 19+.\nBonus: Empathy Pulse is treated as being super effective against the Shadow Type.",
+    "set": "Empathy Pulse lowers the target’s Special Attack 1 Combat Stage on 85+, and is a Critical Hit on 90+.\nBonus: Empathy Pulse is treated as being super effective against the Shadow Type."
+   },
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.A56F9TJ7SkM5yTl7",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "crit-range",
+      "value": 5
+     },
+     {
+      "key": "EphemeralEffect",
+      "predicate": [
+       "target:types:shadow"
+      ],
+      "selectors": "{item|id}-damage-received",
+      "affects": "target",
+      "uuid": "Compendium.pe.effects.Item.kPy5nQeKyYsCBrZv"
+     }
+    ],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.A56F9TJ7SkM5yTl7",
+      "range": "85",
+      "value": "",
+      "affects": "target"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "{item|id}-crit-range",
+      "value": 5
+     },
+     {
+      "key": "EphemeralEffect",
+      "predicate": [
+       "target:types:shadow"
+      ],
+      "selectors": "{item|id}-damage-received",
+      "affects": "target",
+      "uuid": "Compendium.pe.effects.Item.kPy5nQeKyYsCBrZv"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "jCVlfn6pzYD6nwft",
+  "_key": "!items!jCVlfn6pzYD6nwft",
+  "name": "Energy Blast",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "You gain +1 Special Attack on 19+.",
+    "set": "You gain +1 Special Attack on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MCkyD9TZiuA8COWq",
+  "_key": "!items!MCkyD9TZiuA8COWq",
+  "name": "Energy Sphere",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "You gain +1 Special Defense Combat Stage on 19+.",
+    "set": "You gain +1 Special Defense Combat Stage on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "KkMY9ELz4sIimIQB",
+  "_key": "!items!KkMY9ELz4sIimIQB",
+  "name": "Esper Wing",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Esper Wing is a Critical Hit on an 18+. Raise the user's Speed by 1 Combat Stage.",
+    "set": "Esper Wing is a Critical Hit on an 85+. Raise the user's Speed by 1 Combat Stage."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "a71ua5UPPcL0IxqO",
+  "_key": "!items!a71ua5UPPcL0IxqO",
+  "name": "Extrasensory",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Extrasensory Flinches the target on 19+.",
+    "set": "Extrasensory Flinches the target on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "he3zMuY5vSKBHKHu",
+  "_key": "!items!he3zMuY5vSKBHKHu",
+  "name": "Fiery Wrath",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Fiery Wrath Flinches the target on a 17+. Once per Scene, Fiery Wrath may instead be used as a Fire-Type Move.",
+    "set": "Fiery Wrath Flinches the target on an 80+. Once per Scene, Fiery Wrath may instead be used as a Fire-Type Move."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Y3Ufl4BicEz44u1y",
+  "_key": "!items!Y3Ufl4BicEz44u1y",
+  "name": "Fiery Wrath (Fire)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Fiery Wrath Flinches the target on a 17+. Once per Scene, Fiery Wrath may instead be used as a Fire-Type Move.",
+    "set": "Fiery Wrath Flinches the target on an 80+. Once per Scene, Fiery Wrath may instead be used as a Fire-Type Move."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "QDqTpQ7sJUvhU2v4",
+  "_key": "!items!QDqTpQ7sJUvhU2v4",
+  "name": "Fire Fang",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Fire Fang Burns or Flinches on 18-19 during Accuracy Check; flip a coin to determine whether the foe becomes Burned or Flinched. On 20 during Accuracy Check, the foe is both Burned and Flinched.",
+    "set": "Fire Fang Burns or Flinches on 85-94 during Accuracy Check; flip a coin to determine whether the foe becomes Burned or Flinched. On 95+ during Accuracy Check, the foe is both Burned and Flinched."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "IH2EuCM09nw3lOgQ",
+  "_key": "!items!IH2EuCM09nw3lOgQ",
+  "name": "Flammèche",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Brûle la cible sur un +85 de PRÉ. Donne l'Aptitude Allume-Feu. ",
+    "set": "Brûle la cible sur 85+. Donne l'Aptitude Allume-Feu. "
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "joekwsOGEcyJt9BB",
+  "_key": "!items!joekwsOGEcyJt9BB",
+  "name": "Flash",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Lower the Accuracy of all legal targets by 1. *Grants Glow",
+    "set": "Lower the Précision (PRE) of all legal targets by 1 MdS. *Grants Glow"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "HU7NSy5rYDet6DbI",
+  "_key": "!items!HU7NSy5rYDet6DbI",
+  "name": "Focus Blast",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Focus Blast lowers the target's Special Defense by 1 Combat Stage on 18+.",
+    "set": "Focus Blast lowers the target's Special Defense by 1 Combat Stage on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "TbqvNIqswHYAVHOW",
+  "_key": "!items!TbqvNIqswHYAVHOW",
+  "name": "Focus Energy",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user becomes Pumped. While Pumped, the user's Critical Range is extended by 2, or 18+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end.",
+    "set": "The user becomes Pumped. While Pumped, the user's Critical Range is extended by 10, or 85+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WRDNnocUmynpRpWb",
+  "_key": "!items!WRDNnocUmynpRpWb",
+  "name": "Force Palm",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Force Palm Paralyzes the target on 18+.",
+    "set": "Force Palm Paralyzes the target on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "qBx7hfgNxa55uMyV",
+  "_key": "!items!qBx7hfgNxa55uMyV",
+  "name": "Freeze Shock",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Set-Up Effect: The user may shift, then ends their turn. Resolution Effect: The user attacks with Freeze Shock. Freeze Shock paralyzes on 15+.",
+    "set": "Set-Up Effect: The user may shift, then ends their turn. Resolution Effect: The user attacks with Freeze Shock. Freeze Shock paralyzes on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "U4k8K0UKqSd1uLoS",
+  "_key": "!items!U4k8K0UKqSd1uLoS",
+  "name": "Freezing Glare",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Freezing Glare Freezes the target on a 19+. Once per Scene, Freezing Glare may instead be used as an Ice-Type Move.",
+    "set": "Freezing Glare Freezes the target on a 90+. Once per Scene, Freezing Glare may instead be used as an Ice-Type Move."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "rOxI8cNml842uFjZ",
+  "_key": "!items!rOxI8cNml842uFjZ",
+  "name": "Freezing Glare (Ice)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Freezing Glare Freezes the target on a 19+. Once per Scene, Freezing Glare may instead be used as an Ice-Type Move.",
+    "set": "Freezing Glare Freezes the target on a 90+. Once per Scene, Freezing Glare may instead be used as an Ice-Type Move."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "W5eKIhrFzvY3Bzpy",
+  "_key": "!items!W5eKIhrFzvY3Bzpy",
+  "name": "Frost Slash",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "If used as a Pass Move, Frost Slash is a Critical Hit on 18+. If used as a Melee, 1 Target Move, Frost Slash Freezes the Target on a 19+",
+    "set": "If used as a Pass Move, Frost Slash is a Critical Hit on 85+. If used as a Melee, 1 Target Move, Frost Slash Freezes the Target on a 90+"
+   },
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "RollOption",
+      "domain": "{item|id}-attack",
+      "option": "move:mode:pass",
+      "toggleable": true,
+      "label": "Utilisée en Capacité de passage (Pass)"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:mode:pass"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "{item|id}-crit-range",
+      "value": 10
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       {
+        "not": "target:types:ice"
+       },
+       {
+        "not": "move:mode:pass"
+       }
+      ],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.7F4dkJoDuD7wNcEK",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0VoXwBIlwFSQ1rke",
+  "_key": "!items!0VoXwBIlwFSQ1rke",
+  "name": "Furious Strikes",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "For each hit rolled on your Five Strike roll, the target of the attack has their Evasion reduced by 1 for one full round.\\nLimitation: Melee or Short Ranged Weapons Only",
+    "set": "For each hit rolled on your Five Strike roll, the target of the attack has their Évasion (ÉVA) reduced by 5 for one full round.\\nLimitation: Melee or Short Ranged Weapons Only"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "mZiBrLEtR00cLTdz",
+  "_key": "!items!mZiBrLEtR00cLTdz",
+  "name": "G-Max Chi-Strike",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "This Move is a Critical Hit on 15+. Targets hit by the Move are Pushed 4 Meters.\nRequirement: Machamp is Gigantamaxed and has a Fighting Type Move",
+    "set": "This Move is a Critical Hit on 70+. Targets hit by the Move are Pushed 4 Meters.\nRequirement: Machamp is Gigantamaxed and has a Fighting Type Move"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "5U5f7Ub6vnUdCfM0",
+  "_key": "!items!5U5f7Ub6vnUdCfM0",
+  "name": "G-Max Tartness",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Targets hit by the move have their Evasion lowered 1 CS.\nRequirement: Flapple is Gigantamaxed and has a Grass Type Move.",
+    "set": "Targets hit by the move have their Évasion (ÉVA) lowered by 5.\nRequirement: Flapple is Gigantamaxed and has a Grass Type Move."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "JSbbKmhfOzzjwdyj",
+  "_key": "!items!JSbbKmhfOzzjwdyj",
+  "name": "Get Lucky",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user becomes Pumped. While Pumped, the users Critical Range is extended by 2, or 18+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end.",
+    "set": "The user becomes Pumped. While Pumped, the users Critical Range is extended by 10, or 85+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WBkN88g7D8ruzV02",
+  "_key": "!items!WBkN88g7D8ruzV02",
+  "name": "Gunk Shot",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Gunk Shot Poisons the target on 15+.",
+    "set": "Gunk Shot Poisons the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Vv8V3iJ9RoQp5P8D",
+  "_key": "!items!Vv8V3iJ9RoQp5P8D",
+  "name": "Heart Stamp",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Heart Stamp Flinches the target on 15+.",
+    "set": "Heart Stamp Flinches the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "GSHZw2lYnynGILPU",
+  "_key": "!items!GSHZw2lYnynGILPU",
+  "name": "Heartful Embrace",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Heartful Embrace lowers the target’s Attack 1 Combat Stage on 18+, and is a Critical Hit on 19+.\nBonus: Heartful Embrace is treated as being super effective against the Shadow Type.",
+    "set": "Heartful Embrace lowers the target’s Attack 1 Combat Stage on 85+, and is a Critical Hit on 90+.\nBonus: Heartful Embrace is treated as being super effective against the Shadow Type."
+   },
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "affects": "target",
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.XxsE2tDurOsmFpeJ",
+      "range": "85",
+      "value": ""
+     },
+     {
+      "key": "EphemeralEffect",
+      "predicate": [
+       "target:types:shadow"
+      ],
+      "affects": "target",
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.rRNxbPYAqUwY5x8x"
+     }
+    ],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "affects": "target",
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.XxsE2tDurOsmFpeJ",
+      "range": "85",
+      "value": ""
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "{item|id}-crit-range",
+      "value": 5
+     },
+     {
+      "key": "EphemeralEffect",
+      "predicate": [
+       "target:types:shadow"
+      ],
+      "affects": "target",
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.rRNxbPYAqUwY5x8x"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "xhZNseKRJl3pPnTZ",
+  "_key": "!items!xhZNseKRJl3pPnTZ",
+  "name": "Helping Hand",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Helping Hand grants the target +2 on its next Accuracy Roll this round, and +10 to its next Damage Roll this round.",
+    "set": "Helping Hand grants the target +2 MdS Précision (PRE) for its next Accuracy Roll this round, and +10 to its next Damage Roll this round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "rtmTimpeb0k1Njsy",
+  "_key": "!items!rtmTimpeb0k1Njsy",
+  "name": "Hone Claws",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Raise the user's Attack by 1 Combat Stage and Accuracy by 1.",
+    "set": "Raise the user's Attack by 1 Combat Stage and Précision (PRE) by 1 MdS."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UuIiRIuykuszwDPE",
+  "_key": "!items!UuIiRIuykuszwDPE",
+  "name": "Hurricane",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Hurricane Confuses its target on 15+. If the target is in Sunny Weather, Hurricane's Accuracy Check is 11. If the target is in Rainy Weather, Hurricane cannot miss. If the target is airborne as a result of Bounce, Fly, or Sky Drop, Hurricane cannot miss.",
+    "set": "Hurricane Confuses its target on 70+. If the target is in Sunny Weather, Hurricane's Accuracy Check is 11. If the target is in Rainy Weather, Hurricane cannot miss. If the target is airborne as a result of Bounce, Fly, or Sky Drop, Hurricane cannot miss."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ipZPqONhX7WsWJ5U",
+  "_key": "!items!ipZPqONhX7WsWJ5U",
+  "name": "Ice Beam",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Ice Beam Freezes on 19+.",
+    "set": "Ice Beam Freezes on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "rp4bkyPC1p1PILp4",
+  "_key": "!items!rp4bkyPC1p1PILp4",
+  "name": "Ice Burn",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Set-Up Effect: The user may shift, then ends their turn. Resolution Effect: The user attacks with Ice Burn. Ice Burn Burns on 15+.",
+    "set": "Set-Up Effect: The user may shift, then ends their turn. Resolution Effect: The user attacks with Ice Burn. Ice Burn Burns on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "uGIN68MryZnqXa5w",
+  "_key": "!items!uGIN68MryZnqXa5w",
+  "name": "Ice Fang",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Ice Fang Freezes or Flinches on 18-19 during Accuracy Check; flip a coin to determine whether the foe becomes Frozen or Flinched. On 20 during Accuracy Check, the foe is both Frozen and Flinched.",
+    "set": "Ice Fang Freezes or Flinches on 85-94 during Accuracy Check; flip a coin to determine whether the foe becomes Frozen or Flinched. On 95+ during Accuracy Check, the foe is both Frozen and Flinched."
+   },
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ApplyEffect",
+      "predicate": {
+       "not": "target:types:ice"
+      },
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.7F4dkJoDuD7wNcEK",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.xE6uIFWZoYXAZQxA",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     }
+    ],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": {
+       "not": "target:types:ice"
+      },
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.7F4dkJoDuD7wNcEK",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.xE6uIFWZoYXAZQxA",
+      "range": "85",
+      "value": "",
+      "affects": "target"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "I0Cy1NP2brM1jq1h",
+  "_key": "!items!I0Cy1NP2brM1jq1h",
+  "name": "Ice Punch",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Ice Punch Freezes the target on 19+.",
+    "set": "Ice Punch Freezes the target on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "IiLJ3J3xpWhhTqvw",
+  "_key": "!items!IiLJ3J3xpWhhTqvw",
+  "name": "Icicle Crash",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Icicle Crash Flinches the target on 15+.",
+    "set": "Icicle Crash Flinches the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "9m8HrDwvIQ4zwsUW",
+  "_key": "!items!9m8HrDwvIQ4zwsUW",
+  "name": "Imperil Curse [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: If Imperil Curse hits, all legal targets become Vulnerable for 1 full round. On 17+, Imperil Curse Suppresses all legal targets.\nLimitation: None",
+    "set": "Effect: If Imperil Curse hits, all legal targets become Vulnerable for 1 full round. On 80+, Imperil Curse Suppresses all legal targets.\nLimitation: None"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bbiKid8ilOtFMytb",
+  "_key": "!items!bbiKid8ilOtFMytb",
+  "name": "Infernal Blade",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Infernal Blade Burns legal targets on a 19+. When calculating Weakness and Resistance for Infernal Blade, Fairy-Typed targets calculate damage as if Fairy was weak to Fire.",
+    "set": "Infernal Blade Burns legal targets on a 90+. When calculating Weakness and Resistance for Infernal Blade, Fairy-Typed targets calculate damage as if Fairy was weak to Fire."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "kVi9L3pHt4UQIo1F",
+  "_key": "!items!kVi9L3pHt4UQIo1F",
+  "name": "Infernal Parade",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Legal targets hit by Infernal Parade are Burned on a 17+.\nOnce a Scene, if at least one of Infernal Parade's targets has a Status Condition, you may increase Infernal Parade's Damage Base to 12 instead (3d12+10 / 30).",
+    "set": "Legal targets hit by Infernal Parade are Burned on an 80+.\nOnce a Scene, if at least one of Infernal Parade's targets has a Status Condition, you may increase Infernal Parade's Damage Base to 12 instead (3d12+10 / 30)."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Zl9s4r9bKURTf07l",
+  "_key": "!items!Zl9s4r9bKURTf07l",
+  "name": "Lame d’Air",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Lame d’Air apeure la cible sur 95+.",
+    "set": "Lame d’Air apeure la cible sur 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "BPKOwV47J5fKGeS4",
+  "_key": "!items!BPKOwV47J5fKGeS4",
+  "name": "Lecture de combat",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": "0",
+    "set": "--"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "6ePYnDDvYpss2MsY",
+  "_key": "!items!6ePYnDDvYpss2MsY",
+  "name": "Lick",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Lick Paralyzes the target on 15+.",
+    "set": "Lick Paralyzes the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "iRpfWZ1PSCAeyUEX",
+  "_key": "!items!iRpfWZ1PSCAeyUEX",
+  "name": "Liquidation",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target's Defense is lowered by 1 Combat Stage on 17+.",
+    "set": "The target's Defense is lowered by 1 Combat Stage on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "9PQ41gdKy0K1L5mS",
+  "_key": "!items!9PQ41gdKy0K1L5mS",
+  "name": "Luminaire [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: Luminaire Blinds all legal targets for 1 full round on 17+.\nLimitation: None",
+    "set": "Effect: Luminaire Blinds all legal targets for 1 full round on 80+.\nLimitation: None"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "5pVp9wglOVM5MJeS",
+  "_key": "!items!5pVp9wglOVM5MJeS",
+  "name": "Magical Torque",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Confused on 18+.",
+    "set": "The target is Confused on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "NLCTGbgK8mCz5aLT",
+  "_key": "!items!NLCTGbgK8mCz5aLT",
+  "name": "Magick Blaster [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: Magick Blaster Flinches the target on 19+.\nLimitation: Ranged Weapons Only",
+    "set": "Effect: Magick Blaster Flinches the target on 90+.\nLimitation: Ranged Weapons Only"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "gBjnwPNmaFiIeqIs",
+  "_key": "!items!gBjnwPNmaFiIeqIs",
+  "name": "Maneuver: Grapple",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:wrap"
+      ],
+      "label": "Using Wrap?",
+      "hideIfDisabled": true,
+      "selectors": "{item|id}-attack",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:wrap"
+      ],
+      "label": "Using Wrap?",
+      "hideIfDisabled": true,
+      "selectors": "{item|id}-attack",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wfPqkBCNoGkNVDeS",
+  "_key": "!items!wfPqkBCNoGkNVDeS",
+  "name": "Maneuver: Hide",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "You may Shift as if you are Slowed. If you end this movement behind Blocking Terrain or in Obscuring Terrain, make a Stealth skill check with a DC of 14 plus 1 for every creature that can observe you. On a success you become Hidden. While Hidden, you have +2 Evasion against single-target attacks. Area of effect attacks do not suffer this penalty. Additionally, your next single target attack against a creature while Hidden has an increased +2 bonus to Accuracy checks, and an increased Critical and Effect Range of +1.\n\nA creature can make a contested Perception Skill Check against your Stealth Skill Check to remove your Hidden condition. Your Hidden condition is also removed if you take a hostile action against a creature, or you are damaged by a direct attack.",
+    "set": "You may Shift as if you are Slowed. If you end this movement behind Blocking Terrain or in Obscuring Terrain, make a Stealth skill check with a DC of 14 plus 1 for every creature that can observe you. On a success you become Hidden. While Hidden, you have +10 Évasion (ÉVA) against single-target attacks. Area of effect attacks do not suffer this penalty. Additionally, your next single target attack against a creature while Hidden has an increased +2 bonus to Accuracy checks, and an increased Critical and Effect Range of +1.\n\nA creature can make a contested Perception Skill Check against your Stealth Skill Check to remove your Hidden condition. Your Hidden condition is also removed if you take a hostile action against a creature, or you are damaged by a direct attack."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "XfPtBwobmeMurred",
+  "_key": "!items!XfPtBwobmeMurred",
+  "name": "Metal Cruncher",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Metal Cruncher lowers the targets Defense 1 Combat Stage on a 7+.",
+    "set": "Metal Cruncher lowers the targets Defense 1 Combat Stage on a 30+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UMrn1csxFsoMatFC",
+  "_key": "!items!UMrn1csxFsoMatFC",
+  "name": "Minimize",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains 4 Evasion, and the user's size is lowered to Small for the remainder of the encounter. *Grants @UUID[Compendium.pe.capabilities.Item.fMjX7EV6NN5Iu5a5]",
+    "set": "The user gains 20 Évasion (ÉVA), and the user's size is lowered to Small for the remainder of the encounter. *Grants @UUID[Compendium.pe.capabilities.Item.fMjX7EV6NN5Iu5a5]"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "hhrt3v2JFeROi3w8",
+  "_key": "!items!hhrt3v2JFeROi3w8",
+  "name": "Miroir-Tir",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "La Précision de toutes les Cibles Valides est réduite de -2 sur 75+.",
+    "set": "Réduit la MdS en Précision de toutes les Cibles Valides de -2 sur 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "LkpfF5gcUddBm8CS",
+  "_key": "!items!LkpfF5gcUddBm8CS",
+  "name": "Moonblast",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Moonblast lowers the target's Special Attack by 1 Combat Stage on 15+.",
+    "set": "Moonblast lowers the target's Special Attack by 1 Combat Stage on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "PLqSrKOBY11DlwE2",
+  "_key": "!items!PLqSrKOBY11DlwE2",
+  "name": "Mountain Gale",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Flinched on a 15+.",
+    "set": "The target is Flinched on a 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "BAmSs75wp3OsvF8d",
+  "_key": "!items!BAmSs75wp3OsvF8d",
+  "name": "Mud Bomb",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target's Accuracy is lowered by 1 on 16+.",
+    "set": "The target's Précision (PRE) is lowered by 1 MdS on 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "rDlHKWGG9k3AxIlP",
+  "_key": "!items!rDlHKWGG9k3AxIlP",
+  "name": "Mud-Slap",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target's Accuracy is lowered by 1.",
+    "set": "The target's Précision (PRE) is lowered by 1 MdS."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "updKSTwGuQaZfbTk",
+  "_key": "!items!updKSTwGuQaZfbTk",
+  "name": "Muddy Water",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "As a Shift Action, the user may Move to any open square in Muddy Water's area of effect without provoking any Attacks of Opportunity. On 16+, the Accuracy of all targets is lowered by 1.",
+    "set": "As a Shift Action, the user may Move to any open square in Muddy Water's area of effect without provoking any Attacks of Opportunity. On 75+, the Précision (PRE) of all targets is lowered by 1 MdS."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "NLvAbMYzgghJqrEt",
+  "_key": "!items!NLvAbMYzgghJqrEt",
+  "name": "Mudslide",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "All Legal Targets have their Evasion lowered by 1.",
+    "set": "All Legal Targets have their Évasion (ÉVA) lowered by 5."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "vqthEMp3pOOhbf5a",
+  "_key": "!items!vqthEMp3pOOhbf5a",
+  "name": "Mur Fumigène",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Le lanceur gagne +1 MdS en Défense et en Défense Spéciale, ainsi que +2 en Esquive.",
+    "set": "Le lanceur gagne +1 MdS en Défense et en Défense Spéciale, ainsi que +10 en Évasion (ÉVA)."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "jzkJl5WWIowPQs2b",
+  "_key": "!items!jzkJl5WWIowPQs2b",
+  "name": "Night Daze",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Night Daze lowers the target's Accuracy by 1 on 13+.",
+    "set": "Night Daze lowers the target's Précision (PRE) by 1 MdS on 60+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WRDjP0nlxlzd20a5",
+  "_key": "!items!WRDjP0nlxlzd20a5",
+  "name": "Night Slash",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Night Slash is a Critical Hit on 18+.",
+    "set": "Night Slash is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UzDGLo90JhAFm4Ql",
+  "_key": "!items!UzDGLo90JhAFm4Ql",
+  "name": "Nuclear Slash",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Nuclear Slash is a Critical Hit on 18+.",
+    "set": "Nuclear Slash is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "9hmezFkIqkSZCqd3",
+  "_key": "!items!9hmezFkIqkSZCqd3",
+  "name": "Octazooka",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Octazooka lowers the target's Accuracy by 1 on an Even-Numbered Roll.",
+    "set": "Octazooka lowers the target's Précision (PRE) by 1 MdS on an Even-Numbered Roll."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "TD0L4L2JEH8VpTFW",
+  "_key": "!items!TD0L4L2JEH8VpTFW",
+  "name": "Ominous Wind",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user has each of its stats raised by 1 Combat Stage on a 19+.",
+    "set": "The user has each of its stats raised by 1 Combat Stage on a 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "nc2H3skQHB2hAk8P",
+  "_key": "!items!nc2H3skQHB2hAk8P",
+  "name": "Ordre : Résilience",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "La cible obtient @UUID[Compendium.pe.effects.Item.SgiJbGy3r8sNvZOt] jusqu'à la fin de la manche. Un Ordre Résilient augmente l'Esquive de +5 et les jets de statut de +10.",
+    "set": "La cible obtient @UUID[Compendium.pe.effects.Item.SgiJbGy3r8sNvZOt] jusqu'à la fin de la manche. Un Ordre Résilient augmente l'Évasion (ÉVA) de +5 et les jets de statut de +10."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "sC2mOn3R3z1jVlvo",
+  "_key": "!items!sC2mOn3R3z1jVlvo",
+  "name": "Origin Bolt",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Origin Bolt Paralyzes the target on 15+. If the user used the Move Fortify on their last turn, they gain three Ticks of Temporary Hit Points.",
+    "set": "Origin Bolt Paralyzes the target on 70+. If the user used the Move Fortify on their last turn, they gain three Ticks of Temporary Hit Points."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "AJpdSoGxPuzcfCqg",
+  "_key": "!items!AJpdSoGxPuzcfCqg",
+  "name": "Origin Flare",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Origin Flare Burns the target on 15+. If the user used the Move Fortify on their last turn, they gain three Ticks of Temporary Hit Points.",
+    "set": "Origin Flare Burns the target on 70+. If the user used the Move Fortify on their last turn, they gain three Ticks of Temporary Hit Points."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MayZhpGvJzcbv8BT",
+  "_key": "!items!MayZhpGvJzcbv8BT",
+  "name": "Play Rough",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Play Rough lowers the target's Attack by 1 Combat Stage on 17+.",
+    "set": "Play Rough lowers the target's Attack by 1 Combat Stage on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "l4TzdGjtPZHycF5b",
+  "_key": "!items!l4TzdGjtPZHycF5b",
+  "name": "Powder Snow",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Powder Snow Freezes all Legal Targets on 19+. *Grants: Freezer",
+    "set": "Powder Snow Freezes all Legal Targets on 90+. *Grants: Freezer"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "mw0PcwRSYEbxYyWs",
+  "_key": "!items!mw0PcwRSYEbxYyWs",
+  "name": "Psychic",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Pushed 1 meter in any direction. Psychic lowers the target's Special Defense 1 Combat Stage on 17+.  Grants Telekinetic.",
+    "set": "The target is Pushed 1 meter in any direction. Psychic lowers the target's Special Defense 1 Combat Stage on 80+.  Grants Telekinetic."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "3OlN4vy8m6QbHNYo",
+  "_key": "!items!3OlN4vy8m6QbHNYo",
+  "name": "Psycho Cut",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Psycho Cut is a Critical Hit on 18+.",
+    "set": "Psycho Cut is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "EKPEh70ChRB9xoJr",
+  "_key": "!items!EKPEh70ChRB9xoJr",
+  "name": "Radioacid",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Radioacid Burns the target on 15+.",
+    "set": "Radioacid Burns the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "aNbWAqeHuGh8H7fN",
+  "_key": "!items!aNbWAqeHuGh8H7fN",
+  "name": "Relic Song",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "All legal targets fall Asleep on 16+. As long as Meloetta knows Relic Song, it may change between Aria Form and Step Form as a Rapid Action when using Relic Song or as a Standard Action otherwise. Both Aria and Step Form must be statted with the same HP Stat.",
+    "set": "All legal targets fall Asleep on 75+. As long as Meloetta knows Relic Song, it may change between Aria Form and Step Form as a Rapid Action when using Relic Song or as a Standard Action otherwise. Both Aria and Step Form must be statted with the same HP Stat."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Jr3ejdYJ7HorLE3M",
+  "_key": "!items!Jr3ejdYJ7HorLE3M",
+  "name": "Rending Spell",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target loses a Tick of Hit Points on 16+.",
+    "set": "The target loses a Tick of Hit Points on 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "cK0zGcRAhb26xJor",
+  "_key": "!items!cK0zGcRAhb26xJor",
+  "name": "Resonance Beam",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "All targets have their Special Defense lowered by 1 Combat Stage on 20+. This Effect Range is extended by +1 for each foe targeted by this Move.",
+    "set": "All targets have their Special Defense lowered by 1 Combat Stage on 95+. This Effect Range is extended by +1 for each foe targeted by this Move."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "AvGyaqir7qFsEzxk",
+  "_key": "!items!AvGyaqir7qFsEzxk",
+  "name": "Rock Slide",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Rock Slide Flinches all legal targets on 17+.",
+    "set": "Rock Slide Flinches all legal targets on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "SLG74AL41rgCYYrw",
+  "_key": "!items!SLG74AL41rgCYYrw",
+  "name": "Rolling Kick",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Rolling Kick Flinches the target on 15+.",
+    "set": "Rolling Kick Flinches the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "iQhoQ5eSg031gbv4",
+  "_key": "!items!iQhoQ5eSg031gbv4",
+  "name": "Réaction",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "<p>Quand un adversaire utilise une Capacité ciblant ce Pokémon, ce dernier peut utiliser son Action de Capacité (s'il ne l'a pas déjà utilisé cette manche) pour augmenter son esquive de <b>+20 + (3 * Loyauté du Lanceur)</b>.</p><p>Après avoir résolu l&#39;attaque de l&#39;adversaire, ce Pokémon peut lancer une Capacité immédiatement. Pour cette attaque, toutes ses Capacités prennent le mot-clef Intercepter pour cet instant.</p><p>Un Un Dresseur peut faire une Garde librement, sans conditon de Loyauté.</p>",
+    "set": "<p>Quand un adversaire utilise une Capacité ciblant ce Pokémon, ce dernier peut utiliser son Action de Capacité (s'il ne l'a pas déjà utilisé cette manche) pour augmenter son Évasion (ÉVA) de <b>+20 + (3 * Loyauté du Lanceur)</b>.</p><p>Après avoir résolu l&#39;attaque de l&#39;adversaire, ce Pokémon peut lancer une Capacité immédiatement. Pour cette attaque, toutes ses Capacités prennent le mot-clef Intercepter pour cet instant.</p><p>Un Un Dresseur peut faire une Garde librement, sans conditon de Loyauté.</p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "YifD0yykQGFkNnd1",
+  "_key": "!items!YifD0yykQGFkNnd1",
+  "name": "Réaction Imprévisible (autre cible)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "<p>Lorsqu'une Capacité adverse cible quelqu'un d'autre que vous, avant de déterminer si elle touche : retirez autant de vos MdS positives que vous le souhaitez, puis utilisez cette Capacité sur le personnage visé et indiquez leur nombre. La difficulté du jet de précision de l'attaque augmente de +2 par MdS retirée.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.DnGiri2YK74Y2Aa3]{Réaction Imprévisible}.</em></p>",
+    "set": "<p>Lorsqu'une Capacité adverse cible quelqu'un d'autre que vous, avant de déterminer si elle touche : retirez autant de vos MdS positives que vous le souhaitez, puis utilisez cette Capacité sur le personnage visé et indiquez leur nombre. La difficulté du jet de précision de l'attaque augmente de +5 par MdS retirée.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.DnGiri2YK74Y2Aa3]{Réaction Imprévisible}.</em></p>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "RyKdS3yRZjvCBXPz",
+  "_key": "!items!RyKdS3yRZjvCBXPz",
+  "name": "Sandsear Storm",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Burned on a 17+. If the target is in Rainy Weather, Sandsear Storm cannot miss.",
+    "set": "The target is Burned on an 80+. If the target is in Rainy Weather, Sandsear Storm cannot miss."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Nu3QmPfiZVzOccNU",
+  "_key": "!items!Nu3QmPfiZVzOccNU",
+  "name": "Scald",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Scald Burns the target on 15+.",
+    "set": "Scald Burns the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "GREJ4tNJ9P0BMBOx",
+  "_key": "!items!GREJ4tNJ9P0BMBOx",
+  "name": "Scorching Sands",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Scorching Sands Burns the target on 15+.",
+    "set": "Scorching Sands Burns the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "66w0oT6I80QzeAMr",
+  "_key": "!items!66w0oT6I80QzeAMr",
+  "name": "Shadow Ball",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Ball lowers the target's Special Defense by 1 Combat Stage on 17+.",
+    "set": "Shadow Ball lowers the target's Special Defense by 1 Combat Stage on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "tE474QZHhRRPSVzO",
+  "_key": "!items!tE474QZHhRRPSVzO",
+  "name": "Shadow Blitz",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Blitz is a Critical Hit on 19+.",
+    "set": "Shadow Blitz is a Critical Hit on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "7SYAGpMVlguoEJvs",
+  "_key": "!items!7SYAGpMVlguoEJvs",
+  "name": "Shadow Bolt",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Bolt Paralyzes its target on 18+.",
+    "set": "Shadow Bolt Paralyzes its target on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "SfzNA4iRWJQ71BjE",
+  "_key": "!items!SfzNA4iRWJQ71BjE",
+  "name": "Shadow Bone",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Lower the target's Defense by 1 Combat Stage on a 17+. Counts as a Bone Move for Cubone/Marowak's Abilities, etc.",
+    "set": "Lower the target's Defense by 1 Combat Stage on an 80+. Counts as a Bone Move for Cubone/Marowak's Abilities, etc."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "yeRjo1RIjnffo0S4",
+  "_key": "!items!yeRjo1RIjnffo0S4",
+  "name": "Shadow Break",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Break is a Critical Hit on 19+.",
+    "set": "Shadow Break is a Critical Hit on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "jA1l4Xpq1umEZFRW",
+  "_key": "!items!jA1l4Xpq1umEZFRW",
+  "name": "Shadow Chill",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Chill Freezes its target on 19+.",
+    "set": "Shadow Chill Freezes its target on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "pT1I4vwhSiqnVRkr",
+  "_key": "!items!pT1I4vwhSiqnVRkr",
+  "name": "Shadow Claw",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Claw is a Critical Hit on 18+.",
+    "set": "Shadow Claw is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "LUIEdoSRzg2bt0Xp",
+  "_key": "!items!LUIEdoSRzg2bt0Xp",
+  "name": "Shadow Corruption",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When Shadow Corruption hits, flip a coin to determine if the Target is Burned or Poisoned. On 19+, the Target is Burned and Poisoned.",
+    "set": "When Shadow Corruption hits, flip a coin to determine if the Target is Burned or Poisoned. On 90+, the Target is Burned and Poisoned."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Ct5RNVHWvEpGXEWw",
+  "_key": "!items!Ct5RNVHWvEpGXEWw",
+  "name": "Shadow Crush",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Crush lowers the target’s Defense 1 Combat Stage on 16+.",
+    "set": "Shadow Crush lowers the target’s Defense 1 Combat Stage on 75+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "JzWsfd5BLhosTavI",
+  "_key": "!items!JzWsfd5BLhosTavI",
+  "name": "Shadow Fire",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Fire Burns its target on 19+.",
+    "set": "Shadow Fire Burns its target on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "BTjzTlvN2KuWPdYe",
+  "_key": "!items!BTjzTlvN2KuWPdYe",
+  "name": "Shadow Mist",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Targets hit by Shadow Mist targets gain a -2 Penalty to Evasion (Total Evasion may not be lowered to a negative value), and are Vulnerable for one full round.",
+    "set": "Targets hit by Shadow Mist targets gain a -10 Penalty to Évasion (ÉVA) (Total Évasion (ÉVA) may not be lowered to a negative value), and are Vulnerable for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "g19b3alAuzMQr7Qs",
+  "_key": "!items!g19b3alAuzMQr7Qs",
+  "name": "Shadow Rush",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Rush is a Critical Hit on 18+.",
+    "set": "Shadow Rush is a Critical Hit on 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "fUY9fUSAbgOTpguD",
+  "_key": "!items!fUY9fUSAbgOTpguD",
+  "name": "Shadow Scythe",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Scythe is a Critical Hit on 17+.",
+    "set": "Shadow Scythe is a Critical Hit on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "5NnEEmuRDHEQTh0p",
+  "_key": "!items!5NnEEmuRDHEQTh0p",
+  "name": "Shadow Strike",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shadow Strike is a Critical Hit on 19+.",
+    "set": "Shadow Strike is a Critical Hit on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "XkVx9ch1TmBWwuwP",
+  "_key": "!items!XkVx9ch1TmBWwuwP",
+  "name": "Signal Beam",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Signal Beam Confuses the target on 19+.",
+    "set": "Signal Beam Confuses the target on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UrSzOSXlBYKS4JvG",
+  "_key": "!items!UrSzOSXlBYKS4JvG",
+  "name": "Silver Wind",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Silver Wind raises each of the user's stats by 1 Combat Stage on 19+.",
+    "set": "Silver Wind raises each of the user's stats by 1 Combat Stage on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "YD9PPN6tPaLMrvvm",
+  "_key": "!items!YD9PPN6tPaLMrvvm",
+  "name": "Sing",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "All legal Targets fall Asleep. On a miss, Sing instead causes targets to become Slowed and suffer a -2 penalty to their Evasion until the end of the user's next turn.\n\n@UUID[Compendium.pe.effects.Item.MlJSSeAT9abuLZ3G]",
+    "set": "All legal Targets fall Asleep. On a miss, Sing instead causes targets to become Slowed and suffer a -10 penalty to their Évasion (ÉVA) until the end of the user's next turn.\n\n@UUID[Compendium.pe.effects.Item.MlJSSeAT9abuLZ3G]"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Vtvj9SpaCa6X7NYK",
+  "_key": "!items!Vtvj9SpaCa6X7NYK",
+  "name": "Sky Attack",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Set-Up Effect: The user is moved up 25 meters into the air. Resolution Effect: The user may shift until they are next to a legal target in the encounter. They may then shift again and pass through legal targets to attack with Sky Attack. Sky Attack Flinches a target on 17+.",
+    "set": "Set-Up Effect: The user is moved up 25 meters into the air. Resolution Effect: The user may shift until they are next to a legal target in the encounter. They may then shift again and pass through legal targets to attack with Sky Attack. Sky Attack Flinches a target on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "45lX3Vb7f1M9YFVv",
+  "_key": "!items!45lX3Vb7f1M9YFVv",
+  "name": "Sky Fall",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Sky Fall Paralyzes the target on 15+.",
+    "set": "Sky Fall Paralyzes the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Su5ZgZzuuBOI6fdE",
+  "_key": "!items!Su5ZgZzuuBOI6fdE",
+  "name": "Snipe Shot",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Snipe Shot is a Critical Hit on 18+. This Move may not be Intercepted, nor may any Abilities, Moves, or Features be activated to change this Move's target. Any of those existing effect (such as Follow Me) fail.",
+    "set": "Snipe Shot is a Critical Hit on 85+. This Move may not be Intercepted, nor may any Abilities, Moves, or Features be activated to change this Move's target. Any of those existing effect (such as Follow Me) fail."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "tAwkVXNifJsZCmnC",
+  "_key": "!items!tAwkVXNifJsZCmnC",
+  "name": "Spirit Fire",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "This move Burns foes on a roll of 18+. All allies in this moves area of effect gain +1 CS in their stat of choice.",
+    "set": "This move Burns foes on a roll of 85+. All allies in this moves area of effect gain +1 CS in their stat of choice."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "1OeCu4MotfnHbck4",
+  "_key": "!items!1OeCu4MotfnHbck4",
+  "name": "Splash",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Shift Action - The user may make a single Jump, adding +1 to their Long Jump and High Jump values, and gains a +2 Bonus to Evasion until the end of their next turn. *Grants +1 Long Jump",
+    "set": "Shift Action - The user may make a single Jump, adding +1 to their Long Jump and High Jump values, and gains a +10 Bonus to Évasion (ÉVA) until the end of their next turn. *Grants +1 Long Jump"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MQBFwd6gyr0JtnVf",
+  "_key": "!items!MQBFwd6gyr0JtnVf",
+  "name": "Springtide Storm",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "If the user is not in Therian Forme, the user has each of its stats raised by 1 Combat Stage on a 16+. If the user is in Therian Forme, the target has each of its stats lowered by 1 Combat Stage on a 16+.\n\n@UUID[Compendium.pe.effects.Item.VpHLQKjdMiwwVGRQ]\n@UUID[Compendium.pe.effects.Item.0oEMBmP0vF9hyYeS]",
+    "set": "If the user is not in Therian Forme, the user has each of its stats raised by 1 Combat Stage on a 75+. If the user is in Therian Forme, the target has each of its stats lowered by 1 Combat Stage on a 75+.\n\n@UUID[Compendium.pe.effects.Item.VpHLQKjdMiwwVGRQ]\n@UUID[Compendium.pe.effects.Item.0oEMBmP0vF9hyYeS]"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "l2WtAD9EGWdIEWl0",
+  "_key": "!items!l2WtAD9EGWdIEWl0",
+  "name": "Stagnancy Curse [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: Stagnancy Curse Slows the target for one full round on 17+.\nLimitation: Melee Weapons Only",
+    "set": "Effect: Stagnancy Curse Slows the target for one full round on 80+.\nLimitation: Melee Weapons Only"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "BgnNtZpI9XfThqXv",
+  "_key": "!items!BgnNtZpI9XfThqXv",
+  "name": "Stardust Crunch",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Stardust Crunch lowers the targets Evasion by 1 on 19+.",
+    "set": "Stardust Crunch lowers the targets Évasion (ÉVA) by 5 on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "zNrQceSpUoEV62cU",
+  "_key": "!items!zNrQceSpUoEV62cU",
+  "name": "Steam Eruption",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Steam Eruption Burns all legal targets on a 15+.",
+    "set": "Steam Eruption Burns all legal targets on a 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "z3qJIXk0WLYv9NqA",
+  "_key": "!items!z3qJIXk0WLYv9NqA",
+  "name": "Steamroller",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Steamroller Flinches the target on 15+. If the target is Small, Steamroller deals an additional +5 Damage.",
+    "set": "Steamroller Flinches the target on 70+. If the target is Small, Steamroller deals an additional +5 Damage."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "K67dXQdgED0HJTut",
+  "_key": "!items!K67dXQdgED0HJTut",
+  "name": "Stone Edge",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Stone Edge is a Critical Hit on 17+.",
+    "set": "Stone Edge is a Critical Hit on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "gjJCmUqOke3rU4WR",
+  "_key": "!items!gjJCmUqOke3rU4WR",
+  "name": "Storm of Gold",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "This move Confuses targets on a roll of 19+. Storm of Gold scatters metal coins equal in value to 3d8 times the users level. If it is a trainer battle, the winner of the battle gets to pick up the coins.",
+    "set": "This move Confuses targets on a roll of 90+. Storm of Gold scatters metal coins equal in value to 3d8 times the users level. If it is a trainer battle, the winner of the battle gets to pick up the coins."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "poVnWBHFe31qUGFk",
+  "_key": "!items!poVnWBHFe31qUGFk",
+  "name": "Strange Steam",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is confused on 17+.",
+    "set": "The target is confused on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "sjlli6A6inP600kw",
+  "_key": "!items!sjlli6A6inP600kw",
+  "name": "Submission",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "On an Accuracy roll of 15+, the target is Tripped.",
+    "set": "On an Accuracy roll of 70+, the target is Tripped."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "NRJvt1V8CXTzEBER",
+  "_key": "!items!NRJvt1V8CXTzEBER",
+  "name": "Suggestion",
+  "_ops": [
+   {
+    "path": "system.ac",
+    "expect": "0",
+    "set": "--"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "I8d7of2dA9eAP0OG",
+  "_key": "!items!I8d7of2dA9eAP0OG",
+  "name": "Supersonic",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target becomes Confused. On miss, the target suffers a -2 penalty to Accuracy Rolls for one full round.\n\n@UUID[Compendium.pe.effects.Item.n3v7hO3picQOgFNY]",
+    "set": "The target becomes Confused. On miss, the target suffers -2 MdS Précision (PRE) for one full round.\n\n@UUID[Compendium.pe.effects.Item.n3v7hO3picQOgFNY]"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0cpoDUWBYwTiDlnG",
+  "_key": "!items!0cpoDUWBYwTiDlnG",
+  "name": "Sweet Kiss",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target is Confused. On miss, the target suffers a -2 penalty to Accuracy Rolls for one full round.",
+    "set": "The target is Confused. On miss, the target suffers -2 MdS Précision (PRE) for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "nJhqaS0PzJJ7w1pS",
+  "_key": "!items!nJhqaS0PzJJ7w1pS",
+  "name": "Sweet Scent",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Targets hit by Sweet Scent gain a -2 Penalty to Evasion. (Total Evasion may not be lowered to a negative value.) *Grants Alluring",
+    "set": "Targets hit by Sweet Scent gain a -10 Penalty to Évasion (ÉVA). (Total Evasion may not be lowered to a negative value.) *Grants Alluring"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WfesNtj171NVSa7T",
+  "_key": "!items!WfesNtj171NVSa7T",
+  "name": "Take Aim",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Raise the user's Accuracy by 1. If the user performs an Weapon Move on their next turn that deals damage, add its Damage Dice Roll an extra time to the damage.",
+    "set": "Raise the user's Précision (PRE) by 1 MdS. If the user performs an Weapon Move on their next turn that deals damage, add its Damage Dice Roll an extra time to the damage."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "PCE42hdFSB3on0bl",
+  "_key": "!items!PCE42hdFSB3on0bl",
+  "name": "Terrorize",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Terrorize Confuses Legal Targets on 19+.",
+    "set": "Terrorize Confuses Legal Targets on 90+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0aTjK9XQlBWmqI3C",
+  "_key": "!items!0aTjK9XQlBWmqI3C",
+  "name": "Triple Arrows",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Targets hit by Triple Arrows lose 1 Combat Stage in both Defense and Special Defense.\\nAfter attacking with Triple Arrows, hit or miss, the user may Disengage 2m and attack a different target with Triple Arrows. This effect may be repeated a second time, targeting a creature that has not been targeted by either prior attack. Before making each attack roll, the user can elect to give up triggering all remaining additional shifts and attacks. Triple Arrows gains 1 Accuracy and 1 Damage Base for each attack that is given up. Triple Arrows always benefits from the Technician Ability.\\n Once Daily, after all attacks with Triple Arrows have been resolved, the user becomes Pumped. While Pumped, the userâ€™s Critical Range is extended by 2, or 18+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end.",
+    "set": "Targets hit by Triple Arrows lose 1 Combat Stage in both Defense and Special Defense.\\nAfter attacking with Triple Arrows, hit or miss, the user may Disengage 2m and attack a different target with Triple Arrows. This effect may be repeated a second time, targeting a creature that has not been targeted by either prior attack. Before making each attack roll, the user can elect to give up triggering all remaining additional shifts and attacks. Triple Arrows gains 1 Accuracy and 1 Damage Base for each attack that is given up. Triple Arrows always benefits from the Technician Ability.\\n Once Daily, after all attacks with Triple Arrows have been resolved, the user becomes Pumped. While Pumped, the userâ€™s Critical Range is extended by 10, or 85+ if the Critical Range is not otherwise extended. Being switched will cause this effect to end."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "FVUA7xZWQAvmptA2",
+  "_key": "!items!FVUA7xZWQAvmptA2",
+  "name": "Twineedle",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Twineedle Poisons the target on an Accuracy Check of 18+.",
+    "set": "Twineedle Poisons the target on an Accuracy Check of 85+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "CCtm8sYMR7X45ZwK",
+  "_key": "!items!CCtm8sYMR7X45ZwK",
+  "name": "Twister",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Twister Flinches the target on 18+. Small or Medium targets in the central square of the blast are not hit. Any Pokémon Airborne as a result of Bounce, Fly, or Sky Drop above the Blast are hit, ignoring range, and Twister has a Damage Base of 8 against those targets instead.",
+    "set": "Twister Flinches the target on 85+. Small or Medium targets in the central square of the blast are not hit. Any Pokémon Airborne as a result of Bounce, Fly, or Sky Drop above the Blast are hit, ignoring range, and Twister has a Damage Base of 8 against those targets instead."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "9TnRLGZ6WIGqIeQ4",
+  "_key": "!items!9TnRLGZ6WIGqIeQ4",
+  "name": "Water Pulse",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Water Pulse Confuses the target on 17+.",
+    "set": "Water Pulse Confuses the target on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "72Gli6hv7dk4QRdN",
+  "_key": "!items!72Gli6hv7dk4QRdN",
+  "name": "Waterfall",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Waterfall Flinches the target on 17+.",
+    "set": "Waterfall Flinches the target on 80+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "jsNy2tCM6ZSqjH6D",
+  "_key": "!items!jsNy2tCM6ZSqjH6D",
+  "name": "Wicked Blow",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "If Wicked Blow hits, it is a Critical Hit. The target is Pushed 6 meters minus their Weight Class. On a roll of 15+, the target is also Tripped.",
+    "set": "If Wicked Blow hits, it is a Critical Hit. The target is Pushed 6 meters minus their Weight Class. On a roll of 70+, the target is also Tripped."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "fSw9Z1021LEkeilv",
+  "_key": "!items!fSw9Z1021LEkeilv",
+  "name": "Wicked Torque",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target falls asleep on 18+",
+    "set": "The target falls asleep on 85+"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bbYMsmddMV20isEx",
+  "_key": "!items!bbYMsmddMV20isEx",
+  "name": "Zen Headbutt",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Zen Headbutt Flinches the target on 15+.",
+    "set": "Zen Headbutt Flinches the target on 70+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]

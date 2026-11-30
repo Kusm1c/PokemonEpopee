@@ -1,0 +1,60 @@
+{
+  "name": "Esthétique (Grâce)",
+  "type": "capability",
+  "img": "/systems/pe/static/css/images/types2/CuteIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Tous vos Pokémon gagnent +STAB (le leur) à leurs jets de dégâts avec les attaques de style Grâce.</p><p>Si vous possédez déjà cette Aptitude, ses effets sont doublés : chaque exemplaire de l'Aptitude ajoute son bonus.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Esthétique (Grâce)",
+        "selectors": [
+          "damage-roll"
+        ],
+        "value": "@actor.system.stab",
+        "predicate": [
+          "move:contest:cute"
+        ],
+        "hideIfDisabled": false,
+        "scope": "party"
+      }
+    ],
+    "enabled": true,
+    "slug": "esthétique-grâce",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    }
+  },
+  "_id": "bOoXZmW5bqQxwwHf",
+  "folder": "SbJET79CpO5Uy7WY",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bOoXZmW5bqQxwwHf"
+}

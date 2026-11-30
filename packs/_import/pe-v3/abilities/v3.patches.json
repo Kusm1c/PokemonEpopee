@@ -1,0 +1,1021 @@
+[
+ {
+  "_id": "9wjZFResGW9IGmjb",
+  "_key": "!items!9wjZFResGW9IGmjb",
+  "name": "Accuracy Expert",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "You gain +1 Accuracy Bonus.\nBonus: You no longer automatically fail Accuracy Checks on a natural 1.",
+    "set": "You gain +5 Accuracy Bonus.\nBonus: You no longer automatically fail Accuracy Checks on a natural 1."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Fi2GT4YpvrH2Qa7l",
+  "_key": "!items!Fi2GT4YpvrH2Qa7l",
+  "name": "Agitation",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": -2
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 10
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": -10
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "damage-roll",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "rlnJ3Qo2U9bHJWnW",
+  "_key": "!items!rlnJ3Qo2U9bHJWnW",
+  "name": "Ambush",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user may activate this Ability to use a Move with a Damage Base of 6 (before applying STAB or other modifiers) or lower as if it had the Priority keyword. If it hits, the target is Flinched and has a -2 penalty to Accuracy Rolls for 1 full round.",
+    "set": "The user may activate this Ability to use a Move with a Damage Base of 6 (before applying STAB or other modifiers) or lower as if it had the Priority keyword. If it hits, the target is Flinched and has -2 MdS Précision (PRE) for 1 full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ecHI9zYQZG8UWvuz",
+  "_key": "!items!ecHI9zYQZG8UWvuz",
+  "name": "Anticipation",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Cible - Un Dresseur ou un Pokémon\n Effet: La cible révèle si une de ses Capacités est Super Efficace contre le Pokémon avec Anticipation. Vous ne pouvez pas viser un Pokémon ou un Dresseur plus d'une fois durant une rencontre avec Anticipation. Anticipation révèle seulement si l'adversaire a ou non ce type de Capacité, il ne les spécifie pas. \n\n Bonus: Tu gagnes +10 d'Esquive contre les Capacités Super Efficace et est immunisé aux Capacités d'Exécution.",
+    "set": "Cible - Un Dresseur ou un Pokémon\n Effet: La cible révèle si une de ses Capacités est Super Efficace contre le Pokémon avec Anticipation. Vous ne pouvez pas viser un Pokémon ou un Dresseur plus d'une fois durant une rencontre avec Anticipation. Anticipation révèle seulement si l'adversaire a ou non ce type de Capacité, il ne les spécifie pas. \n\n Bonus: Tu gagnes +10 en Évasion (ÉVA) contre les Capacités Super Efficace et est immunisé aux Capacités d'Exécution."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "oQGRnCpDOKK3uJgc",
+  "_key": "!items!oQGRnCpDOKK3uJgc",
+  "name": "Beam Cannon",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The effect Range and Critical Hit Range of the user's Ranged, 1-Target Moves are increased by 3.",
+    "set": "The effect Range and Critical Hit Range of the user's Ranged, 1-Target Moves are increased by 15."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "b3qkInE7eettfwdH",
+  "_key": "!items!b3qkInE7eettfwdH",
+  "name": "Chilling Neigh",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user causes a foe to Faint with a damaging attack\nThe user’s Attack is raised by 1 Combat Stage. In addition, all foes within 3m of the user take a -2 penalty to evasion for one full round.",
+    "set": "Trigger - The user causes a foe to Faint with a damaging attack\nThe user’s Attack is raised by 1 Combat Stage. In addition, all foes within 3m of the user take a -10 penalty to Évasion (ÉVA) for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "25NJNoqly3Vx4LiD",
+  "_key": "!items!25NJNoqly3Vx4LiD",
+  "name": "Compound Eyes",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.acBonus.mod",
+      "phase": "applyAEs",
+      "value": 3
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.precision.mod.mod",
+      "phase": "applyAEs",
+      "value": 15,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains a +3 Bonus to all Accuracy Rolls.",
+    "set": "The user gains a +15 Bonus to all Accuracy Rolls."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "XOgLdxGN7qZaVhQk",
+  "_key": "!items!XOgLdxGN7qZaVhQk",
+  "name": "Covert",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "If this Pokémon is standing on a terrain related to its natural habitat, its Evasion is increased by +2. For Ice types, this is generally snowy or icy terrain; Ground and Ground types are apt to feel at home in sandy terrain or craggy rocks; Grass types, Bug Types, and others likely feel at home in long grass. Some Pokémon may be at home in several types of terrain.",
+    "set": "If this Pokémon is standing on a terrain related to its natural habitat, its Évasion (ÉVA) is increased by +10. For Ice types, this is generally snowy or icy terrain; Ground and Ground types are apt to feel at home in sandy terrain or craggy rocks; Grass types, Bug Types, and others likely feel at home in long grass. Some Pokémon may be at home in several types of terrain."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "IFgjMY4bmZjv9gcP",
+  "_key": "!items!IFgjMY4bmZjv9gcP",
+  "name": "Decoy",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user uses the Move \"Follow Me\" as if it was on their Move List, and their Evasion is raised by +2 until the end of their next turn.",
+    "set": "The user uses the Move \"Follow Me\" as if it was on their Move List, and their Évasion (ÉVA) is raised by +10 until the end of their next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "NPu2GzghOUmik64d",
+  "_key": "!items!NPu2GzghOUmik64d",
+  "name": "Flutter",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +3 Evasion until the end of their next turn, and cannot be Flanked.",
+    "set": "The user gains +15 Évasion (ÉVA) until the end of their next turn, and cannot be Flanked."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "uKz0MKrnKkysi9QO",
+  "_key": "!items!uKz0MKrnKkysi9QO",
+  "name": "Frisk (PTR)",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "manual"
+      ],
+      "label": "Frisk: Adjacent target?",
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 2
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "manual"
+      ],
+      "label": "Frisk: Adjacent target?",
+      "hideIfDisabled": false,
+      "selectors": "attack-roll",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains a +2 Bonus to all Accuracy Rolls against adjacent targets.",
+    "set": "The user gains a +10 Bonus to all Accuracy Rolls against adjacent targets."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "UXcJSxMN0kzIHXpW",
+  "_key": "!items!UXcJSxMN0kzIHXpW",
+  "name": "Graphic Artist",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When a Shroodle is born it creates a unique patterned signature that it improves as it grows. Shroodle have similar patterns to their parents, but not identical as no marking is identical. When this mark is fully developed (when this ability is taken), it leaves marks on everything, and depending on the type of mark from the following list, this Pokemon gains that bonus permanently. This mark is chosen when the ability is taken an rolling a d6 to match the mark type.\\nRealistic Pattern - Gains +5 Base Attack and +2 Power\\nPhotorealistic Pattern - Gains +5 Base Special Attack and a +2 mod to Perception.\\nExpressionistic Pattern - Gains Anger Point or Bitter Point.\\nImpressional Pattern - Gains Hopeful.\\nAbstract Pattern - Gains Conundrum and +1 to evasion.\\nSurreal Pattern - Gains Normalize.\\nCartoonistic Pattern - Gains Accuracy Expert",
+    "set": "When a Shroodle is born it creates a unique patterned signature that it improves as it grows. Shroodle have similar patterns to their parents, but not identical as no marking is identical. When this mark is fully developed (when this ability is taken), it leaves marks on everything, and depending on the type of mark from the following list, this Pokemon gains that bonus permanently. This mark is chosen when the ability is taken an rolling a d6 to match the mark type.\\nRealistic Pattern - Gains +5 Base Attack and +2 Power\\nPhotorealistic Pattern - Gains +5 Base Special Attack and a +2 mod to Perception.\\nExpressionistic Pattern - Gains Anger Point or Bitter Point.\\nImpressional Pattern - Gains Hopeful.\\nAbstract Pattern - Gains Conundrum and +5 to Évasion (ÉVA).\\nSurreal Pattern - Gains Normalize.\\nCartoonistic Pattern - Gains Accuracy Expert"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "mMKZsoPpjSxInDZQ",
+  "_key": "!items!mMKZsoPpjSxInDZQ",
+  "name": "Grass Cloak",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The users Evasion is increased by +2 while in a Grassy Terrain. The user and allies adjacent to the user gain double the health from Grassy Terrain. Defensive",
+    "set": "The users Évasion (ÉVA) is increased by +10 while in a Grassy Terrain. The user and allies adjacent to the user gain double the health from Grassy Terrain. Defensive"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Q6PcPE8sqmueDGHe",
+  "_key": "!items!Q6PcPE8sqmueDGHe",
+  "name": "Heat Mirage",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user uses a Fire-Type Move\\nThe user's Evasion is increased by +3 until the beginning of their next turn.",
+    "set": "Trigger - The user uses a Fire-Type Move\\nThe user's Évasion (ÉVA) is increased by +15 until the beginning of their next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "11dDuaezjpl8hwNG",
+  "_key": "!items!11dDuaezjpl8hwNG",
+  "name": "Heliovolt",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user uses an Electric-Type Move\\nFor 1 full round, the user gains +1 Evasion and is considered to be in Sunny Weather.",
+    "set": "Trigger - The user uses an Electric-Type Move\\nFor 1 full round, the user gains +5 Évasion (ÉVA) and is considered to be in Sunny Weather."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wxQ2OjTbX4tdeTkV",
+  "_key": "!items!wxQ2OjTbX4tdeTkV",
+  "name": "Helper",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains a +1 Bonus to Accuracy and Skill Checks until the end of the user’s next turn.",
+    "set": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains +1 MdS Précision (PRE) and a +1 Bonus to Skill Checks until the end of the user’s next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "0ZCwJWZGK0ke7MMg",
+  "_key": "!items!0ZCwJWZGK0ke7MMg",
+  "name": "Hopeful",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: 1 Adjacent Ally\nEffect:For the next 5 rounds, the target gains a +2 bonus to Accuracy and Skill checks and a +5 bonus to damage and Damage Reduction.",
+    "set": "Target: 1 Adjacent Ally\nEffect:For the next 5 rounds, the target gains +2 MdS Précision (PRE), a +2 bonus to Skill checks and a +5 bonus to damage and Damage Reduction."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "puTGxpPSu6cws6KB",
+  "_key": "!items!puTGxpPSu6cws6KB",
+  "name": "Hunger Switch",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "At the beginning of each of the user’s turns, the user must choose whether it’s in Full Belly Mode or Hangry Mode until the beginning of its next turn. In Full Belly Mode, it gains a +2 bonus to Accuracy. In Hangry Mode, it gains a +5 Bonus to Damage Rolls.",
+    "set": "At the beginning of each of the user’s turns, the user must choose whether it’s in Full Belly Mode or Hangry Mode until the beginning of its next turn. In Full Belly Mode, it gains +2 MdS Précision (PRE). In Hangry Mode, it gains a +5 Bonus to Damage Rolls."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "3Nfs8PnPBHaTiUfU",
+  "_key": "!items!3Nfs8PnPBHaTiUfU",
+  "name": "Illuminate",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 2,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 10,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Attacks that target the user have a -2 Accuracy Penalty against the user. Does not affect attackers with the Blindsense Capability. Defensive.",
+    "set": "Attacks that target the user have a -10 Accuracy Penalty against the user (+10 Évasion (ÉVA)). Does not affect attackers with the Blindsense Capability. Defensive."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "gFpskHpwGRXfoaLL",
+  "_key": "!items!gFpskHpwGRXfoaLL",
+  "name": "Instinct",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "value": 2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "value": 2
+     },
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "value": 2
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user’s default Evasion is increased by +2. Defensive. ",
+    "set": "The user’s default Évasion (ÉVA) is increased by +10. Defensive. "
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "pMSDhQp6Tx0Cojng",
+  "_key": "!items!pMSDhQp6Tx0Cojng",
+  "name": "Omen",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Choose a Pokémon or Trainer within 5 meters. The target's Accuracy is lowered by 2.",
+    "set": "Choose a Pokémon or Trainer within 5 meters. The target's Précision (PRE) is lowered by 2 MdS."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "npbIziNlGUgPqn5M",
+  "_key": "!items!npbIziNlGUgPqn5M",
+  "name": "Perception",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "path": "system.modifiers.evasion.speed.mod",
+      "mode": "add",
+      "priority": 80,
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "path": "system.modifiers.evasion.special.mod",
+      "mode": "add",
+      "priority": 80,
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "path": "system.modifiers.evasion.physical.mod",
+      "mode": "add",
+      "priority": 80,
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "mode": "add",
+      "priority": 80,
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains +1 Evasion. Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves.",
+    "set": "The user gains +5 Évasion (ÉVA). Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "tZqCQEp1Y7W3J3TG",
+  "_key": "!items!tZqCQEp1Y7W3J3TG",
+  "name": "Poison Touch",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The Pokémon’s Moves which deal damage Poison Legal Targets on 19+. If a move already has a chance of Poisoning foes, Poison Touch increases the effect range by +2.",
+    "set": "The Pokémon’s Moves which deal damage Poison Legal Targets on 90+. If a move already has a chance of Poisoning foes, Poison Touch increases the effect range by +10."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Ewr9Oh7DddMKcWLZ",
+  "_key": "!items!Ewr9Oh7DddMKcWLZ",
+  "name": "Sand Veil",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains +1 Evasion. This is increased to +2 Evasion while in a Sandstorm or sandy terrain. While in a Sandstorm, the user and adjacent allies do not lose Hit Points due to the Sandstorm.",
+    "set": "The user gains +5 Évasion (ÉVA). This is increased to +10 Évasion (ÉVA) while in a Sandstorm or sandy terrain. While in a Sandstorm, the user and adjacent allies do not lose Hit Points due to the Sandstorm."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "l1zthf1EjKeMd3R7",
+  "_key": "!items!l1zthf1EjKeMd3R7",
+  "name": "Serene Grace",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user's Effect Range is increased by +2.",
+    "set": "The user's Effect Range is increased by +10."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "su90TtsmN1w7QqyN",
+  "_key": "!items!su90TtsmN1w7QqyN",
+  "name": "Shell Cannon",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When Blastoise uses Aqua Jet, Dive, Flash Cannon, Hydro Cannon, Hydro Pump, Tackle, Waterfall, Water Gun, and Water Spout they may activate this Ability to gain +2 to their Accuracy Roll and deals +4 Bonus Damage with Damage Rolls. When using Aqua Jet, Dive, Tackle, or Waterfall, Blastoise must shift in a straight line to their target to activate this Ability, but their Overland and Swim Speeds are increased by +2 when doing so.",
+    "set": "When Blastoise uses Aqua Jet, Dive, Flash Cannon, Hydro Cannon, Hydro Pump, Tackle, Waterfall, Water Gun, and Water Spout they may activate this Ability to gain +2 MdS Précision (PRE) and deals +4 Bonus Damage with Damage Rolls. When using Aqua Jet, Dive, Tackle, or Waterfall, Blastoise must shift in a straight line to their target to activate this Ability, but their Overland and Swim Speeds are increased by +2 when doing so."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "XGOKQvMtgXTgrckF",
+  "_key": "!items!XGOKQvMtgXTgrckF",
+  "name": "Snow Cloak",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains +1 Evasion. This is increased to +2 Evasion while in Hail or snowy terrain. While in Hail, the user and adjacent allies do not lose Hit Points due to the Hail.",
+    "set": "The user gains +5 Évasion (ÉVA). This is increased to +10 Évasion (ÉVA) while in Hail or snowy terrain. While in Hail, the user and adjacent allies do not lose Hit Points due to the Hail."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "r1igCFkSvO9uMY59",
+  "_key": "!items!r1igCFkSvO9uMY59",
+  "name": "Sol Veil",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +1 Evasion. This is increased to +2 Evasion while in Sunny Weather or on grassy terrain. While in Sunny Weather, the user gains +5 Damage Reduction.",
+    "set": "The user gains +5 Évasion (ÉVA). This is increased to +10 Évasion (ÉVA) while in Sunny Weather or on grassy terrain. While in Sunny Weather, the user gains +5 Damage Reduction."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "DcNfimWHEweMv9YS",
+  "_key": "!items!DcNfimWHEweMv9YS",
+  "name": "Spinning Dance",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user is targeted by an attack, but is missed\nIf not Fainted, Paralyzed, or Asleep, the user gains +1 Evasion and may immediately Shift 1 meter.",
+    "set": "Trigger - The user is targeted by an attack, but is missed\nIf not Fainted, Paralyzed, or Asleep, the user gains +5 Évasion (ÉVA) and may immediately Shift 1 meter."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "2XQJ9ZKyx9faBLuy",
+  "_key": "!items!2XQJ9ZKyx9faBLuy",
+  "name": "Starlight",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user may activate Starlight while exposed to moonlight or starlight to become Luminous. As a Rapid Action, the user may expend the Luminous condition to gain +2 Special Defense CS and +2 Evasion for the rest of the Scene.",
+    "set": "The user may activate Starlight while exposed to moonlight or starlight to become Luminous. As a Rapid Action, the user may expend the Luminous condition to gain +2 Special Defense CS and +10 Évasion (ÉVA) for the rest of the Scene."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "fqivRgdWsOTnf0Vq",
+  "_key": "!items!fqivRgdWsOTnf0Vq",
+  "name": "Stench",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The Pokémon’s Moves Flinch Targets on a roll of 18+. If a move already has a chance of Flinching foes, the effect Range is increased by +3 instead. Whenever the user Flinches a foe with an attack, that foe gains a -2 penalty to Accuracy Rolls for 1 full round.",
+    "set": "The Pokémon’s Moves Flinch Targets on a roll of 85+. If a move already has a chance of Flinching foes, the effect Range is increased by +15 instead. Whenever the user Flinches a foe with an attack, that foe gains -2 MdS Précision (PRE) for 1 full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "z8xkCPTGTlVWDMqC",
+  "_key": "!items!z8xkCPTGTlVWDMqC",
+  "name": "Super Luck",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The Pokémon’s Moves are Critical Hits on 18-20. If a Move already has an extended Critical Hit range, Super Luck extends that range by 2.",
+    "set": "The Pokémon’s Moves are Critical Hits on 85+. If a Move already has an extended Critical Hit range, Super Luck extends that range by 10."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "wCbjMrbvzjUofU0i",
+  "_key": "!items!wCbjMrbvzjUofU0i",
+  "name": "Supersweet Syrup",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger: This Pokemon gains intiative for the first time in a Scene\nEffect: All opposed Pokemon lose 1 Evasion in all evasions.\nBonus: When hit by a contact move, the target is Slowed for one full round.",
+    "set": "Trigger: This Pokemon gains intiative for the first time in a Scene\nEffect: All opposed Pokemon lose 5 Évasion (ÉVA).\nBonus: When hit by a contact move, the target is Slowed for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "MqvamCP6pJ3gnEw9",
+  "_key": "!items!MqvamCP6pJ3gnEw9",
+  "name": "Tangled Feet",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "condition:confused",
+        "condition:slowed"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "condition:confused",
+        "condition:slowed"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "condition:confused",
+        "condition:slowed"
+       ]
+      },
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 3,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": {
+       "or": [
+        "condition:confused",
+        "condition:slowed"
+       ]
+      },
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 15,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "While Confused or Slowed, the user gains +3 Evasion. The user is immune to the Vulnerable Condition.",
+    "set": "While Confused or Slowed, the user gains +15 Évasion (ÉVA). The user is immune to the Vulnerable Condition."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "cERfnFsIgZ0D6NUL",
+  "_key": "!items!cERfnFsIgZ0D6NUL",
+  "name": "Teamwork",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "While you are adjacent to an opponent, allies using Melee attacks against that opponent receive a +2 bonus to Accuracy Checks.",
+    "set": "While you are adjacent to an opponent, allies using Melee attacks against that opponent receive a +10 bonus to Accuracy Checks."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "KHtzAPwDaGBwCn5l",
+  "_key": "!items!KHtzAPwDaGBwCn5l",
+  "name": "Telepathy",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.physical.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.special.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.evasion.speed.mod",
+      "phase": "applyAEs",
+      "value": 1,
+      "priority": null
+     }
+    ],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.secondaryStats.esquive.mod.mod",
+      "phase": "applyAEs",
+      "value": 5,
+      "priority": null
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user gains +1 Evasion. Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves.",
+    "set": "The user gains +5 Évasion (ÉVA). Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "jcSbKPK6sXljvB4l",
+  "_key": "!items!jcSbKPK6sXljvB4l",
+  "name": "Vicious",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user uses Hone Claws\nConnection - Hone Claws. When this Ability is activated, choose one effect; the user gains another Standard Action this round; or the user increase their Critical Hit Range on all attacks by +2 for the remainder of the encounter.",
+    "set": "Trigger - The user uses Hone Claws\nConnection - Hone Claws. When this Ability is activated, choose one effect; the user gains another Standard Action this round; or the user increase their Critical Hit Range on all attacks by +10 for the remainder of the encounter."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "dmn8Ks6BV45WdqI3",
+  "_key": "!items!dmn8Ks6BV45WdqI3",
+  "name": "Victory Star",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Any allied Pokémon in the encounter gain a +2 Bonus to Accuracy Rolls.",
+    "set": "Any allied Pokémon in the encounter gain a +10 Bonus to Accuracy Rolls."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bbz2GUIWzgyAbh4z",
+  "_key": "!items!bbz2GUIWzgyAbh4z",
+  "name": "Wonder Skin",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +6 Evasion against Status Moves. Defensive.",
+    "set": "The user gains +30 Évasion (ÉVA) against Status Moves. Defensive."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]

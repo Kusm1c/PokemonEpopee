@@ -1,0 +1,60 @@
+{
+  "name": "Lecture de combat",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>3/jour, par une Action de Dresseur, un Pokémon que vous ciblez avec ce Trait dans un rayon de 9 m révèle tous ses secrets. Vous apprenez sa liste exacte de Capacités, ses PV actuels, sa nature, ses objets tenus et toute particularité de ses types ou de ses statistiques.</p><blockquote><p><em>Une rapide étude des comportements des Pokémon peut donner beaucoup plus quand on sait où chercher.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pe.moves.Item.BPKOwV47J5fKGeS4",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "lecture-de-combat",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Intello\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Intello"
+  },
+  "_id": "EDSdfzByKuKFGqMx",
+  "folder": "mjPNTBWpGghqptUG",
+  "sort": 200000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!EDSdfzByKuKFGqMx"
+}

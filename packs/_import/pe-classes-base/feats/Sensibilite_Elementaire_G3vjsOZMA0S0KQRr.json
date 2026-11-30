@@ -1,0 +1,141 @@
+{
+  "name": "Sensibilité Élémentaire",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Acquérez l'Aptitude Sensibilité de l'un des 18 types.</p><p>Ce Trait peut être choisi plusieurs fois, pour obtenir l'Aptitude Sensibilité d'un type différent.</p><p><strong>Sensibilité</strong> : +10 à tous vos jets de compétence lorsque vous interagissez avec des Pokémon, des objets ou un environnement associés à ce type.</p><blockquote><p><em>Tu ressens un lien unique avec un élément, et cela t'ouvre à un tout nouveau champ de possibilités.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "sensibiliteElementaire",
+        "prompt": "Type",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "Normal",
+            "value": "Compendium.pe.capabilities.Item.aUBelTtMksWDmgqB"
+          },
+          {
+            "label": "Feu",
+            "value": "Compendium.pe.capabilities.Item.5vkYUYqwXczEBZS6"
+          },
+          {
+            "label": "Eau",
+            "value": "Compendium.pe.capabilities.Item.aLiVSiwWW0RBb3mz"
+          },
+          {
+            "label": "Plante",
+            "value": "Compendium.pe.capabilities.Item.7XGt9kINzeVka0CE"
+          },
+          {
+            "label": "Électrik",
+            "value": "Compendium.pe.capabilities.Item.jocxkjhC5KaipPIg"
+          },
+          {
+            "label": "Glace",
+            "value": "Compendium.pe.capabilities.Item.7yyqqaXsvzUmOEDF"
+          },
+          {
+            "label": "Combat",
+            "value": "Compendium.pe.capabilities.Item.ggHJlli5Ww44Wwzq"
+          },
+          {
+            "label": "Poison",
+            "value": "Compendium.pe.capabilities.Item.f1FROTbyEWd60zwb"
+          },
+          {
+            "label": "Sol",
+            "value": "Compendium.pe.capabilities.Item.CLQMBk8sVxJIapal"
+          },
+          {
+            "label": "Vol",
+            "value": "Compendium.pe.capabilities.Item.5eUtKPCj8AdEdNEn"
+          },
+          {
+            "label": "Psy",
+            "value": "Compendium.pe.capabilities.Item.0WYfeQgvaevH7XEU"
+          },
+          {
+            "label": "Insecte",
+            "value": "Compendium.pe.capabilities.Item.LC1vWJgnhBtQKF2t"
+          },
+          {
+            "label": "Roche",
+            "value": "Compendium.pe.capabilities.Item.Cjx1up6fLL2KMWw7"
+          },
+          {
+            "label": "Spectre",
+            "value": "Compendium.pe.capabilities.Item.yXkbDFfocIuXfGD7"
+          },
+          {
+            "label": "Dragon",
+            "value": "Compendium.pe.capabilities.Item.LljV9005dzcsC9KK"
+          },
+          {
+            "label": "Ténèbres",
+            "value": "Compendium.pe.capabilities.Item.52K978e3wcznaLwM"
+          },
+          {
+            "label": "Acier",
+            "value": "Compendium.pe.capabilities.Item.OhG7mVFlWhOmiuT5"
+          },
+          {
+            "label": "Fée",
+            "value": "Compendium.pe.capabilities.Item.rMp3dc8Yo7cm8fmI"
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "{item|flags.pe.rulesSelections.sensibiliteElementaire}",
+        "allowduplicate": false,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "sensibilité-élémentaire",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Télépathe\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Télépathe"
+  },
+  "_id": "G3vjsOZMA0S0KQRr",
+  "folder": "SuNSE8T8QhVW35jV",
+  "sort": 200000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!G3vjsOZMA0S0KQRr"
+}

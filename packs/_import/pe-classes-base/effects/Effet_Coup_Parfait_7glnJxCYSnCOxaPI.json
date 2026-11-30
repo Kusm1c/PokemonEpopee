@@ -1,0 +1,107 @@
+{
+  "name": "Effet : Coup Parfait",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+1 Modification de Statistique dans la statistique choisie.</p><p>Appliqué par le Trait @UUID[Compendium.pe.feats.Item.sYMMWi8DL98TscWL]{Coup Parfait}.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "coupParfait",
+        "prompt": "Statistique gagnant +1 MdS",
+        "adjustName": true,
+        "choices": [
+          {
+            "label": "Attaque",
+            "value": "atk"
+          },
+          {
+            "label": "Défense",
+            "value": "def"
+          },
+          {
+            "label": "Attaque Spéciale",
+            "value": "spatk"
+          },
+          {
+            "label": "Défense Spéciale",
+            "value": "spdef"
+          },
+          {
+            "label": "Vitesse",
+            "value": "spd"
+          }
+        ],
+        "predicate": []
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.stats.{item|flags.pe.rulesSelections.coupParfait}.stage.mod",
+        "value": 1,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-coup-parfait",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "7glnJxCYSnCOxaPI",
+  "folder": "Nz7rigKswlUFdx3H",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!7glnJxCYSnCOxaPI"
+}

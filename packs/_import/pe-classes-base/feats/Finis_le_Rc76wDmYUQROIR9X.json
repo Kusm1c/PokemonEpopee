@@ -1,0 +1,61 @@
+{
+  "name": "Finis-le !",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Après que l'un de vos Pokémon a infligé des dégâts avec une Capacité, vous apprenez s'il reste à la cible 10 % ou moins de ses PV maximum.</p><p>Si c'est le cas, vous pouvez choisir de la mettre K.O. automatiquement ou de la laisser à 1 PV.</p><blockquote><p><em>Plus l'adversaire est affaibli, plus les attaques de ton Pokémon sont puissantes !</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "trainer:finis-le",
+        "predicate": [],
+        "scope": "party"
+      }
+    ],
+    "enabled": true,
+    "slug": "finis-le",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Topdresseur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Topdresseur"
+  },
+  "_id": "Rc76wDmYUQROIR9X",
+  "folder": "YrO2T2bLM5VRrZxS",
+  "sort": 200000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Rc76wDmYUQROIR9X"
+}

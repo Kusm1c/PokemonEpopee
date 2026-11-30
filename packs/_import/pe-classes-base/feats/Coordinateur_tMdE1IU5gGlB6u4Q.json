@@ -1,0 +1,56 @@
+{
+  "name": "Coordinateur",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/class_feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Archétypes :</strong> Dresseur, Expert, Bestiole</p><p><strong>Compétences de Classe :</strong> Acrobaties, Charme, Habileté, Culture Générale, Ruse, Technologie, Culture Pokémon, Intimidation</p><p><strong>Gameplay :</strong></p><ul><li>Manipulation des concours et de l'attention</li><li>Gestion de l'initiative</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.cUEVt1oP8vfNDfP9]{Manipulation de l'Attention}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.CTPJylo6as0PPQ2R]{Sous les feux des projecteurs}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.ENVdnqnsSVQ75bSy]{Sensibilité Esthétique}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.QvoPzA0maQkVudKu]{Joie Exubérante}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.rkntZijyaZKL75lY]{Entrée Maîtrisée}</li></ul>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "coordinateur",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Classe",
+      "Dresseur",
+      "Expert",
+      "Bestiole"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": ""
+  },
+  "_id": "tMdE1IU5gGlB6u4Q",
+  "folder": "BZRCS38NOePLIPpr",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!tMdE1IU5gGlB6u4Q"
+}

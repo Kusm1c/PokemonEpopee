@@ -1,0 +1,61 @@
+{
+  "name": "Motivation Solaire",
+  "type": "feat",
+  "img": "/systems/pe/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>À chaque Entraînement, vous pouvez lancer un jet d'Entraînement supplémentaire pour augmenter la Loyauté de n'importe lequel de vos Pokémon, y compris celui que vous venez d'entraîner.</p><p>De plus, tous les Entraînements visant à augmenter la Loyauté d'un Pokémon réalisés en présence de votre personnage gagnent +20 à leur jet d'Entraînement.</p><blockquote><p><em>Vos Pokémon ont confiance en vous, et vos entraînements inspirent une loyauté sans faille.</em></p></blockquote>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "trainer:motivation-solaire",
+        "predicate": [],
+        "scope": "party"
+      }
+    ],
+    "enabled": true,
+    "slug": "motivation-solaire",
+    "schema": {
+      "version": 0.116,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "prerequisites": [
+      "1 Trait de \"Éleveur\""
+    ],
+    "frequency": "Static",
+    "notes": "",
+    "free": false,
+    "class": "Éleveur"
+  },
+  "_id": "EwRmPy3U7goZDgjW",
+  "folder": "pCIpqvTfu3Dgpxsr",
+  "sort": 300000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.42",
+    "coreVersion": "14.368",
+    "createdTime": 1795983505803,
+    "modifiedTime": 1795983505803,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!EwRmPy3U7goZDgjW"
+}

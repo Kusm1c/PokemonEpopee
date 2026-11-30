@@ -1,0 +1,530 @@
+[
+ {
+  "_id": "feFCgJKxwmaZxdUa",
+  "_key": "!items!feFCgJKxwmaZxdUa",
+  "name": "Aiming Down The Sights",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Your next Weapon Attack with a long-range Weapon gains +2 to its Accuracy Roll and Critical Hit Range. This effect lasts until used or until the start of your next turn.",
+    "set": "Your next Weapon Attack with a long-range Weapon gains +10 to its Accuracy Roll and Critical Hit Range. This effect lasts until used or until the start of your next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "kVINbHKeyV5m4wL2",
+  "_key": "!items!kVINbHKeyV5m4wL2",
+  "name": "Aiming Down The Sights [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: Your next Weapon Attack with a Long Range Weapon gains +2 to its Accuracy Roll and Critical Hit Range. This effect lasts until used or until the start of your next turn.",
+    "set": "Effect: Your next Weapon Attack with a Long Range Weapon gains +10 to its Accuracy Roll and Critical Hit Range. This effect lasts until used or until the start of your next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "4csXAhf630APEUfJ",
+  "_key": "!items!4csXAhf630APEUfJ",
+  "name": "Battle Synchronization",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain +1 Accuracy and +1 Evasion against that foe for the duration of this Feature.",
+    "set": "For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain +1 Accuracy and +5 Évasion (ÉVA) against that foe for the duration of this Feature."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "CaEBYhpId3dnIavx",
+  "_key": "!items!CaEBYhpId3dnIavx",
+  "name": "Battle Synchronization  [F&S Playtest]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain +1 Accuracy and +1 Evasion against that foe for the duration of this Feature.",
+    "set": "For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain +1 Accuracy and +5 Évasion (ÉVA) against that foe for the duration of this Feature."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bGlLNpECV3Z2eJF5",
+  "_key": "!items!bGlLNpECV3Z2eJF5",
+  "name": "Battle Synchronization [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain +1 Accuracy and +1 Evasion against that foe for the duration of this Feature.",
+    "set": "Effect: For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain +1 Accuracy and +5 Évasion (ÉVA) against that foe for the duration of this Feature."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bhwn25wmG9SnE7wR",
+  "_key": "!items!bhwn25wmG9SnE7wR",
+  "name": "Brightest Flame",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Your Pokémon’s damaging Fire-Type Moves Burn their target on a roll of 18+. If a Move already has a chance to Burn a target, this Effect Range is instead increased by +3. Additionally, your Pokémon’s damaging Fire-Type Moves deal additional damage equal to your Type-Linked Skill Rank against Burned targets.",
+    "set": "Your Pokémon’s damaging Fire-Type Moves Burn their target on a roll of 85+. If a Move already has a chance to Burn a target, this Effect Range is instead increased by +15. Additionally, your Pokémon’s damaging Fire-Type Moves deal additional damage equal to your Type-Linked Skill Rank against Burned targets."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WfPvXTjwpEnlZnDy",
+  "_key": "!items!WfPvXTjwpEnlZnDy",
+  "name": "Brightest Flame [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Your Pokémon’s damaging Fire-Type Moves Burn their target on a roll of 18+. If a Move already has a chance to Burn a target, this Effect Range is instead increased by +3. Additionally, your Pokémon’s damaging Fire-Type Moves deal additional damage equal to your Type-Linked Skill Rank against Burned targets.",
+    "set": "Your Pokémon’s damaging Fire-Type Moves Burn their target on a roll of 85+. If a Move already has a chance to Burn a target, this Effect Range is instead increased by +15. Additionally, your Pokémon’s damaging Fire-Type Moves deal additional damage equal to your Type-Linked Skill Rank against Burned targets."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "PI9jW84x9bIg5NCL",
+  "_key": "!items!PI9jW84x9bIg5NCL",
+  "name": "Capricious Whirl",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: Your Pokémon\nEffect: While this Feature is Bound, the target has a +3 bonus to its Evasion but deals 5 less damage with all damaging attacks.",
+    "set": "Target: Your Pokémon\nEffect: While this Feature is Bound, the target has a +15 bonus to its Évasion (ÉVA) but deals 5 less damage with all damaging attacks."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "V3ktj7Krx2AdszZ9",
+  "_key": "!items!V3ktj7Krx2AdszZ9",
+  "name": "Cheerleader [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: You use [Orders]\nEffect: Choose Cheered, Encouraged, Excited, or Motivated. All allies affected by the triggering effect gain the chosen condition.\nThis Feature costs 0 AP if the triggering effect affects only one ally, and costs 1 AP if it affects two or more.\nMechanic: Cheerleader’s Features can deliver several beneficial conditions on their allies – Cheered, Encouraged, Excited, or Motivated. Targets can have more than once “instance” of the same condition, but for Cheered and Excited only one instance may be activated per trigger (that is to say, you can’t add +10 Damage Reduction against one attack using Excited, and you can’t use Cheered to roll four times for the same Save Check!)\n>\n» Cheered: Pokémon or Trainers may give up the Cheered condition when making a Save Check to roll twice, and take the best result.\n» Encouraged: Pokémon or Trainers may either give up the Encouraged condition when being targeted by an attack to increase their Evasion by 2 against that attack or when making an attack to increase their Accuracy by 2 for that attack.\n» Excited: Pokémon or Trainers may give up the Excited condition when hit by a Damaging Attack to gain +5 Damage Reduction against that attack.\n» Motivated: Pokémon or Trainers may give up the Motivated condition as a Free Action to increase a Combat Stage that is below its Default Value (usually 0 CS) by +1 CS.\nAll moves obtained through Cheerleader Features count as Cheerleading Moves and \"Range: Self\" is changed to \"Range: 6, 1 Ally\" for these moves.",
+    "set": "Target: You use [Orders]\nEffect: Choose Cheered, Encouraged, Excited, or Motivated. All allies affected by the triggering effect gain the chosen condition.\nThis Feature costs 0 AP if the triggering effect affects only one ally, and costs 1 AP if it affects two or more.\nMechanic: Cheerleader’s Features can deliver several beneficial conditions on their allies – Cheered, Encouraged, Excited, or Motivated. Targets can have more than once “instance” of the same condition, but for Cheered and Excited only one instance may be activated per trigger (that is to say, you can’t add +10 Damage Reduction against one attack using Excited, and you can’t use Cheered to roll four times for the same Save Check!)\n>\n» Cheered: Pokémon or Trainers may give up the Cheered condition when making a Save Check to roll twice, and take the best result.\n» Encouraged: Pokémon or Trainers may either give up the Encouraged condition when being targeted by an attack to increase their Évasion (ÉVA) by 10 against that attack or when making an attack to increase their Accuracy by 2 for that attack.\n» Excited: Pokémon or Trainers may give up the Excited condition when hit by a Damaging Attack to gain +5 Damage Reduction against that attack.\n» Motivated: Pokémon or Trainers may give up the Motivated condition as a Free Action to increase a Combat Stage that is below its Default Value (usually 0 CS) by +1 CS.\nAll moves obtained through Cheerleader Features count as Cheerleading Moves and \"Range: Self\" is changed to \"Range: 6, 1 Ally\" for these moves."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "pWDr8KTIimNCFfpP",
+  "_key": "!items!pWDr8KTIimNCFfpP",
+  "name": "Clever Ruse",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - Your Pokémon misses all targets with a Dark-Type attack on their turn\nEffect: Your Pokémon may apply two of the effects below after the triggering attack is resolved. Your Pokémon may also take a Standard Action to trigger this Feature. This Feature may be triggered only once per round.\n»» They gain +4 Evasion for one full round.\n»» Their attacks ignore Evasion from Stats until the end of their next turn.\n»» They may immediately Disengage as a Free Action.",
+    "set": "Trigger - Your Pokémon misses all targets with a Dark-Type attack on their turn\nEffect: Your Pokémon may apply two of the effects below after the triggering attack is resolved. Your Pokémon may also take a Standard Action to trigger this Feature. This Feature may be triggered only once per round.\n»» They gain +20 Évasion (ÉVA) for one full round.\n»» Their attacks ignore Evasion from Stats until the end of their next turn.\n»» They may immediately Disengage as a Free Action."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "FjfnixbBiwMvFBbs",
+  "_key": "!items!FjfnixbBiwMvFBbs",
+  "name": "Crystal Resonance [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: You roll an additional 3d6 when determining how many Shards you find when Dowsing. Additionally, while you have a Shard in your Main Hand and/or Off-Hand, you gain one of the following benefits, depending on the color of the Shard(s):\n- Red: \tYou gain a +5 damage bonus with Special Attacks.\n- Orange: You gain a +5 damage bonus with Physical Attacks.\n- Yellow: You gain 5 DR against Physical Attacks.\n- Green: Your Initiative is increased by +5.\n- Blue: \tYou gain 5 DR against Special Attacks.\n- Violet: \tYou gain +2 Evasion against Status-Class Attacks.",
+    "set": "Effect: You roll an additional 3d6 when determining how many Shards you find when Dowsing. Additionally, while you have a Shard in your Main Hand and/or Off-Hand, you gain one of the following benefits, depending on the color of the Shard(s):\n- Red: \tYou gain a +5 damage bonus with Special Attacks.\n- Orange: You gain a +5 damage bonus with Physical Attacks.\n- Yellow: You gain 5 DR against Physical Attacks.\n- Green: Your Initiative is increased by +5.\n- Blue: \tYou gain 5 DR against Special Attacks.\n- Violet: \tYou gain +10 Évasion (ÉVA) against Status-Class Attacks."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "bWbqtbndR7zYz1Mw",
+  "_key": "!items!bWbqtbndR7zYz1Mw",
+  "name": "Debilitate",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: Your Poison-Type Pokémon\nEffect: While this Feature is Bound, when the target sucessfully hits a Poisoned or Blighted foe with a Poison- Type Move, the foe gains a -2 penalty to Accuracy Rolls and Evasion for one full round.",
+    "set": "Target: Your Poison-Type Pokémon\nEffect: While this Feature is Bound, when the target sucessfully hits a Poisoned or Blighted foe with a Poison- Type Move, the foe gains a -2 penalty to Accuracy Rolls and -10 to Évasion (ÉVA) for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "xLecxhQ9ZZ6QriH8",
+  "_key": "!items!xLecxhQ9ZZ6QriH8",
+  "name": "Go, Fight, Win!",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Choose and perform one of the cheers below. you may perform each Cheer only once per scene.\\nShow Your Best!: Choose Def or Sp. Def, all allies on the Field gain +1 CS in the chosen Stat.\\nDon't Stop Now!: All Allies on the Field gain Temporary Hit Points equal to your Charm Rank.\\nI Believe in You!: All allies on the Field gain a +2 Bonus to evasion for 1 full round.",
+    "set": "Choose and perform one of the cheers below. you may perform each Cheer only once per scene.\\nShow Your Best!: Choose Def or Sp. Def, all allies on the Field gain +1 CS in the chosen Stat.\\nDon't Stop Now!: All Allies on the Field gain Temporary Hit Points equal to your Charm Rank.\\nI Believe in You!: All allies on the Field gain a +10 Bonus to Évasion (ÉVA) for 1 full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "OxHDPDfTdTsKHtJa",
+  "_key": "!items!OxHDPDfTdTsKHtJa",
+  "name": "Go, Fight, Win! [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: Choose and perform one of the cheers below. You may perform each Cheer only once per Scene.\n» Don’t Stop Now!: All allies on the Field gain Temporary Hit Points equal to your Charm Rank and become Motivated.\n» I Believe In You!: All allies on the Field gain a +2 Bonus to evasion for 1 full round and become Cheered.\n» Show Your Best!: Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited.\n» You Can Do It!: Choose Atk, Sp.Atk, or Spd, all allies on the Field gain +1 CS in the chosen Stat and become Encouraged.",
+    "set": "Effect: Choose and perform one of the cheers below. You may perform each Cheer only once per Scene.\n» Don’t Stop Now!: All allies on the Field gain Temporary Hit Points equal to your Charm Rank and become Motivated.\n» I Believe In You!: All allies on the Field gain a +10 Bonus to Évasion (ÉVA) for 1 full round and become Cheered.\n» Show Your Best!: Choose Def, or Sp.Def, all allies on the Field gain +1 CS in the chosen Stat and become Excited.\n» You Can Do It!: Choose Atk, Sp.Atk, or Spd, all allies on the Field gain +1 CS in the chosen Stat and become Encouraged."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "pbEdmfeviXquYYYW",
+  "_key": "!items!pbEdmfeviXquYYYW",
+  "name": "Insectoid Utility",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Your Pokémon with the following Capabilities have the upgrades below applied to them.\n»» Threaded: Your Pokémon may use its Threaded attack to perform Combat Maneuvers, including Grapple and Push.\n»» Wallclimber: Your Pokémon becomes Immune to Push and Trip effects.\n»» Naturewalk: Your Pokémon cannot be Slowed or Stuck in its appropriate Terrains.\n»» Sky: Your Pokémon has a +1 bonus to its Speed Evasion.",
+    "set": "Your Pokémon with the following Capabilities have the upgrades below applied to them.\n»» Threaded: Your Pokémon may use its Threaded attack to perform Combat Maneuvers, including Grapple and Push.\n»» Wallclimber: Your Pokémon becomes Immune to Push and Trip effects.\n»» Naturewalk: Your Pokémon cannot be Slowed or Stuck in its appropriate Terrains.\n»» Sky: Your Pokémon has a +5 bonus to its Évasion (ÉVA)."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WfLcIrUmRwblAaYr",
+  "_key": "!items!WfLcIrUmRwblAaYr",
+  "name": "Inspired Training",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The target becomes @UUID[Compendium.pe.effects.Item.C5YgcvxK8CyqLXji]{Effect: Inspired} until the end of the effect duration. Inspired Pokémon gain a +1 bonus to Evasion and +2 to Save Checks. \n\n@UUID[Compendium.pe.effects.Item.SgiJbGy3r8sNvZOt]",
+    "set": "The target becomes @UUID[Compendium.pe.effects.Item.C5YgcvxK8CyqLXji]{Effect: Inspired} until the end of the effect duration. Inspired Pokémon gain a +5 bonus to Évasion (ÉVA) and +2 to Save Checks. \n\n@UUID[Compendium.pe.effects.Item.SgiJbGy3r8sNvZOt]"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "H0UJjBhW67EfW0Mt",
+  "_key": "!items!H0UJjBhW67EfW0Mt",
+  "name": "Modernized Protuberances [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: The remains of a Fossil you revived\nEffect: You produce a \"Primal\" Item from the remnants of the Fossil. The effect of a Primal Item is based on the highest Base Stat of the individual Pokémon being Revived, counting the effects of Nature but no other effects that alter Base Stats. If there is a tie, the GM decides which Base Stat is used. A Fossil Pokémon may hold a single Primal Item without taking up their Held Item slot, but cannot hold two of same Primal Item this way.\n- HP – Primal Crest: The holder gains a +3 Bonus to all Save Checks.\n- Attack – Primal Razors: The holder’s Critical Hit Range is extended by +1.\n- Defense – Primal Spines: When the holder is hit with a damaging Melee Attack, the attacker loses a Tick of Hit Points.\n- Special Attack – Primal Proboscis: The holder’s Effect Range is extended by +1.\n- Special Defense – Primal Shell: The holder gains 10 Damage Reduction against Ranged Attacks.\n- Speed – Primal Fins: The holder gains +2 Evasion against Status Moves.",
+    "set": "Target: The remains of a Fossil you revived\nEffect: You produce a \"Primal\" Item from the remnants of the Fossil. The effect of a Primal Item is based on the highest Base Stat of the individual Pokémon being Revived, counting the effects of Nature but no other effects that alter Base Stats. If there is a tie, the GM decides which Base Stat is used. A Fossil Pokémon may hold a single Primal Item without taking up their Held Item slot, but cannot hold two of same Primal Item this way.\n- HP – Primal Crest: The holder gains a +3 Bonus to all Save Checks.\n- Attack – Primal Razors: The holder’s Critical Hit Range is extended by +1.\n- Defense – Primal Spines: When the holder is hit with a damaging Melee Attack, the attacker loses a Tick of Hit Points.\n- Special Attack – Primal Proboscis: The holder’s Effect Range is extended by +1.\n- Special Defense – Primal Shell: The holder gains 10 Damage Reduction against Ranged Attacks.\n- Speed – Primal Fins: The holder gains +10 Évasion (ÉVA) against Status Moves."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "zfu1PGONY1UzO7pX",
+  "_key": "!items!zfu1PGONY1UzO7pX",
+  "name": "Physical Finesse [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: Whenever you perform your hour of exercise from the Athlete feat you choose a Physical Dedication from the below list, selecting one for which you have the associated Edge. You gain the bonus from that Dedication, the Move and Advanced Maneuver associated with it. You may only be Trained in one Dedication at a time and will lose these bonuses at the end of the next Extended Rest.\n### Physical Dedications\n#### Fieldsman\nPrerequisite: Athletic Initiative\nEffect: You gain +4 to Initiative, and add Rock Climb as an Athlete Move to your list of Moves. You receive the Empower Ability.\n#### \"Cyclist\"\nPrerequisite: Mounted Prowess\nEffect: When you Shift using a Bicycle, your Overland Speed is increased by +2 your Long Jump and High Jump by +1, and you add Barreling Charge to your list of Moves. You gain a +10 Bonus to Damage with Athlete Moves while on a Bicycle or another Mount.\n#### Powerhouse\nPrerequisite: Power Boost\nEffect: Increase your Power Capability by +1 and add Wring Out as an Athlete Move to your list of Moves. You gain a +2 bonus to checks related to Grappling. If you have Dominance while Grappling and choose to end the Grapple, you may Push the other person as a Rapid Action (this maneuver is considered related to Grappling). If you succeed in Pushing the target, they are Pushed 1 additional meter and are Tripped.\n#### Marathonman\nPrerequisite: Stamina\nEffect: You gain +2 to Save Checks and add Refresh as an Athlete Move to your list of Moves. Whenever you regain Hit Points, you receive Temporary Hit Points equal to your Athletics Rank, and whenever you gain Temporary Hit Points, that amount is increased by an amount equal to your Athletics Rank.\n#### Tidemaster\nPrerequisite: Swimmer\nEffect: Increase your Swim Speed by +1 and add Dive as an Athlete Move to your list of Moves. While Swimming, you gain +2 Evasion, +3 to Opposed Combat Maneuver Checks, and, against Water Type attacks, 5 Damage Reduction.",
+    "set": "Effect: Whenever you perform your hour of exercise from the Athlete feat you choose a Physical Dedication from the below list, selecting one for which you have the associated Edge. You gain the bonus from that Dedication, the Move and Advanced Maneuver associated with it. You may only be Trained in one Dedication at a time and will lose these bonuses at the end of the next Extended Rest.\n### Physical Dedications\n#### Fieldsman\nPrerequisite: Athletic Initiative\nEffect: You gain +4 to Initiative, and add Rock Climb as an Athlete Move to your list of Moves. You receive the Empower Ability.\n#### \"Cyclist\"\nPrerequisite: Mounted Prowess\nEffect: When you Shift using a Bicycle, your Overland Speed is increased by +2 your Long Jump and High Jump by +1, and you add Barreling Charge to your list of Moves. You gain a +10 Bonus to Damage with Athlete Moves while on a Bicycle or another Mount.\n#### Powerhouse\nPrerequisite: Power Boost\nEffect: Increase your Power Capability by +1 and add Wring Out as an Athlete Move to your list of Moves. You gain a +2 bonus to checks related to Grappling. If you have Dominance while Grappling and choose to end the Grapple, you may Push the other person as a Rapid Action (this maneuver is considered related to Grappling). If you succeed in Pushing the target, they are Pushed 1 additional meter and are Tripped.\n#### Marathonman\nPrerequisite: Stamina\nEffect: You gain +2 to Save Checks and add Refresh as an Athlete Move to your list of Moves. Whenever you regain Hit Points, you receive Temporary Hit Points equal to your Athletics Rank, and whenever you gain Temporary Hit Points, that amount is increased by an amount equal to your Athletics Rank.\n#### Tidemaster\nPrerequisite: Swimmer\nEffect: Increase your Swim Speed by +1 and add Dive as an Athlete Move to your list of Moves. While Swimming, you gain +10 Évasion (ÉVA), +3 to Opposed Combat Maneuver Checks, and, against Water Type attacks, 5 Damage Reduction."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "L0viDAeWk0z7Neg8",
+  "_key": "!items!L0viDAeWk0z7Neg8",
+  "name": "Pinpoint Strike",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: Your Pokémon\nEffect: Increase the Accuracy and Effect Range of the target’s damaging attacks by +2. These attacks deal 5 less damage, before applying weakness and resistance.",
+    "set": "Target: Your Pokémon\nEffect: Increase the Accuracy and Effect Range of the target’s damaging attacks by +10. These attacks deal 5 less damage, before applying weakness and resistance."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "RuuA4ZobmeCOwTgT",
+  "_key": "!items!RuuA4ZobmeCOwTgT",
+  "name": "Play Them Like a Fiddle",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - You hit with Leer, Confide, Baby-Doll Eyes, or a Provocateur Move\nEffect: The Move gains additional effects as listed below. You may use the effects of each Move only once per Scene.\n»» Baby-Doll Eyes: The target becomes Infatuated with you for the rest of the Scene, and cannot be cured of this condition by any means, including Taking a Breather. This does not bypass immunity to Infatuation.\n»» Confide: You choose a Move the target has used this Scene. That Move becomes Disabled for the target.\n»» Leer: The target’s Defense is lowered an additional Combat Stage, and their Special Defense is lowered by 2 Combat Stages.\n»» Sweet Kiss: While the target is Confused, they may not perform Disengage Maneuvers, and whenever they hit themselves in Confusion, they provoke an Attack of Opportunity from all of their adjacent foes.\n»» Taunt: For 1 full round, the next damaging attack to hit the target of Taunt deals +3d8+10 Damage.\n»» Torment: The target’s Ability is disabled until the end of the encounter. If the target has more than one Ability, you choose one of them to disable.\n»» Lovely Kiss: The target’s Evasion is lowered by 2 for the rest of the Scene.",
+    "set": "Trigger - You hit with Leer, Confide, Baby-Doll Eyes, or a Provocateur Move\nEffect: The Move gains additional effects as listed below. You may use the effects of each Move only once per Scene.\n»» Baby-Doll Eyes: The target becomes Infatuated with you for the rest of the Scene, and cannot be cured of this condition by any means, including Taking a Breather. This does not bypass immunity to Infatuation.\n»» Confide: You choose a Move the target has used this Scene. That Move becomes Disabled for the target.\n»» Leer: The target’s Defense is lowered an additional Combat Stage, and their Special Defense is lowered by 2 Combat Stages.\n»» Sweet Kiss: While the target is Confused, they may not perform Disengage Maneuvers, and whenever they hit themselves in Confusion, they provoke an Attack of Opportunity from all of their adjacent foes.\n»» Taunt: For 1 full round, the next damaging attack to hit the target of Taunt deals +3d8+10 Damage.\n»» Torment: The target’s Ability is disabled until the end of the encounter. If the target has more than one Ability, you choose one of them to disable.\n»» Lovely Kiss: The target’s Évasion (ÉVA) is lowered by 10 for the rest of the Scene."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "6GVXheKvKnIH3H0s",
+  "_key": "!items!6GVXheKvKnIH3H0s",
+  "name": "Powerful Friend",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When spending at least 1 Hour training your Pokémon your Trained Pokémon get additional bonuses while above 0 Spirit:\n>> Effect Range +1\n>> All Movement Capabilities +1\n>> Initiative Bonus +5",
+    "set": "When spending at least 1 Hour training your Pokémon your Trained Pokémon get additional bonuses while above 0 Spirit:\n>> Effect Range +5\n>> All Movement Capabilities +1\n>> Initiative Bonus +5"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "nQZrTcNZ3ld9OBpf",
+  "_key": "!items!nQZrTcNZ3ld9OBpf",
+  "name": "Powerful Motivator",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Baby-Doll Eyes, Confide, Leer, and your Provocateur Moves gain additional effects. These effects occur whether the Move hits or misses.\n»» Baby-Doll Eyes: The target cannot Critically Strike for 1 full round.\n»» Confide: The target cannot trigger Effect Ranges for 1 full round.\n»» Leer: The target is Slowed for 1 Full Round.\n»» Sweet Kiss: The target gains a -3 penalty to Evasion for 1 full round.\n»» Taunt: The target gains a -3 penalty to Accuracy Rolls 1 full round.\n»» Torment: The target gains a -10 penalty to Damage Rolls against your allies for 1 full round.\n»» Lovely Kiss: The target gains a -3 penalty to Save Checks for 1 full round.",
+    "set": "Baby-Doll Eyes, Confide, Leer, and your Provocateur Moves gain additional effects. These effects occur whether the Move hits or misses.\n»» Baby-Doll Eyes: The target cannot Critically Strike for 1 full round.\n»» Confide: The target cannot trigger Effect Ranges for 1 full round.\n»» Leer: The target is Slowed for 1 Full Round.\n»» Sweet Kiss: The target gains a -15 penalty to Évasion (ÉVA) for 1 full round.\n»» Taunt: The target gains a -3 penalty to Accuracy Rolls 1 full round.\n»» Torment: The target gains a -10 penalty to Damage Rolls against your allies for 1 full round.\n»» Lovely Kiss: The target gains a -3 penalty to Save Checks for 1 full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "X0zoyRf4AHTEEfCb",
+  "_key": "!items!X0zoyRf4AHTEEfCb",
+  "name": "Prehistoric Bond",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: The remains of a Fossil you revived\nEffect: You also produce a Held Item from the remnants of the Fossil. The effect of this Held Item is based on the highest Base Stat of the individual Pokémon being Revived, counting the effects of Nature but no other effects that alter Base Stats. If there is a tie, the GM decides which Base Stat is used. This Held Item may only be used by Pokémon revived from Fossils.\nHP - Relic Crown: The holder gains a +2 Bonus to all Save Checks.\nAttack - Primal Frame: The holder’s damaging attacks have their Critical Hit Range extended by +1.\nDefense - Prehistoric Razors: When a foe hits the holder with a damaging Melee Attack, the holder may cause them to lose a Tick of Hit Points as a Reaction.\nSpecial Attack - Primal Cloak: The holder’s damaging attacks have their Effect Range extended by +1.\nSpecial Defense - Prehistoric Aegis: The holder gains 5 Damage Reduction against Ranged Attacks.\nSpeed - Relic Sash: The holder gains +2 Evasion against Status Moves.",
+    "set": "Target: The remains of a Fossil you revived\nEffect: You also produce a Held Item from the remnants of the Fossil. The effect of this Held Item is based on the highest Base Stat of the individual Pokémon being Revived, counting the effects of Nature but no other effects that alter Base Stats. If there is a tie, the GM decides which Base Stat is used. This Held Item may only be used by Pokémon revived from Fossils.\nHP - Relic Crown: The holder gains a +2 Bonus to all Save Checks.\nAttack - Primal Frame: The holder’s damaging attacks have their Critical Hit Range extended by +1.\nDefense - Prehistoric Razors: When a foe hits the holder with a damaging Melee Attack, the holder may cause them to lose a Tick of Hit Points as a Reaction.\nSpecial Attack - Primal Cloak: The holder’s damaging attacks have their Effect Range extended by +1.\nSpecial Defense - Prehistoric Aegis: The holder gains 5 Damage Reduction against Ranged Attacks.\nSpeed - Relic Sash: The holder gains +10 Évasion (ÉVA) against Status Moves."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "V1w1NcZKjRXuN0RT",
+  "_key": "!items!V1w1NcZKjRXuN0RT",
+  "name": "Ride as One",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "While you are Mounted, you and your Mount each use the highest of each other’s Speed Evasion. If both you and your Mount have the same Speed Evasion, you instead each receive a +1 bonus to Speed Evasion. Whenever one of you receives Initiative, either of you may take your turn. When the next person would receive initiative, the person that did not take their turn then takes it.",
+    "set": "While you are Mounted, you and your Mount each use the highest of each other’s Speed Evasion. If both you and your Mount have the same Évasion (ÉVA), you instead each receive a +5 bonus to Évasion (ÉVA). Whenever one of you receives Initiative, either of you may take your turn. When the next person would receive initiative, the person that did not take their turn then takes it."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "2nvYzyfEhIv6Ilb5",
+  "_key": "!items!2nvYzyfEhIv6Ilb5",
+  "name": "Ride as One [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: While you are Mounted, you and your Mount each use the highest of each other’s Speed Evasion. If both you and your Mount have the same Speed Evasion, you instead each receive a +1 bonus to Speed Evasion. Whenever one of you receives Initiative, either of you may take your turn. When the next person would receive initiative, the person that did not take their turn then takes it.",
+    "set": "Effect: While you are Mounted, you and your Mount each use the highest of each other’s Speed Evasion. If both you and your Mount have the same Évasion (ÉVA), you instead each receive a +5 bonus to Évasion (ÉVA). Whenever one of you receives Initiative, either of you may take your turn. When the next person would receive initiative, the person that did not take their turn then takes it."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "DnGiri2YK74Y2Aa3",
+  "_key": "!items!DnGiri2YK74Y2Aa3",
+  "name": "Réaction Imprévisible",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "<p>Avant de déterminer si la Capacité d'un adversaire touche, vous pouvez :</p><ul><li>si la Capacité cible quelqu'un d'autre que vous, retirer autant de vos Modifications de Statistique positives que vous le souhaitez pour augmenter la difficulté du jet de précision de l'attaque de +2 par MdS retirée ;</li><li>si la Capacité vous cible, retirer autant de vos Modifications de Statistique positives que vous le souhaitez pour gagner 1 Fragment de PV en PV temporaires par MdS retirée.</li></ul><blockquote><p><em>Tu sais prendre les coups, et surtout réagir à ces coups pour en tirer avantage.</em></p></blockquote>",
+    "set": "<p>Avant de déterminer si la Capacité d'un adversaire touche, vous pouvez :</p><ul><li>si la Capacité cible quelqu'un d'autre que vous, retirer autant de vos Modifications de Statistique positives que vous le souhaitez pour augmenter la difficulté du jet de précision de l'attaque de +5 par MdS retirée ;</li><li>si la Capacité vous cible, retirer autant de vos Modifications de Statistique positives que vous le souhaitez pour gagner 1 Fragment de PV en PV temporaires par MdS retirée.</li></ul><blockquote><p><em>Tu sais prendre les coups, et surtout réagir à ces coups pour en tirer avantage.</em></p></blockquote>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "92g4skr8aaxHnWv6",
+  "_key": "!items!92g4skr8aaxHnWv6",
+  "name": "Sage's Benediction",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n»» Reflect: +1 Defense Combat Stage\n»» Light Screen: +1 Sp. Defense Combat Stage\n»» Safeguard: +1 Evasion\n»» Lucky Chant: +1 Accuracy",
+    "set": "Trigger - An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n»» Reflect: +1 Defense Combat Stage\n»» Light Screen: +1 Sp. Defense Combat Stage\n»» Safeguard: +5 Évasion (ÉVA)\n»» Lucky Chant: +1 Accuracy"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ply5NXRBL8coUjHt",
+  "_key": "!items!ply5NXRBL8coUjHt",
+  "name": "Sage’s Wards [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- @UUID[Compendium.pe.effects.Item.JyUJFDshzL34NCx1]: +1 Defense Combat Stage\n- @UUID[Compendium.pe.effects.Item.iNfiGKyKNYhNWRBi]: +1 Sp. Defense Combat Stage\n- @UUID[Compendium.pe.effects.Item.mHxISV2xM8XfmSIJ]: +1 Evasion\n- @UUID[Compendium.pe.effects.Item.eR9gulcKs9v9SF8V]: +1 Accuracy",
+    "set": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- @UUID[Compendium.pe.effects.Item.JyUJFDshzL34NCx1]: +1 Defense Combat Stage\n- @UUID[Compendium.pe.effects.Item.iNfiGKyKNYhNWRBi]: +1 Sp. Defense Combat Stage\n- @UUID[Compendium.pe.effects.Item.mHxISV2xM8XfmSIJ]: +5 Évasion (ÉVA)\n- @UUID[Compendium.pe.effects.Item.eR9gulcKs9v9SF8V]: +1 Accuracy"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "ghnRSRJzhYIi99Q4",
+  "_key": "!items!ghnRSRJzhYIi99Q4",
+  "name": "Shield Proficiency [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: When you have a Shield equipped, you gain +2 Evasion. While you have a Shield readied, you gain an additional +2 Evasion and +5 additional Damage Reduction.",
+    "set": "Effect: When you have a Shield equipped, you gain +10 Évasion (ÉVA). While you have a Shield readied, you gain an additional +10 Évasion (ÉVA) and +5 additional Damage Reduction."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "vguUuo9epqsU66ps",
+  "_key": "!items!vguUuo9epqsU66ps",
+  "name": "Trick Shot",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Target: Your Pokémon\nEffect: While this Feature is Bound, decrease the Accuracy Roll of the target’s damaging ranged attacks by -2. The Critical Hit range of those attacks is increased by +3. This Feature does not affect Moves without an AC value.",
+    "set": "Target: Your Pokémon\nEffect: While this Feature is Bound, decrease the Accuracy Roll of the target’s damaging ranged attacks by -10. The Critical Hit range of those attacks is increased by +15. This Feature does not affect Moves without an AC value."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "4cKdLZbsuKAv3inL",
+  "_key": "!items!4cKdLZbsuKAv3inL",
+  "name": "Warped Transmission",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - You activate the Teleporter Capability or use the Move Ally Switch\nEffect: All adjacent foes to the square you end in after teleporting or using Ally Switch have their Evasion lowered by 3 for one full round and cannot trigger Attacks of Opportunity against you for Shifting until the end of your next turn.",
+    "set": "Trigger - You activate the Teleporter Capability or use the Move Ally Switch\nEffect: All adjacent foes to the square you end in after teleporting or using Ally Switch have their Évasion (ÉVA) lowered by 15 for one full round and cannot trigger Attacks of Opportunity against you for Shifting until the end of your next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "Lx9xuIEpuM60pfnS",
+  "_key": "!items!Lx9xuIEpuM60pfnS",
+  "name": "Wilderness Guide",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Wilderness Guide’s effect depends on your current terrain.\n»» Grassland or Forest: All allies gain the Stealth Capability and a +2 bonus to their Overland Speed for one full round.\n»» Ocean or Wetlands: All allies gain 5 Damage Reduction and a +2 bonus to their Swim Speed for one full round.\n»» Desert or Tundra: All allies do not lose Hit Points from Weather and ignore the effects of foes’ Sand Veil and Snow Cloak Abilities for one full round.\n»» Mountain or Cave: All allies do not trigger Hazards and are not Blinded in Low-Light conditions for one full round.\n»» Urban: All allies gain +1 Evasion and a +2 bonus on Accuracy Rolls and Skill Checks to perform the Dirty Trick and Manipulate Combat Maneuvers for one full round.",
+    "set": "Wilderness Guide’s effect depends on your current terrain.\n»» Grassland or Forest: All allies gain the Stealth Capability and a +2 bonus to their Overland Speed for one full round.\n»» Ocean or Wetlands: All allies gain 5 Damage Reduction and a +2 bonus to their Swim Speed for one full round.\n»» Desert or Tundra: All allies do not lose Hit Points from Weather and ignore the effects of foes’ Sand Veil and Snow Cloak Abilities for one full round.\n»» Mountain or Cave: All allies do not trigger Hazards and are not Blinded in Low-Light conditions for one full round.\n»» Urban: All allies gain +5 Évasion (ÉVA) and a +2 bonus on Accuracy Rolls and Skill Checks to perform the Dirty Trick and Manipulate Combat Maneuvers for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ },
+ {
+  "_id": "WEbhhRhbo3UAQPar",
+  "_key": "!items!WEbhhRhbo3UAQPar",
+  "name": "Wilderness Guide [CR]",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Effect: Wilderness Guide’s effect depends on your current terrain.\n» Grassland or Forest: All allies gain the Stealth Capability and a +2 bonus to their Overland Speed for one full round.\n» Ocean or Wetlands: All allies gain 5 Damage Reduction and a +2 bonus to their Swim Speed for one full round.\n» Desert or Tundra: All allies do not lose Hit Points from Weather and ignore any Evasion increases from foes' Abilities for one full round.\n» Mountain or Cave: All allies do not trigger Hazards and cannot be Blinded for one full round.\n» Urban: All allies gain +1 Evasion and a +2 bonus on Accuracy Rolls and Skill Checks to perform the Dirty Trick and Manipulate Combat Maneuvers for one full round.",
+    "set": "Effect: Wilderness Guide’s effect depends on your current terrain.\n» Grassland or Forest: All allies gain the Stealth Capability and a +2 bonus to their Overland Speed for one full round.\n» Ocean or Wetlands: All allies gain 5 Damage Reduction and a +2 bonus to their Swim Speed for one full round.\n» Desert or Tundra: All allies do not lose Hit Points from Weather and ignore any Evasion increases from foes' Abilities for one full round.\n» Mountain or Cave: All allies do not trigger Hazards and cannot be Blinded for one full round.\n» Urban: All allies gain +5 Évasion (ÉVA) and a +2 bonus on Accuracy Rolls and Skill Checks to perform the Dirty Trick and Manipulate Combat Maneuvers for one full round."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.119
+   }
+  ]
+ }
+]
