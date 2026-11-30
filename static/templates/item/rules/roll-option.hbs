@@ -1,4 +1,15 @@
 <div class="form-group">
+    <label class="short">{{localize "PTU.RuleEditor.General.Label"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.label" value="{{rule.label}}" {{#unless rule.label}}placeholder="{{object.data.label}}"{{/unless}} />
+        <label>
+            {{peLocalize "PTU.Epopee.Rules.Toggleable"}}
+            <input type="checkbox" name="system.rules.{{index}}.toggleable" {{checked rule.toggleable}}>
+        </label>
+    </div>
+</div>
+
+<div class="form-group">
     <label class="short">{{localize "PTU.RuleEditor.General.Domain"}}</label>
     <div class="spaced-fields details-container-flex-row">
         <input type="text" name="system.rules.{{index}}.domain" value="{{rule.domain}}" placeholder="{{peLocalize "PTU.Epopee.Rules.DomainAll"}}"/>

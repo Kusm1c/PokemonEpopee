@@ -1,0 +1,222 @@
+/**
+ * Add or update documents in a compendium pack WITHOUT touching the others.
+ *
+ * `compile` rebuilds a pack from a full extract and deletes every entry that is not in
+ * the source folder. That is right for a round trip (extract -> edit -> compile), wrong
+ * for delivering a batch of new content into a pack that may have been edited in Foundry
+ * since the last extract. `import` only writes the documents it is given:
+ *
+ *   - a document whose key is new is created;
+ *   - a document whose key already exists is replaced (re-running an import is safe);
+ *   - nothing else in the pack is read, changed or deleted.
+ *
+ * Two special kinds of file let a lot fix documents it did not create:
+ *
+ *   - a deletion marker, `{"_key": "!items!<id>", "_id": "<id>", "_delete": true}`,
+ *     removes that document if it is there (a lot can retire what an earlier version of
+ *     itself added);
+ *   - a patch, `{"_key": ..., "_id": ..., "_ops": [{"path": "system.ac", "expect": "2",
+ *     "set": "5"}, ...]}`, changes single fields. Each operation only applies when the field
+ *     still holds `expect` (compare-and-set): a field edited in Foundry since the lot was
+ *     built is reported as a conflict and left alone. An operation without `expect`
+ *     always applies. A field already holding `set` counts as done, so re-running is safe.
+ *
+ * A file may hold a single document or an array of documents.
+ *
+ * Source files are the fvtt-cli extract format: one JSON per document, with `_key`
+ * ("!items!<id>", "!folders!<id>"). Documents with embedded documents (an item carrying
+ * active effects) are refused: the hierarchy mapping of the official CLI is not
+ * reproduced here.
+ *
+ * Invoked through run-cli.mjs ("import"), itself called by pack.ps1. FOUNDRY MUST BE
+ * CLOSED: LevelDB allows a single writer.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+// classic-level lives with the vendored CLI, not next to this file.
+const require = createRequire(path.join(here, "fvtt-cli", "package.json"));
+const { ClassicLevel } = require("classic-level");
+
+const EMBEDDED = ["effects", "items", "pages", "results", "sounds", "cards", "drawings", "notes",
+    "regions", "tiles", "tokens", "walls", "lights", "levels"];
+
+function listJson(dir) {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) return listJson(full);
+        return entry.name.endsWith(".json") ? [full] : [];
+    });
+}
+
+/** classic-level 3 returns undefined for a missing key; older versions throw. */
+async function has(db, key) {
+    try {
+        return (await db.get(key)) !== undefined;
+    } catch (error) {
+        if (error?.code === "LEVEL_NOT_FOUND") return false;
+        throw error;
+    }
+}
+
+function segments(dotted) {
+    return String(dotted).split(".");
+}
+
+function getPath(object, dotted) {
+    let current = object;
+    for (const key of segments(dotted)) {
+        if (current === null || typeof current !== "object") return undefined;
+        current = current[key];
+    }
+    return current;
+}
+
+function setPath(object, dotted, value) {
+    const keys = segments(dotted);
+    let current = object;
+    for (const [index, key] of keys.slice(0, -1).entries()) {
+        if (current[key] === null || typeof current[key] !== "object") {
+            current[key] = /^\d+$/.test(keys[index + 1]) ? [] : {};
+        }
+        current = current[key];
+    }
+    current[keys.at(-1)] = value;
+}
+
+/** Order-insensitive for object keys, order-sensitive for arrays. */
+function sameValue(a, b) {
+    if (a === b) return true;
+    if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+    if (Array.isArray(a) !== Array.isArray(b)) return false;
+    const keysA = Object.keys(a);
+    const keysB = Object.keys(b);
+    if (keysA.length !== keysB.length) return false;
+    return keysA.every((key) => sameValue(a[key], b[key]));
+}
+
+/**
+ * Apply a patch's operations to a stored document.
+ * @returns {{changed: boolean, applied: number, done: number, conflicts: string[]}}
+ */
+function applyOps(stored, ops, label) {
+    let changed = false;
+    let applied = 0;
+    let done = 0;
+    const conflicts = [];
+    for (const op of ops) {
+        const current = getPath(stored, op.path);
+        if (sameValue(current, op.set)) {
+            done++;
+            continue;
+        }
+        if ("expect" in op && !sameValue(current, op.expect)) {
+            conflicts.push(`${label} : ${op.path} vaut ${JSON.stringify(current)}, attendu ${JSON.stringify(op.expect)} (laissé tel quel)`);
+            continue;
+        }
+        setPath(stored, op.path, structuredClone(op.set));
+        changed = true;
+        applied++;
+    }
+    return { changed, applied, done, conflicts };
+}
+
+/**
+ * @param {string} source  folder of JSON documents
+ * @param {string} pack    LevelDB pack folder (packs/<name>)
+ * @param {{log?: boolean, dryRun?: boolean}} [options]
+ * @returns {Promise<{created: string[], updated: string[], deleted: string[], patched: string[], conflicts: string[]}>}
+ */
+export async function importDocs(source, pack, { log = true, dryRun = false } = {}) {
+    if (!fs.existsSync(path.join(pack, "CURRENT"))) {
+        throw new Error(`'${pack}' n'est pas un pack LevelDB (fichier CURRENT absent).`);
+    }
+
+    // A file holds one document, or an array of them (a lot of patches in one file).
+    const docs = listJson(source).flatMap((file) => {
+        const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+        return (Array.isArray(parsed) ? parsed : [parsed]).map((doc) => ({ file, doc }));
+    }).map(({ file, doc }) => {
+        if (typeof doc._key !== "string" || !/^!(items|folders)!/.test(doc._key)) {
+            throw new Error(`${path.basename(file)} : _key absent ou non géré (« ${doc._key} »).`);
+        }
+        const id = doc._key.split("!").at(-1);
+        if (id !== doc._id) throw new Error(`${path.basename(file)} : _key et _id ne correspondent pas.`);
+        for (const field of EMBEDDED) {
+            if (Array.isArray(doc[field]) && doc[field].length > 0) {
+                throw new Error(`${path.basename(file)} : documents embarqués (${field}) non gérés par import.`);
+            }
+        }
+        return { file, doc };
+    });
+
+    const keys = new Set();
+    for (const { file, doc } of docs) {
+        if (keys.has(doc._key)) throw new Error(`${path.basename(file)} : clé ${doc._key} en double dans la source.`);
+        keys.add(doc._key);
+    }
+
+    const db = new ClassicLevel(pack, { keyEncoding: "utf8", valueEncoding: "json" });
+    await db.open();
+    const created = [];
+    const updated = [];
+    const deleted = [];
+    const patched = [];
+    const conflicts = [];
+    const missing = [];
+    try {
+        const batch = db.batch();
+        for (const { doc } of docs) {
+            const key = doc._key;
+            const label = `${key} (${doc.name ?? ""})`;
+            const exists = await has(db, key);
+
+            if (doc._delete === true) {
+                if (exists) {
+                    batch.del(key);
+                    deleted.push(label);
+                }
+                continue;
+            }
+
+            if (Array.isArray(doc._ops)) {
+                if (!exists) {
+                    missing.push(label);
+                    continue;
+                }
+                const stored = await db.get(key);
+                const result = applyOps(stored, doc._ops, label);
+                conflicts.push(...result.conflicts);
+                if (result.changed) {
+                    batch.put(key, stored);
+                    patched.push(`${label} [${result.applied} modif.${result.done ? `, ${result.done} deja faite(s)` : ""}]`);
+                }
+                continue;
+            }
+
+            const value = structuredClone(doc);
+            delete value._key;
+            (exists ? updated : created).push(label);
+            batch.put(key, value);
+        }
+        if (dryRun) await batch.close();
+        else await batch.write();
+    } finally {
+        await db.close();
+    }
+
+    if (log) {
+        for (const line of created) console.log(`  + ${line}`);
+        for (const line of updated) console.log(`  ~ ${line}`);
+        for (const line of patched) console.log(`  * ${line}`);
+        for (const line of deleted) console.log(`  - ${line}`);
+        for (const line of missing) console.log(`  ? ${line} : absent du pack, correctif ignore`);
+        for (const line of conflicts) console.log(`  ! ${line}`);
+        console.log(`${path.basename(pack)} : ${created.length} cree(s), ${updated.length} mis a jour, ${patched.length} corrige(s), ${deleted.length} supprime(s)`
+            + `${conflicts.length ? `, ${conflicts.length} conflit(s)` : ""}${dryRun ? " (simulation)" : ""}.`);
+    }
+    return { created, updated, deleted, patched, conflicts, missing };
+}

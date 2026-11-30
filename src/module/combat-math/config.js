@@ -22,17 +22,24 @@ const MAX_COMBAT_STAGES = 6;
 const ACCURACY_DIE = 100;
 
 /**
- * "Faire passer les coups critiques à 95+": an accuracy roll of 95 or more crits. Each
- * point of crit range (a move's "Critical Hit on 18+" is +2) lowers it by CRIT_STEP, the
- * d100 width of one d20 face - so 18+ becomes 85+.
+ * "Faire passer les coups critiques à 95+": an accuracy roll of 95 or more crits.
+ * Crit range bonuses are written on the d100 itself: `critRange` +10 lowers the
+ * threshold by 10, so it crits on 85+. (Before schema 0.116 they were d20 faces, +2 for
+ * "Critical Hit on 18+"; Migration116 multiplied them by CRIT_STEP.)
  */
 const CRIT_THRESHOLD = 95;
+/** The d100 width of one d20 face, for the few rolls still made on a d20. */
 const CRIT_STEP = 5;
 
-/** The accuracy results that crit, for a crit range bonus. */
+/** The accuracy results that crit, for a crit range bonus in d100 points. */
 function critFaces(critMod = 0) {
-    const threshold = Math.max(1, CRIT_THRESHOLD - CRIT_STEP * Math.max(Number(critMod) || 0, 0));
+    const threshold = Math.max(1, CRIT_THRESHOLD - Math.max(Math.trunc(Number(critMod) || 0), 0));
     return Array.from({ length: ACCURACY_DIE - threshold + 1 }, (_, i) => threshold + i);
+}
+
+/** A d100 crit range bonus read on a d20: +10 is two faces, so a d20 crits on 18+. */
+function critFacesOnD20(critMod = 0) {
+    return Math.floor(Math.max(Number(critMod) || 0, 0) / CRIT_STEP);
 }
 
 /** Added to a Trainer's initiative, so Trainers always act before Pokemon. */
@@ -87,6 +94,7 @@ export {
     CRIT_THRESHOLD,
     CRIT_STEP,
     critFaces,
+    critFacesOnD20,
     TRAINER_INITIATIVE_BONUS,
     MDS_DIE_BY_LEVEL,
     MDS_DIE_ABOVE_TABLE,

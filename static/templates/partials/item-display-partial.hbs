@@ -32,7 +32,9 @@
     <ol class="item-list move-list pl-1">
         {{#each items as | item |}}
             <li class="item {{item.type}}-item{{#if (usageExhausted item)}} usage-exhausted{{/if}}" data-item-id="{{item.realId}}">
-                <div class="item-icon {{#if item.rollable}}rollable{{/if}} move">
+                {{!-- Epopee: every move's icon launches it - a roll, or for a move with no AC and
+                      no Damage Base (Calmant), its card in the chat with the "Utiliser" button. --}}
+                <div class="item-icon rollable move">
                     <img class="icon" src="{{item.img}}" title="{{item.name}}"/>
                     <img class="dice" src="/icons/svg/d20.svg" title="{{peLocalize "PTU.Epopee.ItemList.Roll" name=item.name}}">
                 </div>
@@ -80,7 +82,7 @@
     <ol class="item-list pl-1" {{#if category}}data-category="{{category}}"{{/if}}>
         {{#each items as | item |}}
             {{#unless (and item.grantedBySameType (notEqual type "condition"))}}
-        <li class="item {{item.type}}-item {{#if (is item.active false)}}disabled{{/if}}" data-item-id="{{item._id}}">
+        <li class="item {{item.type}}-item {{#if (is item.active false)}}disabled{{/if}}{{#if (usageExhausted item)}} usage-exhausted{{/if}}" data-item-id="{{item._id}}">
                     {{#if item.rollable}}
                         <div class="item-icon rollable">
                             <img class="icon" src="{{item.img}}" title="{{item.name}} ({{localize (concat "TYPES.Item." item.type)}})"/>
@@ -96,6 +98,9 @@
                             <h4>{{item.name}}</h4>
                         </div>
                         <div class="item-tags">
+                            {{#unless (usageUnlimited item)}}
+                                <div class="tag shadowless item-usage" data-tooltip="{{item.system.frequency}}">{{usageLabel item}}</div>
+                            {{/unless}}
                             {{#if item.isOverriden}}
                                 <div class="tag shadowless tooltip" title="{{peLocalize "PTU.Epopee.ItemList.ConditionOverridden"}}">
                                     <i class="fa-solid fa-lock"></i>

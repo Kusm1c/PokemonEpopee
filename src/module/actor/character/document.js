@@ -5,6 +5,7 @@ import { PTUModifier } from "../modifiers.js";
 import { sluggify } from "../../../util/misc.js";
 import { localize } from "../../i18n.js";
 import { TRAINER_INITIATIVE_BONUS } from "../../combat-math/config.js";
+import { stabValue } from "../../combat-math/formula.js";
 
 class PTUTrainerActor extends PTUActor {
 
@@ -95,6 +96,8 @@ class PTUTrainerActor extends PTUActor {
                 1,
                 maxLevel[game.settings.get("pe", "variant.trainerAdvancement")] ?? 50
             );
+        // Epopee: the STAB stat (5 + level / 5), for rules: "@actor.system.stab".
+        system.stab = stabValue(system.level.current);
 
         // Set attributes which are underrived data
         this.attributes = {

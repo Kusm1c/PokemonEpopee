@@ -84,7 +84,8 @@ class BaseEffectPTU extends PTUItem {
         super.prepareBaseData();
 
         const slug = this.slug ?? sluggify(this.name);
-        this.rollOptionSlug = slug.replace(/^(?:[a-z]+-)?(?:effect)-/, "")
+        // "effect-burned" and the French "effet-motive" both give the option "effect:motive".
+        this.rollOptionSlug = slug.replace(/^(?:[a-z]+-)?(?:effect|effet)-/, "")
 
         const { system } = this;
         if (["unlimited", "encounter"].includes(system.duration.unit)) {

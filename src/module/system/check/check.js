@@ -9,7 +9,7 @@ import { PTUToken } from "../../canvas/token/index.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { PTUTokenDocument } from "../../canvas/token/document.js";
 import { CheckModifier } from "../../actor/modifiers.js";
-import { ACCURACY_DIE, critFaces } from "../../combat-math/config.js";
+import { ACCURACY_DIE, critFaces, critFacesOnD20 } from "../../combat-math/config.js";
 import { clampRollCount, multiDie, multiPool } from "./roll-count.js";
 import { localize } from "../../i18n.js";
 
@@ -17,6 +17,39 @@ import { localize } from "../../i18n.js";
 function rollCountTags(count, lowerIsBetter = false) {
     if (count <= 1) return [];
     return [localize(lowerIsBetter ? "PTU.Epopee.Dialog.RollCountTagLowest" : "PTU.Epopee.Dialog.RollCountTag", { n: count })];
+}
+
+/**
+ * The dice formula with the check's flat modifier written into it: "1d100 + 7".
+ *
+ * Foundry's own total then includes the bonus, so the live roll that decides hit or miss,
+ * the stored chat message and the card all read the same number. The modifier used to
+ * ride beside the dice in `options.modifierValue` and be added back by the CheckRoll#total
+ * getter, which left the outcome and the card at the mercy of how Foundry stores and
+ * restores a roll's total. The sign is written by hand: Foundry's Number#signedString
+ * may use a typographic minus that the formula parser does not read.
+ *
+ * @param {string} dice e.g. "1d100" or "3d100kh"
+ * @param {number} modifier the statistic's totalModifier
+ * @returns {string}
+ */
+function withFlatModifier(dice, modifier) {
+    const value = Number(modifier);
+    if (!Number.isFinite(value) || value === 0) return dice;
+    return `${dice} ${value > 0 ? "+" : "-"} ${Math.abs(value)}`;
+}
+
+/**
+ * Splice a signed dice term ("+2d4", "-1d6") after the check's die: "1d100 + 2d4".
+ * @param {string} dice
+ * @param {string|undefined} term
+ * @returns {string}
+ */
+function withExtraDice(dice, term) {
+    const trimmed = String(term ?? "").trim();
+    const match = /^([+-])\s*(\d+d\d+)$/.exec(trimmed);
+    if (!match) return dice;
+    return `${dice} ${match[1]} ${match[2]}`;
 }
 
 class PTUDiceCheck {
@@ -116,6 +149,36 @@ class PTUDiceCheck {
     }
 
     /**
+     * Epopee: the toggleable RollOptions that apply to this check, offered in its roll
+     * dialog - ticked if the option is already there (a reroll).
+     * @returns {{option: string, label: string, checked: boolean}[]}
+     */
+    collectToggles() {
+        const toggles = new Map();
+        for (const rule of this.actor.rules) {
+            const toggle = rule.toggleFor?.(this.selectors, this.targetOptions) ?? null;
+            if (toggle && !toggles.has(toggle.option)) {
+                toggles.set(toggle.option, { ...toggle, checked: this.options.has(toggle.option) });
+            }
+        }
+        return [...toggles.values()];
+    }
+
+    /**
+     * Epopee: the options ticked in the roll dialog become roll options of the check, and
+     * of its message: its damage roll and the effects it applies test them in turn.
+     * @param {string[]} options
+     * @param {DcCollection} [dcs]
+     */
+    applyToggles(options, dcs) {
+        for (const option of options ?? []) {
+            this.options.add(option);
+            this.targetOptions.add(option);
+        }
+        if (options?.length) this.statistic.calculateTotal(this.targetOptions);
+    }
+
+    /**
      * Prepares all modifiers for the check
      * @returns {PTUDiceCheck}
      */
@@ -175,12 +238,14 @@ class PTUDiceCheck {
 
         const rollMode = rollModeArg ?? (this.options.has("secret") ? (game.user.isGM ? "gmroll" : "blindroll") : "roll");
 
+        const toggles = this.collectToggles();
         const dialogContext = await (async () => {
             if (skipDialog) return {
                 rollMode,
                 fortuneType: null,
                 statistic: this.statistic,
-                rollCount: context.rollCount ?? 1
+                rollCount: context.rollCount ?? 1,
+                toggles: toggles.filter(t => t.checked).map(t => t.option)
             };
 
             return await CheckDialog.DisplayDialog({
@@ -188,10 +253,17 @@ class PTUDiceCheck {
                 rollMode,
                 statistic: this.statistic,
                 type,
-                rollCount: context.rollCount ?? 1
+                rollCount: context.rollCount ?? 1,
+                toggles,
+                rollOptions: this.targetOptions
             });
         })();
         if (!dialogContext) return null;
+
+        // Epopee: "If used as a Pass Move" and the like, ticked in the dialog.
+        const toggled = dialogContext.toggles ?? [];
+        this.applyToggles(toggled, dcs);
+        const toggleTags = toggles.filter(t => toggled.includes(t.option)).map(t => t.label);
 
         // Epopee: "Nombre de jets" - the die rolled that many times, the best one kept.
         const rollCount = isReroll ? 1 : clampRollCount(dialogContext.rollCount);
@@ -220,15 +292,14 @@ class PTUDiceCheck {
         const totalModifiersPart = this.statistic.totalModifier?.signedString() ?? "";
         options.modifierPart = totalModifiersPart;
 
-        let rollFormula;
-        if (isInfinity) {
-            rollFormula = dice;
-        } else if (totalModifiersPart === "+0" || totalModifiersPart === "0") {
-            rollFormula = dice;
-        } else {
-            rollFormula = dice;
-            options.modifierValue = this.statistic.totalModifier;
-        }
+        // The modifiers picked in the roll dialog are part of the formula, so the total the
+        // outcome is decided on below is the one the chat card shows. A move with no AC
+        // (an Infinity modifier) cannot miss: nothing is added to its die.
+        // Epopee: dice a check adds to its own die - the attacker's MdS of Précision (PRE),
+        // "+2d4" (PTUAttackCheck#prepareModifiers).
+        const withDice = isInfinity ? dice : withExtraDice(dice, this.extraDice);
+        options.extraDice = isInfinity ? "" : (this.extraDice ?? "");
+        const rollFormula = isInfinity ? dice : withFlatModifier(withDice, this.statistic.totalModifier);
         const roll = new this.rollCls(rollFormula, {}, options);
         const rollResult = await roll.evaluate();
         
@@ -238,11 +309,10 @@ class PTUDiceCheck {
                 : rollResult.dice.find(d => d instanceof foundry.dice.terms.Die && d.faces === diceSize
                 ))?.total ?? 1;
 
-        // Epopee: crits, fumbles and "on 18+" move effects are all written for a d20. On a
-        // bigger die (accuracy is a d100) they read the d20 face the result corresponds
-        // to - 96-100 is a natural 20, 1-5 a natural 1 - so each keeps its odds: a crit
-        // stays 5%, "Burns on 18+" stays 15%. `rollResult` carries that d20 face on to
-        // the damage message and the move effects.
+        // Epopee: fumbles read the d20 face the d100 result corresponds to (1-5 is a
+        // natural 1). Crits and "on 85+" move effects read the d100 itself: the crit range
+        // and the ApplyEffect thresholds are written in d100 points since schema 0.116.
+        // The message's `rollResult` (below) is that d100 result.
         const natural = diceSize > 20 ? Math.ceil((result * 20) / diceSize) : result;
         options.rollResult = natural;
 
@@ -323,7 +393,7 @@ class PTUDiceCheck {
         if (attack) flags.pe.attack = attack;
         if (type === "initiative") flags.core.initiativeRoll = true;
 
-        const message = await this.createMessage({roll, rollMode, flags, type, extraTags: rollCountTags(rollCount)});
+        const message = await this.createMessage({roll, rollMode, flags, type, extraTags: [...rollCountTags(rollCount), ...toggleTags]});
 
         if (callback) {
             const msg = message instanceof ChatMessage ? message : new ChatMessage(message);
@@ -609,17 +679,13 @@ class PTUCheck {
             options.checkModifier = totalModifiersPart;
         }
 
-        // Fix for +0 modifier concatenation issue
-        let rollFormula;
-        if (isInfinity) {
-            rollFormula = dice;
-        } else if (totalModifiersPart === "+0" || totalModifiersPart === "0") {
-            // Handle +0 case properly to avoid concatenation issues
-            rollFormula = dice;
-        } else {
-            rollFormula = dice;
-            options.modifierValue = check.totalModifier;
-        }
+        // As in PTUDiceCheck#execute: the modifiers go into the formula, so the outcome
+        // below and the chat card read the same total. Epopee: so do the dice the caller
+        // adds to its die (a Poké Ball throw: the thrower's MdS of Précision (PRE)) - not
+        // to a substituted result, which is a number.
+        const withDice = isInfinity || !/d\d/.test(dice) ? dice : withExtraDice(dice, context.extraDice);
+        options.extraDice = withDice === dice ? "" : String(context.extraDice ?? "");
+        const rollFormula = isInfinity ? dice : withFlatModifier(withDice, check.totalModifier);
         const roll = await new RollCls(rollFormula, {}, options).evaluate();
 
         for (const target of context.targets ?? []) {
@@ -655,7 +721,7 @@ class PTUCheck {
                 const natural = isThrow ? Math.ceil((result * 20) / ACCURACY_DIE) : result;
 
                 if (natural === 1 && !isInfinity) return [false, "crit-miss"];
-                if (isThrow ? critFaces(critModifier).includes(result) : result >= 20 - critModifier) {
+                if (isThrow || result > 20 ? critFaces(critModifier).includes(result) : result >= 20 - critFacesOnD20(critModifier)) {
                     // If target is immune to crit; return hit
                     if (target.options.has("target:immune:crit")) return [true, "blocked-crit"];
 

@@ -9,7 +9,7 @@ class RollOptionForm extends RuleElementForm {
     /** @override */
     _updateObject(formData) {
         // Remove empty string, null, or falsy values for certain optional parameters
-        for (const optional of ["value", "domain"]) {
+        for (const optional of ["value", "domain", "label"]) {
             if (!formData[optional]) {
                 delete formData[optional];
             }

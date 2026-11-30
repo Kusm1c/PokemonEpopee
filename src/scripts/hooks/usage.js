@@ -1,4 +1,4 @@
-import { PERIODS, refreshEotUses, resetUses } from "../../module/usage/engine.js";
+import { PERIODS, refreshEotUses, refreshTurnUses, resetUses } from "../../module/usage/engine.js";
 
 /**
  * EOT ("Every Other Turn") moves recharge by turns, so they need the combat to tell them
@@ -13,6 +13,8 @@ export const UsageHooks = {
             const actor = combat.combatant?.actor;
             if (!actor) return;
             await refreshEotUses(actor, combat.round);
+            // "1/tour": back at the start of the actor's own turn.
+            await refreshTurnUses(actor);
         });
 
         // A finished fight leaves nothing waiting for a turn that will not come.
@@ -20,6 +22,7 @@ export const UsageHooks = {
             if (!game.users.activeGM?.isSelf) return;
             for (const actor of new Set(combat.combatants.contents.flatMap((c) => c.actor ?? []))) {
                 await resetUses(actor, PERIODS.EOT);
+                await resetUses(actor, PERIODS.TURN);
             }
         });
     }

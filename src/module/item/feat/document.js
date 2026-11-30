@@ -1,6 +1,7 @@
 import { sluggify } from '../../../util/misc.js';
 import { PTUItem } from '../index.js';
 import { hasKeyword } from '../../keywords/index.js';
+import { canUse, itemUsage, spendUse } from '../../usage/engine.js';
 class PTUFeat extends PTUItem {
     get category() {
         if(hasKeyword(this.system.keywords, "class")) return "class";
@@ -14,6 +15,19 @@ class PTUFeat extends PTUItem {
     /** @override */
     get rollable() {
         return this.system?.frequency && this.system.frequency !== "Static";
+    }
+
+    /**
+     * Epopee: a Trait with a limited frequency ("1/scène", "Daily x1") and no Capacity of
+     * its own is used from the sheet: one use is spent and the Trait goes to the chat.
+     * An unlimited one only goes to the chat.
+     */
+    async roll() {
+        if (!itemUsage(this).unlimited) {
+            if (!canUse(this)) return null;
+            if (this.isOwner) await spendUse(this);
+        }
+        return this.sendToChat();
     }
 
     /** @override */

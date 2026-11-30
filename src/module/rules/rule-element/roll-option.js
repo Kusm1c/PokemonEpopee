@@ -27,13 +27,23 @@ class RollOptionRuleElement extends RuleElementPTU {
                 required: true,
                 nullable: false,
                 initial: "all",
-                validate: (v) => typeof v === "string" && /^[-a-z0-9]+$/.test(v) && /[a-z]/.test(v),
-                validationError: "must be a string consisting of only lowercase letters, numbers, and hyphens.",
+                // An injected value is allowed: "{item|id}-attack" is the attack roll of the
+                // move that carries the rule (see #resolveDomain).
+                validate: (v) => typeof v === "string" && /^(?:[-a-z0-9]|\{[a-z]+\|[\w.]+\})+$/.test(v) && /[a-z]/.test(v),
+                validationError: "must be a string consisting of only lowercase letters, numbers, hyphens and injected values.",
             }),
             option: new fields.StringField({ required: true, nullable: false, blank: false }),
             removeAfterRoll: new fields.BooleanField({ required: false, nullable: false, default: false }),
-            value: new ResolvableValueField({ required: false, nullable: false, initial: undefined })
+            value: new ResolvableValueField({ required: false, nullable: false, initial: undefined }),
+            // Epopee: offered as a checkbox in the roll dialog of the checks of its domain,
+            // unticked; ticked, the option is added to that roll (and to its damage, for an
+            // attack). "If used as a Pass Move, ..." (Frost Slash).
+            toggleable: new fields.BooleanField({ required: false, nullable: false, initial: false })
         };
+    }
+
+    #resolveDomain() {
+        return String(this.resolveInjectedProperties(this.domain) ?? "");
     }
 
     #resolveOption() {
@@ -46,15 +56,19 @@ class RollOptionRuleElement extends RuleElementPTU {
 
     /** @override */
     onApplyActiveEffects(itemOnly = false) {
-        if (!this.test(this.actor.getRollOptions([this.domain]))) {
+        // A toggle is only set by the player, in the roll dialog (toggleFor).
+        if (this.toggleable) return;
+
+        const domain = this.#resolveDomain();
+        if (!this.test(this.actor.getRollOptions([domain]))) {
             return;
         }
 
         const { rollOptions } = this.actor;
-        const domainRecord = (rollOptions[this.domain] ??= {});
+        const domainRecord = (rollOptions[domain] ??= {});
 
         const itemRollOptions = this.item.rollOptions;
-        const itemDomainRecord = (itemRollOptions[this.domain] ??= {});
+        const itemDomainRecord = (itemRollOptions[domain] ??= {});
 
         const option = (this.option = this.#resolveOption());
 
@@ -79,8 +93,9 @@ class RollOptionRuleElement extends RuleElementPTU {
 
     /** @override */
     beforeRoll(domains, rollContext) {
+        if (this.toggleable) return;
         const rollOptions = rollContext.options;
-        if (!(this.test(rollOptions) && domains.includes(this.domain))) return;
+        if (!(this.test(rollOptions) && domains.includes(this.#resolveDomain()))) return;
 
         this.value = this.resolveValue();
         const option = this.#resolveOption();
@@ -94,7 +109,7 @@ class RollOptionRuleElement extends RuleElementPTU {
     /** @override */
     async afterRoll({domains, rollOptions}) {
         const option = this.#resolveOption();
-        if(!this.ignored && this.removeAfterRoll && this.value && this.actor.items.has(this.item.id) && domains.includes(this.domain) && rollOptions.has(option)) {
+        if(!this.ignored && this.removeAfterRoll && this.value && this.actor.items.has(this.item.id) && domains.includes(this.#resolveDomain()) && rollOptions.has(option)) {
             if(game.settings.get("pe", "automation.removeExpiredEffects")) {
                 return await this.item.delete();
             }
@@ -102,6 +117,23 @@ class RollOptionRuleElement extends RuleElementPTU {
                 return await this.item.update({"system.duration.value": -1, "system.expired": true});
             }
         }
+    }
+
+    /**
+     * Epopee: the checkbox this rule offers in the dialog of a check, if it is a toggle,
+     * its domain is one of the check's and its predicate passes.
+     * @param {string[]} domains the check's selectors
+     * @param {Set<string>} rollOptions the check's roll options
+     * @returns {{option: string, label: string}|null}
+     */
+    toggleFor(domains, rollOptions) {
+        if (!this.toggleable || this.ignored) return null;
+        if (!domains.includes(this.#resolveDomain())) return null;
+        if (!this.test(rollOptions)) return null;
+
+        const option = this.#resolveOption();
+        if (!option) return null;
+        return { option, label: this.label || option };
     }
 }
 

@@ -105,5 +105,18 @@ Foundry. Le vider d'abord évite aussi de garder l'ancien fichier d'une capacit�
   donne-lui un `_id` unique de 16 caractères et le même dans `_key` (`!items!<id>`), modifie-le,
   puis lance `compile`. Pour supprimer, efface le fichier JSON avant `compile`. Puis commit.
 
+- **Pour livrer un lot de nouveaux objets** (plusieurs compendiums d'un coup) : déposer les JSON
+  dans `packs/_import/<lot>/<pack>/`, les vérifier avec
+  `node scripts/check-content.mjs packs/_import/<lot>`, puis, Foundry fermé,
+  `.\scripts\pack-tools\pack.ps1 import <lot>`. Contrairement à `compile`, `import` n'efface
+  rien d'autre : il ajoute ou remplace seulement les objets du lot, sans `extract` préalable.
+  Un lot peut aussi **retirer** un objet (fichier `{"_key": "!items!<id>", "_id": "<id>",
+  "_delete": true}`) ou **corriger quelques champs** d'un objet existant (fichier `*.patch.json`
+  avec `"_ops": [{"path": "system.ac", "expect": "2", "set": "5"}]` : le champ n'est changé que
+  s'il vaut encore `expect`, sinon l'import le signale comme conflit et n'y touche pas). Un
+  fichier peut regrouper plusieurs documents dans un tableau JSON.
+
 Les champs d'automatisation (Path, Selectors, Value, Predicate) sont détaillés dans
-[guide-regles.md](guide-regles.md).
+[guide-regles.md](guide-regles.md). Le vocabulaire et les recettes texte → règles sont dans
+[guide-redaction-effets.md](guide-redaction-effets.md) ; l'index du code utile à l'intégration
+dans [index-integration.md](index-integration.md).

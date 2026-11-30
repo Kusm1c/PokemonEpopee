@@ -3,6 +3,7 @@ import { extractApplyEffects, extractEphemeralEffects } from "../rules/helpers.j
 import { DamageRoll } from "../system/damage/roll.js";
 import { ChatMessagePTU } from "./base.js";
 import { localize } from "../i18n.js";
+import { createItemsOn } from "../system/gm-relay.js";
 
 class DamageMessagePTU extends ChatMessagePTU {
 
@@ -277,8 +278,11 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             skipIWR
         });
 
+        // Epopee: Finis-le ! - the Trainer learns that the target is down to 10 % of its HP.
+        if (damage.total > 0) await notifyFinishThem(message.actor, token.actor);
+
         if (applyEffectsTarget.length > 0) {
-            const newItems = await contextClone.createEmbeddedDocuments("Item", applyEffectsTarget);
+            const newItems = await createItemsOn(contextClone, applyEffectsTarget);
             if (newItems.length > 0)
                 await ChatMessage.create({
                     content: await foundry.applications.handlebars.renderTemplate("systems/pe/static/templates/chat/damage/effects-applied.hbs", { target: contextClone, effects: newItems }),
@@ -308,7 +312,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
     }, {}));
 
     if (applyEffectsOrigin.length > 0) {
-        const newItems = await message.actor.createEmbeddedDocuments("Item", applyEffectsOrigin);
+        const newItems = await createItemsOn(message.actor, applyEffectsOrigin);
         if (newItems.length > 0)
             await ChatMessage.create({
                 content: await foundry.applications.handlebars.renderTemplate("systems/pe/static/templates/chat/damage/effects-applied.hbs", { target: message.actor, effects: newItems }),
@@ -316,6 +320,32 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
                 whisper: ChatMessage.getWhisperRecipients("GM")
             })
     }
+}
+
+/**
+ * Epopee, Trait Finis-le ! (Topdresseur): after one of the Trainer's Pokémon dealt damage
+ * with a move, the Trainer learns whether the target has 10 % of its max HP or less left;
+ * they may then knock it out or leave it at 1 HP. The Trait gives the party the roll
+ * option "trainer:finis-le" ("scope": "party"); the message goes to the Trainer's owners
+ * and the GMs.
+ */
+async function notifyFinishThem(attacker, target) {
+    if (!attacker || !target || attacker.type !== "pokemon") return;
+    if (!attacker.getRollOptions?.(["all"]).includes("trainer:finis-le")) return;
+    const health = target.system?.health ?? {};
+    const value = Number(health.value);
+    const max = Number(health.max ?? health.total);
+    if (!(max > 0) || !(value > 0) || value > max * 0.1) return;
+
+    const trainer = attacker.partyTrainer ?? attacker.trainer;
+    const whisper = game.users
+        .filter((u) => u.isGM || (trainer ?? attacker).testUserPermission(u, "OWNER"))
+        .map((u) => u.id);
+    await ChatMessage.create({
+        content: localize("PTU.Epopee.Traits.FinishThem", { target: target.name, attacker: attacker.name }),
+        speaker: ChatMessage.getSpeaker({ actor: trainer ?? attacker }),
+        whisper
+    });
 }
 
 function getMAFromMode(mode) {

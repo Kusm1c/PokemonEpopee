@@ -200,11 +200,13 @@ test("STAB only applies to a move of the attacker's type", () => {
 });
 
 
-test("crits land on 95+ of the d100, 5 lower per point of crit range", () => {
+test("crits land on 95+ of the d100, the crit range in d100 points (+10 -> 85+)", () => {
     assert.deepEqual(critFaces(0), [95, 96, 97, 98, 99, 100]);
-    assert.equal(critFaces(2)[0], 85);
+    assert.equal(critFaces(10)[0], 85);
+    assert.equal(critFaces(2)[0], 93);
     assert.equal(critFaces(-3)[0], 95);
-    assert.equal(critFaces(50)[0], 1);
+    assert.equal(critFaces(50)[0], 45);
+    assert.equal(critFaces(500)[0], 1);
 });
 if (failures > 0) {
     console.error(`\n${failures} test(s) failed.`);

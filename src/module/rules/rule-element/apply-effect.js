@@ -80,7 +80,8 @@ class ApplyEffectRuleElement extends RuleElementPTU {
 
                     return Number(Object.values(
                         modifiers.reduce((acc, mod) => {
-                            if (!mod.ignored && !acc[mod.slug]) acc[mod.slug] = mod.modifier;
+                            const key = mod.stackKey ?? mod.slug;
+                            if (!mod.ignored && !(acc[key] >= mod.modifier)) acc[key] = mod.modifier;
                             return acc;
                         }, {})
                     ).reduce((acc, mod) => acc + mod, 0)) || 0;

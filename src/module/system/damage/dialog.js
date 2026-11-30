@@ -1,6 +1,7 @@
 import { PTUModifier } from "../../actor/modifiers.js";
 import { CheckModifiersDialog } from "../check/dialogs/dialog.js";
 import { localize } from "../../i18n.js";
+import { activateModifierRows, modifierRowsData } from "../check/dialogs/modifier-rows.js";
 
 export class DamageModifiersDialog extends CheckModifiersDialog {
     constructor(check, resolve, context) {
@@ -22,7 +23,7 @@ export class DamageModifiersDialog extends CheckModifiersDialog {
 
         return {
             appId: this.id,
-            modifiers: this.check.modifiers,
+            ...modifierRowsData(this.check),
             totalModifier: this.check.totalModifier,
             rollModes: CONFIG.Dice.rollModes,
             rollMode,
@@ -62,14 +63,7 @@ export class DamageModifiersDialog extends CheckModifiersDialog {
             });
         }
 
-        for (const checkbox of $html.find(".modifier-container input[type=checkbox]")) {
-            checkbox.addEventListener("click", () => {
-                const index = Number(checkbox.dataset.modifierIndex);
-                this.check.modifiers[index].ignored = !checkbox.checked;
-                this.check.calculateTotal();
-                this.render();
-            });
-        }
+        activateModifierRows($html, this);
 
         const addModifierButton = $html.find("button.add-modifier")[0];
         addModifierButton?.addEventListener("click", () => {
@@ -89,7 +83,7 @@ export class DamageModifiersDialog extends CheckModifiersDialog {
                 ui.notifications.error(errors.join(" "));
             } else {
                 const {type, category} = this.context.item.system;
-                this.check.push(new PTUModifier({label: name, modifier: value, type, category}));
+                this.check.push(new PTUModifier({label: name, modifier: value, type, category, stackKey: `added-${foundry.utils.randomID()}`}));
                 this.render();
             }
         });

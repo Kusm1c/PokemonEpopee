@@ -133,7 +133,7 @@
   "SKILL.occultEd": "Occulte",
   "SKILL.pokemonEd": "Culture Pokémon",
   "SKILL.techEd": "Technologie",
-  "SKILL.dexterity": "Dextérité",
+  "SKILL.dexterity": "Habileté",
   "DIALOG.DeleteItem.Title": "Confirmation de suppression",
   "DIALOG.DeleteItem.Content": "Voulez-vous vraiment supprimer : '{name}'?",
   "DIALOG.DeleteItem.Restricted": "'{name}' ne peut pas être supprimé car il est restreint par '{parentName}'.",
@@ -154,7 +154,8 @@
     "Effectiveness": "Efficacité",
     "EphemeralEffect": "Effet éphémère",
     "ActionPoint": "Consommation de PA",
-    "ApplyEffect": "Appliquer l'effet"
+    "ApplyEffect": "Appliquer l'effet",
+    "ResetUses": "Réinitialiser les usages"
   },
   "PTU": {
     "Epopee": {
@@ -223,9 +224,13 @@
         "Serious": "Sérieux",
         "Composed": "Posé"
       },
+      "Traits": {
+        "FinishThem": "<p><strong>Finis-le !</strong> Il reste à {target} 10 % de ses PV ou moins après l'attaque de {attacker}. Vous pouvez le mettre K.O. ou le laisser à 1 PV.</p>"
+      },
       "Usage": {
         "Exhausted": "{name} n'a plus d'utilisation ({frequency}).",
-        "ExhaustedGm": "{name} n'a plus d'utilisation ({frequency}). Lancé quand même : tu es MJ."
+        "ExhaustedGm": "{name} n'a plus d'utilisation ({frequency}). Lancé quand même : tu es MJ.",
+        "ResetByRule": "{source} : usages de {actor} réinitialisés ({items})."
       },
       "Travel": {
         "GmOnly": "MJ Seulement",
@@ -587,7 +592,7 @@
         "FoundItem": "Objet Trouvé",
         "FoundItemHint": "Part au dresseur en fin de scène.",
         "Carried": "Porté (aucun effet)",
-        "Moments": "Moments de Brillance",
+        "Moments": "Moments d'Éclat",
         "AddMoment": "Ajouter un Moment",
         "DeleteMoment": "Supprimer le Moment",
         "Quests": "Quêtes personnelles",
@@ -674,6 +679,9 @@
           "Berry": "A mangé une baie au goût apprécié et pas détesté (+{bonus})",
           "Hours": "Heures d'entraînement d'affilée",
           "HoursHint": "Chaque heure rapporte 1 de plus que la précédente : 3 heures = +1 +2 +3 = +6.",
+          "Solar": "Motivation Solaire : Dresseur présent (+{bonus}, Loyauté)",
+          "SolarLine": "Motivation Solaire : +{bonus}",
+          "SolarExtra": "Motivation Solaire : le Dresseur peut lancer un jet d'Entraînement supplémentaire pour augmenter la Loyauté de n'importe lequel de ses Pokémon, y compris celui-ci.",
           "RollButton": "Lancer",
           "Chosen": "Type : <b>{type}</b>",
           "BerryLine": "Baie : +{bonus}",
@@ -683,7 +691,7 @@
             "LevelUp": "Gagne {exp} points d'expérience : niveau {level}.",
             "MaxLevel": "Déjà au niveau maximum.",
             "Loyalty": "+1 Loyauté ({n} / {max}).",
-            "LoyaltyFull": "Loyauté déjà pleine ({max} / {max}) : ajoute un Moment de Brillance pour aller plus loin.",
+            "LoyaltyFull": "Loyauté déjà pleine ({max} / {max}) : ajoute un Moment d'Éclat pour aller plus loin.",
             "Tm": "Apprend une CT/DT : à ajouter aux Capacités Techniques.",
             "Other": "Entraînement de classe : applique son effet."
           }
@@ -731,6 +739,8 @@
         "ApplyFailed": "Impossible d'appliquer {item} à {actor}",
         "CannotAdd": "{type} : impossible à ajouter à {actor}",
         "RefreshNotOwned": "L'objet doit appartenir à un acteur pour être actualisé depuis le compendium",
+        "RelayNoGm": "Aucun MJ connecté : impossible d'appliquer l'effet à {actor}.",
+        "RelayTimeout": "Le MJ n'a pas répondu : l'effet n'a pas été appliqué à {actor}.",
         "RefreshNoSource": "Source la plus récente introuvable pour cet objet",
         "RefreshTypeMismatch": "Le type de l'objet doit correspondre à celui de la source",
         "Refreshed": "{name} actualisé depuis le compendium",
@@ -858,6 +868,7 @@
         "DomainAll": "Domaine « all » si vide",
         "RollOption": "Option de jet",
         "ValueTrue": "Valeur « true » si vide",
+        "Toggleable": "Case à cocher dans la fenêtre de jet",
         "Uuid": "UUID",
         "CopyToClipboard": "Copier dans le presse-papiers",
         "SourceId": "ID source",
@@ -883,6 +894,7 @@
         "Ac": "CA",
         "Vulnerable": "Vulnérable",
         "Flanked": "Pris en tenaille",
+        "SupportNoEvasion": "Soutien : pas d'Évasion",
         "DamageBase": "Base de dégâts",
         "Stab": "STAB",
         "SheetDamageBonus": "Bonus de dégâts de la fiche",
@@ -900,6 +912,7 @@
         "SunnyWeather": "Zénith",
         "ColdWeather": "Temps froid",
         "CombatStage": "MdS {stat} ({stages})",
+        "EsquiveStages": "MdS Évasion (ÉVA) {dice} : {total}",
         "SaveCheck": "Modificateur de test de sauvegarde"
       },
       "Chat": {
@@ -930,6 +943,8 @@
         "Roll": "Jet",
         "Utilize": "Utiliser ?",
         "UnnamedModifier": "Modificateur sans nom",
+        "NotStacking": "non cumulable",
+        "NotStackingHint": "Ne se cumule pas avec « {kept} » (même identifiant) : seul le meilleur compte.",
         "Ok": "OK",
         "RollCount": "Nombre de jets",
         "RollCountHint": "Le meilleur est gardé.",
@@ -1277,7 +1292,8 @@
         "class": "Classe",
         "origin": "Origine",
         "five-strike": "Cinq Coups",
-        "ranged-launching-distance": "À distance"
+        "ranged-launching-distance": "À distance",
+        "ally": "Soutien|Allié"
       },
       "CommonMoves": {
         "None": "Aucune capacité commune dans le compendium Moves.",
@@ -1369,8 +1385,8 @@
     "TotalHealth": "PV totaux",
     "IgnoringInjuries": "Ignore les blessures",
     "HardenedEffect0": "Les blessures au-delà de la 5e ne réduisent pas les PV maximum.",
-    "HardenedEffect1": "+1 au Critique et à la Plage d'effet",
-    "HardenedEffect2": "+1 Évasion et +5 Initiative",
+    "HardenedEffect1": "+5 à la plage de Critique et à la Plage d'effet",
+    "HardenedEffect2": "+5 Évasion (ÉVA) et +5 Initiative",
     "HardenedEffect3": "+5 Réduction des dégâts",
     "HardenedEffect4": "Immunisé à la perte de PV (mais pas aux dégâts) provenant de tous les effets.",
     "HardenedEffect5": "Résistance Tous Dégâts un peu plus",

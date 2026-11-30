@@ -6,6 +6,8 @@ import { sluggify } from "../../../util/misc.js";
 import { localize } from "../../i18n.js";
 import { PokemonGenerator } from "./generator.js";
 import { PTUModifier } from "../modifiers.js";
+import { stabValue } from "../../combat-math/formula.js";
+import { resolvePartyTrainer } from "./party.js";
 
 class PTUPokemonActor extends PTUActor {
 
@@ -41,6 +43,65 @@ class PTUPokemonActor extends PTUActor {
 
     get trainer() {
         return game.actors.get(this.flags.pe.party?.trainer) ?? null;
+    }
+
+    /**
+     * Epopee: the Trainer whose party rules ("scope": "party") reach this Pokémon, or null:
+     * its folder ("Party" / "Box" of a Trainer), then its flags, then its owner's character
+     * (see party.js). Moving the Pokémon to another folder or giving it to another player
+     * is enough: the hooks of trainer-pokemon-sync.js prepare it again.
+     * @returns {object|null}
+     */
+    get partyTrainer() {
+        try {
+            return resolvePartyTrainer(this, {
+                getActor: (id) => game.actors?.get?.(id) ?? null,
+                getUser: (id) => game.users?.get?.(id) ?? null,
+                ownerLevel: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER
+            });
+        }
+        catch {
+            // Collections not built yet (world loading): the ready hook prepares again.
+            return null;
+        }
+    }
+
+    /** @override */
+    prepareRuleElements() {
+        return [...super.prepareRuleElements(), ...this.preparePartyRuleElements()]
+            .sort((a, b) => a.priority - b.priority);
+    }
+
+    /**
+     * Epopee: the rules of the Trainer's items marked `"scope": "party"` (or
+     * "self-and-party") apply to the Pokémon of their party - a Trait's "+10 for your
+     * Pokémon". Each such item is copied onto the Pokémon as a temporary item holding only
+     * those rules, the way the weather's global effects are. Which Trainer: see
+     * `partyTrainer` (folder, then flags, then owner); a boxed Pokémon gets nothing.
+     *
+     * The Trainer's items are read as stored, so this works whichever actor is prepared
+     * first; the hooks in trainer-pokemon-sync.js re-prepare the party when they change.
+     */
+    preparePartyRuleElements() {
+        const trainer = this.partyTrainer;
+        if (!trainer) return [];
+
+        const rules = [];
+        for (const item of trainer.items) {
+            const partyRules = (item._source.system?.rules ?? []).filter((r) => ["party", "self-and-party"].includes(r?.scope));
+            if (partyRules.length === 0 || item.enabled === false) continue;
+            try {
+                const data = item.toObject();
+                data.system.rules = partyRules.map((r) => ({ ...r, scope: "self" }));
+                const copy = new CONFIG.PTU.Item.proxy(data, { temporary: true, parent: this });
+                copy.updateSource({ "flags.core.sourceId": item.uuid, "flags.pe.partyRulesFrom": trainer.uuid });
+                rules.push(...copy.prepareRuleElements());
+            }
+            catch (error) {
+                console.error(`PokemonEpopee | Failed to prepare the party rules of ${item.name} for ${this.name}.`, error);
+            }
+        }
+        return rules.filter((rule) => !rule.ignored);
     }
 
     /**
@@ -94,11 +155,11 @@ class PTUPokemonActor extends PTUActor {
                 case 5:
                 case 4:
                 case 3: {
-                    system.modifiers.acBonus.mod += 1;
-                    system.modifiers.evasion.physical.mod += 1;
-                    system.modifiers.evasion.special.mod += 1;
-                    system.modifiers.evasion.speed.mod += 1;
-                    system.modifiers.critRange.mod += 1;
+                    // Epopee: the Précision (PRE) and Évasion (ÉVA) of the d100 roll, +5 (a d20 +1),
+                    // not PTR's accuracy bonus and three evasions.
+                    if (system.secondaryStats?.precision?.mod) system.secondaryStats.precision.mod.mod += 5;
+                    if (system.secondaryStats?.esquive?.mod) system.secondaryStats.esquive.mod.mod += 5;
+                    system.modifiers.critRange.mod += 5; // d100 points: one d20 face
                     system.modifiers.saveChecks.mod += 2;
                     system.modifiers.skillBonus.mod += 2;
                     break;
@@ -122,11 +183,9 @@ class PTUPokemonActor extends PTUActor {
                     break;
                 }
                 case -3: {
-                    system.modifiers.acBonus.mod -= 1;
-                    system.modifiers.evasion.physical.mod -= 1;
-                    system.modifiers.evasion.special.mod -= 1;
-                    system.modifiers.evasion.speed.mod -= 1;
-                    system.modifiers.critRange.mod -= 1;
+                    if (system.secondaryStats?.precision?.mod) system.secondaryStats.precision.mod.mod -= 5;
+                    if (system.secondaryStats?.esquive?.mod) system.secondaryStats.esquive.mod.mod -= 5;
+                    system.modifiers.critRange.mod -= 5;
                     system.modifiers.saveChecks.mod -= 2;
                     system.modifiers.skillBonus.mod -= 2;
                     break;
@@ -135,6 +194,8 @@ class PTUPokemonActor extends PTUActor {
         }
 
         system.level.current = calculateLevel(system.level.exp);
+        // Epopee: the STAB stat (5 + level / 5), for rules: "@actor.system.stab".
+        system.stab = stabValue(system.level.current);
 
         system.level.expTillNextLevel = CONFIG.PTU.data.levelProgression[Math.min(system.level.current + 1, 100)];
         system.level.percent = Math.round(
@@ -506,15 +567,13 @@ class PTUPokemonActor extends PTUActor {
         }
         if (game.settings.get("pe", "variant.spiritPlaytest")) {
             if (!changes["system"]["modifiers"]) changes["system"]["modifiers"] = {}
-            if (!changes["system"]["modifiers"]["acBonus"]) changes["system"]["modifiers"]["acBonus"] = {}
-            if (!changes["system"]["modifiers"]["acBonus"]["mod"]) changes["system"]["modifiers"]["acBonus"]["mod"] = {}
-            if (!changes["system"]["modifiers"]["evasion"]) changes["system"]["modifiers"]["evasion"] = {}
-            if (!changes["system"]["modifiers"]["evasion"]["physical"]) changes["system"]["modifiers"]["evasion"]["physical"] = {}
-            if (!changes["system"]["modifiers"]["evasion"]["physical"]["mod"]) changes["system"]["modifiers"]["evasion"]["physical"]["mod"] = {}
-            if (!changes["system"]["modifiers"]["evasion"]["special"]) changes["system"]["modifiers"]["evasion"]["special"] = {}
-            if (!changes["system"]["modifiers"]["evasion"]["special"]["mod"]) changes["system"]["modifiers"]["evasion"]["special"]["mod"] = {}
-            if (!changes["system"]["modifiers"]["evasion"]["speed"]) changes["system"]["modifiers"]["evasion"]["speed"] = {}
-            if (!changes["system"]["modifiers"]["evasion"]["speed"]["mod"]) changes["system"]["modifiers"]["evasion"]["speed"]["mod"] = {}
+            if (!changes["system"]["secondaryStats"]) changes["system"]["secondaryStats"] = {}
+            if (!changes["system"]["secondaryStats"]["esquive"]) changes["system"]["secondaryStats"]["esquive"] = {}
+            if (!changes["system"]["secondaryStats"]["esquive"]["mod"]) changes["system"]["secondaryStats"]["esquive"]["mod"] = {}
+            if (!changes["system"]["secondaryStats"]["esquive"]["mod"]["mod"]) changes["system"]["secondaryStats"]["esquive"]["mod"]["mod"] = {}
+            if (!changes["system"]["secondaryStats"]["precision"]) changes["system"]["secondaryStats"]["precision"] = {}
+            if (!changes["system"]["secondaryStats"]["precision"]["mod"]) changes["system"]["secondaryStats"]["precision"]["mod"] = {}
+            if (!changes["system"]["secondaryStats"]["precision"]["mod"]["mod"]) changes["system"]["secondaryStats"]["precision"]["mod"]["mod"] = {}
             if (!changes["system"]["modifiers"]["critRange"]) changes["system"]["modifiers"]["critRange"] = {}
             if (!changes["system"]["modifiers"]["critRange"]["mod"]) changes["system"]["modifiers"]["critRange"]["mod"] = {}
             if (!changes["system"]["modifiers"]["saveChecks"]) changes["system"]["modifiers"]["saveChecks"] = {}
@@ -525,11 +584,9 @@ class PTUPokemonActor extends PTUActor {
                 case 5:
                 case 4:
                 case 3: {
-                    changes["system"]["modifiers"]["acBonus"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 1, source: "Spirit" };
-                    changes["system"]["modifiers"]["evasion"]["physical"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 1, source: "Spirit" };
-                    changes["system"]["modifiers"]["evasion"]["special"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 1, source: "Spirit" };
-                    changes["system"]["modifiers"]["evasion"]["speed"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 1, source: "Spirit" };
-                    changes["system"]["modifiers"]["critRange"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 1, source: "Spirit" };
+                    changes["system"]["secondaryStats"]["precision"]["mod"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 5, source: "Spirit" };
+                    changes["system"]["secondaryStats"]["esquive"]["mod"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 5, source: "Spirit" };
+                    changes["system"]["modifiers"]["critRange"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 5, source: "Spirit" };
                     changes["system"]["modifiers"]["saveChecks"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 2, source: "Spirit" };
                     changes["system"]["modifiers"]["skillBonus"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: 2, source: "Spirit" };
                     break;
@@ -553,11 +610,9 @@ class PTUPokemonActor extends PTUActor {
                     break;
                 }
                 case -3: {
-                    changes["system"]["modifiers"]["acBonus"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -1, source: "Spirit" };
-                    changes["system"]["modifiers"]["evasion"]["physical"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -1, source: "Spirit" };
-                    changes["system"]["modifiers"]["evasion"]["special"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -1, source: "Spirit" };
-                    changes["system"]["modifiers"]["evasion"]["speed"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -1, source: "Spirit" };
-                    changes["system"]["modifiers"]["critRange"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -1, source: "Spirit" };
+                    changes["system"]["secondaryStats"]["precision"]["mod"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -5, source: "Spirit" };
+                    changes["system"]["secondaryStats"]["esquive"]["mod"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -5, source: "Spirit" };
+                    changes["system"]["modifiers"]["critRange"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -5, source: "Spirit" };
                     changes["system"]["modifiers"]["saveChecks"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -2, source: "Spirit" };
                     changes["system"]["modifiers"]["skillBonus"]["mod"][foundry.utils.randomID()] = { mode: 'add', value: -2, source: "Spirit" };
                     break;

@@ -2813,6 +2813,135 @@ a.content-link img {
 .chat-message.message .damage-taken .buttons button i {
   margin: unset;
 }
+/* Epopee: chat card colours for Foundry's light and dark themes.
+   Foundry v13 marks its interface .theme-light or .theme-dark; custom properties
+   inherit, so the nearest marked ancestor decides, wherever the card is shown (chat
+   log, pop-out, notifications). Every surface a card paints also sets its text colour:
+   a background left with the theme's text colour is how a Trait card ended up with
+   dark text on the dark title bar, and light text on a light card. */
+:root,
+.theme-light {
+  --pe-chat-bg: #fefefe;
+  --pe-chat-text: #191813;
+  --pe-chat-muted: #55534b;
+  --pe-chat-box: #ededed;
+  --pe-chat-whisper: #d3e1ff;
+  --pe-chat-quote-bg: #f2f0e8;
+  --pe-chat-quote-border: #b3ad9b;
+  --pe-chat-link-bg: #e4e1d6;
+  --pe-chat-row: rgba(0, 0, 0, 0.1);
+  --pe-chat-good: #18520b;
+  --pe-chat-bad: #c62828;
+  --pe-chat-warn: #a87b00;
+  --pe-chat-info: #09315f;
+}
+.theme-dark {
+  --pe-chat-bg: #26262c;
+  --pe-chat-text: #e9e7e2;
+  --pe-chat-muted: #b7b4ac;
+  --pe-chat-box: #34343c;
+  --pe-chat-whisper: #26314d;
+  --pe-chat-quote-bg: #303037;
+  --pe-chat-quote-border: #6e6a60;
+  --pe-chat-link-bg: #3d3d46;
+  --pe-chat-row: rgba(255, 255, 255, 0.08);
+  --pe-chat-good: #8bd97a;
+  --pe-chat-bad: #ff8a80;
+  --pe-chat-warn: #f2c14e;
+  --pe-chat-info: #8fbcff;
+}
+.chat-message {
+  background: var(--pe-chat-bg);
+  color: var(--pe-chat-text);
+}
+.chat-message.whisper {
+  background: var(--pe-chat-whisper);
+}
+.chat-message.message .message-content {
+  color: var(--pe-chat-text);
+}
+/* The title and footer bars stay dark in both themes: their text is light. */
+.chat-message.message .flavor-text :is(h1, h2, h3, h4, h5, h6, p, span, .action) {
+  color: inherit;
+}
+.chat-message.message .flavor-text.footer {
+  color: whitesmoke;
+}
+.chat-message.message .flavor-text.footer .effect {
+  background: var(--pe-chat-box);
+  color: var(--pe-chat-text);
+}
+.chat-message.message .flavor-text.footer .buttons .apply-capture,
+.chat-message.message .flavor-text.footer .buttons .contested-check {
+  color: #191813;
+}
+.chat-message.message .attack-roll,
+.chat-message.message .attack-selector,
+.chat-message.message .damage-content {
+  background: var(--pe-chat-bg);
+  color: var(--pe-chat-text);
+}
+.chat-message.message .attack-roll .img-row,
+.chat-message.message .attack-selector .img-row,
+.chat-message.message .mon-list .mon-list-item {
+  background: var(--pe-chat-row);
+}
+.chat-message.message .message-buttons button {
+  background: var(--pe-chat-box);
+  color: var(--pe-chat-text);
+}
+.chat-message.message .mon-list .mon-list-header h4 {
+  color: var(--pe-chat-text);
+}
+.chat-message.message .mon-list .hit-crit .hit,
+.chat-message.message .mon-list .hit-crit .crit,
+.chat-message.message .mon-list .applicators .full {
+  color: var(--pe-chat-good);
+}
+.chat-message.message .mon-list .hit-crit .fa-times-circle,
+.chat-message.message .mon-list .applicators .weak {
+  color: var(--pe-chat-bad);
+}
+.chat-message.message .mon-list .applicators .half,
+.chat-message.message .mon-list .applicators .resist {
+  color: var(--pe-chat-warn);
+}
+.chat-message.message .mon-list .applicators .flat {
+  color: var(--pe-chat-info);
+}
+/* An item sent to the chat (Trait, Capacité, Talent...): its text, as HTML. */
+.chat-message.message .dice-shadow .item-to-chat {
+  background: var(--pe-chat-bg);
+  color: var(--pe-chat-text);
+}
+.chat-message.message .dice-shadow .item-to-chat.effect {
+  display: block;
+  text-align: left;
+  word-break: normal;
+}
+.chat-message.message .item-to-chat.effect p {
+  margin: 0.25rem 0;
+}
+.chat-message.message .item-to-chat.effect :is(ul, ol) {
+  margin: 0.25rem 0;
+  padding-left: 1.2rem;
+}
+.chat-message.message .item-to-chat.effect blockquote {
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.2rem 0.5rem;
+  border: none;
+  border-left: 3px solid var(--pe-chat-quote-border);
+  background: var(--pe-chat-quote-bg);
+  color: var(--pe-chat-muted);
+}
+.chat-message.message .item-to-chat.effect blockquote p {
+  margin: 0;
+}
+.chat-message.message .item-to-chat a.content-link {
+  background: var(--pe-chat-link-bg);
+  color: var(--pe-chat-text);
+}
+
 .pe.pokemon.drag-in section {
   background: linear-gradient(45deg, #ecdbeb, #dffffe);
 }

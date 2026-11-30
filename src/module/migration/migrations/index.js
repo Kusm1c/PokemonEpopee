@@ -13,3 +13,8 @@ export { Migration112AgilityReference} from './112-agility-reference.js';
 export { Migration113Keywords} from './113-keywords.js';
 export { Migration114Hardened} from './114-hardened.js';
 export { Migration115RulesAutomation} from './115-rules-automation.js';
+export { Migration116D100 } from './116-d100.js';
+export { Migration117Esquive } from './117-esquive.js';
+export { Migration118Accuracy } from './118-accuracy.js';
+export { Migration119Rules } from './119-rules.js';
+

@@ -12,7 +12,7 @@ import { PERIODS, eotRecharged, parseFrequency, resetsOn, usageState } from "./f
 import { localize } from "../i18n.js";
 
 /** Item types that can carry a usage pool, per the Pokemon sheet's Action lists. */
-const TRACKED_TYPES = ["move", "ability", "item", "capability", "pokeedge", "contestmove", "spiritaction"];
+const TRACKED_TYPES = ["move", "ability", "item", "capability", "pokeedge", "contestmove", "spiritaction", "feat"];
 
 /**
  * Usage state for a single item, ready for display.
@@ -115,17 +115,19 @@ function canUse(item) {
  * @param {boolean} [cascade=true]
  * @returns {Promise<string[]>} names of the items that were refilled
  */
-async function resetUses(actor, period, cascade = true) {
-    // EOT is turn-based, so any longer reset - the end of a scene or a day - clears it too.
+async function resetUses(actor, period, cascade = true, { types = null } = {}) {
+    // EOT and per-turn pools are turn-based, so any longer reset - the end of a scene or a
+    // day - clears them too.
     const periods = cascade && period === PERIODS.DAILY
-        ? [PERIODS.DAILY, PERIODS.SCENE, PERIODS.EOT]
-        : period === PERIODS.SCENE ? [PERIODS.SCENE, PERIODS.EOT] : [period];
+        ? [PERIODS.DAILY, PERIODS.SCENE, PERIODS.EOT, PERIODS.TURN]
+        : period === PERIODS.SCENE ? [PERIODS.SCENE, PERIODS.EOT, PERIODS.TURN] : [period];
 
     const updates = [];
     const refilled = [];
 
     for (const item of actor.items) {
         if (!TRACKED_TYPES.includes(item.type)) continue;
+        if (Array.isArray(types) && types.length > 0 && !types.includes(item.type)) continue;
         if ((item.system?.uses?.spent ?? 0) === 0) continue;
         if (!periods.some(p => resetsOn(item.system?.frequency ?? "", p))) continue;
 
@@ -137,4 +139,15 @@ async function resetUses(actor, period, cascade = true) {
     return refilled;
 }
 
-export { PERIODS, TRACKED_TYPES, itemUsage, canUse, spendUse, resetUses, refreshEotUses };
+/**
+ * Refill this actor's once-per-turn pools ("1/tour"). Called at the start of the actor's
+ * turn: a reaction used during the round is back for the next one.
+ *
+ * @param {object} actor
+ * @returns {Promise<string[]>} names of the items refilled
+ */
+async function refreshTurnUses(actor) {
+    return resetUses(actor, PERIODS.TURN, false);
+}
+
+export { PERIODS, TRACKED_TYPES, itemUsage, canUse, spendUse, resetUses, refreshEotUses, refreshTurnUses };

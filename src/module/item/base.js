@@ -463,9 +463,22 @@ class PTUItem extends Item {
 
         const referenceEffect = this.referenceEffect ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@UUID[${foundry.utils.duplicate(this.referenceEffect)}]`, { async: true }) : null;
 
+        // Epopee: the text as HTML. A Trait's text is HTML (paragraphs, lists, the blockquote
+        // of its flavour text, @UUID links); printed as a string it showed its tags. A plain
+        // PTR text keeps its line breaks.
+        const effect = await (async () => {
+            const raw = String(this.system.effect ?? "").trim();
+            if (!raw) return "";
+            const html = /<[a-z][\s\S]*>/i.test(raw)
+                ? raw
+                : raw.split(/\n+/).map((line) => `<p>${Handlebars.escapeExpression(line)}</p>`).join("");
+            return foundry.applications.ux.TextEditor.implementation.enrichHTML(html, { async: true, relativeTo: this });
+        })();
+
         const chatData = {
             user: game.user._id,
             item: this,
+            effect,
             tags,
             referenceEffect
         }

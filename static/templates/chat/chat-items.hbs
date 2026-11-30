@@ -1,8 +1,6 @@
 <div class="dice-shadow d-flex flex-column">
-    {{#if item.system.effect}}
-        <div class="item-to-chat effect">
-            <span>{{item.system.effect}}</span>
-        </div>
+    {{#if effect}}
+        <div class="item-to-chat effect">{{{effect}}}</div>
     {{else}}
         <div class="item-to-chat">
             <span class="small">{{peLocalize "PTU.Epopee.Chat.NoEffect"}}</span>

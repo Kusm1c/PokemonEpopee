@@ -21,6 +21,7 @@ La section 6 donne le relevé de ce que les compendiums utilisent vraiment.
 | `TypeOverwrite` | Remplace le type de l'acteur |
 | `TemporarySpecies` | Change temporairement l'espèce |
 | `TempHP` | Donne des PV temporaires |
+| `ResetUses` | Recharge des usages à la création de l'objet (`period` : `eot`, `turn`, `scene`, `daily` ; `itemTypes` facultatif) |
 | `ActionPoint` | Modifie les points d'action |
 | `TokenImage`, `TokenName`, `TokenLight` | Modifient le token |
 
@@ -34,12 +35,13 @@ en jeu, tape `game.actors.getName("Nom").system` dans la console (F12).
 | Stat de base | `system.modifiers.baseStats.<stat>.mod` |
 | Mod de stat | `system.stats.<stat>.mod.mod` |
 | Paliers (MdS) | `system.stats.<stat>.stage.mod` |
-| Évasion | `system.modifiers.evasion.physical.mod` (ou `special`, `speed`) |
+| Évasion (ÉVA) | `system.secondaryStats.esquive.mod.mod`, en points de d100 (+5 = un ancien +1). Les évasions de PTR `system.modifiers.evasion.*` ne sont lues par aucun jet de l'Épopée : la migration 0.117 les convertit, le vérificateur les signale |
+| Précision (PRE) | `system.secondaryStats.precision.mod.mod` (bonus fixe, points de d100) ; ses MdS : `system.secondaryStats.precision.stage.mod` (un dé par MdS selon le niveau, ajouté au jet de précision ; même chose pour `esquive`) |
 | Réduction de dégâts | `system.modifiers.damageReduction.physical.mod` (ou `special`) |
-| Bonus de CA | `system.modifiers.acBonus.mod` |
-| Plage de critique | `system.modifiers.critRange.mod` |
+| Bonus de CA | `system.modifiers.acBonus.mod` (hérité de PTR, plus utilisé par les données : écrire Précision (PRE) ci-dessus) |
+| Taux de critique | `system.modifiers.critRange.mod` (points de d100 : +10 = critique sur 85+) |
 | Initiative | `system.modifiers.initiative.mod` |
-| Portée d'effet | `system.modifiers.effectRange.mod` |
+| Portée d'effet | `system.modifiers.effectRange.mod` (points de d100) |
 | Bonus aux compétences | `system.modifiers.skillBonus.mod` |
 | Jets de sauvegarde | `system.modifiers.saveChecks.mod` |
 | Points à dépenser | `system.modifiers.statPoints.mod`, `featPoints.mod`, `edgePoints.mod` |
@@ -68,14 +70,17 @@ posée sur la capacité elle-même, `{item|id}` donne son id.
 | Dégâts | `all`, `damage`, `damage-roll`, `<X>-damage`, `melee-damage`, `ranged-damage`, `self-damage`, `struggle-damage` |
 | Valeur de DB | `damage-base`, `<X>-damage-base` |
 | Dés de dégâts | `damage-dice`, `<X>-damage-dice` |
-| Plage de critique | `crit-range`, `<X>-crit-range` |
+| Taux de critique (points de d100) | `crit-range`, `<X>-crit-range` |
 | Portée d'effet | `effect-range`, `<X>-effect-range` |
 | Compétences | `all`, `check`, `skill-check`, `skill-<clé>` |
 | Initiative | `all`, `initiative` |
+| Difficulté des jets de précision **contre** l'acteur | `evasion` (règle posée sur la cible ; compte aussi pour les lancers de Poké Ball) |
 | Jets de sauvegarde | `save-check` |
 | Mode Hyper | `hypermode` |
 | Lancer de Poké Ball | `all`, `attack-roll`, `pokeball-throw`, `<id>-attack-roll` |
 | Capture | `all`, `capture-roll`, `capture-check`, `capture-dc`, `<id>-capture-roll` |
+
+Sur un jet de compétence, `all` est un bonus au total (il n'est plus compté en nombre de dés).
 
 **Pour ApplyEffect et EphemeralEffect uniquement :** `damage-received`, `damage-dealt`,
 `<X>-damage-received`, `<X>-damage-dealt`. Un Flat Modifier posé dessus n'a aucun effet.
@@ -86,6 +91,7 @@ posée sur la capacité elle-même, `{item|id}` donne son id.
 |---|---|
 | Nombre | `1` |
 | Formule | `floor(@actor.system.level.current / 20) + 1` |
+| STAB de l'acteur | `@actor.system.stab` |
 | Valeur injectée | `{actor\|system.health.total}`, `{item\|system.quantity}` |
 | Choix d'un ChoiceSet | `{item\|flags.pe.rulesSelections.<flag>}` |
 | Dés (selector `damage-dice`) | `1d10` |
@@ -101,7 +107,9 @@ les options d'un acteur en jeu : `game.actors.getName("Nom").getRollOptions()` d
 | Acteur | `self:type:pokemon`, `self:types:fire`, `self:pokemon:shiny` |
 | Objets et états sur l'acteur | `ability:<slug>`, `capability:<slug>`, `effect:<slug>`, `condition:<slug>`, `species:<slug>` |
 | Cible | `target:types:fire`, `target:condition:poisoned`, `target:distance:4+`, `target:flanked` |
-| Capacité | `move:type:fire`, `move:category:physical`, `move:frequency:at-will`, `move:range:<x>`, `move:damage-base:<n>`, `move:ac:<n>`, `move:is-stab`, `move:<mot-clé>` |
+| Capacité | `move:type:fire`, `move:category:physical`, `move:frequency:at-will`, `move:range:<x>`, `move:damage-base:<n>`, `move:ac:<n>`, `move:is-stab`, `move:<mot-clé>`, `move:contest:<cool\|tough\|beauty\|smart\|cute>` |
+| Voyage | `travel`, `travel:navigation`, `travel:terrain:<id>`, `travel:pace:<id>` (jet du Navigateur) |
+| Fenêtre de jet | `manual` : n'existe jamais, le modificateur arrive décoché et le joueur le coche ; l'option d'un `RollOption` `toggleable` n'existe que si le joueur coche sa case (`move:mode:pass` de Frost Slash) |
 | Compétence | `skill:charm`, `skill:<rang>` |
 | Objet | `item:equipped`, `item:enabled`, `item:slug:<slug>` |
 
@@ -122,6 +130,18 @@ Les options `target:` et `move:` n'existent que pendant un jet.
 **À éviter :** dans le code actuel, `nand` est vrai quand toutes ses conditions sont vraies, et
 `if`/`then` quand les deux le sont. Ils ne suivent donc pas leur sens logique habituel. Utilise
 plutôt `not`, `and` et `or`.
+
+## 5 bis. Options communes ajoutées par l'Épopée
+
+| Option | Règles | Effet |
+|---|---|---|
+| `"scope": "party"` | toutes (sauf `GrantItem`, `TempHP`, `ChoiceSet`) | Sur un objet du Dresseur : s'applique aux Pokémon de son équipe, pas au Dresseur. `"self-and-party"` : aux deux. |
+| `"slug"` | `FlatModifier` | Même slug explicite = non cumulable (le meilleur compte, l'autre est grisé « non cumulable »). Accepte `{item\|…}`. |
+| `"stackable"` | `FlatModifier` | `true` : chaque objet compte, même avec un slug ; `false` : jamais cumulé. Par défaut : cumulé seulement sans slug. |
+| `"variable": true` | `FlatModifier` | La fenêtre de jet affiche un champ pour la valeur (« +??? »). |
+| `"hideIfDisabled"` | `FlatModifier` | Masque la ligne quand le prédicat échoue (par défaut). Ignoré pour un modificateur `manual`, toujours affiché. |
+| `"range"` | `ApplyEffect` | Seuil sur le d100 : `85` = « sur 85+ ». |
+| `"toggleable": true` | `RollOption` | Case à cocher dans la fenêtre du jet dont le domaine est `domain` (`{item\|id}-attack` : le jet de précision de la Capacité qui porte la règle), décochée au départ, libellé `label`. Cochée, `option` s'ajoute au jet (prédicats des modificateurs et du taux de critique), puis à ses dégâts et aux effets qu'il applique. |
 
 ## 6. Relevé des compendiums
 

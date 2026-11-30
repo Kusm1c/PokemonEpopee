@@ -2,6 +2,7 @@ import { PTUModifier, StatisticModifier } from "../../../actor/modifiers.js";
 import { PTUDiceCheck } from "../check.js";
 import { localize } from "../../../i18n.js";
 import { MAX_ROLL_COUNT, clampRollCount } from "../roll-count.js";
+import { activateModifierRows, modifierRowsData } from "./modifier-rows.js";
 
 /**
  * Epopee: the "Nombre de jets" field, for every roll but damage - advantage applies to
@@ -32,9 +33,11 @@ export class CheckDialog extends Application {
      * @param {String} context.fortuneType
      * @param {StatisticModifier} context.statistic
      * @param {number} [context.rollCount] how many rolls the "Nombre de jets" field starts at
-     * @returns {Promise<{fortuneType: String, rollMode: String, statistic: StatisticModifier, rollCount: number}>}
+     * @param {{option: string, label: string, checked: boolean}[]} [context.toggles] options the player may tick (RollOption `toggleable`)
+     * @param {Set<string>} [context.rollOptions] the check's roll options, which the ticked ones join
+     * @returns {Promise<{fortuneType: String, rollMode: String, statistic: StatisticModifier, rollCount: number, toggles: string[]}>}
      */
-    static async DisplayDialog({title, fortuneType, rollMode, statistic, type, rollModeLocked = false, rollCount = 1}) {
+    static async DisplayDialog({title, fortuneType, rollMode, statistic, type, rollModeLocked = false, rollCount = 1, toggles = [], rollOptions = null}) {
         return new Promise((resolve) => {
             const dialog = new CheckDialog({
                 resolve,
@@ -44,14 +47,21 @@ export class CheckDialog extends Application {
                 statistic,
                 type,
                 rollModeLocked,
-                rollCount
+                rollCount,
+                toggles,
+                rollOptions
             });
             dialog.render(true);
         });
     }
 
-    constructor({resolve, title, fortuneType, rollMode, statistic, type, rollModeLocked = false, rollCount = 1}) {
+    constructor({resolve, title, fortuneType, rollMode, statistic, type, rollModeLocked = false, rollCount = 1, toggles = [], rollOptions = null}) {
         super({title});
+
+        // Epopee: "If used as a Pass Move" and the like - ticked, the option is tested by
+        // the modifiers here at once, and joins the roll (PTUDiceCheck#applyToggles).
+        this.toggles = (toggles ?? []).map(t => ({ ...t, checked: !!t.checked }));
+        this.rollOptions = rollOptions instanceof Set ? rollOptions : new Set(rollOptions ?? []);
 
         this.resolve = resolve;
         this.fortuneType = fortuneType;
@@ -95,7 +105,7 @@ export class CheckDialog extends Application {
 
         return {
             appId: this.id,
-            modifiers: this.check.modifiers,
+            ...modifierRowsData(this.check),
             totalModifier: this.check.totalModifier,
             rollModes: CONFIG.Dice.rollModes,
             rollMode,
@@ -106,8 +116,14 @@ export class CheckDialog extends Application {
             none,
             misfortune,
             extraClasses: this.extraClasses.join(" "),
+            toggles: this.toggles,
             ...rollCountData({ count: this.rollCount, type: this.type })
         };
+    }
+
+    /** The ticked options. */
+    get checkedToggles() {
+        return this.toggles.filter(t => t.checked).map(t => t.option);
     }
 
     /** @override */
@@ -121,6 +137,7 @@ export class CheckDialog extends Application {
                 rollMode: thisref.rollMode,
                 statistic: thisref.check,
                 rollCount: thisref.rollCount,
+                toggles: thisref.checkedToggles,
             });
             thisref.isResolved = true;
             thisref.close();
@@ -153,15 +170,21 @@ export class CheckDialog extends Application {
             });
         }
 
-        for (const checkbox of $html.find(".dialog-row input[type=checkbox]")) {
-            checkbox.addEventListener("click", (event) => {
-                const checkbox = event.currentTarget;
-                const index = Number(checkbox.dataset.modifierIndex);
-                this.check.modifiers[index].ignored = !checkbox.checked;
-                this.check.calculateTotal();
+        for (const checkbox of $html.find(".roll-toggles input[type=checkbox]")) {
+            checkbox.addEventListener("click", () => {
+                const toggle = this.toggles.at(Number(checkbox.dataset.toggleIndex));
+                if (!toggle) return;
+
+                toggle.checked = checkbox.checked;
+                // Tested here, not only in calculateTotal, which skips an empty set.
+                const options = new Set([...this.rollOptions, ...this.checkedToggles]);
+                for (const modifier of this.check.modifiers) modifier.test(options);
+                this.check.calculateTotal(options);
                 this.render();
             });
         }
+
+        activateModifierRows($html, this);
 
         const addModifierButton = $html.find("button.add-modifier")[0];
         addModifierButton?.addEventListener("click", () => {
@@ -180,7 +203,7 @@ export class CheckDialog extends Application {
             if (errors.length > 0) {
                 ui.notifications.error(errors.join(" "));
             } else {
-                this.check.push(new PTUModifier({label: name, modifier: value}));
+                this.check.push(new PTUModifier({label: name, modifier: value, stackKey: `added-${foundry.utils.randomID()}`}));
                 this.render();
             }
         });
@@ -247,7 +270,7 @@ export class CheckModifiersDialog extends Application {
 
         return {
             appId: this.id,
-            modifiers: this.check.modifiers,
+            ...modifierRowsData(this.check),
             totalModifier: this.check.totalModifier,
             rollModes: CONFIG.Dice.rollModes,
             rollMode,
@@ -304,15 +327,7 @@ export class CheckModifiersDialog extends Application {
             });
         }
 
-        for (const checkbox of $html.find(".dialog-row input[type=checkbox]")) {
-            checkbox.addEventListener("click", (event) => {
-                const checkbox = event.currentTarget;
-                const index = Number(checkbox.dataset.modifierIndex);
-                this.check.modifiers[index].ignored = !checkbox.checked;
-                this.check.calculateTotal();
-                this.render();
-            });
-        }
+        activateModifierRows($html, this);
 
         const addModifierButton = $html.find("button.add-modifier")[0];
         addModifierButton?.addEventListener("click", () => {
@@ -331,7 +346,7 @@ export class CheckModifiersDialog extends Application {
             if (errors.length > 0) {
                 ui.notifications.error(errors.join(" "));
             } else {
-                this.check.push(new PTUModifier({label: name, modifier: value}));
+                this.check.push(new PTUModifier({label: name, modifier: value, stackKey: `added-${foundry.utils.randomID()}`}));
                 this.render();
             }
         });

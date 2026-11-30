@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-    Extract a compendium pack to JSON, or compile JSON back into a pack.
+    Extract a compendium pack to JSON, compile JSON back into a pack, or import a batch
+    of new documents into existing packs.
 
 .DESCRIPTION
     A thin wrapper around the official Foundry CLI (@foundryvtt/foundryvtt-cli), vendored
@@ -18,15 +19,24 @@
 
 .PARAMETER Command
     extract - pack -> one JSON file per document, in packs/_source/<pack>/
-    compile - those JSON files -> back into the pack
+    compile - those JSON files -> back into the pack (entries absent from the folder are
+              DELETED from the pack: always extract first)
+    import  - packs/_import/<lot>/<pack>/*.json -> added to or replaced in packs/<pack>.
+              Nothing else in the pack is touched, so no prior extract is needed.
 
 .PARAMETER Pack
     Pack name as it appears under packs/, e.g. moves, abilities, species.
+    For import: the lot name, a folder under packs/_import/ (e.g. pe-classes-base), whose
+    sub-folders are named after the target packs.
 
 .EXAMPLE
     .\pack.ps1 extract moves
     # edit the files in packs\_source\moves
     .\pack.ps1 compile moves
+
+.EXAMPLE
+    .\pack.ps1 import pe-classes-base
+    # adds the documents of packs\_import\pe-classes-base\<pack>\ to each packs\<pack>
 
 .NOTES
     Commit the pack before compiling. A bad write cannot be recovered from the pack
@@ -34,13 +44,13 @@
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("extract", "compile")]
+    [ValidateSet("extract", "compile", "import")]
     [string]$Command,
 
     [Parameter(Mandatory = $true)]
     [string]$Pack,
 
-    [string]$FoundryExe = "C:\Program Files\Foundry Virtual Tabletop\Foundry Virtual Tabletop.exe"
+    [string]$FoundryExe = "C:\Users\PC GAMING\AppData\Local\Programs\Foundry Virtual Tabletop\Foundry Virtual Tabletop.exe"
 )
 
 $ErrorActionPreference = "Stop"
@@ -50,13 +60,19 @@ $cliDir  = Join-Path $PSScriptRoot "fvtt-cli"
 $runner  = Join-Path $PSScriptRoot "run-cli.mjs"
 $packDir = Join-Path $repo "packs\$Pack"
 $srcDir  = Join-Path $repo "packs\_source\$Pack"
+$lotDir  = Join-Path $repo "packs\_import\$Pack"
 
 if (-not (Test-Path $FoundryExe)) {
     throw "Foundry introuvable : '$FoundryExe'. Passe -FoundryExe avec le bon chemin."
 }
-if (-not (Test-Path $packDir)) {
+if ($Command -eq "import") {
+    if (-not (Test-Path $lotDir)) {
+        throw "Lot '$Pack' introuvable : aucun dossier packs\_import\$Pack."
+    }
+}
+elseif (-not (Test-Path $packDir)) {
     $available = (Get-ChildItem (Join-Path $repo "packs") -Directory |
-                  Where-Object { $_.Name -ne "_source" } |
+                  Where-Object { $_.Name -notlike "_*" } |
                   Select-Object -ExpandProperty Name) -join ", "
     throw "Pack '$Pack' introuvable. Packs disponibles : $available"
 }
@@ -119,5 +135,25 @@ switch ($Command) {
         Write-Host ""
         Write-Host "Pack mis a jour : packs\$Pack" -ForegroundColor Green
         Write-Host "Pense a commiter les fichiers .ldb pour partager tes modifications." -ForegroundColor Yellow
+    }
+    "import" {
+        $targets = @(Get-ChildItem $lotDir -Directory)
+        if ($targets.Count -eq 0) { throw "Le lot '$Pack' ne contient aucun dossier de pack." }
+        # Check every target before writing anything, so a typo cannot leave a lot half imported.
+        foreach ($target in $targets) {
+            if (-not (Test-Path (Join-Path $repo "packs\$($target.Name)"))) {
+                throw "Pack '$($target.Name)' introuvable (dossier packs\_import\$Pack\$($target.Name))."
+            }
+        }
+        foreach ($target in $targets) {
+            $destination = Join-Path $repo "packs\$($target.Name)"
+            Write-Host "Import dans packs\$($target.Name)..." -ForegroundColor Cyan
+            if ((Invoke-Cli @("import", $target.FullName, $destination)) -ne 0) {
+                throw "Echec de l'import dans packs\$($target.Name) (voir l'erreur ci-dessus). Les packs deja traites sont a jour ; relancer est sans risque."
+            }
+        }
+        Write-Host ""
+        Write-Host "Lot '$Pack' importe." -ForegroundColor Green
+        Write-Host "Pense a commiter les fichiers .ldb des packs modifies." -ForegroundColor Yellow
     }
 }

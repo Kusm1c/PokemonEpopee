@@ -85,5 +85,18 @@ test("EOT is a one-use pool that resets on EOT", () => {
     assert.equal(resetsOn("EOT", "eot"), true);
 });
 
+test("French frequencies and the per-turn period", () => {
+    assert.equal(parseFrequency("À volonté - Action Standard").unlimited, true);
+    assert.equal(parseFrequency("Statique").unlimited, true);
+    assert.deepEqual([parseFrequency("Scène x2").period, parseFrequency("Scène x2").max], ["scene", 2]);
+    assert.deepEqual([parseFrequency("3/jour").period, parseFrequency("3/jour").max], ["daily", 3]);
+    assert.deepEqual([parseFrequency("1 / scène").period, parseFrequency("1 / scène").max], ["scene", 1]);
+    assert.deepEqual([parseFrequency("1/tour").period, parseFrequency("1/tour").max], ["turn", 1]);
+    assert.equal(parseFrequency("Journalier x3 - Action Libre").max, 3);
+    assert.equal(parseFrequency("Un tour sur deux").period, "eot");
+    assert.equal(parseFrequency("Daily x2-Standard Action").max, 2);
+    assert.equal(resetsOn("1/tour", "turn"), true);
+});
+
 if (failures > 0) { console.error(`\n${failures} test(s) failed.`); process.exit(1); }
 console.log("\nAll usage tests passed.");

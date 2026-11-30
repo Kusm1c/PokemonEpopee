@@ -74,6 +74,13 @@ class RuleElementPTU extends foundry.abstract.DataModel {
         if(this.item?.enabled !== undefined) {
             this.ignored = !this.item.enabled;
         }
+
+        // Epopee: "scope": "party" - a rule on a Trainer's item that applies to their Pokémon
+        // (PTUPokemonActor#preparePartyRuleElements copies it onto each of them), not to the
+        // Trainer. "self-and-party" applies to both.
+        if(this.scope === "party" && this.actor?.type === "character") {
+            this.ignored = true;
+        }
     }
 
     /** @override */
@@ -85,6 +92,7 @@ class RuleElementPTU extends foundry.abstract.DataModel {
             priority: new foundry.data.fields.NumberField({type: Number, required: false, nullable: false, integer: true, initial: 100}),
             ignored: new foundry.data.fields.BooleanField({type: Boolean, required: false, nullable: false, initial: false}),
             predicate: new PredicateField(),
+            scope: new foundry.data.fields.StringField({type: String, required: false, nullable: true, initial: null, choices: ["self", "party", "self-and-party"]}),
         }
     }
 

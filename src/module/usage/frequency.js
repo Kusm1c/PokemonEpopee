@@ -12,13 +12,34 @@
 
 /** Periods a usage pool can reset on, in the order they are refreshed. */
 const PERIODS = {
-    EOT: "eot",       // end of turn
+    EOT: "eot",       // every other turn
+    TURN: "turn",     // once per round, back at the start of the user's turn ("1/tour")
     SCENE: "scene",
     DAILY: "daily"
 };
 
 /** Frequencies that never run out and so need no counter. */
-const UNLIMITED = ["at-will", "at will", "static", "", "none"];
+const UNLIMITED = ["at-will", "at will", "static", "", "none", "a volonte", "a-volonte", "statique", "passif", "passive"];
+
+/** Period words, English and French (accents already removed), to a period. */
+const PERIOD_WORDS = {
+    eot: PERIODS.EOT,
+    turn: PERIODS.TURN, tour: PERIODS.TURN, round: PERIODS.TURN,
+    scene: PERIODS.SCENE,
+    daily: PERIODS.DAILY, day: PERIODS.DAILY, jour: PERIODS.DAILY, journalier: PERIODS.DAILY, quotidien: PERIODS.DAILY
+};
+
+/** "Scène x2 - Action Libre" -> "scene x2"; accents and case dropped. */
+function normalizeHead(raw) {
+    // Strip the action suffix: "At Will - Standard Action" -> "At Will". A spaced dash
+    // only, so "À-volonté" or "Sang-Froid" are not cut.
+    var head = raw.split(/\s-\s|\s-$/)[0];
+    if (head === raw && raw.indexOf("-") !== -1 && raw.toLowerCase().indexOf("at-will") !== 0) {
+        // PTR also writes "At Will-Standard": cut at the first dash followed by a capital.
+        head = raw.split(/-(?=\s*[A-Z])/)[0];
+    }
+    return head.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().replace(/\s+/g, " ");
+}
 
 /**
  * @typedef {object} ParsedFrequency
@@ -33,22 +54,29 @@ const UNLIMITED = ["at-will", "at will", "static", "", "none"];
  * @returns {ParsedFrequency}
  */
 function parseFrequency(frequency) {
-    const raw = typeof frequency === "string" ? frequency : "";
-    // Strip the action suffix: "At Will - Standard Action" -> "At Will"
-    const head = raw.split("-")[0].trim().toLowerCase();
+    const raw = typeof frequency === "string" ? frequency.trim() : "";
     const unlimited = { period: null, max: null, unlimited: true, raw };
+    if (raw.toLowerCase().indexOf("at-will") === 0) return unlimited;
 
+    const head = normalizeHead(raw);
     if (UNLIMITED.indexOf(head) !== -1) return unlimited;
-    // "At-Will" survives the split as "at" because of the hyphen; catch it explicitly.
-    if (head === "at" && raw.toLowerCase().indexOf("at-will") === 0) return unlimited;
 
-    const match = head.match(/^(eot|scene|daily)(?:\s*x\s*(\d+))?$/);
-    if (!match) return unlimited;
+    // "Un tour sur deux", French for EOT.
+    if (/^(?:un )?tour sur deux$/.test(head)) return { period: PERIODS.EOT, max: 1, unlimited: false, raw };
 
-    const period = match[1];
-    const max = match[2] ? Number(match[2]) : 1;
+    // "Scene x2", "Daily", "Scène x2", "Journalier x3", "Tour"
+    var match = head.match(/^(eot|turn|tour|round|scene|daily|day|jour|journalier|quotidien)(?:\s*x\s*(\d+))?$/);
+    if (match) {
+        return { period: PERIOD_WORDS[match[1]], max: match[2] ? Number(match[2]) : 1, unlimited: false, raw };
+    }
 
-    return { period, max, unlimited: false, raw };
+    // "1/tour", "3/jour", "2 / scène", "2/scenes"
+    match = head.match(/^(\d+)\s*\/\s*(turn|tour|round|scene|day|jour)s?$/);
+    if (match) {
+        return { period: PERIOD_WORDS[match[2]], max: Number(match[1]), unlimited: false, raw };
+    }
+
+    return unlimited;
 }
 
 /**

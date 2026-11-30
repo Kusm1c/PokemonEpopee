@@ -159,7 +159,8 @@
     "Effectiveness": "Effectiveness",
     "EphemeralEffect": "Ephemeral Effect",
     "ActionPoint": "AP Consumption",
-    "ApplyEffect": "Apply Effect"
+    "ApplyEffect": "Apply Effect",
+    "ResetUses": "Reset Uses"
   },
   "PTU": {
     "Epopee": {
@@ -233,9 +234,13 @@
         "Serious": "Serious",
         "Composed": "Composed"
       },
+      "Traits": {
+        "FinishThem": "<p><strong>Finish It!</strong> {target} has 10% of its HP or less left after {attacker}'s attack. You may knock it out or leave it at 1 HP.</p>"
+      },
       "Usage": {
         "Exhausted": "{name} has no uses left ({frequency}).",
-        "ExhaustedGm": "{name} has no uses left ({frequency}). Rolled anyway: you are the GM."
+        "ExhaustedGm": "{name} has no uses left ({frequency}). Rolled anyway: you are the GM.",
+        "ResetByRule": "{source}: {actor}'s uses reset ({items})."
       },
       "Travel": {
         "GmOnly": "Only the GM can run this macro.",
@@ -684,6 +689,9 @@
           "Berry": "Ate a berry it likes and does not dislike (+{bonus})",
           "Hours": "Hours trained in a row",
           "HoursHint": "Each hour adds one more than the last: 3 hours = +1 +2 +3 = +6.",
+          "Solar": "Solar Motivation: Trainer present (+{bonus}, Loyalty)",
+          "SolarLine": "Solar Motivation: +{bonus}",
+          "SolarExtra": "Solar Motivation: the Trainer may make one more Training roll to raise the Loyalty of any of their Pokémon, this one included.",
           "RollButton": "Roll",
           "Chosen": "Type: <b>{type}</b>",
           "BerryLine": "Berry: +{bonus}",
@@ -741,6 +749,8 @@
         "ApplyFailed": "Failed to apply {item} to {actor}",
         "CannotAdd": "{type} cannot be added to {actor}",
         "RefreshNotOwned": "The item must be owned to refresh from the compendium",
+        "RelayNoGm": "No GM connected: the effect cannot be applied to {actor}.",
+        "RelayTimeout": "The GM did not answer: the effect was not applied to {actor}.",
         "RefreshNoSource": "Could not find the latest source for this item",
         "RefreshTypeMismatch": "The item type must match the latest source type",
         "Refreshed": "{name} updated from the compendium",
@@ -868,6 +878,7 @@
         "DomainAll": "Domain is 'all' if empty",
         "RollOption": "Roll Option",
         "ValueTrue": "Value is 'true' if empty",
+        "Toggleable": "Checkbox in the roll dialog",
         "Uuid": "UUID",
         "CopyToClipboard": "Copy to clipboard",
         "SourceId": "Source ID",
@@ -893,6 +904,7 @@
         "Ac": "AC",
         "Vulnerable": "Vulnerable",
         "Flanked": "Flanked",
+        "SupportNoEvasion": "Support: no Evasion",
         "DamageBase": "Damage Base",
         "Stab": "STAB",
         "SheetDamageBonus": "Sheet Damage Bonus",
@@ -910,6 +922,7 @@
         "SunnyWeather": "Sunny Weather",
         "ColdWeather": "Cold Weather",
         "CombatStage": "CS {stat} ({stages})",
+        "EsquiveStages": "Évasion (ÉVA) CS {dice}: {total}",
         "SaveCheck": "Save Check Mod"
       },
       "Chat": {
@@ -940,6 +953,8 @@
         "Roll": "Roll",
         "Utilize": "Utilize?",
         "UnnamedModifier": "Unnamed Modifier",
+        "NotStacking": "does not stack",
+        "NotStackingHint": "Does not stack with \"{kept}\" (same identifier): only the best counts.",
         "Ok": "Ok",
         "RollCount": "Number of rolls",
         "RollCountHint": "The best is kept.",
@@ -1282,7 +1297,8 @@
         "class": "Class",
         "origin": "Origin",
         "five-strike": "Five Strike",
-        "ranged-launching-distance": "Ranged"
+        "ranged-launching-distance": "Ranged",
+        "ally": "Ally|Support"
       },
       "CommonMoves": {
         "None": "No common move in the Moves compendium.",
@@ -1377,8 +1393,8 @@
     "TotalHealth": "Total Health",
     "IgnoringInjuries": "Ignoring Injuries",
     "HardenedEffect0": "Injuries beyond the 5th do not lower Maximum Hit Points",
-    "HardenedEffect1": "+1 to Critical Hit and Effect Range",
-    "HardenedEffect2": "+1 Evasion and +5 Initiative",
+    "HardenedEffect1": "+5 to Critical Hit and Effect Range",
+    "HardenedEffect2": "+5 Évasion (ÉVA) and +5 Initiative",
     "HardenedEffect3": "+5 Damage Reduction",
     "HardenedEffect4": "Immune to Loss of Hit Points (but not damage) from all effects",
     "HardenedEffect5": "Resist all damage one step further",

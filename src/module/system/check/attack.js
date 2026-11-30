@@ -3,9 +3,12 @@ import { sluggify } from "../../../util/misc.js";
 import { CheckModifier, PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
 import { PTUCondition } from "../../item/index.js";
 import { ALL_STATUS_DEFINITIONS } from "../../statuses/definitions.js";
-import { esquiveValue, precisionBonus } from "../../stats/secondary.js";
+import { esquiveValue, precisionBonus, secondaryStages } from "../../stats/secondary.js";
+import { mdsTerm } from "../../combat-math/formula.js";
 import { ACCURACY_DIE, critFaces } from "../../combat-math/config.js";
+import { hasKeyword } from "../../keywords/index.js";
 import { PTUDiceCheck } from "./check.js";
+import { moveAc } from "../../item/move/accuracy.js";
 import { localize } from "../../i18n.js";
 import { AttackRoll } from "./rolls/attack-roll.js";
 
@@ -13,6 +16,16 @@ class PTUAttackCheck extends PTUDiceCheck {
 
     get isSelfAttack() {
         return this._isSelfAttack ??= this.selectors.includes("self-attack");
+    }
+    /**
+     * A support move (keyword "Soutien" / "Ally") aimed at someone who is not the user's
+     * enemy: they do not try to dodge it.
+     * @param {object} targetActor
+     */
+    isSupportFor(targetActor) {
+        if (this.isSelfAttack || !targetActor) return false;
+        if (!hasKeyword(this.item?.system?.keywords ?? [], "ally")) return false;
+        return !this.actor?.isEnemyOf?.(targetActor);
     }
     get isRangedAttack() {
         return this._isRangedAttack ??= this.selectors.includes("ranged-attack");
@@ -58,7 +71,7 @@ class PTUAttackCheck extends PTUDiceCheck {
         // Epopee: the AC is no longer a penalty on the roll - it is part of the number to
         // beat, with the target's Esquive (see execute). A move with no AC still cannot
         // miss, which is what the Infinity modifier means to the outcome check.
-        if (isNaN(Number(this.item.system.ac))) {
+        if (moveAc(this.item.system.ac) === null) {
             this.modifiers.unshift(new PTUModifier({
                 slug: "accuracy-check",
                 label: localize("PTU.Epopee.Modifiers.AccuracyCheck"),
@@ -86,6 +99,12 @@ class PTUAttackCheck extends PTUDiceCheck {
                 modifier: precision
             }));
         }
+
+        // Epopee: each MdS of Précision (PRE) is a die on the roll - 1d4 per MdS up to
+        // level 20, 1d6 to 40... (mdsTerm), by the attacker's level. PTUDiceCheck#execute
+        // writes them into the formula ("1d100 + 2d4 + 15"), so they show on the card.
+        const precisionStages = secondaryStages(this.actor, "precision");
+        this.extraDice = mdsTerm(this.actor.system?.level?.current ?? 1, precisionStages).formula;
 
         const critRangeModifiers = [
             new PTUModifier({
@@ -116,16 +135,38 @@ class PTUAttackCheck extends PTUDiceCheck {
     prepareStatistic() {
         super.prepareStatistic(sluggify(game.i18n.format("PTU.Action.AttackRoll", { move: this.item.name })));
 
-        this.critMod = Math.max(
+        this.critMod = this.computeCritMod();
+        return this;
+    }
+
+    /** The crit range of the roll: the crit range modifiers that apply, summed. */
+    computeCritMod() {
+        return Math.max(
             0,
             Object.values(
                 this.critRangeModifiers.reduce((acc, mod) => {
-                    if(!mod.ignored && !acc[mod.slug]) acc[mod.slug] = mod.modifier;
+                    const key = mod.stackKey ?? mod.slug;
+                    // Same stack key: the best counts (see pickStackingModifiers).
+                    if(!mod.ignored && !(acc[key] >= mod.modifier)) acc[key] = mod.modifier;
                     return acc;
                 }, {})
             ).reduce((acc, mod) => acc + mod, 0)
         )
-        return this;
+    }
+
+    /**
+     * @override
+     * Epopee: an option ticked in the dialog can change the crit range ("If used as a Pass
+     * Move, Frost Slash is a Critical Hit on 85+"): it is worked out again, for every target.
+     */
+    applyToggles(options, dcs) {
+        super.applyToggles(options, dcs);
+        if (!options?.length) return;
+
+        for (const modifier of this.critRangeModifiers ?? []) modifier.test(this.options);
+        this.critMod = this.computeCritMod();
+        const critRange = critFaces(this.critMod);
+        for (const target of dcs?.targets?.values?.() ?? []) target.critRange = critRange;
     }
 
     /* -------------------------------------------- */
@@ -165,7 +206,7 @@ class PTUAttackCheck extends PTUDiceCheck {
         })();
 
         /** @type {DcCollection} */
-        const dcs = (() => {
+        const dcs = await (async () => {
             const targets = new Map();
             // Accuracy results (on the d100) that crit: 95+, minus 5 per point of crit range.
             const critRange = critFaces(this.critMod);
@@ -193,8 +234,8 @@ class PTUAttackCheck extends PTUDiceCheck {
                 // Esquive is the target's base + mod + combat stages (stats/secondary.js).
                 // It replaces PTR's Physical / Special / Speed Evasion, which scaled on its
                 // own from the defence stats and was picked by the move's category.
-                const ac = Number(this.item?.system.ac);
-                if (Number.isFinite(ac)) {
+                const ac = moveAc(this.item?.system.ac);
+                if (ac !== null) {
                     target.statistic.push(new PTUModifier({
                         slug: "ac",
                         label: localize("PTU.Epopee.Modifiers.Ac"),
@@ -210,13 +251,34 @@ class PTUAttackCheck extends PTUDiceCheck {
                         modifier: 0
                     }));
                 }
-                // Nobody dodges their own move.
+                // Nobody dodges their own move, nor a support move ("Soutien" keyword) from
+                // someone who is not their enemy: an AC 0 order cannot miss its ally.
+                else if (this.isSupportFor(context.actor)) {
+                    target.statistic.push(new PTUModifier({
+                        slug: "esquive",
+                        label: localize("PTU.Epopee.Modifiers.SupportNoEvasion"),
+                        modifier: 0
+                    }));
+                }
                 else if (!this.isSelfAttack) {
                     target.statistic.push(new PTUModifier({
                         slug: "esquive",
                         label: game.i18n.localize("PTU.Epopee.Esquive"),
                         modifier: esquiveValue(context.actor)
                     }));
+
+                    // Epopee: each MdS of Évasion (ÉVA) is a die on the difficulty, by the
+                    // target's own level - like the defensive MdS dice on damage. Rolled now,
+                    // once per target; the line shows the dice and what they rolled.
+                    const evasion = mdsTerm(context.actor.system?.level?.current ?? 1, secondaryStages(context.actor, "esquive"));
+                    if (evasion.sign !== 0) {
+                        const roll = await new Roll(evasion.dice).evaluate();
+                        target.statistic.push(new PTUModifier({
+                            slug: "esquive-mds",
+                            label: localize("PTU.Epopee.Modifiers.EsquiveStages", { dice: evasion.formula, total: roll.total }),
+                            modifier: roll.total * evasion.sign
+                        }));
+                    }
                 }
 
                 for (const modifier of extractModifiers(context.actor.synthetics, ["evasion"], { test: context.options })) {
@@ -227,7 +289,8 @@ class PTUAttackCheck extends PTUDiceCheck {
                     target.statistic.push(new PTUModifier({
                         slug: "flanked",
                         label: localize("PTU.Epopee.Modifiers.Flanked"),
-                        modifier: -2
+                        // -2 on the d20 of PTR, in d100 points.
+                        modifier: -10
                     }));
                 }
 

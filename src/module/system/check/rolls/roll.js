@@ -3,6 +3,11 @@ class CheckRoll extends foundry.dice.Roll {
         return "systems/pe/static/templates/chat/check/check-roll.hbs";
     }
 
+    /**
+     * Rolls now carry their flat modifier in the formula (see withFlatModifier in
+     * check.js). `modifierValue` is only set on chat messages made before that change;
+     * it is still added back so those older cards render as they did.
+     */
     get total() {
         const baseTotal = super.total;
         const modifierValue = this.options.modifierValue ?? 0;

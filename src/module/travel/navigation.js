@@ -182,7 +182,9 @@ async function performNavigationRoll({ actorUuid, terrainId, bonusIds = [], pace
         lockRollMode: true,
         modifiers,
         title: localize(`${K}.RollTitle`, { terrain: terrainName(terrain) }),
-        rollCount: pace.navigation.rollTwice ? 2 : 1
+        rollCount: pace.navigation.rollTwice ? 2 : 1,
+        // "travel" lets a modifier written for travel rolls apply on its own (Passage sûr).
+        extraRollOptions: ["travel", "travel:navigation", `travel:terrain:${terrain.id}`, `travel:pace:${pace.id}`]
     });
     // A skill check resolves to { rolls, targets, totals }; the roll's total is the kept one.
     const total = result?.rolls?.[0]?.total;

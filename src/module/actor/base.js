@@ -1027,7 +1027,8 @@ class PTUActor extends Actor {
                     type: "move",
                     img: CONFIG.PTU.data.typeEffectiveness[type].images.icon,
                     system: {
-                        ac: isStrugglePlus ? 3 : 4,
+                        // Epopee: d100 ACs (PTR's AC 3 / 4 on the d20, 5t - 5).
+                        ac: isStrugglePlus ? 10 : 15,
                         damageBase: isStrugglePlus ? 5 : 4,
                         stab: false,
                         frequency: "At-Will",
@@ -1177,9 +1178,10 @@ class PTUActor extends Actor {
         };
 
         if (!move.rollable) {
-            // A common move with nothing to roll (Garde, Réaction) is announced: its card
-            // carries the rule.
-            if (move.system.common) action.roll = async () => commonUnlocked() ? move.sendToChat() : null;
+            // Epopee: a move with nothing to roll - no AC and no Damage Base, like Calmant or
+            // Garde - goes to the chat from its icon: the card's "Utiliser" button applies
+            // it to the current targets (PTUMove#use), and spends its use there.
+            action.roll = async () => commonUnlocked() ? move.sendToChat() : null;
             return action;
         }
 
@@ -1327,7 +1329,9 @@ class PTUActor extends Actor {
                 source: {
                     actor: this,
                     token: params.token ?? null,
-                    options
+                    // Epopee: the caller's context ("travel" for the Navigator) reaches the
+                    // predicates, so a modifier written for it applies on its own.
+                    options: params.extraRollOptions?.length ? [...options, ...params.extraRollOptions] : options
                 },
                 targets: params.targets ?? [...game.user.targets],
                 selectors,

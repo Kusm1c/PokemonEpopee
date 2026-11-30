@@ -4,6 +4,11 @@ import { extractModifiers, extractRollSubstitutions } from "../../rules/helpers.
 import { PTUCheck } from "../../system/check/check.js";
 import { PTUItemItem } from "./document.js";
 import { localize } from "../../i18n.js";
+import { esquiveValue, precisionBonus, secondaryStages } from "../../stats/secondary.js";
+import { mdsTerm } from "../../combat-math/formula.js";
+
+/** PTR's AC 4 for a throw, on the d100 (5t - 5, like the moves' AC since schema 0.116). */
+const POKEBALL_THROW_AC = 15;
 
 class PokeballItem extends PTUItemItem {
     get rollable() {
@@ -17,7 +22,35 @@ class PokeballItem extends PTUItemItem {
 
     get ac() {
         // TODO: Allow AC manipulation
-        return 4;
+        return POKEBALL_THROW_AC;
+    }
+
+    /**
+     * Epopee: the difficulty of a throw, as for a move: its AC + the target's Évasion (ÉVA)
+     * and the dice of its MdS, rolled now at the target's level (system/check/attack.js).
+     * A Vulnerable target does not dodge; a flanked one is easier to hit.
+     * @param {object} context the throw's check context (PTUActor#getCheckContext)
+     * @returns {Promise<{slug: string, value: number}>}
+     */
+    async throwDifficulty(context) {
+        const target = context.target?.actor ?? null;
+        const options = context.options ?? new Set();
+        let value = this.ac;
+
+        if (target && !options.has("target:condition:vulnerable")) {
+            value += esquiveValue(target);
+
+            const evasion = mdsTerm(target.system?.level?.current ?? 1, secondaryStages(target, "esquive"));
+            if (evasion.sign !== 0) value += (await new Roll(evasion.dice).evaluate()).total * evasion.sign;
+        }
+        if (target?.synthetics) {
+            // Same stacking as the other modifiers: one of a slug counts (StatisticModifier).
+            value += new StatisticModifier("evasion", extractModifiers(target.synthetics, ["evasion"], { test: options }), options).totalModifier;
+        }
+        // -2 on the d20 of PTR, in d100 points.
+        if (options.has("target:flanked")) value -= 10;
+
+        return { slug: "PTU.Epopee.Esquive", value };
     }
 
     get modifier() {
@@ -83,18 +116,24 @@ class PokeballItem extends PTUItemItem {
                 }
             }
 
+            // Epopee: the throw is an accuracy roll like a move's - 1d100 + the thrower's
+            // Précision (PRE) and the dice of its MdS, against the AC + the target's Évasion
+            // (ÉVA) (throwDifficulty). It read PTR's acBonus against PTR's Speed Evasion.
             const modifiers = [];
-            modifiers.push(new PTUModifier({
-                slug: "accuracy-check",
-                label: localize("PTU.Epopee.Modifiers.AccuracyCheck"),
-                modifier: -this.ac
-            }));
-
             if (this.actor.system.modifiers.acBonus.total != 0) {
                 modifiers.push(new PTUModifier({
                     slug: "accuracy-bonus",
                     label: localize("PTU.Epopee.Modifiers.AccuracyBonus"),
                     modifier: this.actor.system.modifiers.acBonus.total
+                }));
+            }
+
+            const precision = precisionBonus(this.actor);
+            if (precision !== 0) {
+                modifiers.push(new PTUModifier({
+                    slug: "precision",
+                    label: game.i18n.localize("PTU.Epopee.Precision"),
+                    modifier: precision
                 }));
             }
 
@@ -106,10 +145,11 @@ class PokeballItem extends PTUItemItem {
                 type: "capture-throw",
                 actor: context.self.actor,
                 token: context.self.token,
-                targets: [{ ...context.target, dc: params.dc ?? context.dc, options: context.options ?? [] }],
+                targets: [{ ...context.target, dc: params.dc ?? await this.throwDifficulty(context), options: context.options ?? [] }],
                 item: context.self.item,
                 domains: selectors,
                 options: context.options,
+                extraDice: mdsTerm(this.actor.system?.level?.current ?? 1, secondaryStages(this.actor, "precision")).formula,
             }
             if (params.getFormula) rollContext.skipDialog = true;
 

@@ -17,12 +17,14 @@
 const SECONDARY_STAT_KEYS = ["precision", "esquive"];
 
 /**
- * Total a secondary stat: base + mod, then combat stages.
+ * Total a secondary stat: base + mod.
  *
- * Stages are applied as a flat +-1 per stage rather than PTR's +-10% multiplier. These
- * stats start at 0, and a percentage of zero is zero - a Precision stage would do
- * nothing at all. A flat step is also what an accuracy modifier wants to be, since it
- * is added to a d20 roll rather than scaling a damage figure.
+ * Epopee: its Modifications de Statistique (MdS, the combat stages) are not part of the
+ * total. Like the main stats' MdS, each one is a die rolled with the check - 1d4 per MdS
+ * up to level 20, 1d6 to 40, 1d8 to 60, 1d10 to 80, 1d12 beyond (combat-math/formula.js,
+ * mdsTerm), by the level of the one whose stat it is: the attacker's Précision (PRE) dice
+ * on their accuracy roll, the target's Évasion (ÉVA) dice on the difficulty
+ * (system/check/attack.js). They used to be a flat +-1 each, which on a d100 did nothing.
  *
  * @param {object} entry an entry of `system.secondaryStats`
  * @returns {{value: number, mod: number, stage: number, total: number}}
@@ -37,7 +39,7 @@ function secondaryStatTotal(entry) {
     const mod = num(entry?.mod?.value) + num(entry?.mod?.mod);
     const stage = clampSecondaryStage(num(entry?.stage?.value) + num(entry?.stage?.mod));
 
-    return { value, mod, stage, total: value + mod + stage };
+    return { value, mod, stage, total: value + mod };
 }
 
 /** Stages share the main stats' -6..+6 range. */
@@ -69,7 +71,8 @@ function prepareSecondaryStats(system) {
 }
 
 /**
- * The attacker's Precision, as a bonus to their own accuracy rolls.
+ * The attacker's Precision, as a bonus to their own accuracy rolls: base + mod. Its MdS
+ * are dice, added by the accuracy check (secondaryStages).
  *
  * @param {object} actor
  * @returns {number}
@@ -79,7 +82,21 @@ function precisionBonus(actor) {
 }
 
 /**
- * The defender's Esquive, as a penalty to accuracy rolls aimed at them.
+ * The MdS of an actor's secondary stat, clamped to -6..+6.
+ *
+ * @param {object} actor
+ * @param {"precision"|"esquive"} key
+ * @returns {number}
+ */
+function secondaryStages(actor, key) {
+    const entry = actor?.system?.secondaryStats?.[key];
+    if (!entry) return 0;
+    return secondaryStatTotal(entry).stage;
+}
+
+/**
+ * The defender's Esquive, as a penalty to accuracy rolls aimed at them: base + mod. Its
+ * MdS are dice, rolled by the accuracy check (secondaryStages).
  *
  * Returned as a positive number: the caller decides the sign, matching how PTR's
  * existing evasion modifiers are pushed onto the target statistic.
@@ -95,6 +112,7 @@ export {
     SECONDARY_STAT_KEYS,
     clampSecondaryStage,
     secondaryStatTotal,
+    secondaryStages,
     prepareSecondaryStats,
     precisionBonus,
     esquiveValue

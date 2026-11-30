@@ -85,8 +85,15 @@ class PTUSkillCheck extends PTUDiceCheck {
             ...this.extraModifiers
         ]
 
+        const diceInjectables = {injectables: {move: this.item, item: this.item, actor: this.actor}, test: this.targetOptions};
+        // Epopee: a flat modifier on "all" is a bonus to the total (it is already among the
+        // modifiers). Read here as a number of dice, a +20 also added 20d20. From "all",
+        // only real dice modifiers count.
         diceModifiers.push(
-            ...extractModifiers(this.actor.synthetics, ["all", "skill-check-dice", `skill-${this.skill}-dice`], {injectables: {move: this.item, item: this.item, actor: this.actor}, test: this.targetOptions}).reduce((arr, mod) => {
+            ...extractModifiers(this.actor.synthetics, ["all"], diceInjectables).filter((mod) => mod instanceof PTUDiceModifier)
+        );
+        diceModifiers.push(
+            ...extractModifiers(this.actor.synthetics, ["skill-check-dice", `skill-${this.skill}-dice`], diceInjectables).reduce((arr, mod) => {
                 if(mod instanceof PTUDiceModifier) {
                     arr.push(mod);
                 }

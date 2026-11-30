@@ -1,0 +1,158 @@
+# Index de référence : intégrer du contenu dans Pokémon Épopée
+
+Où trouver quoi pour ajouter des Traits, Capacités, Talents, Aptitudes ou Effets avec leur
+automatisation. Les numéros de ligne correspondent au commit `b69608a` augmenté des
+modifications du lot `pe-classes-base` v2 (29/11/2026).
+
+Guides : [guide-redaction-effets.md](guide-redaction-effets.md) (lexique, recettes texte → règles),
+[guide-regles.md](guide-regles.md) (champs Path / Selectors / Value / Predicate),
+[guide-capacites.md](guide-capacites.md) (compendium Moves, Capacités communes, extract / compile).
+
+---
+
+## 1. Ce qui est long à assimiler
+
+Classé du plus coûteux au moins coûteux à comprendre.
+
+1. **Le chemin d'une règle jusqu'au jet.** Une règle n'agit pas quand on la lit : elle dépose une
+   fabrique dans `actor.synthetics` (`statisticsModifiers`, `applyEffects`, `ephemeralEffects`)
+   pendant la préparation de l'acteur, puis chaque jet reconstruit sa liste de *selectors* et va
+   chercher ces fabriques (`extractModifiers`). Pour savoir si un modificateur s'applique, il faut
+   donc connaître : le hook de la règle (`beforePrepareData`, `onApplyActiveEffects`…), les
+   selectors construits par le jet (différents pour précision, dégâts, compétence), et le test du
+   prédicat contre des options de jet qui ne sont pas les mêmes à la préparation et au jet.
+2. **À qui s'applique une règle.** Par défaut à l'acteur qui porte l'objet. Une règle d'un objet du
+   Dresseur marquée `"scope": "party"` est recopiée sur chaque Pokémon de son équipe
+   (`PTUPokemonActor#preparePartyRuleElements`), le Dresseur étant lu dans le dossier du Pokémon,
+   ses drapeaux puis son propriétaire (`actor/pokemon/party.js`) ; `GrantItem`, `TempHP` et `ChoiceSet`, qui
+   agissent à la création, ne se propagent pas : pour eux, un Effet posé sur le Pokémon.
+3. **La double couche PTR / Épopée.** Le système est un fork de PTR : une partie du code suit
+   encore PTR (évasions physique/spéciale/vitesse, STAB sur la base de dégâts), une autre la
+   remplace (d100, Évasion (ÉVA) unique, STAB en valeur fixe, compétences en d20+10). Les
+   commentaires `Epopee:` marquent les remplacements. Depuis le schéma 0.116, les seuils, CA, taux
+   de critique et portées d'effet des données sont en points de d100 (`migration/d100.js`) ; depuis
+   0.117, les évasions de PTR des données sont devenues l'Évasion (ÉVA) ; depuis 0.118, leurs bonus
+   de précision sont des MdS de Précision (un dé par MdS) ou des valeurs d100 (rapport §10) ; 0.119
+   donne ses règles à Frost Slash (rapport §11).
+4. **Les valeurs injectées et leurs limites.** `{actor|…}`, `{item|…}`, `{rule|…}` sont résolues
+   dans les labels, selectors, chemins, prédicats, valeurs et le `slug` d'un `FlatModifier` ; un prédicat
+   objet est modifié en place à la résolution ; une valeur texte passe par
+   `Roll.replaceFormulaData` puis `Roll.safeEval` (fonctions `Math` disponibles).
+5. **Le cycle de création d'un objet.** `PTUItem.createDocuments` instancie les règles et appelle
+   `preCreate` (ChoiceSet affiche son choix, GrantItem ajoute l'objet donné à la création), puis
+   `_onCreate` appelle `onCreate` (TempHP). La suppression passe par `processGrantDeletions`
+   (cascade / détachement / restriction).
+6. **Les packs LevelDB.** La base est la source de vérité, le JSON extrait n'est qu'une copie de
+   travail ; `compile` supprime les entrées absentes du dossier. D'où l'import additif
+   (`pack.ps1 import`).
+7. **Le texte libre.** Fréquences, portées, mots-clés et prérequis sont des chaînes que le code
+   analyse à sa façon (premier entier d'une portée, jetons anglais avant le premier `-` d'une
+   fréquence, mots-clés traduits via une table d'alias).
+8. **Libellés et cumul.** `RuleElementPTU.reducedLabel` coupe tout ce qui précède « : » et une
+   parenthèse finale. Deux modificateurs de même clé de cumul (`stackKey` : le slug explicite, ou
+   slug + id de l'objet sans slug) ne s'additionnent pas : le meilleur de ceux qui s'appliquent
+   compte (`calculateTotal`), l'autre reste affiché « non cumulable ».
+9. **Créer chez quelqu'un d'autre.** Un client ne crée d'objet que dans un acteur qu'il possède ;
+   pour la cible d'un joueur, passer par `createItemsOn` (relais MJ, `system/gm-relay.js`).
+
+---
+
+## 2. Index par besoin
+
+### 2.1 Données et compendiums
+
+| Besoin | Où |
+|---|---|
+| Champs de chaque type d'objet / d'acteur | `template.json` |
+| Liste des compendiums, dossiers | `system.json` (`packs`, `packFolders`) |
+| Extraire, compiler, importer un lot | `scripts/pack-tools/pack.ps1`, `run-cli.mjs`, `import-docs.mjs` (documents, marqueurs `_delete`, correctifs `_ops`) ; `docs/guide-capacites.md` §5 |
+| Passage au d100 (conversion, migration) | `src/module/migration/d100.js`, `migration/migrations/116-d100.js` ; lot `packs/_import/pe-d100` |
+| Évasion (ÉVA) au lieu des évasions de PTR, textes au d100, règles fausses, bonus de précision | `migration/migrations/117-esquive.js`, `118-accuracy.js` (table `migration/data/accuracy-118.js`), `119-rules.js` (table `migration/data/rules-119.js`), tables générées avec le lot ; lot `packs/_import/pe-v3` (son README liste les valeurs et les Capacités) |
+| Capacités à précision 20 après le d100 | `docs/integration/d100-precision-20.md` |
+| Lots de contenu à importer | `packs/_import/<lot>/<pack>/` |
+| Vérifier un lot (structure + lexique) | `node scripts/check-content.mjs <dossier> --existing packs/_source/<pack>` |
+| Capacités communes (Lutte, Garde, Réaction) | `src/module/moves/common.js` |
+| Rattachement Trait ↔ Classe | `src/module/item/feat/document.js:20` (`_preCreate`, par `sluggify(system.class)`) |
+| Slug d'un objet | `src/module/item/base.js:18` ; algorithme `src/util/misc.js` (`sluggify`, accents conservés) |
+| Mots-clés multilingues | `src/module/keywords/index.js` ; table `PTU.Epopee.Keywords` dans `static/lang/*.json` |
+| Libellés FR (compétences, types, statuts) | `static/lang/fr.json` (`PTU.Skills`, `PTU.Type`, `PTU.Epopee.*`) |
+
+### 2.2 Règles d'automatisation
+
+| Besoin | Où |
+|---|---|
+| Registre des règles | `src/module/rules/index.js` |
+| Base commune : injection, valeurs, prédicat, label | `src/module/rules/rule-element/base.js` (`test` :212, `resolveInjectedProperties` :235, `resolveValue` :289, `reducedLabel` :112, `scope` dans le constructeur) |
+| Modificateur fixe (`FlatModifier`) | `rule-element/flat-modifier.js` (`stackable`, `variable`, `isManual`, slug injecté) |
+| Règles d'équipe (`scope`) | `rule-element/base.js` (constructeur), `actor/pokemon/document.js` (`partyTrainer`, `preparePartyRuleElements`), `actor/pokemon/party.js` (`resolvePartyTrainer` : dossier → drapeaux → propriétaire), `scripts/hooks/trainer-pokemon-sync.js` (rafraîchissement : objets, dossier, propriétaire, dossiers, personnage du joueur) |
+| Recharger des usages (`ResetUses`) | `rule-element/reset-uses.js` |
+| Donner un objet (`GrantItem`) | `rule-element/grant-item/rule-element.js` (clé `allowduplicate`, alias `allowDuplicate` dans le constructeur ; éditeur `item/sheet/rule-elements/grant-item-form.js`, renommage `[Trait]` :102, sauf même nom) ; suppressions `grant-item/helper.js` |
+| Choix (`ChoiceSet`) | `rule-element/choice-set/rule-element.js` (`#setDefaultFlag` :193 retire les accents du flag) ; fenêtre `choice-set/prompt.js` |
+| Appliquer un effet (`ApplyEffect`) | `rule-element/apply-effect.js` (seuil d100 + portée d'effet) ; déclenché par `src/module/item/move/document.js` (`use` :140, `_applyRuleEffects`) et `src/module/message/damage.js:185` ; création via `system/gm-relay.js` |
+| Effet le temps d'un jet (`EphemeralEffect`) | `rule-element/ephemeral-effect.js` |
+| Modifier un champ (`ActiveEffectLike`) | `rule-element/ae-like.js` (modes, phases) |
+| PV temporaires (`TempHP`) | `rule-element/temp-hp.js` (`onCreate`, `removeOnDelete`) |
+| Option de jet (`RollOption`) | `rule-element/roll-option.js` (`toggleable` : case de la fenêtre de jet, `toggleFor` ; `domain` accepte `{item\|id}`) ; cases proposées et ajoutées au jet : `system/check/check.js` (`collectToggles`, `applyToggles`), `dialogs/dialog.js` (`CheckDialog`), taux de critique recalculé : `attack.js` (`applyToggles`) |
+| Prédicats (`and`, `or`, `gte`…) | `src/module/system/predication.js` |
+| Préparation des synthetics | `src/module/actor/base.js:388` (`prepareSynthetics`) ; `src/module/rules/helpers.js` (`extractModifiers`, `extractApplyEffects`) |
+| Cycle création / suppression des règles | `src/module/item/base.js:214` (`createDocuments` → `preCreate`), `:340` (`_onCreate` → `onCreate`) |
+
+### 2.3 Jets et fenêtres
+
+| Besoin | Où |
+|---|---|
+| Selectors d'une Capacité (précision) | `src/module/actor/base.js:1125` (`prepareAttack`) : `<id>-attack`, `<slug>-attack`, catégorie, type, fréquence, `attack-roll`, `attack`, `all`, `melee/ranged/self-attack` |
+| Selectors d'un jet de compétence | `src/module/actor/base.js:1301` (`prepareSkill`) : `all`, `check`, `skill-check`, `skill-<clé>` |
+| Jet de précision (d100, Évasion, critiques) | `src/module/system/check/attack.js` (mot-clé Soutien `isSupportFor` :23, Évasion et ses dés de MdS dans `execute`, dés de MdS de Précision `extraDice` dans `prepareModifiers`) ; formule `system/check/check.js` (`withExtraDice`) ; CA lue par `src/module/item/move/accuracy.js` (`moveAc` : `--`, `None`, vide = pas de jet) |
+| Jet de dégâts (formule Épopée, STAB) | `src/module/system/check/damage.js` (`prepareModifiers` :72, `epopee-stab` :99, `system.stab`) |
+| Jet de compétence (dés d20 + 10/rang) | `src/module/system/check/skill.js` ; `src/module/skills/config.js` ; options de jet de l'appelant : `actor/base.js` (`prepareSkill`, `extraRollOptions`) |
+| Modificateurs : cumul, choix du joueur, valeur saisie | `src/module/actor/modifiers.js` (`StatisticModifier` :210, `calculateTotal` :269, `pickStackingModifiers`) ; `src/module/system/check/dialogs/modifier-rows.js`, `dialog.js` ; `static/templates/chat/check/check-modifiers-dialog.hbs`, `chat/damage/damage-modifiers-dialog.hbs` |
+| Constantes de combat (STAB, d100, critiques en points de d100, MdS) | `src/module/combat-math/config.js` (`critFaces`), `formula.js` |
+| Options de jet d'une Capacité (`move:contest:<style>`…) | `src/module/item/move/document.js` (`prepareBaseData`) |
+| Lancer de Poké Ball (PRE et ses dés contre CA 15 + Évasion (ÉVA) et ses dés) | `src/module/item/item/pokeball.js` (`POKEBALL_THROW_AC`, `throwDifficulty`, `_createAction`) ; dés ajoutés au d100 : `system/check/check.js` (`PTUCheck.roll`, `context.extraDice`) |
+| Précision (PRE) / Évasion (ÉVA) | `src/module/stats/secondary.js` (clé interne `esquive` ; total = base + mod, MdS à part : `secondaryStages`) ; dés de MdS `combat-math/formula.js` (`mdsTerm`, `MDS_DIE_BY_LEVEL`) |
+| Total d'une statistique | `src/module/actor/helpers.js:154` (`calculateStatTotal`) |
+
+### 2.4 Usages, effets, statuts
+
+| Besoin | Où |
+|---|---|
+| Lecture des fréquences (anglais, français, `1/tour`) | `src/module/usage/frequency.js:56` (`parseFrequency`) |
+| Compteurs d'usages, recharges | `src/module/usage/engine.js` (`TRACKED_TYPES` dont `feat`, `spendUse` :46, `resetUses` :118, `refreshEotUses`, `refreshTurnUses`) ; `scripts/hooks/usage.js` ; Trait : `item/feat/document.js` (`roll`) |
+| Durées et expiration des effets | `src/module/item/effect-types/base.js` |
+| Moteur de statuts Épopée (Confus, Brûlé…) | `src/module/statuses/definitions.js`, `engine.js` (par slug de condition) |
+| Pokémon : Dresseur, Loyauté, Moments d'Éclat | `src/module/actor/pokemon/document.js:42`, `pokemon/sheet.js` (`.loyalty-cell`, `.moment-create`) |
+| Entraînement | `src/module/actor/pokemon/training.js:95` (`runTraining`, hors chaîne des modificateurs ; Motivation Solaire) |
+| Message Finis-le ! | `src/module/message/damage.js` (`notifyFinishThem`, Dresseur = `partyTrainer`) |
+| Carte d'un objet dans le chat (texte HTML, bouton « Utiliser ») | `src/module/item/base.js` (`sendToChat`) ; `static/templates/chat/chat-items.hbs` ; couleurs claires / sombres `static/css/main.less` (bloc « chat card colours », variables `--pe-chat-*`, recopié dans `main.css`) ; icône d'une Capacité sans CA ni DB → carte : `actor/base.js` (`prepareAttack`) |
+| Migrations d100 / Évasion (ÉVA) / règles | `src/module/migration/d100.js` (`convertItemToD100`, `convertItemEvasionToEsquive`), `migrations/116-d100.js`, `migrations/117-esquive.js`, `118-accuracy.js`, `119-rules.js` ; tests `scripts/test-d100.mjs` |
+| Déplacements du Dresseur | `src/module/actor/character/capabilities.js` (`modifiers.capabilities.all`) |
+| Navigation / voyage | `src/module/travel/navigation.js` (`performNavigationRoll`, options `travel:*`) |
+| Socket du système | `src/module/travel/socket.js` (`onSocket`, `emitSocket`) ; relais MJ `src/module/system/gm-relay.js` |
+
+### 2.5 Fiches
+
+| Besoin | Où |
+|---|---|
+| Fiche de Trait | `static/templates/item/feat-sheet.hbs` (affiche `referenceEffect` sous la description) |
+| Fiche de Capacité | `static/templates/item/move-sheet.hbs` (fréquence et portée en texte libre) |
+| Données de fiche commune | `src/module/item/sheet/sheet.js` |
+| Fiche Dresseur : Traits, points | `src/module/actor/character/sheet.js` (Traits non `free` décomptés) |
+
+---
+
+## 3. Recettes rapides
+
+- **Bonus situationnel** : `FlatModifier` + prédicat contenant `manual` ; `slug` explicite si
+  plusieurs choix s'excluent, sans slug s'ils doivent s'additionner (guide de rédaction 6.3).
+- **Bonus à valeur variable** : `"variable": true` (champ dans la fenêtre de jet).
+- **Action limitée** : Capacité `Status`, `ac: "0"`, `Range 15`, fréquence `Daily x3 - Standard
+  Action`, donnée par `GrantItem` ; effet via `ApplyEffect` (6.4) ; Trait en `Static`.
+- **« Vos Pokémon … »** : règle `"scope": "party"` sur l'objet du Dresseur ; un Effet seulement
+  s'il faut donner un objet (6.1).
+- **Choix à l'acquisition** : `ChoiceSet` (flag ASCII) + valeur `{item|flags.pe.rulesSelections.<flag>}`.
+- **Corriger un document existant** : `{"_key", "_id", "_ops": [{"path", "expect", "set"}]}` dans
+  le lot (un fichier par document, ou un tableau de documents dans un fichier) ; retirer un
+  document : `{"_key", "_id", "_delete": true}`.
+- **Livraison** : JSON dans `packs/_import/<lot>/<pack>/`, `node scripts/check-content.mjs`,
+  Foundry fermé, `.\scripts\pack-tools\pack.ps1 import <lot>`, commit des `.ldb`.

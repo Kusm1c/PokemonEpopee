@@ -7,6 +7,8 @@ globalThis.CONFIG = { PTU: { data: { natureData } } };
 globalThis.game = { settings: { get: () => false } };
 globalThis.Math.clamp ??= (n, min, max) => Math.min(max, Math.max(n, min));
 const { calculateStatTotal } = await import("../src/module/actor/helpers.js");
+const { secondaryStatTotal, secondaryStages, prepareSecondaryStats } = await import("../src/module/stats/secondary.js");
+const { mdsTerm } = await import("../src/module/combat-math/formula.js");
 
 let failures = 0;
 function test(name, fn) {
@@ -60,6 +62,31 @@ test("a neutral nature changes nothing", () => {
     const nature = Object.keys(natureData).find((n) => natureData[n][0] === natureData[n][1]);
     const r = calculateStatTotal({ level: 100, actorStats: trainer(), nature, isTrainer: false });
     assert.deepEqual(totals(r), { hp: 15, atk: 5, def: 5, spatk: 5, spdef: 5, spd: 10 });
+});
+
+// --- Précision (PRE) / Évasion (ÉVA): their MdS are dice, not part of the total
+const secondary = (value, mod, stage, stageMod = 0) => ({ value, mod: { value: mod, mod: 0 }, stage: { value: stage, mod: stageMod } });
+
+test("PRE / ÉVA total is base + mod: the MdS are left to the dice", () => {
+    assert.deepEqual(secondaryStatTotal(secondary(5, 10, 2)), { value: 5, mod: 10, stage: 2, total: 15 });
+    const system = { secondaryStats: { precision: secondary(0, 5, -3), esquive: secondary(0, 0, 4, 1) } };
+    prepareSecondaryStats(system);
+    assert.equal(system.secondaryStats.precision.total, 5);
+    assert.equal(system.secondaryStats.esquive.total, 0);
+    assert.equal(system.secondaryStats.esquive.stage.total, 5);
+});
+
+test("PRE / ÉVA MdS: clamped to -6..+6, one die per MdS by level", () => {
+    const actor = { system: { secondaryStats: { precision: secondary(0, 0, 5, 3), esquive: secondary(0, 0, -2) } } };
+    assert.equal(secondaryStages(actor, "precision"), 6);
+    assert.equal(secondaryStages(actor, "esquive"), -2);
+    assert.equal(secondaryStages({}, "esquive"), 0);
+    assert.equal(mdsTerm(12, 2).formula, "+2d4");
+    assert.equal(mdsTerm(35, -2).formula, "-2d6");
+    assert.equal(mdsTerm(60, 1).formula, "+1d8");
+    assert.equal(mdsTerm(61, 3).formula, "+3d10");
+    assert.equal(mdsTerm(100, 6).formula, "+6d12");
+    assert.equal(mdsTerm(50, 0).formula, "");
 });
 
 if (failures > 0) { console.error(`\n${failures} test(s) failed.`); process.exit(1); }

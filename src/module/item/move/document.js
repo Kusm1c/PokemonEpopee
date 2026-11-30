@@ -4,13 +4,32 @@ import { ALL_STATUS_DEFINITIONS } from '../../statuses/definitions.js';
 import { extractApplyEffects } from '../../rules/helpers.js';
 import { canUse, spendUse } from '../../usage/engine.js';
 import { keywordKey } from '../../keywords/index.js';
+import { createItemsOn } from '../../system/gm-relay.js';
+import { moveAc } from './accuracy.js';
+
+/** Contest styles, by their English and French names. */
+const CONTEST_STYLES = {
+    cool: "cool", "sang-froid": "cool", sangfroid: "cool",
+    tough: "tough", robustesse: "tough",
+    beauty: "beauty", beaute: "beauty",
+    smart: "smart", intelligence: "smart",
+    cute: "cute", grace: "cute"
+};
+
+/** "Cool - Steady Performance", "Sang-Froid" -> "cool"; "--" or "" -> null. */
+function contestStyle(contestType) {
+    const head = String(contestType ?? "").split(" - ")[0]
+        .normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase().replace(/\s+/g, "-");
+    return CONTEST_STYLES[head] ?? null;
+}
 
 /** Accuracy outcomes that count as the move landing. */
 const HIT_OUTCOMES = ["hit", "crit-hit"];
 
 class PTUMove extends PTUItem {
     get rollable() {
-        return !(isNaN(Number(this.system.ac ?? undefined)) && isNaN(Number(this.system.damageBase ?? undefined)));
+        // Epopee: a blank AC or Damage Base is none (Number("") would read it as 0).
+        return !(moveAc(this.system.ac) === null && moveAc(this.system.damageBase) === null);
     }
 
     get usable() {
@@ -57,7 +76,7 @@ class PTUMove extends PTUItem {
     }
 
     get isDamaging() {
-        return !isNaN(Number(this.system.damageBase ?? undefined));
+        return moveAc(this.system.damageBase) !== null;
     }
 
     get isFiveStrike() {
@@ -97,7 +116,11 @@ class PTUMove extends PTUItem {
             rollOptions.all[`move:damage-base:${this.damageBase.postStab}`] = true;
             rollOptions.all[`move:damage-base:pre-stab:${this.damageBase.preStab}`] = true;
         }
-        if (!isNaN(Number(this.system.ac))) rollOptions.all[`move:ac:${this.system.ac}`] = true;
+        if (moveAc(this.system.ac) !== null) rollOptions.all[`move:ac:${this.system.ac}`] = true;
+        // The contest style ("Cool - Steady Performance" -> move:contest:cool), so a bonus
+        // for one style (Sensibilité Esthétique) applies on its own.
+        const contest = contestStyle(this.system.contestType);
+        if (contest) rollOptions.all[`move:contest:${contest}`] = true;
         rollOptions.item = rollOptions.all;
 
         this.flags.pe = foundry.utils.mergeObject(this.flags.pe, {rollOptions});
@@ -193,7 +216,7 @@ class PTUMove extends PTUItem {
         for (const recipient of recipients) {
             const actor = recipient?.actor ?? recipient;
             if (!(actor instanceof CONFIG.PTU.Actor.documentClass)) continue;
-            created.push(...await actor.createEmbeddedDocuments("Item", [reference.toObject()]));
+            created.push(...await createItemsOn(actor, [reference.toObject()]));
         }
         return created;
     }
@@ -237,14 +260,15 @@ class PTUMove extends PTUItem {
                 affects: "target", origin: this.actor, target: actor, item: this,
                 domains: ["damage-received", ...domainsFor("received")], options, roll
             }));
-            if (effects.length) created.push(...await actor.createEmbeddedDocuments("Item", effects));
+            // Through the GM when the user does not own the target (a player's move on an NPC).
+            if (effects.length) created.push(...await createItemsOn(actor, effects));
         }
 
         const own = unique(await extractApplyEffects({
             affects: "origin", origin: this.actor, target: this.actor, item: this,
             domains: ["damage-dealt", ...domainsFor("dealt")], options, roll
         }));
-        if (own.length) created.push(...await this.actor.createEmbeddedDocuments("Item", own));
+        if (own.length) created.push(...await createItemsOn(this.actor, own));
 
         return created;
     }

@@ -6,6 +6,11 @@ import { localize } from "../../../i18n.js";
 
 class GrantItemRuleElement extends RuleElementPTU {
     constructor(source, item, options = {}) {
+        // Epopee: the data writes PF2e's "allowDuplicate"; the schema key is lowercase. An
+        // unknown key is dropped by the DataModel, so the duplicate check never ran.
+        if (source && source.allowduplicate === undefined && typeof source.allowDuplicate === "boolean") {
+            source.allowduplicate = source.allowDuplicate;
+        }
         super(source, item, options);
 
         if (this.reevaluateOnUpdate) {
@@ -102,7 +107,9 @@ class GrantItemRuleElement extends RuleElementPTU {
         // Epopee: a granted item names what it comes from - "Acupressure [Pistolet à
         // Fléchettes]". The slug is pinned first, so the rules and roll options keyed on it
         // ("move:acupressure") do not follow the new name.
-        if (!this.replaceSelf && itemSource.name) {
+        // Not when it already bears that name: "En avant ! [En avant !]" says nothing more.
+        const sameName = (a, b) => String(a ?? "").normalize("NFC").trim().toLocaleLowerCase() === String(b ?? "").normalize("NFC").trim().toLocaleLowerCase();
+        if (!this.replaceSelf && itemSource.name && !sameName(grantedSource.name, itemSource.name)) {
             grantedSource.system.slug ||= grantedItem.slug;
             grantedSource.name = `${grantedSource.name} [${itemSource.name}]`;
         }

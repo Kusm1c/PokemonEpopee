@@ -98,7 +98,7 @@ class PTUDamageCheck extends PTUDiceCheck {
             modifiers.push(new PTUModifier({
                 slug: "epopee-stab",
                 label: localize("PTU.Epopee.Modifiers.Stab"),
-                modifier: stabValue(epopeeLevel),
+                modifier: this.actor.system.stab ?? stabValue(epopeeLevel),
             }));
         }
 

@@ -27,9 +27,13 @@
         </div>
         <div class="d-flex flex-column">
             {{#each modifiers as |modifier idx|}}
-                <div class="dialog-row{{#unless modifier.enabled}} disabled{{#if modifier.hideIfDisabled}} hidden{{/if}}{{/unless}}">
-                    <span class="mod fb-45">{{modifier.label}}</span>
+                <div class="dialog-row{{#unless modifier.enabled}} disabled{{#if (and modifier.hideIfDisabled (not modifier.suppressed))}} hidden{{/if}}{{/unless}}"{{#if modifier.suppressed}} data-tooltip="{{modifier.stackHint}}"{{/if}}>
+                    <span class="mod fb-45">{{modifier.label}}{{#if modifier.suppressed}} <em style="font-size: 10px;">({{peLocalize "PTU.Epopee.Dialog.NotStacking"}})</em>{{/if}}</span>
+                    {{#if modifier.variable}}
+                    <span class="value fb-25"><input type="number" class="variable-value" data-modifier-index="{{idx}}" value="{{#if modifier.modifier}}{{modifier.modifier}}{{/if}}" placeholder="+???" step="1" style="width: 5em;"/></span>
+                    {{else}}
                     <span class="value fb-25">{{numberFormat modifier.modifier decimals=0 sign=true}}</span>
+                    {{/if}}
                     <label class="exclude toggle fb-20">
                         <input type="checkbox" id="{{@root.appId}}-modifier-{{idx}}" data-modifier-index="{{idx}}" {{checked (not modifier.ignored)}} class="modifier-checkbox" />
                         <label for="{{@root.appId}}-modifier-{{idx}}"></label>

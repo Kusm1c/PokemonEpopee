@@ -43,17 +43,18 @@ function prepareStatDisplay(actor) {
         };
     }
 
-    // PRE and ESQ get the same gauge. Their stages are a flat +-1 each rather than MdS
-    // dice (see stats/secondary.js), so the gauge's label is that flat value.
+    // PRE and ESQ get the same gauge, and their MdS the same dice: the accuracy check rolls
+    // them (system/check/attack.js), on the attack for PRE, on the difficulty for ESQ.
     const secondaryGauges = {};
     for (const [key, stat] of Object.entries(actor.system.secondaryStats ?? {})) {
         const current = clampStages((Number(stat?.stage?.value) || 0) + (Number(stat?.stage?.mod) || 0));
+        const term = mdsTerm(level, current);
         secondaryGauges[key] = {
             current,
             positive: Array.from({ length: MAX_COMBAT_STAGES }, (_, i) => ({ index: i + 1, filled: current > i })),
             negative: Array.from({ length: MAX_COMBAT_STAGES }, (_, i) => ({ index: -(i + 1), filled: current < -i })),
-            dice: current ? `${current > 0 ? "+" : ""}${current}` : "-",
-            formula: ""
+            dice: term.dice || "-",
+            formula: term.formula || ""
         };
     }
 

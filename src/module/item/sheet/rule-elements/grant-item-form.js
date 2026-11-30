@@ -17,7 +17,9 @@ class GrantItemForm extends RuleElementForm {
         return {
             ...data, 
             granted, 
-            allowduplicate: !!this.rule.allowduplicate ?? true,
+            // Epopee: the checkbox shows what the rule does - the lowercase schema key, or
+            // the "allowDuplicate" spelling the compendiums use, true when neither is set.
+            allowDuplicate: this.rule.allowduplicate ?? this.rule.allowDuplicate ?? true,
             predicationIsMultiple: Array.isArray(this.rule.predicate) && this.rule.predicate.every(p => typeof p === "string")
         };
     }
@@ -48,8 +50,12 @@ class GrantItemForm extends RuleElementForm {
         if (!formData.replaceSelf) delete formData.replaceSelf;
         if (!formData.reevaluateOnUpdate) delete formData.reevaluateOnUpdate;
 
-        // Optional but defaults to true
-        if (formData.allowduplicate) delete formData.allowduplicate;
+        // Optional but defaults to true. One key only, the schema's lowercase one: the
+        // checkbox is named "allowDuplicate", and older data may hold either spelling.
+        const allowDuplicate = formData.allowDuplicate ?? formData.allowduplicate;
+        delete formData.allowDuplicate;
+        if (allowDuplicate === false) formData.allowduplicate = false;
+        else delete formData.allowduplicate;
 
         if(Array.isArray(formData.predicate) && formData.predicate.every(p => !!p.value)) {
             formData.predicate = formData.predicate.map(s => s.value).filter(s => !!s)

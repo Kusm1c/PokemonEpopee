@@ -1,5 +1,6 @@
 import { isObject, sluggify } from '../../../../util/misc.js';
 import { BaseEffectPTU } from '../base.js';
+import { createItemsOn } from "../../../system/gm-relay.js";
 class PTUEffect extends BaseEffectPTU {
     static DURATION_UNITS = {
         rounds: 10,
@@ -77,7 +78,8 @@ class PTUEffect extends BaseEffectPTU {
             const effectData = this.toObject();
             if(source) effectData.system.origin = source?.uuid ?? source;
 
-            const effect = await actor.createEmbeddedDocuments("Item", [effectData]);
+            // Through the GM when the user does not own the target.
+            const effect = await createItemsOn(actor, [effectData]);
             results.push(...effect);
         }
         return results;

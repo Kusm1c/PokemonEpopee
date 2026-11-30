@@ -21,6 +21,14 @@ const DEFAULT_DIFFICULTY = 50;
 const BERRY_BONUS = 5;
 const SUCCESS_DIFFICULTY_CHANGE = 25;
 const FAILURE_DIFFICULTY_CHANGE = -10;
+/** Trait Motivation Solaire (Éleveur): +20 to a Loyalty training made with the Trainer. */
+const SOLAR_BONUS = 20;
+const SOLAR_OPTION = "trainer:motivation-solaire";
+
+/** Does the Pokémon's Trainer have Motivation Solaire ("scope": "party" roll option)? */
+function hasSolarMotivation(actor) {
+    return !!actor?.getRollOptions?.(["all"])?.includes(SOLAR_OPTION);
+}
 
 /** 1 + 2 + ... + hours: each hour in a row is worth one more than the last. */
 function hoursBonus(hours) {
@@ -51,12 +59,14 @@ async function askOptions(actor) {
             <div class="form-group"><label>${localize(`${K}.Type`)}</label><select name="type">${typeOptions}</select></div>
             <div class="form-group"><label>${localize(`${K}.Berry`, { bonus: BERRY_BONUS })}</label><input type="checkbox" name="berry"/></div>
             <div class="form-group"><label>${localize(`${K}.Hours`)}</label><input type="number" name="hours" value="0" min="0" step="1"/></div>
-            <p style="font-size:11px;opacity:.7;">${localize(`${K}.HoursHint`)}</p>`,
+            <p style="font-size:11px;opacity:.7;">${localize(`${K}.HoursHint`)}</p>
+            ${hasSolarMotivation(actor) ? `<div class="form-group"><label>${localize(`${K}.Solar`, { bonus: SOLAR_BONUS })}</label><input type="checkbox" name="solar" checked/></div>` : ""}`,
         label: localize(`${K}.RollButton`),
         callback: (html) => ({
             type: html.find("[name=type]").val(),
             berry: html.find("[name=berry]").is(":checked"),
-            hours: Number(html.find("[name=hours]").val()) || 0
+            hours: Number(html.find("[name=hours]").val()) || 0,
+            solar: html.find("[name=solar]").is(":checked")
         }),
         options: { width: 380 }
     }).catch(() => null);
@@ -90,7 +100,9 @@ async function runTraining(actor) {
     const berry = options.berry ? BERRY_BONUS : 0;
     const hours = hoursBonus(options.hours);
 
-    const roll = await new Roll("1d100 + @berry + @hours", { berry, hours }).evaluate();
+    const solar = options.solar && options.type === "loyalty" ? SOLAR_BONUS : 0;
+
+    const roll = await new Roll("1d100 + @berry + @hours + @solar", { berry, hours, solar }).evaluate();
     const success = roll.total >= difficulty;
     const newDifficulty = nextDifficulty(difficulty, success);
 
@@ -102,9 +114,12 @@ async function runTraining(actor) {
         localize(`${K}.Difficulty`, { dc: difficulty }),
         berry ? localize(`${K}.BerryLine`, { bonus: berry }) : null,
         hours ? localize(`${K}.HoursLine`, { hours: options.hours, bonus: hours }) : null,
+        solar ? localize(`${K}.SolarLine`, { bonus: solar }) : null,
         `<b>${localize(success ? `${K}.Passed` : `${K}.Failed`)}</b>`,
         gain,
-        localize(`${K}.NewDifficulty`, { from: difficulty, to: newDifficulty })
+        localize(`${K}.NewDifficulty`, { from: difficulty, to: newDifficulty }),
+        // Motivation Solaire: one more Loyalty training roll, for any of the Trainer's Pokémon.
+        hasSolarMotivation(actor) ? `<em>${localize(`${K}.SolarExtra`)}</em>` : null
     ].filter(Boolean);
 
     await roll.toMessage({
@@ -114,4 +129,4 @@ async function runTraining(actor) {
     });
 }
 
-export { TRAINING_TYPES, BERRY_BONUS, hoursBonus, nextDifficulty, nextLevelExp, runTraining };
+export { TRAINING_TYPES, BERRY_BONUS, SOLAR_BONUS, hoursBonus, nextDifficulty, nextLevelExp, runTraining };
