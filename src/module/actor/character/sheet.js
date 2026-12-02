@@ -39,7 +39,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		if (true) {
 			options.classes.push('compact');
 			options.template = 'systems/pe/static/templates/actor/trainer-sheet-compact.hbs';
-			options.width = 900;
+			options.width = 980;
 			options.height = 650;
 		}
 
@@ -153,13 +153,13 @@ export class PTUCharacterSheet extends PTUActorSheet {
 			//
 			// Stats come from PTR's own levelUpPoints, which already tracks unspent
 			// points. Feature and Edge caps follow the doc's defaults: +1 Feature per
-			// level, +1 Edge every 2 levels. "Free" ones don't count against the cap,
+			// level, 3 Edges at level 1 then +1 every 2 levels. "Free" ones don't count against the cap,
 			// matching how PTR already flags them.
 			pending: (() => {
 				const feats = (this.actor.itemTypes.feat ?? []).filter(f => !f.system.free).length;
 				const edges = (this.actor.itemTypes.edge ?? []).filter(e => !e.system.free).length;
 				const featsMax = level;
-				const edgesMax = Math.floor(level / 2);
+				const edgesMax = 3 + Math.floor(level / 2);
 				const stats = Number(this.actor.system.levelUpPoints) || 0;
 
 				return {

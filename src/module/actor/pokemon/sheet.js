@@ -36,7 +36,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		if (true) {
 			options.classes.push('compact');
 			options.template = 'systems/pe/static/templates/actor/pokemon-sheet-compact.hbs';
-			options.width = 900;
+			options.width = 980;
 			options.height = 650;
 		}
 

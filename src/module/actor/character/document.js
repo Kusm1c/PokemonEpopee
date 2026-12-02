@@ -216,83 +216,16 @@ class PTUTrainerActor extends PTUActor {
         system.evasion = calculateEvasions(system, this.flags?.pe, this.items);
         system.capabilities = calculateTrainerCapabilities(system.skills, this.items, (system.stats.spd.stage.value + system.stats.spd.stage.mod), system.modifiers.capabilities, this.rollOptions.conditions?.["slowed"]);
 
+        // Epopee: a Trainer gets 1 Feat per level, and 3 Edges at level 1 then +1 every
+        // 2 levels (levels 2, 4, 6...). This replaces PTR's per-variant tables.
         system.feats = {
             total: this.items.filter(x => x.type == "feat" && !x.system.free).length,
-            max: ((level) => {
-                switch (game.settings.get("pe", "variant.trainerAdvancement")) {
-                    case "original": return 4 + Math.ceil(level / 2);
-                    case "data-revamp": return 4 + level;
-                    case "short-track": {
-                        let feats = 4 + level;
-                        if (level >= 5) feats += 1;
-                        if (level >= 10) feats += 1;
-                        if (level >= 15) feats += 1;
-                        if (level >= 20) feats += 1;
-                        if (level == 25) feats += 3;
-                        return feats;
-                    }
-                    case "ptr-update": {
-                        let feats = 4 + Math.ceil(level / 2);
-                        if (level >= 5) feats += 1;
-                        if (level >= 15) feats += 1;
-                        if (level >= 25) feats += 1;
-                        if (level >= 45) feats += 1;
-                        if (level == 50) feats += 2;
-                        return feats;
-                    };
-                    case "long-track": return 4 + Math.ceil(level / 2);
-                }
-            })(Number(system.level.current)) + (system.modifiers.featPoints?.total ?? 0)
+            max: Number(system.level.current) + (system.modifiers.featPoints?.total ?? 0)
         }
 
         system.edges = {
             total: this.items.filter(x => x.type == "edge" && !x.system.free).length,
-            max: ((level) => {
-                switch (game.settings.get("pe", "variant.trainerAdvancement")) {
-                    case "original": {
-                        let edges = 4 + Math.floor(level / 2);
-                        if (level >= 2) edges += 1;
-                        if (level >= 6) edges += 1;
-                        if (level >= 12) edges += 1;
-                        return edges;
-                    }
-                    case "data-revamp": {
-                        let edges = 4 + level;
-                        if (level >= 2) edges += 1;
-                        if (level >= 6) edges += 1;
-                        if (level >= 12) edges += 1;
-                        return edges;
-                    }
-                    case "short-track": {
-                        let edges = 4 + level;
-                        if (level >= 2) edges += 1;
-                        if (level >= 6) edges += 1;
-                        if (level >= 10) edges += 1;
-                        if (level >= 12) edges += 1;
-                        if (level >= 15) edges += 1;
-                        if (level >= 20) edges += 2;
-                        if (level == 25) edges += 3;
-                        return edges;
-                    }
-                    case "ptr-update": {
-                        let edges = 4 + Math.floor(level / 2);
-                        if (level >= 2) edges += 1;
-                        if (level >= 8) edges += 1;
-                        if (level >= 10) edges += 1;
-                        if (level >= 16) edges += 1;
-                        if (level >= 20) edges += 1;
-                        if (level >= 35) edges += 2;
-                        if (level == 50) edges += 3;
-                        return edges;
-                    };
-                    case "long-track": {
-                        let edges = 4 + Math.floor(level / 2);
-                        if (level >= 10) edges += 1;
-                        if (level >= 20) edges += 1;
-                        return edges;
-                    }
-                }
-            })(Number(system.level.current)) + (system.modifiers.edgePoints?.total ?? 0)
+            max: 3 + Math.floor(Number(system.level.current) / 2) + (system.modifiers.edgePoints?.total ?? 0)
         }
 
         system.ap.bound = Number(this.synthetics.apAdjustments.bound.map(b => b.value).reduce((a, b) => a + b, 0)) || 0
