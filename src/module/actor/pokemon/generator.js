@@ -350,7 +350,7 @@ export class PokemonGenerator {
         for (const move of levelUpMoves.sort((a, b) => b.level - a.level)) {
             if (moves.find(m => m.slug == move.slug)) continue;
             moves.push(move);
-            if (moves.length >= 6) break;
+            if (moves.length >= 4) break;
         }
 
         return this.moves = moves.sort((a, b) => a.level === "Evo" ? -1 : b.level === "Evo" ? 1 : a.level - b.level);
