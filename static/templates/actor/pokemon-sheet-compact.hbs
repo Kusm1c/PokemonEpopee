@@ -520,11 +520,11 @@
                         <div class="swsh-body w-100" style="display: block;">
                             {{#if actions.naturalOver}}
                             <div class="center-text" style="background:#c0392b;color:#fff;padding:2px;font-size:11px;">
-                                {{peLocalize "PTU.Epopee.Sheet.NaturalOver" count=actions.natural.length max=actions.maxPerKind}}
+                                {{peLocalize "PTU.Epopee.Sheet.NaturalOver" count=actions.naturalCount max=actions.maxPerKind}}
                             </div>
                             {{/if}}
                             {{> "systems/pe/static/templates/partials/item-display-partial.hbs"
-                            title=(peLocalize "PTU.Epopee.Sheet.NaturalTitle" count=actions.natural.length max=actions.maxPerKind)
+                            title=(peLocalize "PTU.Epopee.Sheet.NaturalTitle" count=actions.naturalCount max=actions.maxPerKind)
                             type="move" items=actions.natural ballStyle=ballStyle}}
                         </div>
                     </div>
@@ -534,11 +534,11 @@
                         <div class="swsh-body w-100" style="display: block;">
                             {{#if actions.technicalOver}}
                             <div class="center-text" style="background:#c0392b;color:#fff;padding:2px;font-size:11px;">
-                                {{peLocalize "PTU.Epopee.Sheet.TechnicalOver" count=actions.technical.length max=actions.maxPerKind}}
+                                {{peLocalize "PTU.Epopee.Sheet.TechnicalOver" count=actions.technicalCount max=actions.maxPerKind}}
                             </div>
                             {{/if}}
                             {{> "systems/pe/static/templates/partials/item-display-partial.hbs"
-                            title=(peLocalize "PTU.Epopee.Sheet.TechnicalTitle" count=actions.technical.length max=actions.maxPerKind)
+                            title=(peLocalize "PTU.Epopee.Sheet.TechnicalTitle" count=actions.technicalCount max=actions.maxPerKind)
                             type="move" items=actions.technical ballStyle=ballStyle}}
                         </div>
                     </div>

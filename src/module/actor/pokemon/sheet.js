@@ -158,7 +158,9 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			const list = moves
 				.filter(m => !m.system.isStruggle && (m.system.acquisition === "technical") === isTechnical)
 				.map(m => ({ move: m, usage: itemUsage(m) }));
-			return { list, count: list.length, over: list.length > MAX_MOVES_PER_KIND };
+			// A move flagged "free" (system.free) stays listed but takes no slot.
+			const count = list.filter(({ move }) => !move.system.free).length;
+			return { list, count, over: count > MAX_MOVES_PER_KIND };
 		};
 
 		const natural = bucket(false);
@@ -367,13 +369,18 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			// remainder to Naturelles means nothing can silently disappear.
 			const technical = sorted.filter(m => m.system.acquisition === "technical");
 			const natural = sorted.filter(m => m.system.acquisition !== "technical");
+			const naturalCount = natural.filter(m => !m.system.free).length;
+			const technicalCount = technical.filter(m => !m.system.free).length;
 
 			return {
 				moves: sorted,
 				natural,
 				technical,
-				naturalOver: natural.length > MAX_MOVES_PER_KIND,
-				technicalOver: technical.length > MAX_MOVES_PER_KIND,
+				// Free moves (system.free) are listed but do not take a slot.
+				naturalCount,
+				technicalCount,
+				naturalOver: naturalCount > MAX_MOVES_PER_KIND,
+				technicalOver: technicalCount > MAX_MOVES_PER_KIND,
 				maxPerKind: MAX_MOVES_PER_KIND,
 				struggles,
 				commons: prepareCommonMoves(this.actor),

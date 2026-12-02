@@ -840,6 +840,7 @@
         "StatLabel": "{stat}:",
         "Dice": "Dice",
         "Common": "Common move",
+        "FreeMoveSlotHint": "Stays in the list but does not count toward the limit of 4 Natural / 4 Technical Moves.",
         "CommonHint": "In the Moves compendium, a common move is given to every Pokémon and Trainer, in the Common Moves panel.",
         "CommonLoyalty": "Loyalty required (Pokémon)",
         "CommonLoyaltyHint": "A Pokémon below this Loyalty sees the move locked. Trainers always have it."

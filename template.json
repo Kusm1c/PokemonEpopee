@@ -773,6 +773,7 @@
       "damageBonus": 0,
       "isStruggle": false,
       "acquisition": "natural",
+      "free": false,
       "common": false,
       "commonLoyalty": 0,
       "contestAppeal": 0,

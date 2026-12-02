@@ -830,6 +830,7 @@
         "StatLabel": "{stat} :",
         "Dice": "Dés",
         "Common": "Capacité commune",
+        "FreeMoveSlotHint": "Reste dans la liste mais ne compte pas dans la limite de 4 Capacités Naturelles / 4 Capacités Techniques.",
         "CommonHint": "Dans le compendium Moves, une capacité commune est donnée à tous les Pokémon et Dresseurs, dans le panneau Capacités Communes.",
         "CommonLoyalty": "Loyauté requise (Pokémon)",
         "CommonLoyaltyHint": "Un Pokémon sous cette Loyauté la voit verrouillée. Les Dresseurs l'ont toujours."

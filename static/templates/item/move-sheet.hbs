@@ -183,6 +183,11 @@
                     <option value="technical" {{#if (is item.system.acquisition "technical")}}selected{{/if}}>{{peLocalize "PTU.Epopee.ItemSheet.AcquisitionTechnical"}}</option>
                 </select>
             </div>
+            {{!-- Epopee: a free move does not count toward the 4 Natural / 4 Technical limit. --}}
+            <div class="item-row" style="justify-content: flex-start;">
+                <label for="system.free" title="{{peLocalize "PTU.Epopee.ItemSheet.FreeMoveSlotHint"}}">{{localize "ITEM.FreeSlot"}}</label>
+                <input class="ml-1 mr-1" name="system.free" type="checkbox" {{checked item.system.free}}/>
+            </div>
             {{!-- Epopee: a common move in the Moves compendium is given to every Pokemon and
                   Trainer (Lutte, Garde, Reaction). See docs/guide-capacites.md. --}}
             <div class="item-row" style="justify-content: flex-start;">
