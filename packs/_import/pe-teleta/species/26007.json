@@ -528,7 +528,7 @@
       },
       "athletics": {
         "value": 5,
-        "modifier": 1,
+        "modifier": 5,
         "type": "body"
       },
       "charm": {
@@ -593,7 +593,7 @@
       },
       "perception": {
         "value": 5,
-        "modifier": 2,
+        "modifier": 10,
         "type": "mind"
       },
       "stealth": {

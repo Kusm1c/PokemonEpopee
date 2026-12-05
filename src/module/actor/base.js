@@ -448,6 +448,11 @@ class PTUActor extends Actor {
                 actorData.prototypeToken ??= {};
                 actorData.prototypeToken.actorLink = true;
             }
+            // Epopee: Trainers and Pokemon start with token vision on, at a range of 30.
+            // A range already set on the incoming data (duplicate, import) is kept.
+            if (["character", "pokemon"].includes(actorData.type) && !actorData.prototypeToken.sight?.range) {
+                actorData.prototypeToken.sight = { ...actorData.prototypeToken.sight, enabled: true, range: 30 };
+            }
         }
         return super.createDocuments(data, context);
     }

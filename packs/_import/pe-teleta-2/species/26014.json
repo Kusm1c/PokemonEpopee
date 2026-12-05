@@ -1,0 +1,559 @@
+{
+  "_id": "Tq7mWx2LpR9dKf4B",
+  "_key": "!items!Tq7mWx2LpR9dKf4B",
+  "name": "SPOILER14 de Teleta",
+  "type": "species",
+  "img": "/systems/pe/css/images/icons/dex_icon.png",
+  "folder": "kcdAZ8VMzWiIxiTW",
+  "system": {
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "dexentry": "Cette araignée tend ses toiles là où dorment les autres Pokémon. Elle ne ferme jamais les yeux : on dit qu'elle veille sur les songes pris dans ses fils.\n\nPosée au centre de la toile, elle perçoit les rêves de ses voisins endormis. Elle reste méfiante et territoriale envers ceux qui s'approchent éveillés.",
+    "number": 26014,
+    "form": "",
+    "stats": {
+      "hp": 4,
+      "atk": 6,
+      "def": 4,
+      "spatk": 4,
+      "spdef": 4,
+      "spd": 3
+    },
+    "types": [
+      "Bug",
+      "Psychic"
+    ],
+    "abilities": {
+      "basic": [
+        {
+          "slug": "insomnia",
+          "uuid": "Compendium.pe.abilities.Item.Do6jdFRUO7lt5kz1"
+        }
+      ],
+      "advanced": [
+        {
+          "slug": "swarm",
+          "uuid": "Compendium.pe.abilities.Item.GQxRmCCwljxUs0Lj"
+        },
+        {
+          "slug": "silk-threads",
+          "uuid": "Compendium.pe.abilities.Item.66iTF1CxOWtm2jOY"
+        },
+        {
+          "slug": "sniper",
+          "uuid": "Compendium.pe.abilities.Item.tc2hu0HycAIRYAPk"
+        }
+      ],
+      "high": [
+        {
+          "slug": "ambush",
+          "uuid": "Compendium.pe.abilities.Item.rlnJ3Qo2U9bHJWnW"
+        }
+      ]
+    },
+    "evolutions": [
+      {
+        "uuid": "Compendium.pe.species.Item.Tq7mWx2LpR9dKf4B",
+        "slug": "teleta-26014",
+        "level": 1,
+        "other": {
+          "restrictions": []
+        }
+      },
+      {
+        "uuid": "Compendium.pe.species.Item.Hn3vYc8ZsE5gJa6Q",
+        "slug": "teleta-26015",
+        "level": 20,
+        "other": {
+          "restrictions": []
+        }
+      }
+    ],
+    "size": {
+      "height": 0.5,
+      "weight": 8.5,
+      "sizeClass": "Small",
+      "weightClass": 1
+    },
+    "breeding": {
+      "genderRatio": 50,
+      "eggGroups": [
+        "Bug"
+      ],
+      "hatchRate": 7
+    },
+    "diet": [
+      "Carnivore"
+    ],
+    "habitats": [
+      "Forest",
+      "Rainforest"
+    ],
+    "capabilities": {
+      "overland": 4,
+      "swim": 2,
+      "highJump": 1,
+      "longJump": 2,
+      "power": 1,
+      "sky": 0,
+      "levitate": 0,
+      "burrow": 0,
+      "naturewalk": [
+        "Forest",
+        "Grassland"
+      ],
+      "other": [
+        {
+          "slug": "threaded",
+          "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
+        },
+        {
+          "slug": "underdog",
+          "uuid": "Compendium.pe.capabilities.Item.AIbbzjfDZix8YFkU"
+        },
+        {
+          "slug": "wallclimber",
+          "uuid": "Compendium.pe.capabilities.Item.pvTnoGYp0kBhHmMD"
+        },
+        {
+          "slug": "dream-reader",
+          "uuid": "Compendium.pe.capabilities.Item.aNw6a7gd5tSHEsa2"
+        }
+      ]
+    },
+    "moves": {
+      "level": [
+        {
+          "slug": "poison-sting",
+          "uuid": "Compendium.pe.moves.Item.Zy5IjFmrIxowfntS",
+          "level": 1
+        },
+        {
+          "slug": "string-shot",
+          "uuid": "Compendium.pe.moves.Item.kxvFjyRtAzf99FIX",
+          "level": 1
+        },
+        {
+          "slug": "constrict",
+          "uuid": "Compendium.pe.moves.Item.Zd5zIiSeQFZidPBO",
+          "level": 1
+        },
+        {
+          "slug": "absorb",
+          "uuid": "Compendium.pe.moves.Item.zEIiTcsXhPE8v0fF",
+          "level": 5
+        },
+        {
+          "slug": "infestation",
+          "uuid": "Compendium.pe.moves.Item.trOCAfV84TLLTKk0",
+          "level": 8
+        },
+        {
+          "slug": "confusion",
+          "uuid": "Compendium.pe.moves.Item.wGfMIdaCB5sim3hx",
+          "level": 10
+        },
+        {
+          "slug": "scary-face",
+          "uuid": "Compendium.pe.moves.Item.IRGZ3Cc7WrqjhF9u",
+          "level": 12
+        },
+        {
+          "slug": "night-shade",
+          "uuid": "Compendium.pe.moves.Item.l0VYJRDN4GADxkX2",
+          "level": 15
+        },
+        {
+          "slug": "hypnosis",
+          "uuid": "Compendium.pe.moves.Item.3abHb5scrH2j6qMF",
+          "level": 17
+        },
+        {
+          "slug": "shadow-sneak",
+          "uuid": "Compendium.pe.moves.Item.ShchrVmRnyokSkTh",
+          "level": 19
+        },
+        {
+          "slug": "fury-swipes",
+          "uuid": "Compendium.pe.moves.Item.kBtOW4lhbgV3tltJ",
+          "level": 22
+        },
+        {
+          "slug": "psybeam",
+          "uuid": "Compendium.pe.moves.Item.P5vnPuSAjEqGKcHK",
+          "level": 24
+        },
+        {
+          "slug": "sucker-punch",
+          "uuid": "Compendium.pe.moves.Item.QGRRWu7evV8MKgs4",
+          "level": 26
+        },
+        {
+          "slug": "spider-web",
+          "uuid": "Compendium.pe.moves.Item.cVvKcL3mPp6NRRPG",
+          "level": 29
+        },
+        {
+          "slug": "agility",
+          "uuid": "Compendium.pe.moves.Item.aS33KlxhRCP0s5Zd",
+          "level": 33
+        },
+        {
+          "slug": "pin-missile",
+          "uuid": "Compendium.pe.moves.Item.zQDRgnFwCOuGBf1r",
+          "level": 36
+        },
+        {
+          "slug": "psychic",
+          "uuid": "Compendium.pe.moves.Item.mw0PcwRSYEbxYyWs",
+          "level": 40
+        },
+        {
+          "slug": "poison-jab",
+          "uuid": "Compendium.pe.moves.Item.TFFIb8CygY9dB625",
+          "level": 43
+        },
+        {
+          "slug": "dream-eater",
+          "uuid": "Compendium.pe.moves.Item.hGvLkFzRbc1D0FX0",
+          "level": 45
+        },
+        {
+          "slug": "cross-poison",
+          "uuid": "Compendium.pe.moves.Item.md1c7GNgdwPlyKQL",
+          "level": 47
+        },
+        {
+          "slug": "sticky-web",
+          "uuid": "Compendium.pe.moves.Item.vOj9bt7G9I4GixBZ",
+          "level": 50
+        },
+        {
+          "slug": "toxic-thread",
+          "uuid": "Compendium.pe.moves.Item.64T3LsvRpT6s0k5Y",
+          "level": 54
+        }
+      ],
+      "machine": [
+        {
+          "slug": "toxic",
+          "uuid": "Compendium.pe.moves.Item.eFxRUdqQgdnJybY4"
+        },
+        {
+          "slug": "venoshock",
+          "uuid": "Compendium.pe.moves.Item.DKcoWwUTCJWg58nw"
+        },
+        {
+          "slug": "hidden-power",
+          "uuid": "Compendium.pe.moves.Item.QyDgi8hL1jQLLhld"
+        },
+        {
+          "slug": "sunny-day",
+          "uuid": "Compendium.pe.moves.Item.m787MkYyENqNyGOb"
+        },
+        {
+          "slug": "protect",
+          "uuid": "Compendium.pe.moves.Item.HfiQ6I7xp7aGazV0"
+        },
+        {
+          "slug": "frustration",
+          "uuid": "Compendium.pe.moves.Item.sMByqeVz0Wq8Ybby"
+        },
+        {
+          "slug": "solar-beam",
+          "uuid": "Compendium.pe.moves.Item.Oa9NuYFi7yvPQTIO"
+        },
+        {
+          "slug": "return",
+          "uuid": "Compendium.pe.moves.Item.eRjK7eB733bE0D8o"
+        },
+        {
+          "slug": "leech-life",
+          "uuid": "Compendium.pe.moves.Item.IqR2d6OPYZMNbYYl"
+        },
+        {
+          "slug": "psychic",
+          "uuid": "Compendium.pe.moves.Item.mw0PcwRSYEbxYyWs"
+        },
+        {
+          "slug": "double-team",
+          "uuid": "Compendium.pe.moves.Item.BHmRIX70tqHROfdN"
+        },
+        {
+          "slug": "sludge-bomb",
+          "uuid": "Compendium.pe.moves.Item.T4KEAGNoEIpiO0G5"
+        },
+        {
+          "slug": "facade",
+          "uuid": "Compendium.pe.moves.Item.QhQ2vUo3KMKo4Xou"
+        },
+        {
+          "slug": "rest",
+          "uuid": "Compendium.pe.moves.Item.P0JIeR4lnilvg7K8"
+        },
+        {
+          "slug": "attract",
+          "uuid": "Compendium.pe.moves.Item.0VI0E6oSQYULcSUU"
+        },
+        {
+          "slug": "thief",
+          "uuid": "Compendium.pe.moves.Item.cu9K3c625G2F54lh"
+        },
+        {
+          "slug": "round",
+          "uuid": "Compendium.pe.moves.Item.GgdkAr3gDO6snP7r"
+        },
+        {
+          "slug": "x-scissor",
+          "uuid": "Compendium.pe.moves.Item.oxBlIL3xxTpZFy8u"
+        },
+        {
+          "slug": "infestation",
+          "uuid": "Compendium.pe.moves.Item.trOCAfV84TLLTKk0"
+        },
+        {
+          "slug": "poison-jab",
+          "uuid": "Compendium.pe.moves.Item.TFFIb8CygY9dB625"
+        },
+        {
+          "slug": "swagger",
+          "uuid": "Compendium.pe.moves.Item.arxy479cTjkB8mML"
+        },
+        {
+          "slug": "sleep-talk",
+          "uuid": "Compendium.pe.moves.Item.Jfi9FN77Rplukh7W"
+        },
+        {
+          "slug": "substitute",
+          "uuid": "Compendium.pe.moves.Item.IGk8nNBogMKp3seI"
+        },
+        {
+          "slug": "confide",
+          "uuid": "Compendium.pe.moves.Item.43i757GW8pptWB5j"
+        },
+        {
+          "slug": "psyshock",
+          "uuid": "Compendium.pe.moves.Item.cpRMxzdrs7dfFuC4"
+        },
+        {
+          "slug": "calm-mind",
+          "uuid": "Compendium.pe.moves.Item.fTu9Cq4z0G7PDH2x"
+        },
+        {
+          "slug": "dream-eater",
+          "uuid": "Compendium.pe.moves.Item.hGvLkFzRbc1D0FX0"
+        }
+      ],
+      "egg": [
+        {
+          "slug": "baton-pass",
+          "uuid": "Compendium.pe.moves.Item.uZjoE8y3gbmlRVcc"
+        },
+        {
+          "slug": "disable",
+          "uuid": "Compendium.pe.moves.Item.Ma0Yb0fLx263208P"
+        },
+        {
+          "slug": "electroweb",
+          "uuid": "Compendium.pe.moves.Item.dM7JNhVHOmnTxRhy"
+        },
+        {
+          "slug": "lunge",
+          "uuid": "Compendium.pe.moves.Item.GVdOLqamIf4d7wJU"
+        },
+        {
+          "slug": "megahorn",
+          "uuid": "Compendium.pe.moves.Item.StGpIzCBfyxbhlSv"
+        },
+        {
+          "slug": "night-slash",
+          "uuid": "Compendium.pe.moves.Item.WRDjP0nlxlzd20a5"
+        },
+        {
+          "slug": "psybeam",
+          "uuid": "Compendium.pe.moves.Item.P5vnPuSAjEqGKcHK"
+        },
+        {
+          "slug": "pursuit",
+          "uuid": "Compendium.pe.moves.Item.4zyVHZ1t6PJsYzGX"
+        },
+        {
+          "slug": "rage-powder",
+          "uuid": "Compendium.pe.moves.Item.fM5WQyilyABYub1f"
+        },
+        {
+          "slug": "signal-beam",
+          "uuid": "Compendium.pe.moves.Item.XkVx9ch1TmBWwuwP"
+        },
+        {
+          "slug": "sonic-boom",
+          "uuid": "Compendium.pe.moves.Item.kLwGOMnWIIl2m3sU"
+        },
+        {
+          "slug": "toxic-spikes",
+          "uuid": "Compendium.pe.moves.Item.LyEh7DPaMxvOwU3G"
+        },
+        {
+          "slug": "twineedle",
+          "uuid": "Compendium.pe.moves.Item.FVUA7xZWQAvmptA2"
+        }
+      ],
+      "tutor": [
+        {
+          "slug": "body-slam",
+          "uuid": "Compendium.pe.moves.Item.DzD1pun72sIQFQle"
+        },
+        {
+          "slug": "bounce",
+          "uuid": "Compendium.pe.moves.Item.ttL8PRerkMtAJOVR"
+        },
+        {
+          "slug": "bug-bite",
+          "uuid": "Compendium.pe.moves.Item.NOJaY2kH3aQcaexD"
+        },
+        {
+          "slug": "double-edge",
+          "uuid": "Compendium.pe.moves.Item.7Gi57ZcOWjyjhU0A"
+        },
+        {
+          "slug": "electroweb",
+          "uuid": "Compendium.pe.moves.Item.dM7JNhVHOmnTxRhy"
+        },
+        {
+          "slug": "foul-play",
+          "uuid": "Compendium.pe.moves.Item.ckL9G6vvS6TUl57i"
+        },
+        {
+          "slug": "giga-drain",
+          "uuid": "Compendium.pe.moves.Item.mGvVlposKAYCa15m"
+        },
+        {
+          "slug": "signal-beam",
+          "uuid": "Compendium.pe.moves.Item.XkVx9ch1TmBWwuwP"
+        },
+        {
+          "slug": "snore",
+          "uuid": "Compendium.pe.moves.Item.RRgY3N3vFTIbzl53"
+        },
+        {
+          "slug": "sucker-punch",
+          "uuid": "Compendium.pe.moves.Item.QGRRWu7evV8MKgs4"
+        },
+        {
+          "slug": "zen-headbutt",
+          "uuid": "Compendium.pe.moves.Item.bbYMsmddMV20isEx"
+        }
+      ]
+    },
+    "skills": {
+      "acrobatics": {
+        "value": 3,
+        "modifier": 5,
+        "type": "body"
+      },
+      "athletics": {
+        "value": 1,
+        "modifier": 0,
+        "type": "body"
+      },
+      "charm": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "combat": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "command": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "generalEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "medicineEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "occultEd": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "pokemonEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "techEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "focus": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "guile": {
+        "value": 3,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "intimidate": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "intuition": {
+        "value": 3,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "perception": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "stealth": {
+        "value": 3,
+        "modifier": 10,
+        "type": "body"
+      },
+      "survival": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "dexterity": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      }
+    },
+    "slug": "teleta-26014",
+    "rules": [],
+    "source": {
+      "value": "PE"
+    },
+    "keywords": []
+  },
+  "effects": [],
+  "sort": 2601400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "coreVersion": "14.368"
+  }
+}

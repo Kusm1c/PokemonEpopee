@@ -517,7 +517,7 @@
       },
       "combat": {
         "value": 4,
-        "modifier": 2,
+        "modifier": 10,
         "type": "body"
       },
       "command": {
@@ -572,7 +572,7 @@
       },
       "perception": {
         "value": 4,
-        "modifier": 1,
+        "modifier": 5,
         "type": "mind"
       },
       "stealth": {

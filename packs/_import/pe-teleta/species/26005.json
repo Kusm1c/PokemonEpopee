@@ -495,7 +495,7 @@
     "skills": {
       "acrobatics": {
         "value": 4,
-        "modifier": 1,
+        "modifier": 5,
         "type": "body"
       },
       "athletics": {
@@ -565,7 +565,7 @@
       },
       "perception": {
         "value": 3,
-        "modifier": 2,
+        "modifier": 10,
         "type": "mind"
       },
       "stealth": {

@@ -495,7 +495,7 @@
       },
       "stealth": {
         "value": 3,
-        "modifier": 2,
+        "modifier": 10,
         "type": "body"
       },
       "survival": {

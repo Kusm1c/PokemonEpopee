@@ -8,7 +8,8 @@ Méthode établie avec le lot `pe-teleta` (05/12/2026, 7 espèces). Voir aussi
 1. Lire la fiche de l'espèce d'origine dans `pe.species` : stats, Talents, Aptitudes, movepool,
    taille, reproduction. C'est la base de travail.
 2. Lire les documents de campagne : `Data Claude/Teleta_Variantes_Regionales.md`, les briefs de
-   map et les hexagones qui citent l'espèce.
+   map et les hexagones qui citent l'espèce, y compris les **numéros déjà réservés**.
+   Lire aussi l'**espèce locale du monde Foundry** si elle existe : elle sert alors de base.
 3. Lister les **propriétés essentielles** de l'original à conserver (Capacité signature, Talent
    lié à une Capacité, Aptitude qui définit le corps). Ex. : Vicious exige Hone Claws ;
    Octazooka à l'évolution ; Water Compaction pour une mousse éponge ; Shell Smash.
@@ -22,7 +23,7 @@ Méthode établie avec le lot `pe-teleta` (05/12/2026, 7 espèces). Voir aussi
 
 | Champ | Règle |
 |---|---|
-| `system.number` | Bloc **26001+** réservé à Teleta (variantes **et** nouvelles espèces). Prochain libre : **26008** |
+| `system.number` | Bloc **26001+** réservé à Teleta (variantes **et** nouvelles espèces). Pris : 26001-26007, 26014-26015. Réservés dans `Teleta_Variantes_Regionales.md` : 26008-26013. Prochain libre : **26016** |
 | `system.form` | `""` |
 | `system.slug` | `teleta-<numéro>` : ne trahit pas l'espèce et reste stable si le nom change |
 | `_id` | 16 caractères alphanumériques aléatoires, **jamais modifiés ensuite** (les évolutions pointent dessus) |
@@ -61,7 +62,7 @@ Attention :
 | `evolutions` | **Tous** les stades de la lignée, y compris soi-même, recopiés sur chaque fiche : `{uuid, slug, level, other: {restrictions: []}}` |
 | `size` | `sizeClass` : `Small`, `Medium`, `Large`, `Huge`, `Gigantic` |
 | `breeding` | `hatchRate: -1` pour un stade évolué |
-| `skills` | Partir de l'original ; `value` = nombre de dés, `modifier` = bonus |
+| `skills` | Partir de l'original ; `value` = nombre de dés, `modifier` = bonus (voir §5) |
 | `habitats` | `Forest`, `Cave`, `Beach`, `Ocean`, `Marsh`, `Mountain`… |
 | `img` | `/systems/pe/css/images/icons/dex_icon.png` |
 
@@ -72,6 +73,9 @@ Chaque Capacité, Talent et Aptitude doit exister dans son compendium.
 Rangs : 1 Pitoyable, 2 Non entraîné, 3 Novice, 4 Adepte, 5 Expert, 6 Maître.
 
 - Fixer les **18** Compétences, `dexterity` (Habileté, propre à Épopée) comprise.
+- `modifier` : multiples de **5** (échelle D100), de 0 à 30. Jamais de négatif. Courant : 5 à 15 ;
+  20 à 30 pour les cas hors normes. En reprenant une fiche PTR : modificateur × 5, négatif → 0.
+  Le lot `pe-modificateurs` a converti tout le Pokédex.
 - Habileté : 1 sans rien pour saisir ; 2 par défaut ; 3 mains, pinces, lianes ou tentacules ;
   4 manipulateur habile ; 5 virtuose (rare).
 - Connaissances (`generalEd`, `medicineEd`, `occultEd`, `pokemonEd`, `techEd`) : 1 par défaut,
