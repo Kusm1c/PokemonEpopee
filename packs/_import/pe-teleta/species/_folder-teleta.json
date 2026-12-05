@@ -1,0 +1,15 @@
+{
+  "_id": "kcdAZ8VMzWiIxiTW",
+  "_key": "!folders!kcdAZ8VMzWiIxiTW",
+  "name": "Teleta",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 200000,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "coreVersion": "14.368"
+  }
+}

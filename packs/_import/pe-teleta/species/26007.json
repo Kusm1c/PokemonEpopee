@@ -1,0 +1,632 @@
+{
+  "_id": "F5vgjbVAsn6Prr6C",
+  "_key": "!items!F5vgjbVAsn6Prr6C",
+  "name": "SPOILER07 de Teleta",
+  "type": "species",
+  "img": "/systems/pe/css/images/icons/dex_icon.png",
+  "folder": "kcdAZ8VMzWiIxiTW",
+  "system": {
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "dexentry": "Son manteau gonflé d'air chaud le porte comme un aérostat. Il dérive très haut, ses tentacules pendant sous lui.\n\nGigantesque, il transmet de nuit des messages visibles de très loin grâce à ses tentacules lumineux. Il bombarde ce qui passe en dessous avec une grande précision. Lorsqu'il est acculé, il peut faire éclater sa réserve de gaz : mieux vaut ne pas rester à proximité.",
+    "number": 26007,
+    "form": "",
+    "stats": {
+      "hp": 10,
+      "atk": 9,
+      "def": 8,
+      "spatk": 14,
+      "spdef": 9,
+      "spd": 5
+    },
+    "types": [
+      "Flying"
+    ],
+    "abilities": {
+      "basic": [
+        {
+          "slug": "mega-launcher",
+          "uuid": "Compendium.pe.abilities.Item.XHtToEMKCJmeQzYR"
+        },
+        {
+          "slug": "sniper",
+          "uuid": "Compendium.pe.abilities.Item.tc2hu0HycAIRYAPk"
+        }
+      ],
+      "advanced": [
+        {
+          "slug": "beam-cannon",
+          "uuid": "Compendium.pe.abilities.Item.oQGRnCpDOKK3uJgc"
+        },
+        {
+          "slug": "aftermath",
+          "uuid": "Compendium.pe.abilities.Item.EAhDfKnNumHpy5QW"
+        }
+      ],
+      "high": [
+        {
+          "slug": "windveiled",
+          "uuid": "Compendium.pe.abilities.Item.rTE4w4C9aplyiUtk"
+        }
+      ]
+    },
+    "evolutions": [
+      {
+        "uuid": "Compendium.pe.species.Item.cF4HahgpZMODx9s8",
+        "slug": "teleta-26005",
+        "level": 1,
+        "other": {
+          "restrictions": []
+        }
+      },
+      {
+        "uuid": "Compendium.pe.species.Item.fR2uUZd35XRT0XbP",
+        "slug": "teleta-26006",
+        "level": 25,
+        "other": {
+          "restrictions": []
+        }
+      },
+      {
+        "uuid": "Compendium.pe.species.Item.F5vgjbVAsn6Prr6C",
+        "slug": "teleta-26007",
+        "level": 45,
+        "other": {
+          "restrictions": [
+            "Toucher 10 fois avec des Capacités Aura dans une même scène"
+          ]
+        }
+      }
+    ],
+    "size": {
+      "height": 12,
+      "weight": 180,
+      "sizeClass": "Gigantic",
+      "weightClass": 5
+    },
+    "breeding": {
+      "genderRatio": 50,
+      "eggGroups": [
+        "Water 1",
+        "Water 2"
+      ],
+      "hatchRate": -1
+    },
+    "diet": [
+      "Carnivore"
+    ],
+    "habitats": [
+      "Mountain",
+      "Beach"
+    ],
+    "capabilities": {
+      "overland": 2,
+      "swim": 2,
+      "sky": 5,
+      "levitate": 4,
+      "burrow": 0,
+      "highJump": 0,
+      "longJump": 0,
+      "power": 12,
+      "naturewalk": [
+        "Mountain"
+      ],
+      "other": [
+        {
+          "slug": "amorphous",
+          "uuid": "Compendium.pe.capabilities.Item.nWoI9YVnNO7M6UtR"
+        },
+        {
+          "slug": "reach",
+          "uuid": "Compendium.pe.capabilities.Item.o7NdOFXqtOAIFv6x"
+        },
+        {
+          "slug": "stealth",
+          "uuid": "Compendium.pe.capabilities.Item.a1N1M1GMjMClaOdj"
+        },
+        {
+          "slug": "gilled",
+          "uuid": "Compendium.pe.capabilities.Item.Sr5UjqsO8FydTuNw"
+        },
+        {
+          "slug": "glow",
+          "uuid": "Compendium.pe.capabilities.Item.v4OOr4KlIO0DKw5r"
+        },
+        {
+          "slug": "inflatable",
+          "uuid": "Compendium.pe.capabilities.Item.ZRme14ZKXtdxknem"
+        },
+        {
+          "slug": "volatile-bomb",
+          "uuid": "Compendium.pe.capabilities.Item.AwHMDdbqCI2nugGD"
+        },
+        {
+          "slug": "mountable-4",
+          "uuid": "Compendium.pe.capabilities.Item.XkFHXfisqlsZxNvQ"
+        }
+      ]
+    },
+    "moves": {
+      "level": [
+        {
+          "slug": "barrage",
+          "uuid": "Compendium.pe.moves.Item.RaybG8UnxeR5oI9W",
+          "level": "Evo"
+        },
+        {
+          "slug": "octazooka",
+          "uuid": "Compendium.pe.moves.Item.9hmezFkIqkSZCqd3",
+          "level": 1
+        },
+        {
+          "slug": "gust",
+          "uuid": "Compendium.pe.moves.Item.XFAP16yE2fKZRExS",
+          "level": 1
+        },
+        {
+          "slug": "constrict",
+          "uuid": "Compendium.pe.moves.Item.Zd5zIiSeQFZidPBO",
+          "level": 6
+        },
+        {
+          "slug": "psybeam",
+          "uuid": "Compendium.pe.moves.Item.P5vnPuSAjEqGKcHK",
+          "level": 10
+        },
+        {
+          "slug": "aurora-beam",
+          "uuid": "Compendium.pe.moves.Item.UqFpnMAAoEOqvUDj",
+          "level": 14
+        },
+        {
+          "slug": "air-cutter",
+          "uuid": "Compendium.pe.moves.Item.avOW8t5qubeyPB2p",
+          "level": 16
+        },
+        {
+          "slug": "bubble-beam",
+          "uuid": "Compendium.pe.moves.Item.0O3ntZlEtOYU7vqT",
+          "level": 18
+        },
+        {
+          "slug": "focus-energy",
+          "uuid": "Compendium.pe.moves.Item.TbqvNIqswHYAVHOW",
+          "level": 22
+        },
+        {
+          "slug": "tailwind",
+          "uuid": "Compendium.pe.moves.Item.1WQ6vh8cbOaUzhaf",
+          "level": 24
+        },
+        {
+          "slug": "wring-out",
+          "uuid": "Compendium.pe.moves.Item.xAO18rDS7MeuEeKh",
+          "level": 28
+        },
+        {
+          "slug": "signal-beam",
+          "uuid": "Compendium.pe.moves.Item.XkVx9ch1TmBWwuwP",
+          "level": 34
+        },
+        {
+          "slug": "air-slash",
+          "uuid": "Compendium.pe.moves.Item.Zl9s4r9bKURTf07l",
+          "level": 36
+        },
+        {
+          "slug": "ice-beam",
+          "uuid": "Compendium.pe.moves.Item.ipZPqONhX7WsWJ5U",
+          "level": 40
+        },
+        {
+          "slug": "dark-pulse",
+          "uuid": "Compendium.pe.moves.Item.M9VSBteeyEya9Qcf",
+          "level": 44
+        },
+        {
+          "slug": "smokescreen",
+          "uuid": "Compendium.pe.moves.Item.kvvdzOdMFvhMbQga",
+          "level": 45
+        },
+        {
+          "slug": "bullet-seed",
+          "uuid": "Compendium.pe.moves.Item.ptP5LFYkJR4BJHIu",
+          "level": 46
+        },
+        {
+          "slug": "dragon-pulse",
+          "uuid": "Compendium.pe.moves.Item.qOem2TUbrvmdG1Fu",
+          "level": 48
+        },
+        {
+          "slug": "egg-bomb",
+          "uuid": "Compendium.pe.moves.Item.riD6q0hp8eSn1vpn",
+          "level": 50
+        },
+        {
+          "slug": "hydro-pump",
+          "uuid": "Compendium.pe.moves.Item.oRu76Vk1LfE93pky",
+          "level": 52
+        },
+        {
+          "slug": "hurricane",
+          "uuid": "Compendium.pe.moves.Item.UuIiRIuykuszwDPE",
+          "level": 55
+        },
+        {
+          "slug": "hyper-beam",
+          "uuid": "Compendium.pe.moves.Item.WV86ctKatPhQpZC3",
+          "level": 58
+        },
+        {
+          "slug": "self-destruct",
+          "uuid": "Compendium.pe.moves.Item.JJzbmEnsVa1QCx5V",
+          "level": 60
+        },
+        {
+          "slug": "soak",
+          "uuid": "Compendium.pe.moves.Item.sKWmTZ2uB6fKrhmo",
+          "level": 64
+        },
+        {
+          "slug": "zap-cannon",
+          "uuid": "Compendium.pe.moves.Item.xkb0LIHiVO23Vo1a",
+          "level": 66
+        },
+        {
+          "slug": "aura-sphere",
+          "uuid": "Compendium.pe.moves.Item.gYkmoTL90zOWT5lv",
+          "level": 70
+        },
+        {
+          "slug": "explosion",
+          "uuid": "Compendium.pe.moves.Item.uZ5eUCeStPObSEHj",
+          "level": 76
+        }
+      ],
+      "machine": [
+        {
+          "slug": "toxic",
+          "uuid": "Compendium.pe.moves.Item.eFxRUdqQgdnJybY4"
+        },
+        {
+          "slug": "hidden-power",
+          "uuid": "Compendium.pe.moves.Item.QyDgi8hL1jQLLhld"
+        },
+        {
+          "slug": "sunny-day",
+          "uuid": "Compendium.pe.moves.Item.m787MkYyENqNyGOb"
+        },
+        {
+          "slug": "ice-beam",
+          "uuid": "Compendium.pe.moves.Item.ipZPqONhX7WsWJ5U"
+        },
+        {
+          "slug": "blizzard",
+          "uuid": "Compendium.pe.moves.Item.OaCO337ux9X8zQ2s"
+        },
+        {
+          "slug": "hyper-beam",
+          "uuid": "Compendium.pe.moves.Item.WV86ctKatPhQpZC3"
+        },
+        {
+          "slug": "protect",
+          "uuid": "Compendium.pe.moves.Item.HfiQ6I7xp7aGazV0"
+        },
+        {
+          "slug": "rain-dance",
+          "uuid": "Compendium.pe.moves.Item.TQrk7QpDTMSD7Ycz"
+        },
+        {
+          "slug": "frustration",
+          "uuid": "Compendium.pe.moves.Item.sMByqeVz0Wq8Ybby"
+        },
+        {
+          "slug": "smack-down",
+          "uuid": "Compendium.pe.moves.Item.YG7EABDKQsFjDi8E"
+        },
+        {
+          "slug": "return",
+          "uuid": "Compendium.pe.moves.Item.eRjK7eB733bE0D8o"
+        },
+        {
+          "slug": "psychic",
+          "uuid": "Compendium.pe.moves.Item.mw0PcwRSYEbxYyWs"
+        },
+        {
+          "slug": "double-team",
+          "uuid": "Compendium.pe.moves.Item.BHmRIX70tqHROfdN"
+        },
+        {
+          "slug": "sludge-wave",
+          "uuid": "Compendium.pe.moves.Item.HisedpFvMgmEqsbV"
+        },
+        {
+          "slug": "flamethrower",
+          "uuid": "Compendium.pe.moves.Item.m01FTVITfrqlu0Kn"
+        },
+        {
+          "slug": "sludge-bomb",
+          "uuid": "Compendium.pe.moves.Item.T4KEAGNoEIpiO0G5"
+        },
+        {
+          "slug": "fire-blast",
+          "uuid": "Compendium.pe.moves.Item.2J0IU5MKdpEwtTfM"
+        },
+        {
+          "slug": "facade",
+          "uuid": "Compendium.pe.moves.Item.QhQ2vUo3KMKo4Xou"
+        },
+        {
+          "slug": "rest",
+          "uuid": "Compendium.pe.moves.Item.P0JIeR4lnilvg7K8"
+        },
+        {
+          "slug": "attract",
+          "uuid": "Compendium.pe.moves.Item.0VI0E6oSQYULcSUU"
+        },
+        {
+          "slug": "thief",
+          "uuid": "Compendium.pe.moves.Item.cu9K3c625G2F54lh"
+        },
+        {
+          "slug": "round",
+          "uuid": "Compendium.pe.moves.Item.GgdkAr3gDO6snP7r"
+        },
+        {
+          "slug": "energy-ball",
+          "uuid": "Compendium.pe.moves.Item.GPc4UqyAsng4fPup"
+        },
+        {
+          "slug": "scald",
+          "uuid": "Compendium.pe.moves.Item.Nu3QmPfiZVzOccNU"
+        },
+        {
+          "slug": "charge-beam",
+          "uuid": "Compendium.pe.moves.Item.Z38TtI0Rkj5fIHLD"
+        },
+        {
+          "slug": "payback",
+          "uuid": "Compendium.pe.moves.Item.8frJ1rnKqBmGvKC0"
+        },
+        {
+          "slug": "giga-impact",
+          "uuid": "Compendium.pe.moves.Item.WGOQso4iji1XKrdK"
+        },
+        {
+          "slug": "thunder-wave",
+          "uuid": "Compendium.pe.moves.Item.wxMkDV7tasspdddy"
+        },
+        {
+          "slug": "swagger",
+          "uuid": "Compendium.pe.moves.Item.arxy479cTjkB8mML"
+        },
+        {
+          "slug": "sleep-talk",
+          "uuid": "Compendium.pe.moves.Item.Jfi9FN77Rplukh7W"
+        },
+        {
+          "slug": "substitute",
+          "uuid": "Compendium.pe.moves.Item.IGk8nNBogMKp3seI"
+        },
+        {
+          "slug": "flash-cannon",
+          "uuid": "Compendium.pe.moves.Item.926T6mncd7CobCCr"
+        },
+        {
+          "slug": "confide",
+          "uuid": "Compendium.pe.moves.Item.43i757GW8pptWB5j"
+        },
+        {
+          "slug": "aerial-ace",
+          "uuid": "Compendium.pe.moves.Item.9TD6e8JoZBjIuuAP"
+        },
+        {
+          "slug": "roost",
+          "uuid": "Compendium.pe.moves.Item.ytI4ym6JnQcVWGkM"
+        },
+        {
+          "slug": "fly",
+          "uuid": "Compendium.pe.moves.Item.TA3fevwvHn8PJHEI"
+        }
+      ],
+      "egg": [],
+      "tutor": [
+        {
+          "slug": "bind",
+          "uuid": "Compendium.pe.moves.Item.nzd3auiq1JwJFmCb"
+        },
+        {
+          "slug": "brine",
+          "uuid": "Compendium.pe.moves.Item.5ORKWU9EYYyzJOaH"
+        },
+        {
+          "slug": "bullet-seed",
+          "uuid": "Compendium.pe.moves.Item.ptP5LFYkJR4BJHIu"
+        },
+        {
+          "slug": "defense-curl",
+          "uuid": "Compendium.pe.moves.Item.Y5R5mbVcGq6fwoFj"
+        },
+        {
+          "slug": "double-edge",
+          "uuid": "Compendium.pe.moves.Item.7Gi57ZcOWjyjhU0A"
+        },
+        {
+          "slug": "gunk-shot-n",
+          "uuid": "Compendium.pe.moves.Item.WBkN88g7D8ruzV02"
+        },
+        {
+          "slug": "icy-wind",
+          "uuid": "Compendium.pe.moves.Item.OI05tbugvNMMOqmc"
+        },
+        {
+          "slug": "mud-slap",
+          "uuid": "Compendium.pe.moves.Item.rDlHKWGG9k3AxIlP"
+        },
+        {
+          "slug": "rock-blast-n",
+          "uuid": "Compendium.pe.moves.Item.QtP0f7jbB5JpbHQu"
+        },
+        {
+          "slug": "seed-bomb",
+          "uuid": "Compendium.pe.moves.Item.b18uGrjFdKGy0rBU"
+        },
+        {
+          "slug": "signal-beam",
+          "uuid": "Compendium.pe.moves.Item.XkVx9ch1TmBWwuwP"
+        },
+        {
+          "slug": "snore",
+          "uuid": "Compendium.pe.moves.Item.RRgY3N3vFTIbzl53"
+        },
+        {
+          "slug": "string-shot",
+          "uuid": "Compendium.pe.moves.Item.kxvFjyRtAzf99FIX"
+        },
+        {
+          "slug": "swift",
+          "uuid": "Compendium.pe.moves.Item.MLCGs5okqB4BLJKc"
+        },
+        {
+          "slug": "water-pulse",
+          "uuid": "Compendium.pe.moves.Item.9TnRLGZ6WIGqIeQ4"
+        },
+        {
+          "slug": "tailwind",
+          "uuid": "Compendium.pe.moves.Item.1WQ6vh8cbOaUzhaf"
+        },
+        {
+          "slug": "air-cutter",
+          "uuid": "Compendium.pe.moves.Item.avOW8t5qubeyPB2p"
+        },
+        {
+          "slug": "aura-sphere",
+          "uuid": "Compendium.pe.moves.Item.gYkmoTL90zOWT5lv"
+        },
+        {
+          "slug": "dark-pulse",
+          "uuid": "Compendium.pe.moves.Item.M9VSBteeyEya9Qcf"
+        },
+        {
+          "slug": "dragon-pulse",
+          "uuid": "Compendium.pe.moves.Item.qOem2TUbrvmdG1Fu"
+        },
+        {
+          "slug": "zap-cannon",
+          "uuid": "Compendium.pe.moves.Item.xkb0LIHiVO23Vo1a"
+        }
+      ]
+    },
+    "skills": {
+      "acrobatics": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "athletics": {
+        "value": 5,
+        "modifier": 1,
+        "type": "body"
+      },
+      "charm": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "combat": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "command": {
+        "value": 4,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "generalEd": {
+        "value": 3,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "medicineEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "occultEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "pokemonEd": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "techEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "focus": {
+        "value": 4,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "guile": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "intimidate": {
+        "value": 4,
+        "modifier": 0,
+        "type": "body"
+      },
+      "intuition": {
+        "value": 3,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "perception": {
+        "value": 5,
+        "modifier": 2,
+        "type": "mind"
+      },
+      "stealth": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "survival": {
+        "value": 4,
+        "modifier": 0,
+        "type": "body"
+      },
+      "dexterity": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      }
+    },
+    "slug": "teleta-26007",
+    "rules": [],
+    "source": {
+      "value": "PE"
+    },
+    "keywords": []
+  },
+  "effects": [],
+  "sort": 2600700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "coreVersion": "14.368"
+  }
+}

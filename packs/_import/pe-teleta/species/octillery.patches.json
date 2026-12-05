@@ -1,0 +1,201 @@
+{
+  "_id": "H1H759ZVpWUWTkQq",
+  "_key": "!items!H1H759ZVpWUWTkQq",
+  "name": "Octillery",
+  "_ops": [
+    {
+      "path": "system.abilities.basic",
+      "expect": [
+        {
+          "slug": "suction-cups",
+          "uuid": "Compendium.pe.abilities.Item.ztjoTjB46kPDTEfV"
+        },
+        {
+          "slug": "sniper",
+          "uuid": "Compendium.pe.abilities.Item.tc2hu0HycAIRYAPk"
+        }
+      ],
+      "set": [
+        {
+          "slug": "suction-cups",
+          "uuid": "Compendium.pe.abilities.Item.ztjoTjB46kPDTEfV"
+        },
+        {
+          "slug": "sniper",
+          "uuid": "Compendium.pe.abilities.Item.tc2hu0HycAIRYAPk"
+        },
+        {
+          "slug": "mega-launcher",
+          "uuid": "Compendium.pe.abilities.Item.XHtToEMKCJmeQzYR"
+        }
+      ]
+    },
+    {
+      "path": "system.moves.tutor",
+      "expect": [
+        {
+          "uuid": "Compendium.pe.moves.Item.nzd3auiq1JwJFmCb",
+          "slug": "bind"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.ttL8PRerkMtAJOVR",
+          "slug": "bounce"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.5ORKWU9EYYyzJOaH",
+          "slug": "brine"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.ptP5LFYkJR4BJHIu",
+          "slug": "bullet-seed"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.Y5R5mbVcGq6fwoFj",
+          "slug": "defense-curl"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.7Gi57ZcOWjyjhU0A",
+          "slug": "double-edge"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.5P4ZKecoBzCd8vh5",
+          "slug": "dive"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.WBkN88g7D8ruzV02",
+          "slug": "gunk-shot-n"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.OI05tbugvNMMOqmc",
+          "slug": "icy-wind"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.rDlHKWGG9k3AxIlP",
+          "slug": "mud-slap"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.QtP0f7jbB5JpbHQu",
+          "slug": "rock-blast-n"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.b18uGrjFdKGy0rBU",
+          "slug": "seed-bomb"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.XkVx9ch1TmBWwuwP",
+          "slug": "signal-beam"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.RRgY3N3vFTIbzl53",
+          "slug": "snore"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.kxvFjyRtAzf99FIX",
+          "slug": "string-shot"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.MLCGs5okqB4BLJKc",
+          "slug": "swift"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.9TnRLGZ6WIGqIeQ4",
+          "slug": "water-pulse"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.DUWjQv05jUb2p6gj",
+          "slug": "whirlpool"
+        }
+      ],
+      "set": [
+        {
+          "uuid": "Compendium.pe.moves.Item.nzd3auiq1JwJFmCb",
+          "slug": "bind"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.ttL8PRerkMtAJOVR",
+          "slug": "bounce"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.5ORKWU9EYYyzJOaH",
+          "slug": "brine"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.ptP5LFYkJR4BJHIu",
+          "slug": "bullet-seed"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.Y5R5mbVcGq6fwoFj",
+          "slug": "defense-curl"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.7Gi57ZcOWjyjhU0A",
+          "slug": "double-edge"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.5P4ZKecoBzCd8vh5",
+          "slug": "dive"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.WBkN88g7D8ruzV02",
+          "slug": "gunk-shot-n"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.OI05tbugvNMMOqmc",
+          "slug": "icy-wind"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.rDlHKWGG9k3AxIlP",
+          "slug": "mud-slap"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.QtP0f7jbB5JpbHQu",
+          "slug": "rock-blast-n"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.b18uGrjFdKGy0rBU",
+          "slug": "seed-bomb"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.XkVx9ch1TmBWwuwP",
+          "slug": "signal-beam"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.RRgY3N3vFTIbzl53",
+          "slug": "snore"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.kxvFjyRtAzf99FIX",
+          "slug": "string-shot"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.MLCGs5okqB4BLJKc",
+          "slug": "swift"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.9TnRLGZ6WIGqIeQ4",
+          "slug": "water-pulse"
+        },
+        {
+          "uuid": "Compendium.pe.moves.Item.DUWjQv05jUb2p6gj",
+          "slug": "whirlpool"
+        },
+        {
+          "slug": "aura-sphere",
+          "uuid": "Compendium.pe.moves.Item.gYkmoTL90zOWT5lv"
+        },
+        {
+          "slug": "dark-pulse",
+          "uuid": "Compendium.pe.moves.Item.M9VSBteeyEya9Qcf"
+        },
+        {
+          "slug": "dragon-pulse",
+          "uuid": "Compendium.pe.moves.Item.qOem2TUbrvmdG1Fu"
+        },
+        {
+          "slug": "zap-cannon",
+          "uuid": "Compendium.pe.moves.Item.xkb0LIHiVO23Vo1a"
+        }
+      ]
+    }
+  ]
+}
