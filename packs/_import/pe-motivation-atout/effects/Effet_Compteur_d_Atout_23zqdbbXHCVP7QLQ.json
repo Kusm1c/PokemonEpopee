@@ -1,0 +1,79 @@
+{
+  "name": "Effet : Compteur d'Atout",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Un Compteur d'Atout : la Base de Dégâts d'Atout augmente de +2 (chaque exemplaire de cet Effet compte).</p><p>Posé sur le lanceur par la Capacité @UUID[Compendium.pe.moves.Item.Eq9EWGK88eM4HOh8]{Atout} une fois l'attaque résolue ; prend fin avec le combat.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Compteur d'Atout",
+        "selectors": [
+          "atout-damage-base",
+          "trump-card-damage-base"
+        ],
+        "value": 2,
+        "predicate": []
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-compteur-d-atout",
+    "schema": {
+      "version": 0.12,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "23zqdbbXHCVP7QLQ",
+  "folder": "vvYHstuSI4986bjM",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.48",
+    "coreVersion": "14.368",
+    "createdTime": 1796942000000,
+    "modifiedTime": 1796942000000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!23zqdbbXHCVP7QLQ"
+}

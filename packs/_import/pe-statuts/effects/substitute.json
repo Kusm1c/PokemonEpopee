@@ -1,0 +1,67 @@
+{
+  "_key": "!items!iWk6Uh0bSHcgfNVQ",
+  "name": "Clonage",
+  "type": "condition",
+  "folder": "ep9DgvyE5ayKyuBr",
+  "_id": "iWk6Uh0bSHcgfNVQ",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>Un Manteau est purgé si son porteur est rappelé ou fuit. Les Manteaux sont les seuls statuts transmis par Relais.</p><p><strong>Effet :</strong></p><ul><li>Le porteur gagne une seconde barre de PV, celle du clone, égale à 1 + les PV perdus pour activer Clonage : c'est la valeur de ce statut.</li><li>Les dégâts que subit le porteur frappent d'abord le clone. Si le clone disparaît, le surplus de dégâts n'est <strong>pas</strong> transmis aux PV du porteur.</li><li>Les Capacités Son ignorent le clone.</li></ul><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> Le clone subit des dégâts égaux à un Fragment de PV du porteur.</li><li><strong>Forte (101-125) :</strong> Rien ne se passe.</li><li><strong>Très Forte, Complète (126+) :</strong> Le clone récupère un Fragment de PV du porteur.</li></ul>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "substitute",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": true,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "uses": {
+      "spent": 0
+    }
+  },
+  "effects": [],
+  "sort": 800000,
+  "ownership": {
+    "default": 0,
+    "l2NrXqzAleUmtk3x": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "createdTime": 1786666004675,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "l2NrXqzAleUmtk3x",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_key": "!items!RekZDOcIsADhrfH3",
+  "name": "Sommeil",
+  "type": "condition",
+  "img": "systems/pe/static/images/conditions/Sleep.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>Le Sommeil a un niveau d'intensité (la valeur du statut), qui commence à 5. Chaque niveau d'intensité réduit de 10 le résultat du jet de statut.</p><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> La cible passe son tour, et l'intensité du Sommeil diminue de 1.</li><li><strong>Forte, Très Forte, Complète (101+) :</strong> La cible est guérie.</li></ul><p>L'intensité revient à 5 si un Pokémon endormi est rappelé dans sa Poké Ball pendant au moins un tour.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "sleep",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": true,
+      "value": 5,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "RekZDOcIsADhrfH3",
+  "effects": [],
+  "sort": 1000000,
+  "ownership": {
+    "default": 0,
+    "DsHOL7PqMABKgssN": 3
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "coreVersion": "14.368",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "iZ4V1BbZ0OiYcorx",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

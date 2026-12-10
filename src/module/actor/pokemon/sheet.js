@@ -1,4 +1,5 @@
 import { MAX_MOVES_PER_KIND, MAX_STATUSES } from "./config.js";
+import { statusHeaderButtons, activateStatusListeners } from "../../statuses/sheet-buttons.js";
 import { STATUS_DEFINITIONS } from "../../statuses/definitions.js";
 import { PERIODS, itemUsage, resetUses } from "../../usage/engine.js";
 import { localize } from "../../i18n.js";
@@ -9,7 +10,7 @@ import { clampStages } from "../../combat-math/formula.js";
 import { Statistic } from "../../system/statistic/index.js";
 import { PTUActorSheet } from "../sheet.js";
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
-import { runTraining } from "./training.js";
+import { runTraining } from "../../system/check/training.js";
 
 export class PTUPokemonSheet extends PTUActorSheet {
 	/** @override */
@@ -230,6 +231,8 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		let buttons = super._getHeaderButtons();
 
 		if (this.actor.isOwner) {
+			// Epopee: "Jets de statut" and "Rappel" (Pokémon), listed after Repos.
+			buttons.unshift(...statusHeaderButtons(this.actor));
 			buttons.unshift({
 				label: localize("PTU.Epopee.Sheet.Button.Rest"),
 				class: "rest-until-next-day",
@@ -268,7 +271,8 @@ export class PTUPokemonSheet extends PTUActorSheet {
 				label: localize("PTU.Epopee.Sheet.Button.Training"),
 				class: "training-screen",
 				icon: "fas fa-dumbbell",
-				onclick: () => new CONFIG.PTU.ui.pokemonTraining.sheetClass({ actor: this.actor }).render(true)
+				// Epopee: the Jet d'Entraînement, as the button beside the Training DC.
+				onclick: (event) => runTraining(this.actor, event)
 			});
 			buttons.unshift({
 				label: localize("PTU.Epopee.Sheet.Button.Party"),
@@ -394,6 +398,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 	/** @override */
 	activateListeners(html) {
 		super.activateListeners(html);
+		activateStatusListeners(html, this.actor);
 
 		this._itemSummaryRenderer = new ItemSummaryRenderer(this);
 		this._itemSummaryRenderer.activateListeners(html);
@@ -425,14 +430,13 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			this.actor.update({ [`system.${group}.${stat}.stage.value`]: current === target ? 0 : target });
 		});
 
-		// "Lors d'un Entrainement, chaque joueur lance 1d100, dont le but est de depasser
-		// la Difficulte d'Entrainement." One roll per active player, resolved together.
 		html.find('.contest-mode-toggle').click(async () => {
 			const current = this.actor.getFlag("pe", "contestMode") === true;
 			await this.actor.setFlag("pe", "contestMode", !current);
 		});
 
-		html.find('.training-roll').click(() => runTraining(this.actor));
+		// Jet d'Entraînement: 1d100 against the Training DC, through the roll dialog.
+		html.find('.training-roll').click((event) => runTraining(this.actor, event));
 
 		html.find('.moment-create').click(() => {
 			const moments = [...this.actor.system.narrative.momentsOfBrilliance, ""];
@@ -683,6 +687,21 @@ export class PTUPokemonSheet extends PTUActorSheet {
 				if (existing.system.acquisition !== acquisition) {
 					await existing.update({ "system.acquisition": acquisition });
 				}
+				return false;
+			}
+		}
+
+		// Epopee: at most 1 Poke-Atout every 10 levels (Pusher ones are not counted).
+		const dropped = await Item.implementation.fromDropData(data);
+		if (dropped?.type === "pokeedge" && !this.actor.items.has(dropped.id)
+			&& dropped.system?.origin?.toLowerCase() !== "pusher") {
+			const pep = this.actor.system.tp?.pep ?? {};
+			if ((pep.value ?? 0) >= (pep.max ?? 0)) {
+				ui.notifications.warn(game.i18n.format("PTU.PokeedgeLimit", {
+					name: this.actor.name,
+					max: pep.max ?? 0,
+					level: this.actor.system.level?.current ?? 0
+				}));
 				return false;
 			}
 		}

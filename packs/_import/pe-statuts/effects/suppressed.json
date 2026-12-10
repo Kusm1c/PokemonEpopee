@@ -1,0 +1,67 @@
+{
+  "_key": "!items!uxkB2vhF5HGjQAZY",
+  "name": "Répression",
+  "type": "condition",
+  "img": "systems/pe/static/images/conditions/Suppressed.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> La cible ne peut utiliser que des Capacités À volonté.</li><li><strong>Forte (101-125) :</strong> La cible ne peut utiliser que des Capacités À volonté ou Un tour sur deux.</li><li><strong>Très Forte, Complète (126+) :</strong> La cible est guérie.</li></ul>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "suppressed",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "uxkB2vhF5HGjQAZY",
+  "effects": [],
+  "sort": 900000,
+  "ownership": {
+    "default": 0,
+    "DsHOL7PqMABKgssN": 3
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "4.0.0.beta.3",
+    "coreVersion": "14.368",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "iZ4V1BbZ0OiYcorx",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

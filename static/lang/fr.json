@@ -11,7 +11,7 @@
   "TYPES.Item.move": "Capacité",
   "TYPES.Item.item": "Objet",
   "TYPES.Item.capability": "Aptitude",
-  "TYPES.Item.pokeedge": "Atout Pokémon",
+  "TYPES.Item.pokeedge": "Poké-Atout",
   "TYPES.Item.dexentry": "Entrée Pokédex",
   "TYPES.Item.effect": "Effet",
   "TYPES.Item.effectPlural": "Effets",
@@ -60,7 +60,7 @@
     "TypeStrugglePlural": "Luttes",
     "TypeItemPlural": "Objets",
     "TypeCapabilityPlural": "Aptitudes",
-    "TypePokeedgePlural": "Atouts Pokémons",
+    "TypePokeedgePlural": "Poké-Atouts",
     "TypeDexentryPlural": "Entrées Pokédex",
     "TypeContestMovesPlural": "Attaques de Concours",
     "TypeSpiritActionPlural": "Esprit Actions",
@@ -159,6 +159,48 @@
   },
   "PTU": {
     "Epopee": {
+      "Training": {
+        "Title": "Jet d'Entraînement : {name}",
+        "ChooseType": "Que va apporter cet entraînement en cas de réussite ?",
+        "Continue": "Continuer",
+        "Types": {
+          "level": "Niveau",
+          "quest": "Quête",
+          "move": "Capacité",
+          "hatch": "Éclosion",
+          "class": "Classe"
+        },
+        "DcLabel": "DD d'Entraînement",
+        "Passed": "Entraînement réussi !",
+        "Failed": "Entraînement raté.",
+        "NewDifficulty": "DD d'Entraînement : {from} → <b>{to}</b>",
+        "Gains": {
+          "level": "[NIVEAU] Gagner 1 Niveau, ou son équivalent en points d'expérience.",
+          "quest": "[QUÊTE] Créer une nouvelle quête personnelle.",
+          "move": "[CAPACITÉ] Apprendre une capacité technique via une DT (en possédant l'objet) ou un Trait.",
+          "hatch": "[ÉCLOSION] Réduire de 1 Session le temps d'éclosion d'un œuf sur soi.",
+          "class": "[CLASSE] Appliquer l’effet unique d’un Trait issu d’une Classe."
+        },
+        "GainLine": "Gain : {gain}",
+        "LevelButton": "[NIVEAU] Gagner 1 Niveau",
+        "ControlWarning": "Attention : au niveau {level}, {name} dépassera le Contrôle max de {trainer} (niveau {max}).",
+        "LevelPrompt": {
+          "Title": "Entraînement réussi : {name}",
+          "Content": "Compléter l'expérience de <b>{name}</b> pour atteindre le <b>niveau {level}</b> ?<br/>{current} → {target} XP (+{gained})"
+        },
+        "Bonus": {
+          "Fatigue": "Pénalité Complète de Fatigue (Dresseur et Pokémon, action « S'entraîner » uniquement)",
+          "Food": "Nourriture d'un goût qu'il aime",
+          "MachoBrace": "Bracelet Macho (à réparer ensuite pour 1 000 ₽)"
+        },
+        "Gain": {
+          "Level": "Gain choisi : [NIVEAU] +{exp} points d'expérience, niveau {level}.",
+          "MaxLevel": "Gain choisi : [NIVEAU] déjà au niveau maximum."
+        },
+        "NotOwner": "Vous ne contrôlez pas {name}.",
+        "NotAuthor": "Seul l'auteur du jet ou le MJ peut appliquer ce gain.",
+        "ExtraRoll": "Motivation Solaire : vous pouvez lancer un autre jet d'Entraînement pour augmenter la Loyauté d'un autre de vos Pokémon (celui-ci peut aussi en bénéficier)."
+      },
       "SkillGroupBody": "VOLONTÉ",
       "SkillGroupMind": "CONNAISSANCE",
       "SkillGroupSpirit": "ÉMOTION",
@@ -420,131 +462,195 @@
       },
       "Status": {
         "Label": {
-          "infatuation": "Amour",
-          "burned": "Brûlé",
-          "confused": "Confus",
-          "poisoned": "Empoisonné",
-          "engelure": "Gelure",
+          "infatuation": "Amoureux",
+          "burned": "Brûlure",
+          "confused": "Confusion",
+          "poisoned": "Empoisonnement",
+          "frostbite": "Engelure",
           "paralysis": "Paralysie",
-          "peur": "Peur",
+          "fear": "Peur",
+          "rage": "Rage",
+          "suppressed": "Répression",
           "sleep": "Sommeil",
+          "immobilized": "Immobilisé",
           "secretion": "Sécrétion",
           "time-howl": "Hurle-Temps",
           "flame-dance": "Danse Flammes",
           "magma-vortex": "Vortex Magma",
-          "free-fall": "Chute libre",
+          "free-fall": "Chute Libre",
           "sand-tomb": "Tourbi-Sable",
-          "ice-age": "Âge de glace",
+          "ice-age": "Ère Glacière",
           "embrace": "Étreinte",
           "block": "Barrage",
-          "binding": "Immobilisé",
-          "clamp": "Étreinte",
+          "binding": "Ligotage",
+          "clamp": "Claquoir",
           "siphon": "Siphon",
-          "spirit-lock": "Verrou spirituel",
+          "spirit-lock": "Verrou Enchanté",
           "harassment": "Harcèlement",
-          "fire-whirl": "Tourbillon de feu",
-          "mud-throw": "Lance boue",
-          "powder-cloud": "Nuée de poudre",
+          "fire-whirl": "Tourniquet",
+          "mud-throw": "Lance-Boue",
+          "powder-cloud": "Nuée de Poudre",
           "roots": "Racines",
           "aurora-veil": "Voile Aurore",
-          "mist-coat": "Manteau de brume",
-          "power-coat": "Manteau de puissance",
+          "mist-coat": "Brume",
+          "power-coat": "Puissance",
           "substitute": "Clonage",
           "aqua-ring": "Anneau Hydro"
         },
+        "Kind": {
+          "status": "Statut",
+          "trap": "Piège",
+          "coat": "Manteau"
+        },
         "Tier": {
-          "aucune": "Aucun",
+          "aucune": "Aucune",
           "faible": "Faible",
-          "moyenne": "Moyen",
-          "forte": "Fort",
-          "tresForte": "Très fort",
-          "complete": "Complet"
+          "moyenne": "Moyenne",
+          "forte": "Forte",
+          "tresForte": "Très Forte",
+          "complete": "Complète"
+        },
+        "Action": {
+          "deplacement": "Action de Déplacement",
+          "capacite": "Action de Capacité",
+          "dresseur": "Action de Dresseur",
+          "commandement": "Action de Commandement"
         },
         "Prompt": {
-          "Title": "Résistance au Statut",
-          "Description": "{name} doit résister aux effets de {status}. Dépenser une Action de Dresseur ou un Talent pour ajouter +25 au jet ?",
-          "Yes": "Oui, dépenser (+25)",
-          "No": "Non"
+          "Title": "Jets de statut de {name}",
+          "Intro": "Début du tour de {name} : un jet de résistance (1d100 + Fragment de Vitesse) pour chaque statut.",
+          "Skipped": "Sans jet ce tour :",
+          "Immune": {
+            "Type": "immunisé par son type",
+            "PokemonOnly": "seuls les Pokémon y sont sujets"
+          },
+          "Frozen": "figé par Hurle-Temps",
+          "Sacrifice": "Sacrifier des Actions",
+          "SacrificeHint": "Chaque Action sacrifiée ajoute +25 à TOUS les jets de statut de ce tour.",
+          "SkipAll": "Passer tous les statuts",
+          "SkipAllHint": "Aucun jet de statut ce tour : rien ne change.",
+          "Roll": "Lancer les jets"
+        },
+        "Modifier": {
+          "SpeedFragment": "Fragment de Vitesse",
+          "SpeedFragmentParalysed": "Fragment de Vitesse (Paralysie, Vitesse / 2)",
+          "SleepIntensity": "Sommeil (intensité {n})",
+          "Sacrifice": "{action} sacrifiée"
         },
         "Chat": {
-          "Flavor": "{name} résiste à {status}"
+          "Title": "Jet de statut : {status}",
+          "Tier": "Résistance {tier}",
+          "HpLoss": "Subit {hp} PV.",
+          "HpLossAtTurnEnd": "Subira {hp} PV à la fin de son tour.",
+          "Heal": "Récupère {hp} PV.",
+          "Intensity": "Intensité {from} → {to}.",
+          "Duration": "Durée réduite de {turns} tours.",
+          "Decay": "Prendra fin dans {n} jet(s) de statut s'il n'est pas renouvelé.",
+          "Renewed": "Redevient illimité.",
+          "Clone": "Clone : {from} → {to} PV.",
+          "Cured": "Le statut prend fin.",
+          "CloneHit": "Le clone de {actor} encaisse {hp} dégâts (reste {left} PV).",
+          "CloneBroken": "Le clone de {actor} encaisse {hp} dégâts et disparaît ; le surplus est perdu.",
+          "Recall": "{name} est rappelé : {statuses} purgé(s).",
+          "Detonation": "La {status} de {name} explose !",
+          "DetonationDetail": "(4 Fragments de PV × intensité {intensity})"
         },
-        "Generic": {
-          "Damage": "Subit {fraction}/20e de ses PV max.",
-          "NoEffect": "Rien ne se passe.",
-          "ManagesToMove": "La cible parvient à se déplacer malgré le piège.",
-          "DurationReduced": "La durée de l'effet est réduite de {turns} tours.",
-          "Renewed": "L'effet continue.",
-          "RenewedEmpowered": "L'effet continue, avec un impact doublé ce tour.",
-          "Decaying": "L'effet prendra fin dans quelques jets d'état s'il n'est pas renouvelé par un résultat fort.",
-          "CloneDamage": "Le clone subit des dégâts égaux à 1/20e des PV max du porteur.",
-          "CloneHeal": "Le clone récupère 1/20e des PV max du porteur.",
-          "Expired": "L'effet a pris fin."
+        "Button": {
+          "Roll": "Jets de statut",
+          "RollHint": "Lancer les jets de statut de ce tour (résistances)",
+          "Recall": "Rappel",
+          "RecallNothing": "{name} est rappelé : aucun statut n'est purgé."
+        },
+        "ValueSuffix": {
+          "hp": "({value} PV)"
+        },
+        "Notify": {
+          "InBall": "{name} est dans sa Poké Ball : aucun jet de statut.",
+          "Skipped": "{name} passe ses jets de statut ce tour.",
+          "Nothing": "{name} n'a aucun statut à résister.",
+          "NoStatusFor": "{name} ne porte pas le statut que {move} résout."
         },
         "Effect": {
           "infatuation": {
-            "aucune": "Ne peut pas cibler la personne aimée avec une Aptitude.",
-            "faible": "Ne peut pas cibler la personne aimée avec une Aptitude.",
-            "moyenne": "Peut utiliser normalement une Aptitude ou une Capacité.",
-            "forte": "Le Statut est soigné.",
-            "tresForte": "Le Statut est soigné.",
-            "complete": "Le Statut est soigné."
+            "weak": "Ne peut pas viser l'objet de son amour avec une Capacité.",
+            "average": "Peut utiliser une Capacité ou se déplacer normalement."
           },
           "burned": {
-            "aucune": "Subit 1/20e de ses PV max.",
-            "faible": "Subit 1/20e de ses PV max.",
-            "moyenne": "Subit 1/20e de ses PV max.",
-            "forte": "Rien ne se passe.",
-            "tresForte": "Le Statut est soigné.",
-            "complete": "Le Statut est soigné."
+            "hurt": "À la fin de son tour, subit un Fragment de PV.",
+            "nothing": "Rien ne se passe."
           },
           "confused": {
-            "aucune": "Ne peut utiliser que son Action de Déplacement et subit des dégâts.",
-            "faible": "Ne peut utiliser que son Action de Déplacement et subit des dégâts.",
-            "moyenne": "Subit des dégâts.",
-            "forte": "Le Statut est soigné.",
-            "tresForte": "Le Statut est soigné.",
-            "complete": "Le Statut est soigné."
+            "weak": "N'a accès qu'à son Action de Déplacement, et subit des dégâts égaux à sa plus haute valeur « Modérée » d'Attaque ou d'Attaque Spéciale.",
+            "average": "Subit des dégâts égaux à sa plus haute valeur « Modérée » d'Attaque ou d'Attaque Spéciale."
           },
           "poisoned": {
-            "aucune": "Subit des dégâts de Poison et son intensité augmente.",
-            "faible": "Subit des dégâts de Poison et son intensité augmente.",
-            "moyenne": "Subit des dégâts de Poison et son intensité augmente.",
-            "forte": "Subit des dégâts de Poison.",
-            "tresForte": "L'intensité du Poison diminue.",
-            "complete": "L'intensité du Poison diminue."
+            "worsens": "Subit un Fragment de PV par niveau d'intensité, puis l'intensité augmente de 1.",
+            "hurt": "Subit un Fragment de PV par niveau d'intensité.",
+            "fades": "L'Empoisonnement perd 4 niveaux d'intensité et n'inflige aucun dégât."
           },
-          "engelure": {
-            "aucune": "Subit 1/20e de ses PV max.",
-            "faible": "Subit 1/20e de ses PV max.",
-            "moyenne": "Subit 1/20e de ses PV max.",
-            "forte": "Rien ne se passe.",
-            "tresForte": "Le Statut est soigné.",
-            "complete": "Le Statut est soigné."
+          "frostbite": {
+            "hurt": "À la fin de son tour, subit un Fragment de PV.",
+            "nothing": "Rien ne se passe."
           },
           "paralysis": {
-            "aucune": "Ne peut pas utiliser son Action de Déplacement et subit -4 à tous ses jets de d20.",
-            "faible": "Ne peut pas utiliser son Action de Déplacement et subit -4 à tous ses jets de d20.",
-            "moyenne": "Ne peut pas utiliser son Action de Déplacement et subit -4 à tous ses jets de d20.",
-            "forte": "Ne peut pas utiliser son Action de Déplacement.",
-            "tresForte": "Le Statut est soigné.",
-            "complete": "Le Statut est soigné."
+            "stuck": "N'a pas accès à son Action de Déplacement et subit -20 à tous ses jets de compétence.",
+            "slowed": "N'a pas accès à son Action de Déplacement."
           },
-          "peur": {
-            "aucune": "Perd son tour et l'état est soigné.",
-            "faible": "Perd son tour et l'état est soigné.",
-            "moyenne": "Perd son tour et l'état est soigné.",
-            "forte": "Perd son tour et l'état est soigné.",
-            "tresForte": "Perd son tour et l'état est soigné.",
-            "complete": "Le Statut est soigné."
+          "fear": {
+            "flees": "Ne peut utiliser son Action de Déplacement que pour fuir, et subit -20 à tous ses jets de compétence.",
+            "frozen": "N'a pas accès à son Action de Déplacement."
+          },
+          "rage": {
+            "enraged": "Ne peut utiliser que des Capacités Physiques ou Spéciales (pas de Capacité de Statut).",
+            "nothing": "Rien ne se passe."
+          },
+          "suppressed": {
+            "atWill": "Ne peut utiliser que des Capacités À volonté.",
+            "eot": "Ne peut utiliser que des Capacités À volonté ou Un tour sur deux."
           },
           "sleep": {
-            "aucune": "Perd son tour et l'intensité augmente.",
-            "faible": "Perd son tour et l'intensité augmente.",
-            "moyenne": "Perd son tour et l'intensité augmente.",
-            "forte": "Perd son tour et l'intensité augmente.",
-            "tresForte": "Le Statut est soigné.",
-            "complete": "Le Statut est soigné."
+            "asleep": "Passe son tour ; l'intensité du Sommeil diminue de 1."
+          },
+          "powder-cloud": {
+            "grows": "L'intensité de la Nuée de Poudre augmente de 1.",
+            "nothing": "Rien ne se passe.",
+            "thins": "La Nuée de Poudre perd 1 niveau d'intensité."
+          },
+          "substitute": {
+            "hurt": "Le clone subit un Fragment de PV du porteur.",
+            "nothing": "Rien ne se passe.",
+            "healed": "Le clone récupère un Fragment de PV du porteur."
+          },
+          "roots": {
+            "empowered": "L'effet continue, redevient illimité et soigne un Fragment de PV supplémentaire."
+          },
+          "aqua-ring": {
+            "empowered": "L'effet continue, redevient illimité et soigne un Fragment de PV supplémentaire."
+          },
+          "fire-whirl": {
+            "empowered": "L'effet continue, redevient illimité et a un impact doublé ce tour."
+          },
+          "mud-throw": {
+            "empowered": "L'effet continue, redevient illimité et a un impact doublé ce tour."
+          },
+          "aurora-veil": {
+            "empowered": "L'effet continue, redevient illimité et fonctionne jusqu'au début du prochain tour du porteur, même hors de la Tempête de Neige."
+          },
+          "mist-coat": {
+            "empowered": "L'effet continue, redevient illimité ; les Actions de Réaction et de Protection du porteur gagnent +10 à leurs jets jusqu'au début de son prochain tour."
+          },
+          "power-coat": {
+            "empowered": "L'effet continue, redevient illimité ; le taux de critique augmente de +10 supplémentaire."
+          },
+          "Trap": {
+            "usual": "Subit l'effet habituel du Piège.",
+            "escape": "Parvient à se déplacer ce tour.",
+            "loosens": "La durée du Piège est réduite de 4 tours."
+          },
+          "Coat": {
+            "decays": "L'effet prendra fin dans 2 jets de statut s'il n'est pas renouvelé par un jet Fort ou mieux.",
+            "renewed": "L'effet continue et redevient illimité.",
+            "empowered": "L'effet continue, redevient illimité et gagne en puissance ce tour."
           }
         }
       },
@@ -572,7 +678,7 @@
         "StabHint": "STAB = 5 + (Niveau / 5)",
         "TrainingDC": "DD d'Entraînement",
         "TrainingDCHint": "Difficulté d'Entraînement",
-        "TrainingRollHint": "Lancer 1d100 contre la Difficulté d'Entraînement",
+        "TrainingRollHint": "Jet d'Entraînement : 1d100 contre le DD d'Entraînement",
         "LoyaltyCell": "Loyauté {n}",
         "ContestAppeal": "Attrait",
         "ContestTags": "Tags de Concours",
@@ -651,7 +757,57 @@
           "Dex": "Pokédex",
           "Heal": "Soigner",
           "Notes": "Notes",
-          "Configure": "Configurer"
+          "Configure": "Configurer",
+          "Layout": "Affichage"
+        },
+        "Layout": {
+          "Title": "Affichage de la fiche : {name}",
+          "Hint": "Choisissez les onglets et les blocs visibles sur cette fiche. Masquer un bloc ne supprime aucune donnée. Le réglage vaut pour tous ceux qui ouvrent la fiche.",
+          "ToggleAll": "tout (dé)cocher",
+          "ToggleAllHint": "Coche ou décoche tous les blocs de cet onglet",
+          "Save": "Enregistrer",
+          "NoTab": "Au moins un onglet doit rester visible : l'onglet Statistiques a été réaffiché.",
+          "Preset": {
+            "full": "Fiche complète",
+            "fullHint": "Tous les onglets et blocs, comme la fiche par défaut",
+            "inventoryOnly": "Inventaire seul",
+            "inventoryOnlyHint": "Un seul onglet avec le nom, l'image et l'inventaire (marchands, PNJ…)"
+          },
+          "Block": {
+            "level": "Niveau et expérience",
+            "conditions": "Conditions et effets",
+            "stats": "Statistiques",
+            "typing": "Types et faiblesses",
+            "edges": "Atouts",
+            "name": "Nom",
+            "gender": "Genre (en-tête)",
+            "hp": "Points de vie",
+            "portrait": "Image",
+            "inventorySpace": "Place d'inventaire",
+            "maxControl": "Niveau de contrôle max",
+            "identity": "Identité",
+            "origin": "Origine",
+            "commonMoves": "Capacités communes",
+            "moves": "Capacités",
+            "skills": "Compétences",
+            "inventory": "Inventaire",
+            "sheetButtons": "Boutons Ordre / Concours",
+            "jirachi": "Vœu de Jirachi",
+            "abilities": "Talents",
+            "capabilities": "Aptitudes",
+            "feats": "Traits",
+            "honours": "Honneurs",
+            "physicalDescription": "Description physique",
+            "characterTraits": "Traits de caractère",
+            "background": "Historique de compétence",
+            "goals": "Objectifs",
+            "connections": "Relations",
+            "preCampaignLore": "Passé avant la campagne",
+            "freeBlocks": "Blocs libres",
+            "modifiers": "Modificateurs",
+            "options": "Options (masquer l'expérience)",
+            "boss": "Réglages de Boss"
+          }
         },
         "Menu": {
           "Roll": "Lancer",
@@ -1376,7 +1532,8 @@
     "CapabilityNaturewalk": "Aisances",
     "CapabilityOther": "Autres Aptitudes",
     "TutorPoints": "Points de Maîtrise",
-    "PokeedgePoints": "Points d'Atout Pokémon utilisés",
+    "PokeedgePoints": "Poké-Atouts utilisés",
+    "PokeedgeLimit": "{name} a déjà {max} Poké-Atout(s) : 1 au maximum tous les 10 niveaux (niveau {level}).",
 	
     "EvasionPhysical": "Physique<br>Evasion",
     "EvasionSpecial": "Spéciale<br>Evasion",
@@ -1597,20 +1754,22 @@
     "Submit": "Valider",
 	
     "ConditionFainted": "K.O.",
-    "ConditionBurned": "Brûlé",
+    "ConditionBurned": "Brûlure",
     "ConditionFrozen": "Gelé",
     "ConditionParalysis": "Paralysie",
-    "ConditionPoisoned": "Empoisonné",
+    "ConditionPoisoned": "Empoisonnement",
     "ConditionBadlyPoisoned": "Gravement Empoisonné",
-    "ConditionConfused": "Confus",
+    "ConditionConfused": "Confusion",
     "ConditionCursed": "Maudit",
     "ConditionDisabled": "Entravé",
-    "ConditionFlinch": "Peur",
-    "ConditionInfatuation": "Amour",
+    "ConditionFlinch": "Apeuré (PTR)",
+    "ConditionFear": "Peur",
+    "ConditionFrostbite": "Engelure",
+    "ConditionInfatuation": "Amoureux",
     "ConditionRage": "Rage",
     "ConditionSleep": "Sommeil",
     "ConditionBadSleep": "Mauvais sommeil",
-    "ConditionSuppressed": "Réprimé",
+    "ConditionSuppressed": "Répression",
     "ConditionBlindness": "Cécité",
     "ConditionTotalBlindness": "Cécité totale",
     "ConditionSlowed": "Ralentissement",
@@ -2275,7 +2434,7 @@
         "Feats": "Traits",
         "Items": "Objets",
         "Moves": "Capacités",
-        "PokeEdges": "Atouts Pokémon",
+        "PokeEdges": "Poké-Atouts",
         "Species": "Espèce",
         "Settings": "Paramètres"
       },

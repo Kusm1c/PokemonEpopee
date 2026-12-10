@@ -1,0 +1,88 @@
+{
+  "_key": "!items!bzZaLfYxVyKbJOCo",
+  "name": "Paralysie",
+  "type": "condition",
+  "img": "systems/pe/static/images/conditions/Paralysis.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>La Vitesse et tous les modes de déplacement de la cible sont divisés par 2.</p><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> La cible n'a pas accès à son Action de Déplacement et subit -20 à tous ses jets de compétence.</li><li><strong>Forte (101-125) :</strong> La cible n'a pas accès à son Action de Déplacement.</li><li><strong>Très Forte, Complète (126+) :</strong> La cible est guérie.</li></ul><p>Les Pokémon de type Électrik sont immunisés à la Paralysie.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spd.halved",
+        "value": 1,
+        "mode": "add",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "FlatModifier",
+        "label": "Paralysie",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": -20,
+        "predicate": [
+          "status:paralysis:stuck"
+        ]
+      }
+    ],
+    "enabled": true,
+    "slug": "paralysis",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "bzZaLfYxVyKbJOCo",
+  "effects": [],
+  "sort": 600000,
+  "ownership": {
+    "default": 0,
+    "DsHOL7PqMABKgssN": 3
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.1",
+    "coreVersion": "14.368",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "iZ4V1BbZ0OiYcorx",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

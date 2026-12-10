@@ -1,0 +1,67 @@
+{
+  "_key": "!items!299X6pActAV8ITz7",
+  "name": "Empoisonnement",
+  "type": "condition",
+  "img": "systems/pe/static/images/conditions/Poisoned.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>L'Empoisonnement a un niveau d'intensité (la valeur du statut), qui commence à 2.</p><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> La cible subit un Fragment de PV par niveau d'intensité, puis l'intensité augmente de 1.</li><li><strong>Forte (101-125) :</strong> La cible subit un Fragment de PV par niveau d'intensité.</li><li><strong>Très Forte, Complète (126+) :</strong> L'Empoisonnement perd 4 niveaux d'intensité et n'inflige aucun dégât. Si l'intensité tombe à 0 ou moins, la cible est guérie.</li></ul><p>Les Pokémon de type Poison et Acier sont immunisés à l'Empoisonnement.</p><p>L'intensité revient à 2 si le Pokémon est rappelé dans sa Poké Ball pendant au moins un tour.</p><p>Les dégâts infligés par un statut n'appliquent pas les Faiblesses, Résistances, Défense ou Défense Spéciale.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "poisoned",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": true,
+      "value": 2,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "299X6pActAV8ITz7",
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0,
+    "DsHOL7PqMABKgssN": 3
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "coreVersion": "14.368",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "iZ4V1BbZ0OiYcorx",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

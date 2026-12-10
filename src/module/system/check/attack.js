@@ -320,6 +320,15 @@ class PTUAttackCheck extends PTUDiceCheck {
     async afterRoll() {
         if (this.conditionOptions.has("condition:confused") && !ALL_STATUS_DEFINITIONS.confused) await PTUCondition.HandleConfusion(this.item, this.actor);
         await super.afterRoll();
+
+        // Epopee: an attack that hit no one, or a move that deals no damage, is resolved
+        // now; one that hit is resolved by its damage roll (PTUDamageCheck#afterRoll). No
+        // roll (dialog closed): nothing was used.
+        if (this.rolls?.length && typeof this.item?.resolveUse === "function") {
+            const outcomes = Object.values(this.rolls[0]?.options?.outcomes ?? {});
+            const hit = outcomes.some((o) => o === "hit" || o === "crit-hit");
+            if (!hit || !this.item.isDamaging) await this.item.resolveUse();
+        }
     }
 
     /** @override */

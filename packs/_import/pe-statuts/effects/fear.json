@@ -1,0 +1,79 @@
+{
+  "_key": "!items!zGr1FlK64uYBUK5q",
+  "name": "Peur",
+  "type": "condition",
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "zGr1FlK64uYBUK5q",
+  "img": "systems/pe/static/images/conditions/Fear.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> La cible ne peut utiliser son Action de Déplacement que pour fuir, et subit -20 à tous ses jets de compétence.</li><li><strong>Forte (101-125) :</strong> La cible n'a pas accès à son Action de Déplacement.</li><li><strong>Très Forte, Complète (126+) :</strong> La cible est guérie.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "label": "Peur",
+        "selectors": [
+          "skill-check"
+        ],
+        "value": -20,
+        "predicate": [
+          "status:fear:flees"
+        ]
+      }
+    ],
+    "enabled": true,
+    "slug": "fear",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "uses": {
+      "spent": 0
+    }
+  },
+  "effects": [],
+  "sort": 700000,
+  "ownership": {
+    "default": 0,
+    "l2NrXqzAleUmtk3x": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "createdTime": 1786650859501,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "l2NrXqzAleUmtk3x",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

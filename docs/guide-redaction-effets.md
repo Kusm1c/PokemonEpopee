@@ -21,7 +21,7 @@ Un Trait (objet `feat`) se rédige en quatre parties :
 | Texte d'ambiance | fin de `system.effect` | `<blockquote><p><em>…</em></p></blockquote>`, **toujours en dernier**. |
 
 Autres champs : `system.class` = nom exact de la Classe ; `system.source.value` = `PE` ;
-`system.slug` = slug unique (section 5) ; `system.schema.version` = `0.119` (valeurs sur le d100,
+`system.slug` = slug unique (section 5) ; `system.schema.version` = `0.120` (valeurs sur le d100,
 Évasion (ÉVA) au lieu des évasions de PTR, voir 6.6 ; 0.116 reste valable pour un objet sans
 évasion de PTR ni bonus de précision d20) ; `system.frequency` = `Static` pour un passif **et pour un Trait qui donne une
 Capacité** (c'est la Capacité qui porte la fréquence et le compteur) ; sinon la fréquence au
@@ -70,6 +70,7 @@ Traits. Son `system.slug` doit valoir exactement `sluggify(nom)` (accents conser
 | Aptitude | capability, capacité spéciale | objet `capability` |
 | Trait | feature, talent de classe | objet `feat` |
 | Atout | edge | objet `edge` |
+| Poké-Atout | Atout Pokémon, Poké Edge | objet `pokeedge` (1 au maximum tous les 10 niveaux) |
 | Action de Dresseur | action de dresseur, action | (non suivi par le code) |
 | Action de Commandement | action de commandement | (non suivi) |
 | Action de Déplacement | Action de Mouvement | (non suivi) |
@@ -111,7 +112,15 @@ Connaissance : Culture Générale, Médecine, Occulte, Culture Pokémon, Technol
   Roche, Spectre, Dragon, Ténèbres, Acier, Fée.
 - Styles de concours : Sang-Froid (Cool), Robustesse (Tough), Beauté (Beauty),
   Intelligence (Smart), Grâce (Cute).
-- Statuts : Confus, Apeuré, Paralysé, Brûlé, Empoisonné, Endormi, Gelé… (avec majuscule).
+- Statuts (noms des fiches, avec majuscule) : Amoureux, Brûlure, Confusion, Empoisonnement, Engelure,
+  Paralysie, Peur, Rage, Répression, Sommeil. Pièges : Immobilisé, Sécrétion, Hurle-Temps, Danse Flammes,
+  Vortex Magma, Chute Libre, Tourbi-Sable, Ère Glacière, Étreinte, Barrage, Ligotage, Claquoir, Siphon,
+  Verrou Enchanté, Harcèlement. Manteaux : Tourniquet, Lance-Boue, Nuée de Poudre, Racines, Voile Aurore,
+  Brume, Puissance, Clonage, Anneau Hydro. Dans une phrase, l'adjectif reste permis (« la cible est Brûlée »).
+- Fiche d'un statut : effet permanent en premier paragraphe, puis « Résistances (jet de statut au début du
+  tour) : » et une liste `<li><strong>Bandes (seuils) :</strong> effet</li>` (« Aucune, Faible, Moyenne (100-) »,
+  « Forte (101-125) », « Très Forte, Complète (126+) »), puis immunités et purge au rappel. « 1/20ème de ses PV
+  max » s'écrit « un Fragment de PV » ; « Combat Stage », « Modification de Statistique (MdS) ».
 
 ---
 
@@ -189,6 +198,9 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | « +X au jet de précision » (bonus durable : Talent passif, objet, posture) | `FlatModifier` `attack-roll` (ou `melee-attack`, `ranged-attack`, `self-attack`), ou `ActiveEffectLike` `system.secondaryStats.precision.mod.mod` ; X en points de d100 |
 | « +N MdS en Précision (PRE) / Évasion (ÉVA) » (Capacité, gain ponctuel d'un Talent, condition) | `ActiveEffectLike` `system.secondaryStats.precision.stage.mod` (ou `esquive.stage.mod`) = N : chaque MdS est un dé (6.6) |
 | « +X à vos jets de dégâts » | `FlatModifier` `damage-roll` |
+| « <Stat> divisée par 2 » | `ActiveEffectLike` `system.stats.<stat>.halved`, mode `add`, valeur 1 (chaque règle divise encore par 2) : la stat entière d'une attaque Puissante, le Fragment d'une Modérée et le Fragment de Vitesse se lisent sur la stat divisée |
+| Effet d'un statut qui dépend du résultat de son jet (« subit -20 à tous ses jets de compétence » sur Aucune à Moyenne) | `FlatModifier` sur la fiche du statut, prédicat `status:<slug>:<bande>` (clés des bandes dans `statuses/definitions.js`, ex. `status:paralysis:stuck`) : actif du jet qui donne ce résultat jusqu'au suivant |
+| « +X à vos jets de statut » (résistance aux statuts) | `FlatModifier` `status-check` ; un seul statut : `status-<slug>-check` (ex. `status-sleep-check`) ou prédicat `status:<slug>` ; Pièges / Manteaux : prédicat `status:kind:trap` / `status:kind:coat` |
 | « +X à <statistique> » | `ActiveEffectLike` `system.stats.<stat>.mod.mod` |
 | « +X à ses statistiques de base » | `ActiveEffectLike` `system.modifiers.baseStats.<stat>.mod` |
 | « +X à tous vos modes de déplacement » | `ActiveEffectLike` `system.modifiers.capabilities.all` |
@@ -201,6 +213,9 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | « +X selon le nombre de … » (valeur choisie au jet) | `FlatModifier` facultatif `"variable": true` (6.3) |
 | « avec les attaques de style <S> » | prédicat `move:contest:<cool\|tough\|beauty\|smart\|cute>` |
 | « jets liés au voyage » | prédicat `travel` (jet du Navigateur) |
+| « +X aux Entraînements visant à <gain> » | `FlatModifier` selector `training-<type>-check` (`level`, `quest`, `move`, `hatch`, `class`), ou `training-check` pour tous ; `"scope": "party"` sur un Trait du Dresseur. Ex. Motivation Solaire (`training-quest-check`, coché d'office, label « … — Dresseur présent ? ») |
+| « … une fois l'attaque résolue » (gagne un compteur, un Effet sur soi) | `ApplyEffect` `affects: "origin"`, selector `{item\|id}-resolved` : posé une fois par utilisation, après le jet de dégâts, ou après le jet de précision s'il ne touche personne ou si la Capacité n'inflige pas de dégâts ; jamais sur une relance. Ex. Atout |
+| « sa Base de Dégâts augmente de +X par <compteur> » | `FlatModifier` sans slug, selector `<slug de la Capacité>-damage-base`, valeur X, **sur l'Effet compteur** : chaque exemplaire compte (Effet : Compteur d'Atout) |
 | « gagne +1 MdS en <stat> » | `ActiveEffectLike` `system.stats.<stat>.stage.mod` |
 | « gagne N PV temporaires » | `TempHP` (sur un Effet) |
 | « Vous apprenez la Capacité X » | `GrantItem` vers `Compendium.pe.moves.Item.<id>`, `allowduplicate: false` |
@@ -252,7 +267,7 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | `system.rules` | `ApplyEffect` : `affects: "target"` + selector `{item\|id}-damage-received`, ou `affects: "origin"` + `{item\|id}-damage-dealt` pour soi |
 | `system.referenceEffect` | UUID de l'Effet appliqué (affichage ; le code ne l'applique pas une seconde fois) |
 | `system.source.value` | `PE` |
-| `system.schema.version` | `0.119` |
+| `system.schema.version` | `0.120` |
 
 Le Trait donne la Capacité par `GrantItem` (`allowduplicate: false`) ; son nom n'est pas suffixé
 quand la Capacité porte déjà le nom du Trait.
@@ -328,5 +343,5 @@ donne ; un bonus durable s'écrit ×5 sur la statistique (Migration118 pour les 
 6. Chaque bonus situationnel est un modificateur facultatif (6.3) ; chaque bonus permanent est
    inconditionnel.
 7. Tout effet « sur vos Pokémon » passe par `"scope": "party"` ou un Effet (6.1).
-8. Valeurs sur le d100 (6.6), Évasion (ÉVA) et pas d'évasion de PTR, MdS de Précision pour une Capacité, `schema.version` 0.119.
+8. Valeurs sur le d100 (6.6), Évasion (ÉVA) et pas d'évasion de PTR, MdS de Précision pour une Capacité, `schema.version` 0.120.
 9. `_id` et `slug` uniques ; `source` = `PE` ; portée `Range 15` par défaut.

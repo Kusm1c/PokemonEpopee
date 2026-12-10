@@ -40,7 +40,7 @@ export const statusEffects = [
     {
         "id": "frozen",
         "name": "PTU.ConditionFrozen",
-        "img": "systems/pe/static/images/conditions/Frozen.svg",
+        "img": "systems/pe/static/images/conditions/Frostbite.svg",
         "changes": [
             {
                 "key": "flags.pe.is_frozen",
@@ -50,6 +50,19 @@ export const statusEffects = [
             },
             {
                 "key": "flags.pe.is_vulnerable",
+                "value": true,
+                "mode": 5,
+                "priority": 50
+            }
+        ]
+    },
+    {
+        "id": "frostbite",
+        "name": "PTU.ConditionFrostbite",
+        "img": "systems/pe/static/images/conditions/Frostbite.svg",
+        "changes": [
+            {
+                "key": "flags.pe.is_frostbitten",
                 "value": true,
                 "mode": 5,
                 "priority": 50
@@ -143,7 +156,7 @@ export const statusEffects = [
     {
         "id": "flinch",
         "name": "PTU.ConditionFlinch",
-        "img": "systems/pe/static/images/conditions/Flinched.svg",
+        "img": "systems/pe/static/images/conditions/Fear.svg",
         "changes": [
             {
                 "key": "flags.pe.is_vulnerable",
@@ -153,6 +166,19 @@ export const statusEffects = [
             },
             {
                 "key": "flags.pe.is_flinched",
+                "value": true,
+                "mode": 5,
+                "priority": 50
+            }
+        ]
+    },
+    {
+        "id": "fear",
+        "name": "PTU.ConditionFear",
+        "img": "systems/pe/static/images/conditions/Fear.svg",
+        "changes": [
+            {
+                "key": "flags.pe.is_afraid",
                 "value": true,
                 "mode": 5,
                 "priority": 50

@@ -1,0 +1,20 @@
+{
+  "_key": "!folders!iO8QTSkCIXKdGJ2P",
+  "_id": "iO8QTSkCIXKdGJ2P",
+  "name": "Pièges",
+  "type": "Item",
+  "folder": "rPNjp26cMp3XQ6aC",
+  "sorting": "a",
+  "sort": 200000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "pe",
+    "systemVersion": "0.1.49",
+    "createdTime": 1797010000000,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": null
+  }
+}

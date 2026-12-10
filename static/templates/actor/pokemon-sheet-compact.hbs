@@ -302,8 +302,8 @@
 
                 <div class="swsh-box w-100">
                     <div class="swsh-body w-100" style="display: block;">
-                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
-                        "ITEM.TypePokeedgePlural") type="pokeedge" items=edges}}
+                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(concat (localize
+                        "ITEM.TypePokeedgePlural") " (" actor.system.tp.pep.value "/" actor.system.tp.pep.max ")") type="pokeedge" items=edges}}
                     </div>
                 </div>
             </div>

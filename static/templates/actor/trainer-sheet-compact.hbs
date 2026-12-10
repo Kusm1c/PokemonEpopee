@@ -21,8 +21,8 @@
         <!-- Statistics -->
         <div class="tab details stats pe-tab" data-group="primary" data-tab="stats">
             <div class="pe-layout">
-            <div class="pe-col pe-col-main">
-                <div class="swsh-box level-box" style="text-align: center;">
+            <div data-sheet-group class="pe-col pe-col-main">
+                <div data-sheet-block="stats.level" class="swsh-box level-box" style="text-align: center;">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight p-1 justify-content-center align-items-center" style="gap: 8px;">
                         <label for="system.level.current">{{localize "PTU.Level"}}:</label>
                         <input class="p-0 pe-level" type="text" name="system.level.current"
@@ -75,7 +75,7 @@
                     {{/if}}
                 </div>
 
-                <div class="swsh-box">
+                <div data-sheet-block="stats.conditions" class="swsh-box">
                     <div class="swsh-body pt-3 p-2">
                         {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
                             "TYPES.Item.conditionPlural") type="condition" items=conditions}}
@@ -86,7 +86,7 @@
                     </div>
                 </div>
 
-                <div class="combat">
+                <div data-sheet-block="stats.stats" class="combat">
                     <div class="w-100 stats swsh-box mb-2">
                         <div class="d-flex flex-row swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2">
                             <div class="fb-20 pt-2 pb-2 key stat-header">{{localize "PTU.StatsLabel"}}</div>
@@ -260,7 +260,7 @@
                     </div>
                 </div>
 
-                <div class="combat">
+                <div data-sheet-block="stats.typing" class="combat">
                     {{#if (or (gt effectiveness.weaknesses.length 0) (or (gt effectiveness.resistances.length 0) (gt effectiveness.immunities.length 0)))}}
                     <div class="swsh-box effectiveness mb-2 w-100">
                         <div
@@ -343,22 +343,29 @@
                     {{/if}}
                 </div>
 
-                <div class="swsh-box w-100">
+                <div data-sheet-block="stats.edges" class="swsh-box w-100">
                     <div class="swsh-body w-100" style="display: block;">
                         {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
                         "ITEM.TypeEdgePlural") type="edge" items=edges featsOrEdges=actor.system.edges}}
                     </div>
                 </div>
+
+                <div data-sheet-block="stats.feats" class="swsh-box w-100">
+                    <div class="swsh-body w-100" style="display: block;">
+                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
+                        "ITEM.TypeFeatPlural") type="feat" items=feats featsOrEdges=actor.system.feats}}
+                    </div>
+                </div>
             </div>
 
-            <div class="pe-col pe-col-side">
-                <div class="swsh-box mb-2">
-                    <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row align-items-center pe-name-row">
-                        <input class="pe-name" name="name" type="text" value="{{actor.name}}" placeholder="{{peLocalize "PTU.Epopee.Sheet.Name"}}" />
-                        <input class="pe-gender" data-link="system.sex" type="text" value="{{actor.system.sex}}"
+            <div data-sheet-group class="pe-col pe-col-side">
+                <div data-sheet-group class="swsh-box mb-2">
+                    <div data-sheet-group class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row align-items-center pe-name-row">
+                        <input data-sheet-block="stats.name" class="pe-name" name="name" type="text" value="{{actor.name}}" placeholder="{{peLocalize "PTU.Epopee.Sheet.Name"}}" />
+                        <input data-sheet-block="stats.gender" class="pe-gender" data-link="system.sex" type="text" value="{{actor.system.sex}}"
                             placeholder="{{peLocalize "PTU.Epopee.Sheet.Gender"}}" title="{{peLocalize "PTU.Epopee.Sheet.Gender"}}" />
                     </div>
-                    <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row center-text justify-content-between">
+                    <div data-sheet-block="stats.hp" class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row center-text justify-content-between">
                         <div class="fb-25">
                             <b>{{peLocalize "PTU.Epopee.Sheet.TempHp"}}</b>
                         </div>
@@ -372,7 +379,7 @@
                             <b>{{peLocalize "PTU.Epopee.Sheet.FragAbbr"}}</b>
                         </div>
                     </div>
-                    <div class="swsh-body d-flex flex-row center-text justify-content-between">
+                    <div data-sheet-block="stats.hp" class="swsh-body d-flex flex-row center-text justify-content-between">
                         <div class="fb-25">
                             <input name="system.tempHp.value" type="number" value="{{actor.system.tempHp.value}}" placeholder="{{peLocalize "PTU.Epopee.Sheet.TempHp"}}" />
                         </div>
@@ -391,12 +398,12 @@
                     </div>
                 </div>
 
-                <div class="pe-portrait">
+                <div data-sheet-block="stats.portrait" class="pe-portrait">
                     <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
                 </div>
 
-                <div class="pe-pair">
-                    <div class="swsh-box" style="text-align: center;">
+                <div data-sheet-group class="pe-pair">
+                    <div data-sheet-block="stats.inventorySpace" class="swsh-box" style="text-align: center;">
                         <div class="swsh-header ball-themes {{ballStyle}} highlight p-1 justify-content-center" title="{{peLocalize "PTU.Epopee.Sheet.InventorySpaceHint"}}">
                             <b>{{peLocalize "PTU.Epopee.Sheet.InventorySpace"}}</b>
                         </div>
@@ -406,7 +413,7 @@
                             <input type="number" name="system.epopee.itemSlots" value="{{epopee.slotsMax}}" data-dtype="Number" />
                         </div>
                     </div>
-                    <div class="swsh-box" style="text-align: center;">
+                    <div data-sheet-block="stats.maxControl" class="swsh-box" style="text-align: center;">
                         <div class="swsh-header ball-themes {{ballStyle}} highlight p-1 justify-content-center" title="{{peLocalize "PTU.Epopee.Sheet.MaxControlHint"}}">
                             <b>{{peLocalize "PTU.Epopee.Sheet.MaxControl"}}</b>
                         </div>
@@ -419,7 +426,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box">
+                <div data-sheet-block="stats.identity" class="swsh-box">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-1 pb-1 center-text justify-content-center">
                         <b>{{peLocalize "PTU.Epopee.Sheet.Identity"}}</b>
                     </div>
@@ -435,7 +442,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="stats.origin" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-1 pb-1 center-text justify-content-center">
                         <b>{{localize "ITEM.Origin"}}</b>
                     </div>
@@ -459,9 +466,9 @@
         <!-- Actions -->
         <div class="tab details actions pe-tab" data-group="primary" data-tab="actions">
             <div class="pe-layout">
-            <div class="pe-col pe-col-main">
-                <div class="pe-group" style="order: {{epopee.listOrder.moves}};">
-                    <div class="swsh-box w-100 mb-2">
+            <div data-sheet-group class="pe-col pe-col-main">
+                <div data-sheet-group class="pe-group" style="order: {{epopee.listOrder.moves}};">
+                    <div data-sheet-block="actions.commonMoves" class="swsh-box w-100 mb-2">
                         <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <b>{{localize "PTU.Epopee.CommonCapabilities"}}</b>
                         </div>
@@ -472,7 +479,7 @@
 
                     {{#if epopee.contestMode}}
                     <!-- Epopee: Contest Mode view - Nom / Type de Concours / Attrait / Tags -->
-                    <div class="swsh-box w-100">
+                    <div data-sheet-block="actions.moves" class="swsh-box w-100">
                         <div class="swsh-header ball-themes {{ballStyle}} highlight d-flex flex-row center-text" style="padding:unset;">
                             <div class="fb-35 mt-2 mb-2"><b>{{peLocalize "PTU.Epopee.Sheet.Name"}}</b></div>
                             <div class="fb-20 mt-2 mb-2"><b>{{localize "ITEM.ContestType"}}</b></div>
@@ -494,7 +501,7 @@
                         </div>
                     </div>
                     {{else}}
-                    <div class="swsh-box w-100">
+                    <div data-sheet-block="actions.moves" class="swsh-box w-100">
                         <div class="swsh-body w-100" style="display: block;">
                             {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
                             "ITEM.TypeMovePlural") type="move" items=actions.moves ballStyle=ballStyle}}
@@ -503,7 +510,7 @@
                     {{/if}}
 
                     {{#if actions.struggles.length}}
-                    <div class="swsh-box w-100 mt-2">
+                    <div data-sheet-block="actions.moves" class="swsh-box w-100 mt-2">
                         <div class="swsh-body w-100" style="display: block;">
                             {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
                             "ITEM.TypeStrugglePlural") type="move" items=actions.struggles ballStyle=ballStyle no-add=true}}
@@ -512,7 +519,7 @@
                     {{/if}}
                 </div>
 
-                <div class="pe-group capability" style="order: {{epopee.listOrder.skills}};">
+                <div data-sheet-block="actions.skills" class="pe-group capability" style="order: {{epopee.listOrder.skills}};">
                     <div class="skills">
                         <div class="swsh-box w-100 mb-2" style="height: fit-content;">
                             <div class="swsh-header d-flex flex-row center-text ball-themes {{ballStyle}} highlight" style="padding:unset;">
@@ -560,7 +567,7 @@
                     </div>
                 </div>
 
-                <div class="pe-group inventory" style="order: {{epopee.listOrder.items}};">
+                <div data-sheet-block="actions.inventory" class="pe-group inventory" style="order: {{epopee.listOrder.items}};">
                     <div class="swsh-box w-100">
                         <div class="swsh-body w-100 p-0" style="display: block;">
                             {{#each columns.one as | category|}}
@@ -592,14 +599,14 @@
                 </div>
             </div>
 
-            <div class="pe-col pe-col-side">
-                <div class="swsh-box mb-2">
-                    <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row align-items-center pe-name-row">
-                        <input class="pe-name" data-link="name" type="text" value="{{actor.name}}" placeholder="{{peLocalize "PTU.Epopee.Sheet.Name"}}" />
-                        <input class="pe-gender" data-link="system.sex" type="text" value="{{actor.system.sex}}"
+            <div data-sheet-group class="pe-col pe-col-side">
+                <div data-sheet-group class="swsh-box mb-2">
+                    <div data-sheet-group class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row align-items-center pe-name-row">
+                        <input data-sheet-block="actions.name" class="pe-name" data-link="name" type="text" value="{{actor.name}}" placeholder="{{peLocalize "PTU.Epopee.Sheet.Name"}}" />
+                        <input data-sheet-block="actions.gender" class="pe-gender" data-link="system.sex" type="text" value="{{actor.system.sex}}"
                             placeholder="{{peLocalize "PTU.Epopee.Sheet.Gender"}}" title="{{peLocalize "PTU.Epopee.Sheet.Gender"}}" />
                     </div>
-                    <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row center-text justify-content-between">
+                    <div data-sheet-block="actions.hp" class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex flex-row center-text justify-content-between">
                         <div class="fb-25">
                             <b>{{peLocalize "PTU.Epopee.Sheet.TempHp"}}</b>
                         </div>
@@ -613,7 +620,7 @@
                             <b>{{peLocalize "PTU.Epopee.Sheet.FragAbbr"}}</b>
                         </div>
                     </div>
-                    <div class="swsh-body d-flex flex-row center-text justify-content-between">
+                    <div data-sheet-block="actions.hp" class="swsh-body d-flex flex-row center-text justify-content-between">
                         <div class="fb-25">
                             <input data-link="system.tempHp.value" type="number" value="{{actor.system.tempHp.value}}" placeholder="{{peLocalize "PTU.Epopee.Sheet.TempHp"}}" />
                         </div>
@@ -632,7 +639,14 @@
                     </div>
                 </div>
 
-                <div class="pe-pair">
+                {{!-- Epopee: the portrait again, off by default (sheet-layout.js). The
+                      "Inventory only" display turns it on, so a merchant or an NPC shows
+                      name, picture and items on one page. --}}
+                <div class="pe-portrait" data-sheet-block="actions.portrait">
+                    <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+                </div>
+
+                <div data-sheet-block="actions.sheetButtons" class="pe-pair">
                     <button type="button" class="pe-big-button list-order-toggle"
                         title="{{peLocalize "PTU.Epopee.Sheet.ListOrderTrainerHint"}}">
                         <i class="fas fa-sort"></i>
@@ -645,11 +659,11 @@
                     </button>
                 </div>
 
-                <div class="pe-pair">
+                <div data-sheet-group class="pe-pair">
                     {{!-- Epopee: Jirachi's Wish. A single free-standing toggle the player ticks and
                           unticks at will - no rules attached, so it is a plain checkbox bound straight
                           to the actor rather than an item or an effect. --}}
-                    <div class="swsh-box" style="text-align: center;">
+                    <div data-sheet-block="actions.jirachi" class="swsh-box" style="text-align: center;">
                         <div class="swsh-header ball-themes {{ballStyle}} highlight p-1 justify-content-center">
                             <b>{{localize "PTU.Epopee.JirachiWish"}}</b>
                         </div>
@@ -660,7 +674,7 @@
                                 style="width:22px;height:22px;cursor:pointer;" />
                         </div>
                     </div>
-                    <div class="swsh-box" style="text-align: center;">
+                    <div data-sheet-block="actions.inventorySpace" class="swsh-box" style="text-align: center;">
                         <div class="swsh-header ball-themes {{ballStyle}} highlight p-1 justify-content-center" title="{{peLocalize "PTU.Epopee.Sheet.InventorySpaceHint"}}">
                             <b>{{peLocalize "PTU.Epopee.Sheet.InventorySpace"}}</b>
                         </div>
@@ -672,14 +686,14 @@
                     </div>
                 </div>
 
-                <div class="swsh-box abilities">
+                <div data-sheet-block="actions.abilities" class="swsh-box abilities">
                     <div class="swsh-body w-100" style="display: block;">
                         {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
                         "ITEM.TypeAbilityPlural") type="ability" items=abilities}}
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="actions.capabilities" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{localize "ITEM.TypeCapabilityPlural"}}</b>
                     </div>
@@ -705,14 +719,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box w-100">
-                    <div class="swsh-body w-100" style="display: block;">
-                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(localize
-                        "ITEM.TypeFeatPlural") type="feat" items=feats featsOrEdges=actor.system.feats}}
-                    </div>
-                </div>
-
-                <div class="inventory">
+                <div data-sheet-block="actions.inventory" class="inventory">
                     <div class="swsh-box w-100">
                         <div class="swsh-body w-100 p-0" style="display: block;">
                             {{#each columns.two as | category|}}
@@ -749,8 +756,8 @@
         <!-- Narrative -->
         <div class="tab details narrative pe-tab" data-group="primary" data-tab="narrative">
             <div class="pe-layout pe-halves">
-            <div class="pe-col pe-col-main">
-                <div class="swsh-box mb-2 w-100">
+            <div data-sheet-group class="pe-col pe-col-main">
+                <div data-sheet-block="narrative.honours" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex justify-content-between center-text">
                         <div class="fb-80"><b>{{peLocalize "PTU.Epopee.Sheet.Honours"}}</b></div>
                         <div class="fb-20"><a class="honour-create" title="{{peLocalize "PTU.Epopee.Sheet.AddHonour"}}"><i class="fas fa-plus-circle"></i></a></div>
@@ -768,7 +775,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="narrative.physicalDescription" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{peLocalize "PTU.Epopee.Sheet.PhysicalDescription"}}</b>
                     </div>
@@ -777,7 +784,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="narrative.characterTraits" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{peLocalize "PTU.Epopee.Sheet.CharacterTraits"}}</b>
                     </div>
@@ -786,7 +793,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="narrative.background" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 center-text justify-content-center">
                         <b>{{localize "PTU.SkillBackground"}}</b>
                     </div>
@@ -846,8 +853,8 @@
                 </div>
             </div>
 
-            <div class="pe-col pe-col-side">
-                <div class="swsh-box mb-2 w-100">
+            <div data-sheet-group class="pe-col pe-col-side">
+                <div data-sheet-block="narrative.goals" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{peLocalize "PTU.Epopee.Sheet.Goals"}}</b>
                     </div>
@@ -856,7 +863,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="narrative.connections" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{peLocalize "PTU.Epopee.Sheet.Connections"}}</b>
                     </div>
@@ -865,7 +872,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="narrative.preCampaignLore" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{peLocalize "PTU.Epopee.Sheet.PreCampaignLore"}}</b>
                     </div>
@@ -874,7 +881,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="narrative.freeBlocks" class="swsh-box mb-2 w-100">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 d-flex justify-content-between center-text">
                         <div class="fb-80"><b>{{peLocalize "PTU.Epopee.Sheet.FreeBlocks"}}</b></div>
                         <div class="fb-20"><a class="block-create" title="{{peLocalize "PTU.Epopee.Sheet.AddBlock"}}"><i class="fas fa-plus-circle"></i></a></div>
@@ -903,8 +910,8 @@
         <!-- Mechanics -->
         <div class="tab details extra pe-tab" data-group="primary" data-tab="extra">
             <div class="pe-layout pe-halves">
-            <div class="pe-col pe-col-main">
-                <div class="swsh-box w-100 mb-2">
+            <div data-sheet-group class="pe-col pe-col-main">
+                <div data-sheet-block="extra.modifiers" class="swsh-box w-100 mb-2">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 center-text justify-content-center">
                         <b>{{localize "PTU.Modifiers.Label"}}</b>
                     </div>
@@ -1025,7 +1032,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box">
+                <div data-sheet-block="extra.options" class="swsh-box">
                     <div class="swsh-body justify-content-center pt-1 pb-1" style="font-size:11px;">
                         <label style="cursor:pointer;">
                             <input type="checkbox" name="system.epopee.hideExperience"
@@ -1036,7 +1043,7 @@
 
                 {{#if (isGm)}}
                 <!-- Boss Settings -->
-                <div class="swsh-box mb-2 w-100">
+                <div data-sheet-block="extra.boss" class="swsh-box mb-2 w-100">
                     <div
                         class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-evenly align-items-center">
                         <div class="fb-33">

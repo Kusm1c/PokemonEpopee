@@ -196,9 +196,13 @@ class PTUDamageCheck extends PTUDiceCheck {
     prepareStatistic() {
         super.prepareStatistic(sluggify(game.i18n.format("PTU.Action.DamageRoll", { move: this.item.name })));
 
+        // Epopee: one value per stack key, as in StatisticModifier - a modifier without an
+        // explicit slug is its item's own, so two copies of an Effect add up (two Compteurs
+        // d'Atout give +4); two with the same explicit slug still count once.
         this.damageBase = Math.max(
             Object.values(this.damageBaseModifiers.reduce((a, b) => {
-                if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+                const key = b.stackKey ?? b.slug;
+                if (!b.ignored && !a[key]) a[key] = b.modifier;
                 return a;
             }, {})).reduce((a, b) => a + b, 0),
             1
@@ -470,6 +474,15 @@ class PTUDamageCheck extends PTUDiceCheck {
             rolls: this.rolls,
             targets: options.targets,
         }
+    }
+
+    /**
+     * @override Epopee: once its damage is rolled, the move's attack is resolved (Atout
+     * gains its Compteur): PTUMove#resolveUse. No roll (dialog closed): nothing happens.
+     */
+    async afterRoll() {
+        await super.afterRoll();
+        if (this.rolls?.length && typeof this.item?.resolveUse === "function") await this.item.resolveUse();
     }
 
     /**

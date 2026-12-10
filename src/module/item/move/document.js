@@ -26,6 +26,19 @@ function contestStyle(contestType) {
 /** Accuracy outcomes that count as the move landing. */
 const HIT_OUTCOMES = ["hit", "crit-hit"];
 
+/**
+ * One copy per effect: two rules granting the same effect apply it once, as on the damage
+ * path. Keyed on `system.slug` (item data objects have no top-level slug).
+ * @param {object[]} effects item data objects
+ * @returns {object[]}
+ */
+function uniqueEffects(effects) {
+    return Object.values(effects.reduce((acc, e) => {
+        acc[e.system?.slug || e.name] ??= e;
+        return acc;
+    }, {}));
+}
+
 class PTUMove extends PTUItem {
     get rollable() {
         // Epopee: a blank AC or Damage Base is none (Number("") would read it as 0).
@@ -156,6 +169,15 @@ class PTUMove extends PTUItem {
             .filter(t => !t?.outcome || HIT_OUTCOMES.includes(t.outcome));
 
         let didSomething = false;
+
+        // Epopee: a move a status gives its bearer (Nuée de Poudre: Détonation de Poudre)
+        // names the status action it resolves; the status engine does the rest.
+        const statusAction = this.flags?.pe?.statusAction;
+        if (statusAction) {
+            const { runStatusAction } = await import("../../statuses/engine.js");
+            if (await runStatusAction(this.actor, statusAction, { move: this })) return;
+        }
+
         const conditions = new Set(this.actor.getFilteredRollOptions("condition"))
         if (conditions.has("condition:confused") && !ALL_STATUS_DEFINITIONS.confused) {
             await PTUCondition.HandleConfusion(this, this.actor);
@@ -244,19 +266,12 @@ class PTUMove extends PTUItem {
             `${this.system.type.toLocaleLowerCase(game.i18n.lang)}-damage-${suffix}`,
             `${sluggify(this.system.frequency)}-damage-${suffix}`
         ];
-        // One copy per effect: two rules granting the same effect apply it once, as on
-        // the damage path.
-        const keyOf = (e) => e.system?.slug || e.name;
-        const unique = (effects) => Object.values(effects.reduce((acc, e) => {
-            acc[keyOf(e)] ??= e;
-            return acc;
-        }, {}));
 
         const created = [];
         for (const target of targets) {
             const actor = target?.actor ?? target;
             if (!(actor instanceof CONFIG.PTU.Actor.documentClass)) continue;
-            const effects = unique(await extractApplyEffects({
+            const effects = uniqueEffects(await extractApplyEffects({
                 affects: "target", origin: this.actor, target: actor, item: this,
                 domains: ["damage-received", ...domainsFor("received")], options, roll
             }));
@@ -264,12 +279,44 @@ class PTUMove extends PTUItem {
             if (effects.length) created.push(...await createItemsOn(actor, effects));
         }
 
-        const own = unique(await extractApplyEffects({
+        const own = uniqueEffects(await extractApplyEffects({
             affects: "origin", origin: this.actor, target: this.actor, item: this,
             domains: ["damage-dealt", ...domainsFor("dealt")], options, roll
         }));
         if (own.length) created.push(...await createItemsOn(this.actor, own));
 
+        return created;
+    }
+
+    /**
+     * Epopee: the move's attack is resolved - its damage was rolled, or its accuracy roll
+     * hit no one, so no damage will follow. Runs the ApplyEffect rules of the domains
+     * `<id>-resolved` / `<slug>-resolved` with `"affects": "origin"`, on the user: "the user
+     * gains a Trump Count after the attack is resolved" (Atout). Called once per use, never
+     * for a reroll: by PTUDamageCheck#afterRoll, or by PTUAttackCheck#afterRoll when nothing
+     * was hit or the move deals no damage.
+     *
+     * @returns {Promise<object[]>} the created effect items
+     */
+    async resolveUse() {
+        if (!this.actor) return [];
+        const options = this.actor.getRollOptions(["all", "attack"]);
+        const effects = uniqueEffects(await extractApplyEffects({
+            affects: "origin", origin: this.actor, target: this.actor, item: this,
+            domains: [`${this.id}-resolved`, `${this.slug}-resolved`], options,
+            // No threshold: the effect simply happens.
+            roll: Infinity
+        }));
+        if (!effects.length) return [];
+
+        const created = await createItemsOn(this.actor, effects);
+        if (created.length > 0) {
+            await ChatMessage.create({
+                content: await foundry.applications.handlebars.renderTemplate("systems/pe/static/templates/chat/damage/effects-applied.hbs", { target: this.actor, effects: created }),
+                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+                whisper: ChatMessage.getWhisperRecipients("GM")
+            });
+        }
         return created;
     }
 }

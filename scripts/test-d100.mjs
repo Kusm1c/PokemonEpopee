@@ -15,6 +15,8 @@ const { Migration118Accuracy, sameRules } = await import("../src/module/migratio
 const { ACCURACY_118 } = await import("../src/module/migration/data/accuracy-118.js");
 const { Migration119Rules } = await import("../src/module/migration/migrations/119-rules.js");
 const { RULES_119 } = await import("../src/module/migration/data/rules-119.js");
+const { Migration120Rules } = await import("../src/module/migration/migrations/120-rules.js");
+const { RULES_120 } = await import("../src/module/migration/data/rules-120.js");
 const { PTUPredicate } = await import("../src/module/system/predication.js");
 
 let failures = 0;
@@ -251,6 +253,44 @@ await test("Frost Slash: crit +10 only as a Pass Move, Freeze only otherwise (an
     assert.equal(new PTUPredicate(freeze.predicate).test(pass), false);
     assert.equal(new PTUPredicate(freeze.predicate).test(["target:types:ice"]), false);
     assert.equal(freeze.range, "90");
+});
+
+await test("120: unedited Motivation Solaire and Atout copies get their rules; an edited or newer one is left", async () => {
+    const migration = new Migration120Rules();
+    for (const [id, entry] of Object.entries(RULES_120)) {
+        assert.ok(!sameRules(entry.from, entry.to), entry.name);
+        const copy = { flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system: { schema: { version: 0.119 }, rules: structuredClone(entry.from) } };
+        await migration.updateItem(copy);
+        assert.ok(sameRules(copy.system.rules, entry.to), entry.name);
+        const edited = { flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system: { rules: [{ key: "FlatModifier", selectors: "x", value: 1 }] } };
+        await migration.updateItem(edited);
+        assert.equal(edited.system.rules.length, 1, entry.name);
+        const newer = { flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system: { schema: { version: 0.120 }, rules: structuredClone(entry.from) } };
+        await migration.updateItem(newer);
+        assert.ok(sameRules(newer.system.rules, entry.from), entry.name);
+    }
+});
+
+await test("Motivation Solaire: +20 on the [QUÊTE] trainings only, for the party, ticked by default", () => {
+    const [, entry] = Object.entries(RULES_120).find(([, e]) => e.name === "Motivation Solaire");
+    const [option, bonus] = entry.to;
+    assert.equal(option.option, "trainer:motivation-solaire");
+    assert.equal(option.scope, "party");
+    assert.equal(bonus.key, "FlatModifier");
+    assert.deepEqual(bonus.selectors, ["training-quest-check"]);
+    assert.equal(bonus.value, 20);
+    assert.equal(bonus.scope, "party");
+    assert.ok(!JSON.stringify(bonus.predicate).includes("manual"), "not offered unticked");
+    assert.ok(!bonus.label.includes(":"), "no colon in a label");
+});
+
+await test("Atout: a Compteur d'Atout on the user once the attack is resolved", () => {
+    const [, entry] = Object.entries(RULES_120).find(([, e]) => e.name === "Atout");
+    const [apply] = entry.to;
+    assert.equal(apply.key, "ApplyEffect");
+    assert.equal(apply.affects, "origin");
+    assert.deepEqual(apply.selectors, ["{item|id}-resolved"]);
+    assert.match(apply.uuid, /^Compendium\.pe\.effects\.Item\.[A-Za-z0-9]{16}$/);
 });
 
 if (failures > 0) {

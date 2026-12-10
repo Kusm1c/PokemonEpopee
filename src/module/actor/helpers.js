@@ -203,7 +203,15 @@ function calculateStatTotal({ level, actorStats, nature, isTrainer, twistedPower
 
     //apply mods and stages last
     for (const [key, value] of Object.entries(stats)) {
-        const sub = value["total"] + value["mod"].value + value["mod"].mod;
+        let sub = value["total"] + value["mod"].value + value["mod"].mod;
+
+        // Epopee: "<stat> divisée par 2" (Paralysie: Vitesse). A rule adds 1 to
+        // `system.stats.<stat>.halved` per halving; the stat is halved (rounded down,
+        // never below 1) before anything reads it: the whole stat of a Powerful attack,
+        // the Fragment of a Moderate one (taken from the halved stat), the Fragment de
+        // Vitesse of a status roll, the initiative.
+        const halvings = Math.max(0, Math.trunc(Number(value["halved"]) || 0));
+        if (halvings && sub > 0) sub = Math.max(1, Math.floor(sub / 2 ** halvings));
 
         // Epopee: the damage formula applies combat stages as MdS dice, so it needs the
         // stat *before* PTR's +-10%-per-stage multiplier below. Reading `total` there

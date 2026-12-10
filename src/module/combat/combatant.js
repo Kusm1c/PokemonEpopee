@@ -107,6 +107,18 @@ class PTUCombatant extends Combatant {
         for (const rule of actor.rules) {
             await rule.onTurnStart?.(actorUpdates);
         }
+        // Epopee: the jets de statut, before anything else of the turn (statuses/engine.js).
+        // A boss rolls on its main turn only.
+        if (!this.isBoss || this.isPrimaryBossCombatant) {
+            try {
+                // Loaded on demand: the engine pulls in the roll machinery, which imports
+                // the actor and item classes back.
+                const { runStatusResistances } = await import("../statuses/engine.js");
+                await runStatusResistances(actor);
+            } catch (error) {
+                console.error("PokemonEpopee | Status resistance rolls failed:", error);
+            }
+        }
         for (const condition of actor.conditions.active) {
             await condition.onTurnStart?.(actorUpdates);
         }

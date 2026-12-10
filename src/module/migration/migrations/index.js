@@ -17,4 +17,5 @@ export { Migration116D100 } from './116-d100.js';
 export { Migration117Esquive } from './117-esquive.js';
 export { Migration118Accuracy } from './118-accuracy.js';
 export { Migration119Rules } from './119-rules.js';
+export { Migration120Rules } from './120-rules.js';
 

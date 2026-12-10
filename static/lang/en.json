@@ -164,6 +164,48 @@
   },
   "PTU": {
     "Epopee": {
+      "Training": {
+        "Title": "Training Roll: {name}",
+        "ChooseType": "What will this training bring on a success?",
+        "Continue": "Continue",
+        "Types": {
+          "level": "Level",
+          "quest": "Quest",
+          "move": "Move",
+          "hatch": "Hatching",
+          "class": "Class"
+        },
+        "DcLabel": "Training DC",
+        "Passed": "Training passed!",
+        "Failed": "Training failed.",
+        "NewDifficulty": "Training DC: {from} → <b>{to}</b>",
+        "Gains": {
+          "level": "[LEVEL] Gain 1 Level, or its worth in experience.",
+          "quest": "[QUEST] Create a new personal quest.",
+          "move": "[MOVE] Learn a technical move through a TR (owning the item) or a Trait.",
+          "hatch": "[HATCH] One Session less before an egg you carry hatches.",
+          "class": "[CLASS] Apply the unique effect of a Trait from a Class."
+        },
+        "GainLine": "Gain: {gain}",
+        "LevelButton": "[LEVEL] Gain 1 Level",
+        "ControlWarning": "Warning: at level {level}, {name} will be above {trainer}'s Max Control (level {max}).",
+        "LevelPrompt": {
+          "Title": "Training passed: {name}",
+          "Content": "Top up <b>{name}</b>'s experience to reach <b>level {level}</b>?<br/>{current} → {target} XP (+{gained})"
+        },
+        "Bonus": {
+          "Fatigue": "Full Fatigue Penalty (Trainer and Pokémon, \"Train\" activity only)",
+          "Food": "Food of a flavour it likes",
+          "MachoBrace": "Macho Brace (then repaired for 1,000 ₽)"
+        },
+        "Gain": {
+          "Level": "Gain taken: [LEVEL] +{exp} experience, level {level}.",
+          "MaxLevel": "Gain taken: [LEVEL] already at the maximum level."
+        },
+        "NotOwner": "You do not control {name}.",
+        "NotAuthor": "Only the roll's author or the GM can apply this gain.",
+        "ExtraRoll": "Motivation Solaire: you may roll another Training roll to raise the Loyalty of another of your Pokémon (this one may benefit from it too)."
+      },
       "SkillGroupBody": "WILL",
       "SkillGroupMind": "KNOWLEDGE",
       "SkillGroupSpirit": "EMOTION",
@@ -431,130 +473,194 @@
       "Status": {
         "Label": {
           "infatuation": "Infatuation",
-          "burned": "Burned",
-          "confused": "Confused",
-          "poisoned": "Poisoned",
-          "engelure": "Frostbite",
+          "burned": "Burn",
+          "confused": "Confusion",
+          "poisoned": "Poison",
+          "frostbite": "Frostbite",
           "paralysis": "Paralysis",
-          "peur": "Fear",
+          "fear": "Fear",
+          "rage": "Rage",
+          "suppressed": "Suppression",
           "sleep": "Sleep",
+          "immobilized": "Immobilized",
           "secretion": "Secretion",
           "time-howl": "Time Howl",
-          "flame-dance": "Flame Dance",
-          "magma-vortex": "Magma Vortex",
-          "free-fall": "Free Fall",
+          "flame-dance": "Fire Spin",
+          "magma-vortex": "Magma Storm",
+          "free-fall": "Sky Drop",
           "sand-tomb": "Sand Tomb",
           "ice-age": "Ice Age",
-          "embrace": "Embrace",
+          "embrace": "Wrap",
           "block": "Block",
-          "binding": "Binding",
+          "binding": "Bind",
           "clamp": "Clamp",
-          "siphon": "Siphon",
-          "spirit-lock": "Spirit Lock",
-          "harassment": "Harassment",
-          "fire-whirl": "Fire Whirl",
-          "mud-throw": "Mud Throw",
-          "powder-cloud": "Powder Cloud",
-          "roots": "Roots",
+          "siphon": "Whirlpool",
+          "spirit-lock": "Fairy Lock",
+          "harassment": "Infestation",
+          "fire-whirl": "Water Sport",
+          "mud-throw": "Mud Sport",
+          "powder-cloud": "Powder",
+          "roots": "Ingrain",
           "aurora-veil": "Aurora Veil",
-          "mist-coat": "Mist Coat",
-          "power-coat": "Power Coat",
+          "mist-coat": "Mist",
+          "power-coat": "Focus Energy",
           "substitute": "Substitute",
           "aqua-ring": "Aqua Ring"
+        },
+        "Kind": {
+          "status": "Status",
+          "trap": "Trap",
+          "coat": "Coat"
         },
         "Tier": {
           "aucune": "None",
           "faible": "Weak",
-          "moyenne": "Medium",
+          "moyenne": "Average",
           "forte": "Strong",
           "tresForte": "Very Strong",
           "complete": "Complete"
         },
+        "Action": {
+          "deplacement": "Movement Action",
+          "capacite": "Move Action",
+          "dresseur": "Trainer Action",
+          "commandement": "Command Action"
+        },
         "Prompt": {
-          "Title": "Status Resistance",
-          "Description": "{name} must resist the effects of {status}. Spend a Trainer Action or Ability to add +25 to the roll?",
-          "Yes": "Yes, spend (+25)",
-          "No": "No"
+          "Title": "{name}'s status rolls",
+          "Intro": "Start of {name}'s turn: one resistance roll (1d100 + Speed Fragment) per status.",
+          "Skipped": "No roll this turn:",
+          "Immune": {
+            "Type": "immune through its type",
+            "PokemonOnly": "only Pokémon can suffer it"
+          },
+          "Frozen": "frozen by Time Howl",
+          "Sacrifice": "Sacrifice Actions",
+          "SacrificeHint": "Each sacrificed Action adds +25 to ALL status rolls this turn.",
+          "SkipAll": "Skip all statuses",
+          "SkipAllHint": "No status roll this turn: nothing changes.",
+          "Roll": "Roll"
+        },
+        "Modifier": {
+          "SpeedFragment": "Speed Fragment",
+          "SpeedFragmentParalysed": "Speed Fragment (Paralysis, Speed / 2)",
+          "SleepIntensity": "Sleep (intensity {n})",
+          "Sacrifice": "{action} sacrificed"
         },
         "Chat": {
-          "Flavor": "{name} resists {status}"
+          "Title": "Status roll: {status}",
+          "Tier": "{tier} resistance",
+          "HpLoss": "Loses {hp} HP.",
+          "HpLossAtTurnEnd": "Will lose {hp} HP at the end of its turn.",
+          "Heal": "Recovers {hp} HP.",
+          "Intensity": "Intensity {from} → {to}.",
+          "Duration": "Duration reduced by {turns} turns.",
+          "Decay": "Ends in {n} status roll(s) unless renewed.",
+          "Renewed": "Becomes unlimited again.",
+          "Clone": "Clone: {from} → {to} HP.",
+          "Cured": "The status ends.",
+          "CloneHit": "{actor}'s clone takes {hp} damage ({left} HP left).",
+          "CloneBroken": "{actor}'s clone takes {hp} damage and vanishes; the excess is lost.",
+          "Recall": "{name} is recalled: {statuses} purged.",
+          "Detonation": "{name}'s {status} explodes!",
+          "DetonationDetail": "(4 HP Fragments × intensity {intensity})"
         },
-        "Generic": {
-          "Damage": "Takes {fraction}/20th of its max HP.",
-          "NoEffect": "Nothing happens.",
-          "ManagesToMove": "The target manages to move despite the trap.",
-          "DurationReduced": "The effect's duration is reduced by {turns} turns.",
-          "Renewed": "The effect continues.",
-          "RenewedEmpowered": "The effect continues, with a doubled impact this turn.",
-          "Decaying": "The effect will end in a couple of status rolls if not renewed by a strong result.",
-          "CloneDamage": "The clone takes damage equal to 1/20th of the holder's max HP.",
-          "CloneHeal": "The clone heals for 1/20th of the holder's max HP.",
-          "Expired": "The effect has run its course."
+        "Button": {
+          "Roll": "Status rolls",
+          "RollHint": "Roll this turn's status rolls (resistances)",
+          "Recall": "Recall",
+          "RecallNothing": "{name} is recalled: no status is purged."
+        },
+        "ValueSuffix": {
+          "hp": "({value} HP)"
+        },
+        "Notify": {
+          "InBall": "{name} is in its Poké Ball: no status roll.",
+          "Skipped": "{name} skips their status rolls this turn.",
+          "Nothing": "{name} has no status to resist.",
+          "NoStatusFor": "{name} does not carry the status that {move} resolves."
         },
         "Effect": {
           "infatuation": {
-            "aucune": "Cannot target the one it's infatuated with using a Capability.",
-            "faible": "Cannot target the one it's infatuated with using a Capability.",
-            "moyenne": "Can use a Capability or Move normally.",
-            "forte": "The status is cured.",
-            "tresForte": "The status is cured.",
-            "complete": "The status is cured."
+            "weak": "Cannot target the one it loves with a Move.",
+            "average": "May use a Move or move normally."
           },
           "burned": {
-            "aucune": "Takes 1/20th of its max HP.",
-            "faible": "Takes 1/20th of its max HP.",
-            "moyenne": "Takes 1/20th of its max HP.",
-            "forte": "Nothing happens.",
-            "tresForte": "The status is cured.",
-            "complete": "The status is cured."
+            "hurt": "Loses one HP Fragment at the end of its turn.",
+            "nothing": "Nothing happens."
           },
           "confused": {
-            "aucune": "Only has access to its Move Action and takes damage.",
-            "faible": "Only has access to its Move Action and takes damage.",
-            "moyenne": "Takes damage.",
-            "forte": "The status is cured.",
-            "tresForte": "The status is cured.",
-            "complete": "The status is cured."
+            "weak": "Only has its Movement Action, and takes damage equal to its highest Moderate Attack or Special Attack value.",
+            "average": "Takes damage equal to its highest Moderate Attack or Special Attack value."
           },
           "poisoned": {
-            "aucune": "Takes Poison damage and intensity increases.",
-            "faible": "Takes Poison damage and intensity increases.",
-            "moyenne": "Takes Poison damage and intensity increases.",
-            "forte": "Takes Poison damage.",
-            "tresForte": "Poison intensity decreases.",
-            "complete": "Poison intensity decreases."
+            "worsens": "Loses one HP Fragment per intensity level, then the intensity rises by 1.",
+            "hurt": "Loses one HP Fragment per intensity level.",
+            "fades": "The Poison loses 4 intensity levels and deals no damage."
           },
-          "engelure": {
-            "aucune": "Takes 1/20th of its max HP.",
-            "faible": "Takes 1/20th of its max HP.",
-            "moyenne": "Takes 1/20th of its max HP.",
-            "forte": "Nothing happens.",
-            "tresForte": "The status is cured.",
-            "complete": "The status is cured."
+          "frostbite": {
+            "hurt": "Loses one HP Fragment at the end of its turn.",
+            "nothing": "Nothing happens."
           },
           "paralysis": {
-            "aucune": "Has no access to its Move Action and takes -4 on all d20 rolls.",
-            "faible": "Has no access to its Move Action and takes -4 on all d20 rolls.",
-            "moyenne": "Has no access to its Move Action and takes -4 on all d20 rolls.",
-            "forte": "Has no access to its Move Action.",
-            "tresForte": "The status is cured.",
-            "complete": "The status is cured."
+            "stuck": "Has no Movement Action and takes -20 on all skill checks.",
+            "slowed": "Has no Movement Action."
           },
-          "peur": {
-            "aucune": "Loses its turn and the status is cured.",
-            "faible": "Loses its turn and the status is cured.",
-            "moyenne": "Loses its turn and the status is cured.",
-            "forte": "Loses its turn and the status is cured.",
-            "tresForte": "Loses its turn and the status is cured.",
-            "complete": "The status is cured."
+          "fear": {
+            "flees": "May only use its Movement Action to flee, and takes -20 on all skill checks.",
+            "frozen": "Has no Movement Action."
+          },
+          "rage": {
+            "enraged": "May only use Physical or Special Moves (no Status Moves).",
+            "nothing": "Nothing happens."
+          },
+          "suppressed": {
+            "atWill": "May only use At-Will Moves.",
+            "eot": "May only use At-Will or EOT Moves."
           },
           "sleep": {
-            "aucune": "Loses its turn and intensity increases.",
-            "faible": "Loses its turn and intensity increases.",
-            "moyenne": "Loses its turn and intensity increases.",
-            "forte": "Loses its turn and intensity increases.",
-            "tresForte": "The status is cured.",
-            "complete": "The status is cured."
+            "asleep": "Loses its turn; the Sleep intensity drops by 1."
+          },
+          "powder-cloud": {
+            "grows": "The Powder intensity rises by 1.",
+            "nothing": "Nothing happens.",
+            "thins": "The Powder loses 1 intensity level."
+          },
+          "substitute": {
+            "hurt": "The clone loses one of the bearer's HP Fragments.",
+            "nothing": "Nothing happens.",
+            "healed": "The clone recovers one of the bearer's HP Fragments."
+          },
+          "roots": {
+            "empowered": "The effect goes on, becomes unlimited again and heals one more HP Fragment."
+          },
+          "aqua-ring": {
+            "empowered": "The effect goes on, becomes unlimited again and heals one more HP Fragment."
+          },
+          "fire-whirl": {
+            "empowered": "The effect goes on, becomes unlimited again and is doubled this turn."
+          },
+          "mud-throw": {
+            "empowered": "The effect goes on, becomes unlimited again and is doubled this turn."
+          },
+          "aurora-veil": {
+            "empowered": "The effect goes on, becomes unlimited again and works until the bearer's next turn, even outside Snow."
+          },
+          "mist-coat": {
+            "empowered": "The effect goes on and becomes unlimited again; the bearer's Reaction and Protection Actions gain +10 until its next turn."
+          },
+          "power-coat": {
+            "empowered": "The effect goes on and becomes unlimited again; the crit range rises by a further +10."
+          },
+          "Trap": {
+            "usual": "Suffers the Trap's usual effect.",
+            "escape": "Manages to move this turn.",
+            "loosens": "The Trap's duration is reduced by 4 turns."
+          },
+          "Coat": {
+            "decays": "The effect ends in 2 status rolls unless renewed by a Strong or better roll.",
+            "renewed": "The effect goes on and becomes unlimited again.",
+            "empowered": "The effect goes on, becomes unlimited again and grows stronger this turn."
           }
         }
       },
@@ -582,7 +688,7 @@
         "StabHint": "STAB = 5 + (Level / 5)",
         "TrainingDC": "Training DC",
         "TrainingDCHint": "Training Difficulty",
-        "TrainingRollHint": "Roll 1d100 against the Training Difficulty",
+        "TrainingRollHint": "Training Roll: 1d100 against the Training DC",
         "LoyaltyCell": "Loyalty {n}",
         "ContestAppeal": "Appeal",
         "ContestTags": "Contest Tags",
@@ -661,7 +767,57 @@
           "Dex": "Dex",
           "Heal": "Heal",
           "Notes": "Notes",
-          "Configure": "Configure"
+          "Configure": "Configure",
+          "Layout": "Display"
+        },
+        "Layout": {
+          "Title": "Sheet display: {name}",
+          "Hint": "Choose which tabs and panels this sheet shows. Hiding a panel deletes nothing. The setting applies to everyone who opens the sheet.",
+          "ToggleAll": "toggle all",
+          "ToggleAllHint": "Tick or untick every panel of this tab",
+          "Save": "Save",
+          "NoTab": "At least one tab must stay visible: the Statistics tab was shown again.",
+          "Preset": {
+            "full": "Full sheet",
+            "fullHint": "Every tab and panel, as the default sheet",
+            "inventoryOnly": "Inventory only",
+            "inventoryOnlyHint": "A single tab with the name, picture and inventory (merchants, NPCs...)"
+          },
+          "Block": {
+            "level": "Level and experience",
+            "conditions": "Conditions and effects",
+            "stats": "Stats",
+            "typing": "Types and weaknesses",
+            "edges": "Edges",
+            "name": "Name",
+            "gender": "Gender (header)",
+            "hp": "Hit points",
+            "portrait": "Picture",
+            "inventorySpace": "Inventory space",
+            "maxControl": "Max control level",
+            "identity": "Identity",
+            "origin": "Origin",
+            "commonMoves": "Common moves",
+            "moves": "Moves",
+            "skills": "Skills",
+            "inventory": "Inventory",
+            "sheetButtons": "List order / Contest buttons",
+            "jirachi": "Jirachi's Wish",
+            "abilities": "Abilities",
+            "capabilities": "Capabilities",
+            "feats": "Features",
+            "honours": "Honours",
+            "physicalDescription": "Physical description",
+            "characterTraits": "Character traits",
+            "background": "Background (skills)",
+            "goals": "Goals",
+            "connections": "Connections",
+            "preCampaignLore": "Pre-campaign lore",
+            "freeBlocks": "Free blocks",
+            "modifiers": "Modifiers",
+            "options": "Options (hide experience)",
+            "boss": "Boss settings"
+          }
         },
         "Menu": {
           "Roll": "Roll",
@@ -1385,6 +1541,7 @@
 
     "TutorPoints": "Tutor Points",
     "PokeedgePoints": "Poké Edge Points Used",
+    "PokeedgeLimit": "{name} already has {max} Poké Edge(s): at most 1 every 10 levels (level {level}).",
 
     "EvasionPhysical": "Physical<br>Evasion",
     "EvasionSpecial": "Special<br>Evasion",
@@ -1615,6 +1772,8 @@
     "ConditionCursed": "Cursed",
     "ConditionDisabled": "Disabled",
     "ConditionFlinch": "Flinch",
+    "ConditionFear": "Fear",
+    "ConditionFrostbite": "Frostbite",
     "ConditionInfatuation": "Infatuation",
     "ConditionRage": "Rage",
     "ConditionSleep": "Sleep",

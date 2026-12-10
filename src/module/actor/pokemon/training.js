@@ -1,39 +1,73 @@
 /**
- * Entraînement v2.
+ * Entraînement v3 - the rules, kept free of the roll machinery so a test script can load them.
  *
- * "Lors d'un Entraînement, faut sélectionner 1 type parmi quatre : Level-Up, Loyauté,
- *  Apprendre une CT/DT, Autre. Au moment de lancer, on peut améliorer son jet : baie au
- *  goût apprécié et pas détesté +5 ; chaque heure d'affilée +1, augmenté de +1 par heure
- *  supplémentaire (3 heures = 1+2+3). Sur un échec, réduit la valeur de -10 ; sur une
- *  réussite, augmente la valeur de +25." - the value being the Training Difficulty.
+ * "Réaliser alors un Jet d'Entraînement (1d100), dont le degré de difficulté (DD) est par
+ *  défaut de 50. Sur une réussite, le DD d'entraînement de ce Pokémon augmente de manière
+ *  permanente de +25. Sur un échec, il est réduit de -15."
  *
- * One real roll, by whoever clicks, posted as the Pokemon: the old version rolled once per
- * connected player on the clicker's client and printed their names, which read as random.
+ * The player picks one of these before the roll (it becomes the roll option `training:<type>`,
+ * so a Trait can boost only the trainings that create a quest); a success grants it:
+ *  [NIVEAU] 1 level, or its worth in experience - applied by the chat card's button;
+ *  [QUÊTE] a new personal quest;
+ *  [CAPACITÉ] a technical move, through a DT the Trainer owns or a Trait;
+ *  [ÉCLOSION] one Session less before an egg the Trainer carries hatches;
+ *  [CLASSE] the unique effect of a Trait from a Class.
+ *
+ * Spontaneous bonuses, offered unticked in the roll dialog (their value can be changed):
+ *  +25 the Trainer and the Pokémon take a full Fatigue Penalty ("S'entraîner" activity only);
+ *  +10 the Pokémon eats food of a flavour it likes;
+ *  +15 the Pokémon wears the Macho Brace, which must then be repaired for 1 000 ₽.
+ *
+ * Motivation Solaire (Trait d'Éleveur): +20 to the [QUÊTE] trainings done in the Trainer's
+ * presence - a FlatModifier on "training-quest-check" ("scope": "party"), ticked by default,
+ * to untick when the Trainer is away; and, after every training, another Training roll to
+ * raise the Loyalty of another of their Pokémon - the card reminds it (roll option below).
+ *
+ * The roll itself: system/check/training.js.
  */
 
 import { localize } from "../../i18n.js";
 import { calculateLevel } from "./level.js";
+import { maxControlLevel } from "../character/progression.js";
 
-const K = "PTU.Epopee.Sheet.Training";
+const K = "PTU.Epopee.Training";
 
-const TRAINING_TYPES = ["levelUp", "loyalty", "tm", "other"];
 const DEFAULT_DIFFICULTY = 50;
-const BERRY_BONUS = 5;
 const SUCCESS_DIFFICULTY_CHANGE = 25;
-const FAILURE_DIFFICULTY_CHANGE = -10;
-/** Trait Motivation Solaire (Éleveur): +20 to a Loyalty training made with the Trainer. */
-const SOLAR_BONUS = 20;
-const SOLAR_OPTION = "trainer:motivation-solaire";
+const FAILURE_DIFFICULTY_CHANGE = -15;
 
-/** Does the Pokémon's Trainer have Motivation Solaire ("scope": "party" roll option)? */
-function hasSolarMotivation(actor) {
-    return !!actor?.getRollOptions?.(["all"])?.includes(SOLAR_OPTION);
+/** The training types, i.e. what a success grants, in the rules' order. */
+const TRAINING_TYPES = ["level", "quest", "move", "hatch", "class"];
+
+/** The roll option a training type sets, for predicates: "training:quest". */
+function trainingRollOption(type) {
+    return `training:${type}`;
 }
 
-/** 1 + 2 + ... + hours: each hour in a row is worth one more than the last. */
-function hoursBonus(hours) {
-    const h = Math.max(0, Math.floor(Number(hours) || 0));
-    return (h * (h + 1)) / 2;
+/** The selector a training type adds to "training-check": "training-quest-check". */
+function trainingSelector(type) {
+    return `training-${type}-check`;
+}
+
+/** The spontaneous bonuses: slug, lang key under PTU.Epopee.Training.Bonus, value. */
+const SPONTANEOUS_BONUSES = [
+    { slug: "training-fatigue", key: "Fatigue", value: 25 },
+    { slug: "training-liked-food", key: "Food", value: 10 },
+    { slug: "training-macho-brace", key: "MachoBrace", value: 15 }
+];
+
+/** The roll option the Trait Motivation Solaire gives its Trainer's Pokémon ("scope": "party"). */
+const MOTIVATION_SOLAIRE_OPTION = "trainer:motivation-solaire";
+
+/** Does the Pokémon's Trainer have Motivation Solaire (another Training roll after this one)? */
+function hasExtraTrainingRoll(actor) {
+    return !!actor?.rollOptions?.all?.[MOTIVATION_SOLAIRE_OPTION];
+}
+
+/** The Pokémon's Training Difficulty, 50 when unset. */
+function trainingDifficulty(actor) {
+    const value = Number(actor?.system?.trainingDifficulty ?? DEFAULT_DIFFICULTY);
+    return Number.isFinite(value) ? value : DEFAULT_DIFFICULTY;
 }
 
 /** The Training Difficulty after a roll, never below 0. */
@@ -50,83 +84,70 @@ function nextLevelExp(level) {
     return exp;
 }
 
-async function askOptions(actor) {
-    const typeOptions = TRAINING_TYPES
-        .map((t) => `<option value="${t}">${localize(`${K}.Types.${t}`)}</option>`).join("");
-    return Dialog.prompt({
-        title: localize(`${K}.Title`, { name: actor.name }),
-        content: `
-            <div class="form-group"><label>${localize(`${K}.Type`)}</label><select name="type">${typeOptions}</select></div>
-            <div class="form-group"><label>${localize(`${K}.Berry`, { bonus: BERRY_BONUS })}</label><input type="checkbox" name="berry"/></div>
-            <div class="form-group"><label>${localize(`${K}.Hours`)}</label><input type="number" name="hours" value="0" min="0" step="1"/></div>
-            <p style="font-size:11px;opacity:.7;">${localize(`${K}.HoursHint`)}</p>
-            ${hasSolarMotivation(actor) ? `<div class="form-group"><label>${localize(`${K}.Solar`, { bonus: SOLAR_BONUS })}</label><input type="checkbox" name="solar" checked/></div>` : ""}`,
-        label: localize(`${K}.RollButton`),
-        callback: (html) => ({
-            type: html.find("[name=type]").val(),
-            berry: html.find("[name=berry]").is(":checked"),
-            hours: Number(html.find("[name=hours]").val()) || 0,
-            solar: html.find("[name=solar]").is(":checked")
-        }),
-        options: { width: 380 }
-    }).catch(() => null);
+/**
+ * [NIVEAU]: the experience that takes the Pokémon to its next level. Opens the level-up
+ * window on this client, as any experience gain does.
+ * @returns {Promise<string>} the line telling what was gained
+ */
+async function applyLevelGain(actor) {
+    const preview = levelGainPreview(actor);
+    if (!preview) return localize(`${K}.Gain.MaxLevel`);
+    await actor.update({ "system.level.exp": preview.target });
+    return localize(`${K}.Gain.Level`, { exp: preview.gained, level: preview.level });
 }
 
-/** Apply a successful training's gain. Returns the line describing it. */
-async function applyGain(actor, type) {
-    if (type === "levelUp") {
-        const level = actor.system.level.current;
-        const exp = nextLevelExp(level);
-        if (exp === null) return localize(`${K}.Gain.MaxLevel`);
-        const gained = Math.max(0, exp - (Number(actor.system.level.exp) || 0));
-        // Opens the level-up window on this client, as any experience gain does.
-        await actor.update({ "system.level.exp": exp });
-        return localize(`${K}.Gain.LevelUp`, { exp: gained, level: level + 1 });
-    }
-    if (type === "loyalty") {
-        const { checked, unlocked } = actor.system.loyalty;
-        if (checked >= unlocked) return localize(`${K}.Gain.LoyaltyFull`, { max: unlocked });
-        await actor.update({ "system.loyalty.checked": checked + 1 });
-        return localize(`${K}.Gain.Loyalty`, { n: checked + 1, max: unlocked });
-    }
-    return localize(`${K}.Gain.${type === "tm" ? "Tm" : "Other"}`);
+/**
+ * What [NIVEAU] would give, without applying it: null at the maximum level.
+ * @returns {{current: number, target: number, gained: number, level: number}|null}
+ *          experience now, experience to reach, the difference, the level reached
+ */
+function levelGainPreview(actor) {
+    const level = actor.system.level.current;
+    const target = nextLevelExp(level);
+    if (target === null) return null;
+    const current = Number(actor.system.level.exp) || 0;
+    return { current, target, gained: Math.max(0, target - current), level: level + 1 };
 }
 
-async function runTraining(actor) {
-    const options = await askOptions(actor);
-    if (!options) return;
-
-    const difficulty = Number(actor.system.trainingDifficulty ?? DEFAULT_DIFFICULTY);
-    const berry = options.berry ? BERRY_BONUS : 0;
-    const hours = hoursBonus(options.hours);
-
-    const solar = options.solar && options.type === "loyalty" ? SOLAR_BONUS : 0;
-
-    const roll = await new Roll("1d100 + @berry + @hours + @solar", { berry, hours, solar }).evaluate();
-    const success = roll.total >= difficulty;
-    const newDifficulty = nextDifficulty(difficulty, success);
-
-    await actor.update({ "system.trainingDifficulty": newDifficulty });
-    const gain = success ? await applyGain(actor, options.type) : null;
-
-    const lines = [
-        localize(`${K}.Chosen`, { type: localize(`${K}.Types.${options.type}`) }),
-        localize(`${K}.Difficulty`, { dc: difficulty }),
-        berry ? localize(`${K}.BerryLine`, { bonus: berry }) : null,
-        hours ? localize(`${K}.HoursLine`, { hours: options.hours, bonus: hours }) : null,
-        solar ? localize(`${K}.SolarLine`, { bonus: solar }) : null,
-        `<b>${localize(success ? `${K}.Passed` : `${K}.Failed`)}</b>`,
-        gain,
-        localize(`${K}.NewDifficulty`, { from: difficulty, to: newDifficulty }),
-        // Motivation Solaire: one more Loyalty training roll, for any of the Trainer's Pokémon.
-        hasSolarMotivation(actor) ? `<em>${localize(`${K}.SolarExtra`)}</em>` : null
-    ].filter(Boolean);
-
-    await roll.toMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        flavor: `<div class="header-bar"><p class="action">${localize(`${K}.Title`, { name: actor.name })}</p></div>`
-            + lines.map((l) => `<p style="margin:2px 0;">${l}</p>`).join("")
-    });
+/**
+ * Would [NIVEAU] take the Pokémon above its Trainer's Contrôle max? Null when it would not,
+ * when it is already at the maximum level, or when no Trainer is known.
+ * @param {Actor} actor the Pokémon
+ * @param {Actor|null} trainer its Trainer
+ * @returns {{level: number, max: number, trainer: string}|null}
+ */
+function controlOverflow(actor, trainer) {
+    if (!trainer) return null;
+    const preview = levelGainPreview(actor);
+    if (!preview) return null;
+    const max = maxControlLevel(trainer);
+    return preview.level > max ? { level: preview.level, max, trainer: trainer.name } : null;
 }
 
-export { TRAINING_TYPES, BERRY_BONUS, SOLAR_BONUS, hoursBonus, nextDifficulty, nextLevelExp, runTraining };
+/** The red line of the training dialogs, or "" when [NIVEAU] stays within the Contrôle max. */
+function controlWarningHtml(actor, trainer) {
+    const overflow = controlOverflow(actor, trainer);
+    if (!overflow) return "";
+    const text = localize(`${K}.ControlWarning`, { name: actor.name, ...overflow });
+    return `<p class="pe-training-control-warning" style="color:#c62828;font-weight:bold;margin:4px 0 4px 22px;">`
+        + `<i class="fas fa-triangle-exclamation"></i> ${text}</p>`;
+}
+
+export {
+    DEFAULT_DIFFICULTY,
+    SUCCESS_DIFFICULTY_CHANGE,
+    FAILURE_DIFFICULTY_CHANGE,
+    TRAINING_TYPES,
+    SPONTANEOUS_BONUSES,
+    MOTIVATION_SOLAIRE_OPTION,
+    hasExtraTrainingRoll,
+    trainingRollOption,
+    trainingSelector,
+    trainingDifficulty,
+    nextDifficulty,
+    nextLevelExp,
+    levelGainPreview,
+    controlOverflow,
+    controlWarningHtml,
+    applyLevelGain
+};

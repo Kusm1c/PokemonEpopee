@@ -13,6 +13,15 @@
             <input type="text" value="{{featsOrEdges.max}}" data-dtype="Number" disabled/>
         </div>
     {{/if}}
+    {{#if (is type "condition")}}
+        {{!-- Epopee: the turn's status rolls, from the status list (statuses/sheet-buttons.js). --}}
+        <div class="item-controls">
+            <a class="item-control status-rolls" title="{{peLocalize "PTU.Epopee.Status.Button.RollHint"}}">
+                <i class="fas fa-dice-d20" style="margin-right: 3px;"></i>
+                <span class="readable">{{peLocalize "PTU.Epopee.Status.Button.Roll"}}</span>
+            </a>
+        </div>
+    {{/if}}
     {{#unless (or (is type "effect") (is type "condition"))}}
         {{#unless no-add}}
             <div class="item-controls">

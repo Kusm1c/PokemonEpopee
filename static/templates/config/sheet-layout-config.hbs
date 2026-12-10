@@ -1,0 +1,30 @@
+<form autocomplete="off">
+    {{!-- Epopee: which tabs and panels the Trainer sheet shows (actor/sheet/sheet-layout.js). --}}
+    <p class="pe-layout-hint">{{peLocalize "PTU.Epopee.Sheet.Layout.Hint"}}</p>
+
+    <div class="pe-layout-presets">
+        {{#each presets as |preset|}}
+        <button type="button" data-preset="{{preset.id}}" title="{{preset.hint}}">{{preset.label}}</button>
+        {{/each}}
+    </div>
+
+    <div class="pe-layout-tabs">
+        {{#each tabs as |tab|}}
+        <fieldset data-tab-section="{{tab.id}}">
+            <legend>
+                <label><input type="checkbox" name="tabs.{{tab.id}}" {{checked tab.visible}} /> {{tab.label}}</label>
+                <a data-toggle-tab="{{tab.id}}" title="{{peLocalize "PTU.Epopee.Sheet.Layout.ToggleAllHint"}}">{{peLocalize "PTU.Epopee.Sheet.Layout.ToggleAll"}}</a>
+            </legend>
+            <div class="pe-layout-blocks">
+                {{#each tab.blocks as |block|}}
+                <label title="{{block.label}}"><input type="checkbox" name="{{block.name}}" {{checked block.visible}} /> {{block.label}}</label>
+                {{/each}}
+            </div>
+        </fieldset>
+        {{/each}}
+    </div>
+
+    <footer class="sheet-footer flexrow">
+        <button type="submit"><i class="fas fa-save"></i> {{peLocalize "PTU.Epopee.Sheet.Layout.Save"}}</button>
+    </footer>
+</form>

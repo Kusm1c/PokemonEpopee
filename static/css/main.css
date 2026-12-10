@@ -9032,3 +9032,84 @@ a.content-link img {
 .pe.sheet .move-tags .tag.exhausted {
   text-decoration: line-through;
 }
+
+/*
+ * Epopee: tabs and panels switched off from the sheet's "Display" menu
+ * (actor/sheet/sheet-layout.js). Hidden, not removed: their inputs still submit.
+ */
+.pe.sheet .pe-layout-hidden {
+  display: none !important;
+}
+
+/* A two-column grid left with one column gives it the full width. */
+.pe.sheet.gen8.actor.compact .pe-layout.pe-layout-single,
+.pe.sheet.gen8.actor.compact .pe-pair.pe-layout-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The "Display" window. */
+.pe.sheet-layout-config form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pe.sheet-layout-config .pe-layout-presets {
+  display: flex;
+  gap: 6px;
+}
+
+.pe.sheet-layout-config .pe-layout-presets button {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+.pe.sheet-layout-config .pe-layout-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.pe.sheet-layout-config fieldset {
+  margin: 0;
+  padding: 4px 8px 6px;
+}
+
+.pe.sheet-layout-config legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.pe.sheet-layout-config legend a {
+  font-weight: normal;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.pe.sheet-layout-config .pe-layout-blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.pe.sheet-layout-config .pe-layout-blocks label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pe.sheet-layout-config .pe-layout-tab-off .pe-layout-blocks {
+  opacity: 0.4;
+}
+
+.pe.sheet-layout-config .pe-layout-hint {
+  font-size: 11px;
+  opacity: 0.7;
+  margin: 0;
+}

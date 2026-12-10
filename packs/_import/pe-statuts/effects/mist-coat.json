@@ -1,0 +1,194 @@
+{
+  "_key": "!items!h6r9oR5pTZrVkLzB",
+  "name": "Brume",
+  "type": "condition",
+  "folder": "ep9DgvyE5ayKyuBr",
+  "_id": "h6r9oR5pTZrVkLzB",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>Un Manteau est purgé si son porteur est rappelé ou fuit. Les Manteaux sont les seuls statuts transmis par Relais.</p><p><strong>Effet :</strong></p><ul><li>Purge les Modifications de Statistique (MdS) du porteur et l'empêche d'en subir de nouvelles.</li></ul><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> L'effet prend fin dans 2 jets de statut s'il n'est pas renouvelé par un jet Fort ou mieux.</li><li><strong>Forte (101-125) :</strong> L'effet continue et redevient illimité.</li><li><strong>Très Forte, Complète (126+) :</strong> L'effet continue, redevient illimité, et les Actions de Réaction et de Protection du porteur gagnent +10 à leurs jets jusqu'au début de son prochain tour.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.atk.stage.value",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.atk.stage.mod",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.def.stage.value",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.def.stage.mod",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spatk.stage.value",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spatk.stage.mod",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spdef.stage.value",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spdef.stage.mod",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spd.stage.value",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spd.stage.mod",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.precision.stage.value",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.precision.stage.mod",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.esquive.stage.value",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.esquive.stage.mod",
+        "value": 0,
+        "mode": "override",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "mist-coat",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "uses": {
+      "spent": 0
+    }
+  },
+  "effects": [],
+  "sort": 600000,
+  "ownership": {
+    "default": 0,
+    "l2NrXqzAleUmtk3x": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "createdTime": 1786666004660,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "l2NrXqzAleUmtk3x",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

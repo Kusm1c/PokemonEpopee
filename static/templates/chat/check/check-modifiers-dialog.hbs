@@ -45,6 +45,8 @@
                     <span class="mod fb-45">{{modifier.label}}{{#if modifier.suppressed}} <em style="font-size: 10px;">({{peLocalize "PTU.Epopee.Dialog.NotStacking"}})</em>{{/if}}</span>
                     {{#if modifier.variable}}
                     <span class="value fb-25"><input type="number" class="variable-value" data-modifier-index="{{idx}}" value="{{#if modifier.modifier}}{{modifier.modifier}}{{/if}}" placeholder="+???" step="1" style="width: 5em;"/></span>
+                    {{else if modifier.editable}}
+                    <span class="value fb-25"><input type="number" class="editable-value" data-modifier-index="{{idx}}" value="{{modifier.modifier}}" step="1" style="width: 5em;"/></span>
                     {{else}}
                     <span class="value fb-25">{{numberFormat modifier.modifier decimals=0 sign=true}}</span>
                     {{/if}}

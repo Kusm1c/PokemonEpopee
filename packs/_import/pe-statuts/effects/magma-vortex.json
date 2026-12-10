@@ -1,0 +1,67 @@
+{
+  "_key": "!items!y8ysEvdjTIOuTaLh",
+  "name": "Vortex Magma",
+  "type": "condition",
+  "folder": "iO8QTSkCIXKdGJ2P",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>Un Piège empêche la cible de fuir, de quitter l'endroit où elle a été piégée et d'être rappelée dans sa Poké Ball. Si le lanceur de la Capacité qui l'a piégée est K.O., quitte la scène de quelque manière que ce soit ou est rappelé, le Piège prend fin.</p><p><strong>Durée :</strong> 5 tours.</p><p><strong>Effet :</strong></p><ul><li>Au début de chaque tour, la cible subit 2 Fragments de PV.</li></ul><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne, Forte (125-) :</strong> La cible subit l'effet habituel du Piège.</li><li><strong>Très Forte (126-150) :</strong> La cible parvient à se déplacer ce tour.</li><li><strong>Complète (151+) :</strong> La durée du Piège est réduite de 4 tours.</li></ul><p>Les dégâts infligés par un statut n'appliquent pas les Faiblesses, Résistances, Défense ou Défense Spéciale.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "magma-vortex",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 5,
+      "unit": "rounds",
+      "expiry": "turn-start"
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "uses": {
+      "spent": 0
+    }
+  },
+  "_id": "y8ysEvdjTIOuTaLh",
+  "img": "systems/pe/static/images/conditions/Trapped.svg",
+  "effects": [],
+  "sort": 500000,
+  "ownership": {
+    "default": 0,
+    "l2NrXqzAleUmtk3x": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "createdTime": 1786666004600,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "l2NrXqzAleUmtk3x",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "_id": "DnYmGXzYAu5ErvbS",
+    "_key": "!items!DnYmGXzYAu5ErvbS",
+    "name": "Skill Improvement → Amélioration de Compétence",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Skill Improvement",
+        "set": "Amélioration de Compétence"
+      },
+      {
+        "path": "system.name",
+        "expect": "Skill Improvement",
+        "set": "Amélioration de Compétence"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Rank up one skill that is currently at or below its default level for the species. This Edge may be taken multiple times, each time selecting a different skill.",
+        "set": "<p>Une compétence au choix gagne un rang. Ce Poké-Atout peut être pris plusieurs fois.</p>"
+      },
+      {
+        "path": "system.rules.0.prompt",
+        "set": "Compétence gagnant un rang"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.119
+      }
+    ]
+  }
+]

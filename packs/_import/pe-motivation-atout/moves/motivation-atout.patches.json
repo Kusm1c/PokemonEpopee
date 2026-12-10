@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "Eq9EWGK88eM4HOh8",
+    "_key": "!items!Eq9EWGK88eM4HOh8",
+    "name": "Atout",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Chaque fois que le lanceur utilise Atout, il gagne un Compteur d'Atout une fois l'attaque résolue. La Base de Dégâts d'Atout est augmentée de +2 pour chaque Compteur d'Atout.",
+        "set": "<p>Chaque fois que le lanceur utilise Atout, il gagne un Compteur d'Atout une fois l'attaque résolue. La Base de Dégâts d'Atout est augmentée de +2 pour chaque Compteur d'Atout.</p><p>Les Compteurs d'Atout disparaissent à la fin du combat.</p>"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "atout"
+      },
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": [
+              "{item|id}-resolved"
+            ],
+            "uuid": "Compendium.pe.effects.Item.23zqdbbXHCVP7QLQ",
+            "affects": "origin"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.12
+      }
+    ]
+  }
+]

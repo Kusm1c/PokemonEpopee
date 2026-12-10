@@ -326,7 +326,8 @@ class PTUPokemonActor extends PTUActor {
 
         system.tp.max = (system.level.current > 0 ? Math.floor(system.level.current / 5) : 0) + 1 + (system.modifiers.tp ?? 0);
         system.tp.pep.value = this.items.filter(x => x.type == "pokeedge" && x.system.origin?.toLowerCase() != "pusher").length;
-        system.tp.pep.max = system.level.current > 0 ? Math.floor(system.level.current / 10) + 1 : 1;
+        // Epopee: at most 1 Poke-Atout every 10 levels (none before level 10).
+        system.tp.pep.max = Math.max(0, Math.floor((system.level.current ?? 0) / 10));
 
         system.evasion = this._calcEvasion();
 

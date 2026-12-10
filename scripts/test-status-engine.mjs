@@ -1,16 +1,19 @@
 import assert from "node:assert/strict";
-import { resolveTier, computeBonus, hpFragment } from "../src/module/statuses/roll.js";
-import { STATUS_DEFINITIONS, TRAP_DEFINITIONS, COAT_DEFINITIONS, ALL_STATUS_DEFINITIONS } from "../src/module/statuses/definitions.js";
-import { buildActorUpdate, buildConditionUpdate } from "../src/module/statuses/apply-effect.js";
-import { resolveDuration } from "../src/module/statuses/duration.js";
+import { resolveTier, hpFragment, speedFragment, sleepPenalty, sacrificeBonus } from "../src/module/statuses/roll.js";
+import { STATUS_DEFINITIONS, TRAP_DEFINITIONS, COAT_DEFINITIONS, ALL_STATUS_DEFINITIONS, statusDefinition } from "../src/module/statuses/definitions.js";
+import { resolveStatusRoll, absorbByClone } from "../src/module/statuses/apply-effect.js";
+import { resolveDecay, resolveTrapDuration } from "../src/module/statuses/duration.js";
+import { SACRIFICE_ACTIONS, STATUS_TIERS } from "../src/module/statuses/config.js";
 
 function test(name, fn) {
     fn();
     console.log(`OK  ${name}`);
 }
 
+const roll = (slug, total, state = {}) => resolveStatusRoll(statusDefinition(slug), total, { maxHp: 100, ...state });
+
 test("tier thresholds", () => {
-    assert.equal(resolveTier(1).id, "aucune");
+    assert.equal(resolveTier(-20).id, "aucune");
     assert.equal(resolveTier(50).id, "aucune");
     assert.equal(resolveTier(51).id, "faible");
     assert.equal(resolveTier(75).id, "faible");
@@ -21,130 +24,132 @@ test("tier thresholds", () => {
     assert.equal(resolveTier(126).id, "tresForte");
     assert.equal(resolveTier(150).id, "tresForte");
     assert.equal(resolveTier(151).id, "complete");
-    assert.equal(resolveTier(400).id, "complete");
 });
 
-test("speed bonus rounding", () => {
-    assert.equal(computeBonus({ speedValue: 10 }), 3);
-    assert.equal(computeBonus({ speedValue: 10, assistBonus: 25 }), 28);
-    assert.equal(computeBonus({ speedValue: 10, intensityBonus: 30 }), 33);
-});
-
-test("HP fragment rounds up", () => {
+test("Fragments and flat bonuses", () => {
     assert.equal(hpFragment(100), 5);
     assert.equal(hpFragment(101), 6);
-    assert.equal(hpFragment(19), 1);
+    assert.equal(hpFragment(0), 0);
+    assert.equal(speedFragment(30), 8);
+    assert.equal(speedFragment(0), 0);
+    assert.equal(sleepPenalty(5), -50);
+    assert.equal(sleepPenalty(0), 0);
+    assert.equal(sacrificeBonus(2), 50);
+    assert.deepEqual(SACRIFICE_ACTIONS.pokemon, ["deplacement", "capacite"]);
+    assert.deepEqual(SACRIFICE_ACTIONS.character, ["deplacement", "dresseur", "commandement"]);
 });
 
-test("poisoned: damage and intensity rising then falling", () => {
-    const def = STATUS_DEFINITIONS.poisoned;
-    const faible = def.resolveTier("faible", { intensity: 2 });
-    assert.equal(faible.hpDamageFraction, 2);
-    assert.equal(faible.intensityDelta, 1);
-
-    const forte = def.resolveTier("forte", { intensity: 3 });
-    assert.equal(forte.hpDamageFraction, 3);
-    assert.equal(forte.intensityDelta, undefined);
-
-    const tresForteCure = def.resolveTier("tresForte", { intensity: 3 });
-    assert.equal(tresForteCure.intensityDelta, -4);
-    assert.equal(tresForteCure.cured, true);
-
-    const tresForteNoCure = def.resolveTier("tresForte", { intensity: 10 });
-    assert.equal(tresForteNoCure.cured, false);
+test("every definition covers every tier exactly once", () => {
+    for (const [slug, definition] of Object.entries(ALL_STATUS_DEFINITIONS)) {
+        assert.equal(definition.slug, slug);
+        for (const tier of STATUS_TIERS) {
+            const bands = definition.bands.filter(b => b.tiers.includes(tier.id));
+            assert.equal(bands.length, 1, `${slug} / ${tier.id}`);
+        }
+    }
 });
 
-test("fear: always cured, skips turn except at Complete", () => {
-    const def = STATUS_DEFINITIONS.peur;
-    assert.deepEqual(def.resolveTier("aucune"), { skipTurn: true, cured: true });
-    assert.deepEqual(def.resolveTier("tresForte"), { skipTurn: true, cured: true });
-    assert.deepEqual(def.resolveTier("complete"), { cured: true });
+test("Brûlure and Engelure", () => {
+    for (const slug of ["burned", "frostbite"]) {
+        // Rolled at the start of the turn, lost at its end.
+        assert.equal(roll(slug, 100).changes.hpLoss, 0);
+        assert.equal(roll(slug, 100).changes.hpLossAtTurnEnd, 5);
+        assert.equal(roll(slug, 101).changes.hpLoss, 0);
+        assert.equal(roll(slug, 101).changes.cured, false);
+        assert.equal(roll(slug, 126).changes.cured, true);
+    }
+    assert.deepEqual(STATUS_DEFINITIONS.burned.typeImmunities, ["Fire"]);
+    assert.deepEqual(STATUS_DEFINITIONS.frostbite.typeImmunities, ["Ice"]);
 });
 
-test("sleep: intensity adds a bonus to the next roll", () => {
-    const def = STATUS_DEFINITIONS.sleep;
-    assert.equal(computeBonus({ speedValue: 0, intensityBonus: 3 * def.bonusPerIntensity }), 30);
-    assert.equal(def.resolveTier("forte", { intensity: 3 }).intensityDelta, 1);
-    assert.equal(def.resolveTier("complete", { intensity: 5 }).cured, true);
+test("Empoisonnement: intensity", () => {
+    const weak = roll("poisoned", 60, { intensity: 2 });
+    assert.equal(weak.changes.hpLoss, 10);
+    assert.deepEqual(weak.changes.intensity, { from: 2, to: 3 });
+    const strong = roll("poisoned", 110, { intensity: 3 });
+    assert.equal(strong.changes.hpLoss, 15);
+    assert.equal(strong.changes.intensity, null);
+    const fades = roll("poisoned", 130, { intensity: 6 });
+    assert.equal(fades.changes.hpLoss, 0);
+    assert.deepEqual(fades.changes.intensity, { from: 6, to: 2 });
+    assert.equal(fades.changes.cured, false);
+    assert.equal(roll("poisoned", 160, { intensity: 4 }).changes.cured, true);
 });
 
-test("apply-effect: HP damage and stage shift", () => {
-    const update = buildActorUpdate({ hpDamageFraction: 2, stageDeltas: { def: -2 } }, {
-        currentHp: 40,
-        maxHp: 100,
-        stageMods: { def: 0 }
-    });
-    assert.equal(update["system.health.value"], 30);
-    assert.equal(update["system.stats.def.stage.mod"], -2);
+test("Confusion: Modérée self-damage", () => {
+    assert.equal(roll("confused", 40, { moderateDamage: 12 }).changes.hpLoss, 12);
+    assert.equal(roll("confused", 90, { moderateDamage: 12 }).changes.hpLoss, 12);
+    assert.equal(roll("confused", 101, { moderateDamage: 12 }).changes.cured, true);
 });
 
-test("apply-effect: intensity never drops below zero", () => {
-    const update = buildConditionUpdate({ intensityDelta: -4 }, { intensity: 2 });
-    assert.equal(update["system.value.value"], 0);
+test("Sommeil: intensity goes down, 101+ cures", () => {
+    const asleep = roll("sleep", 100, { intensity: 5 });
+    assert.deepEqual(asleep.changes.intensity, { from: 5, to: 4 });
+    assert.equal(asleep.changes.cured, false);
+    assert.equal(roll("sleep", 101, { intensity: 5 }).changes.cured, true);
+    assert.equal(roll("sleep", 60, { intensity: 0 }).changes.intensity.to, 0);
 });
 
-test("traps: normal tiers deal damage, VeryStrong lets the target move, Complete cuts duration", () => {
-    const def = TRAP_DEFINITIONS["magma-vortex"];
-    assert.equal(def.resolveTier("faible").hpDamageFraction, 2);
-    assert.equal(def.resolveTier("tresForte").managesToMove, true);
-    assert.equal(def.resolveTier("complete").durationDelta, -4);
+test("Amoureux, Peur, Rage, Répression, Paralysie cure on their bands", () => {
+    assert.equal(roll("infatuation", 75).changes.cured, false);
+    assert.equal(roll("infatuation", 101).changes.cured, true);
+    assert.equal(STATUS_DEFINITIONS.infatuation.pokemonOnly, true);
+    for (const slug of ["fear", "rage", "suppressed", "paralysis"]) {
+        assert.equal(roll(slug, 125).changes.cured, false, slug);
+        assert.equal(roll(slug, 126).changes.cured, true, slug);
+    }
 });
 
-test("duration: trap ticks down by 1 each turn from its starting value", () => {
-    const def = TRAP_DEFINITIONS["sand-tomb"];
-    const effect = def.resolveTier("faible");
-    const first = resolveDuration({ currentDuration: -1, startDuration: def.startDuration, durationTicks: true, effect });
-    assert.equal(first.value, 4);
-    assert.equal(first.cured, false);
-
-    const second = resolveDuration({ currentDuration: 1, startDuration: def.startDuration, durationTicks: true, effect });
-    assert.equal(second.value, 0);
-    assert.equal(second.cured, true);
+test("Pièges: damage, escape, duration", () => {
+    assert.equal(roll("magma-vortex", 125, { durationTotal: 5, durationRemaining: 3 }).changes.hpLoss, 10);
+    assert.equal(roll("harassment", 10).changes.hpLoss, 15);
+    assert.equal(roll("magma-vortex", 140).changes.hpLoss, 0);
+    const loosens = roll("flame-dance", 160, { durationTotal: 5, durationRemaining: 5 });
+    assert.equal(loosens.changes.hpLoss, 0);
+    assert.deepEqual(loosens.changes.duration, { from: 5, to: 1, delta: -4 });
+    assert.equal(loosens.changes.cured, false);
+    assert.equal(roll("flame-dance", 160, { durationTotal: 5, durationRemaining: 3 }).changes.cured, true);
+    // Barrage lasts the scene: nothing to shorten.
+    assert.equal(roll("block", 160, { durationTotal: null }).changes.cured, false);
+    assert.equal(TRAP_DEFINITIONS.secretion.trap.extendsOnReapply, 2);
+    assert.equal(TRAP_DEFINITIONS["time-howl"].trap.rounds, 20);
 });
 
-test("duration: trap Complete tier removes 4 extra turns on top of the normal tick", () => {
-    const def = TRAP_DEFINITIONS["flame-dance"];
-    const effect = def.resolveTier("complete");
-    const result = resolveDuration({ currentDuration: 5, startDuration: def.startDuration, durationTicks: true, effect });
-    assert.equal(result.value, 0);
-    assert.equal(result.cured, true);
+test("Manteaux: countdown", () => {
+    assert.deepEqual(resolveDecay(null, "start"), { value: 2, ended: false });
+    assert.deepEqual(resolveDecay(2, "start"), { value: 1, ended: false });
+    assert.deepEqual(resolveDecay(1, "start"), { value: 0, ended: true });
+    assert.deepEqual(resolveDecay(1, "reset"), { value: null, ended: false });
+    assert.deepEqual(roll("mist-coat", 60).changes.decay, { from: null, to: 2 });
+    assert.deepEqual(roll("mist-coat", 110, { decay: 1 }).changes.decay, { from: 1, to: null });
+    assert.equal(roll("mist-coat", 110).changes.decay, null);
+    assert.equal(roll("mist-coat", 60, { decay: 1 }).changes.cured, true);
 });
 
-test("coats: low rolls start a 2-turn decay, Strong+ renews indefinitely", () => {
-    const def = COAT_DEFINITIONS.roots;
-    const weak = def.resolveTier("faible");
-    assert.equal(weak.decayIfNotRenewed, true);
-    const decayed = resolveDuration({ currentDuration: -1, effect: weak });
-    assert.equal(decayed.value, 2);
-    assert.equal(decayed.cured, false);
-
-    const decayedAgain = resolveDuration({ currentDuration: 1, effect: weak });
-    assert.equal(decayedAgain.value, 0);
-    assert.equal(decayedAgain.cured, true);
-
-    const strong = def.resolveTier("forte");
-    const renewed = resolveDuration({ currentDuration: 1, effect: strong });
-    assert.equal(renewed.value, -1);
-    assert.equal(renewed.cured, false);
-
-    const veryStrong = def.resolveTier("tresForte");
-    assert.equal(veryStrong.empowered, true);
+test("Racines and Anneau Hydro heal every turn", () => {
+    for (const slug of ["roots", "aqua-ring"]) {
+        assert.equal(roll(slug, 60).changes.heal, 5);
+        assert.equal(roll(slug, 110).changes.heal, 5);
+        assert.equal(roll(slug, 130).changes.heal, 10);
+    }
 });
 
-test("powder cloud: intensity rises on weak rolls, falls on strong rolls", () => {
-    const def = COAT_DEFINITIONS["powder-cloud"];
-    assert.equal(def.resolveTier("moyenne", { intensity: 1 }).intensityDelta, 1);
-    assert.deepEqual(def.resolveTier("forte", { intensity: 1 }), {});
-    assert.equal(def.resolveTier("complete", { intensity: 1 }).intensityDelta, -1);
+test("Nuée de Poudre and Clonage", () => {
+    assert.deepEqual(roll("powder-cloud", 60, { intensity: 1 }).changes.intensity, { from: 1, to: 2 });
+    assert.equal(roll("powder-cloud", 130, { intensity: 1 }).changes.cured, true);
+    assert.deepEqual(roll("substitute", 60, { clone: 26 }).changes.clone, { from: 26, to: 21 });
+    assert.deepEqual(roll("substitute", 140, { clone: 26 }).changes.clone, { from: 26, to: 31 });
+    assert.equal(roll("substitute", 60, { clone: 3 }).changes.cured, true);
+    assert.deepEqual(absorbByClone(30, 10), { toBearer: 0, cloneHp: 0, absorbed: 10 });
+    assert.deepEqual(absorbByClone(4, 10), { toBearer: 0, cloneHp: 6, absorbed: 4 });
+    assert.deepEqual(absorbByClone(4, 0), { toBearer: 4, cloneHp: 0, absorbed: 0 });
 });
 
-test("ALL_STATUS_DEFINITIONS merges all three categories without collisions", () => {
-    const coreCount = Object.keys(STATUS_DEFINITIONS).length;
-    const trapCount = Object.keys(TRAP_DEFINITIONS).length;
-    const coatCount = Object.keys(COAT_DEFINITIONS).length;
-    assert.equal(Object.keys(ALL_STATUS_DEFINITIONS).length, coreCount + trapCount + coatCount);
-    assert.equal(trapCount, 14);
-    assert.equal(coatCount, 9);
+test("categories merge without collisions", () => {
+    const count = Object.keys(STATUS_DEFINITIONS).length + Object.keys(TRAP_DEFINITIONS).length + Object.keys(COAT_DEFINITIONS).length;
+    assert.equal(Object.keys(ALL_STATUS_DEFINITIONS).length, count);
+    assert.equal(count, 10 + 15 + 9);
+    assert.equal(statusDefinition("toString"), null);
 });
 
 console.log("All status engine tests passed.");

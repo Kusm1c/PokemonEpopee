@@ -1,0 +1,67 @@
+{
+  "_key": "!items!ABTHN2VM50VQabZq",
+  "name": "Amoureux",
+  "type": "condition",
+  "img": "systems/pe/static/images/conditions/Infatuated.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>Seuls les Pokémon peuvent être Amoureux.</p><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible (75-) :</strong> La cible ne peut pas viser l'objet de son amour avec une Capacité.</li><li><strong>Moyenne (76-100) :</strong> La cible peut utiliser une Capacité ou se déplacer normalement.</li><li><strong>Forte, Très Forte, Complète (101+) :</strong> La cible est guérie.</li></ul><p>Le statut Amoureux est purgé si le Pokémon est rappelé dans sa Poké Ball pendant au moins un tour.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "infatuation",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "ABTHN2VM50VQabZq",
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0,
+    "DsHOL7PqMABKgssN": 3
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "4.0.0.beta.3",
+    "coreVersion": "14.368",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "iZ4V1BbZ0OiYcorx",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

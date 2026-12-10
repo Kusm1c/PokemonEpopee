@@ -1,0 +1,20 @@
+{
+  "_key": "!folders!StatutsPEmv0Fldr",
+  "_id": "StatutsPEmv0Fldr",
+  "name": "Statuts PE",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": "#7a5cc2",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "pe",
+    "systemVersion": "0.1.49",
+    "createdTime": 1797010000000,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": null
+  }
+}

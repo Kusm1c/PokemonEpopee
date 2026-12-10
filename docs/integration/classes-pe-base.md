@@ -106,7 +106,7 @@ données par le Trait (`GrantItem`) ; mot-clé `Soutien` quand elles visent un a
 | Topdresseur | À toi de jouer ! | Capacité « À toi de jouer ! » (1/scène) → Effet donnant Cérébro-Force et Filtre | — |
 | Éleveur | Exercice Fougueux | Capacité « Exercice Fougueux » (3/jour) → Effet : modificateurs facultatifs = Loyauté du Pokémon (compétence et précision) | Bonus déclaré avant le jet (le texte permet de l'ajouter au résultat) |
 | Éleveur | Ardeur du travail | Effets Pokémon référencés avec choix (statistique +2 / compétence +1 rang) | Pose d'un Effet par Moment d'Éclat (aucun déclencheur sur la création d'un Moment d'Éclat) |
-| Éleveur | Motivation Solaire | Option de jet « trainer:motivation-solaire » sur les Pokémon de l'équipe : case « Dresseur présent (+20) » cochée d'office pour un Entraînement de Loyauté, rappel du jet supplémentaire dans le message (training.js) | Jet d'Entraînement supplémentaire (lancé depuis la fiche du Pokémon choisi) |
+| Éleveur | Motivation Solaire | Pokémon de l'équipe (portée « party ») : +20 coché d'office sur les Entraînements [QUÊTE] (« Dresseur présent ? »), rappel du jet supplémentaire sur la carte (§12) | Jet d'Entraînement supplémentaire (lancé depuis la fiche du Pokémon choisi) |
 | Éleveur | Ferveur Exaltée | Pokémon de l'équipe (portée « party ») : +1 aux 6 statistiques de base et aux jets de compétence tant que leur Loyauté est au maximum | — |
 | Éleveur | Dévotion Indéfectible | — | Économie d'actions non suivie<br>Réduction de dégâts conditionnelle (pas de point d'entrée dans l'application des dégâts) |
 | Coordinateur | Manipulation de l'Attention | Donne les 5 Capacités, chacune en « Daily - Standard Action » | Utilisation par un Pokémon |
@@ -543,3 +543,60 @@ lancer).
 3. Frost Slash : la fenêtre de jet montre la case « Utilisée en Capacité de passage (Pass) ».
    Cochée : étiquette sur la carte, critique dès 85 ; décochée : Gelé sur 90+ à l'application des
    dégâts.
+
+## 12. Motivation Solaire et Atout (10/12/2026, lot `pe-motivation-atout`, schéma 0.120)
+
+### 12.1 Motivation Solaire (Éleveur)
+
+Nouveau texte : à chaque Entraînement, un autre jet d'Entraînement pour augmenter la Loyauté d'un
+autre de vos Pokémon (le Pokémon entraîné au départ peut en bénéficier) ; +20 aux Entraînements
+visant à créer une Quête Personnelle réalisés en présence du Dresseur.
+
+| Partie | Automatisation |
+|---|---|
+| +20 | `FlatModifier` `slug` `motivation-solaire`, selector `training-quest-check`, `"scope": "party"` : la ligne « Motivation Solaire — Dresseur présent ? » est cochée d'office sur les Entraînements [QUÊTE] des Pokémon de l'équipe, à décocher si le Dresseur est absent |
+| Jet supplémentaire | L'option `trainer:motivation-solaire` (déjà là, portée « party ») fait afficher un rappel sur la carte de chaque Entraînement, réussi ou raté (`hasExtraTrainingRoll`, clé `PTU.Epopee.Training.ExtraRoll`). Le jet se lance depuis la fiche du Pokémon choisi |
+
+L'ancienne automatisation (+20 sur un Entraînement de Loyauté) avait disparu avec la refonte de
+l'Entraînement (types [NIVEAU]… [CLASSE]) ; l'option de jet restait sans effet.
+
+### 12.2 Atout (Trump Card)
+
+« Chaque fois que le lanceur utilise Atout, il gagne un Compteur d'Atout une fois l'attaque
+résolue. La Base de Dégâts d'Atout est augmentée de +2 pour chaque Compteur d'Atout. » Ajouté : les
+Compteurs disparaissent à la fin du combat (le texte ne disait pas quand ils s'arrêtent).
+
+- Capacité : `system.slug` `atout`, règle `ApplyEffect` `affects: "origin"`, selector
+  `{item|id}-resolved`, vers le nouvel Effet « Effet : Compteur d'Atout » (`23zqdbbXHCVP7QLQ`,
+  dossier Normal Moves, durée `encounter`).
+- Effet : `FlatModifier` +2 sans slug sur `atout-damage-base` et `trump-card-damage-base` (copies
+  encore nommées en anglais) ; chaque exemplaire compte.
+- Nouveau domaine `<id>-resolved` / `<slug>-resolved` (`PTUMove#resolveUse`) : une fois par
+  utilisation, après le jet de dégâts (`PTUDamageCheck#afterRoll`), ou après le jet de précision
+  s'il ne touche personne ou si la Capacité n'inflige pas de dégâts (`PTUAttackCheck#afterRoll`).
+  Rien si la fenêtre de jet est fermée, rien sur une relance. Le Compteur posé par une utilisation
+  ne compte donc qu'à partir de la suivante.
+- Correctif : la Base de Dégâts gardait **une** valeur par slug (`prepareStatistic` de
+  `system/check/damage.js`), donc deux Compteurs donnaient +2. Elle garde maintenant une valeur par
+  clé de cumul, comme `StatisticModifier` (§4.2) : sans slug explicite, chaque objet compte.
+
+### 12.3 Migration 0.120
+
+`Migration120Rules` (table `migration/data/rules-120.js`), sur le modèle de 0.119 : une copie de
+Motivation Solaire ou d'Atout posée sur un acteur, dont les règles n'ont pas été modifiées, reçoit
+les nouvelles règles. Le texte (`system.effect`) des copies n'est pas réécrit.
+
+### 12.4 Vérifications
+
+`test-d100.mjs` et `test-training.mjs` passent (5 tests ajoutés). Import simulé sur une copie des
+packs du poste : 3 + 4 modifications, 1 création, 0 conflit ; second passage sans effet.
+Vérificateur : 0 erreur, 0 avertissement. Non testé dans Foundry.
+
+### 12.5 À regarder dans Foundry
+
+1. Migration 0.120 au lancement.
+2. Entraînement [QUÊTE] d'un Pokémon d'un Éleveur qui a Motivation Solaire : ligne +20 cochée ;
+   autre type : pas de ligne ; carte : rappel du jet supplémentaire.
+3. Atout : jet de précision puis dégâts → un « Effet : Compteur d'Atout » sur le lanceur ;
+   deuxième utilisation : Base de Dégâts 6 + 2 ; troisième : 6 + 4. Un jet de précision raté pose
+   aussi un Compteur. Fin du combat : les Compteurs expirent.

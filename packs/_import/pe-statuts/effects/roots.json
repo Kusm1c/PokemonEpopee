@@ -1,0 +1,67 @@
+{
+  "_key": "!items!kiW2Hx2diF5h8MzJ",
+  "name": "Racines",
+  "type": "condition",
+  "folder": "ep9DgvyE5ayKyuBr",
+  "_id": "kiW2Hx2diF5h8MzJ",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>Un Manteau est purgé si son porteur est rappelé ou fuit. Les Manteaux sont les seuls statuts transmis par Relais.</p><p><strong>Effet :</strong></p><ul><li>Au début de chaque tour, le porteur récupère un Fragment de PV.</li><li>Empêche les rappels et les fuites forcés.</li><li>Retire toute immunité aux Capacités de type Sol.</li></ul><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> L'effet prend fin dans 2 jets de statut s'il n'est pas renouvelé par un jet Fort ou mieux.</li><li><strong>Forte (101-125) :</strong> L'effet continue et redevient illimité.</li><li><strong>Très Forte, Complète (126+) :</strong> L'effet continue, redevient illimité, et le porteur récupère un Fragment de PV supplémentaire.</li></ul>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "roots",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "uses": {
+      "spent": 0
+    }
+  },
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0,
+    "l2NrXqzAleUmtk3x": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "createdTime": 1786666004651,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "l2NrXqzAleUmtk3x",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

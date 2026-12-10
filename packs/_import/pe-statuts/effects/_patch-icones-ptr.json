@@ -1,0 +1,24 @@
+[
+  {
+    "_key": "!items!7F4dkJoDuD7wNcEK",
+    "_id": "7F4dkJoDuD7wNcEK",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "systems/pe/static/images/conditions/Frozen.svg",
+        "set": "systems/pe/static/images/conditions/Frostbite.svg"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xE6uIFWZoYXAZQxA",
+    "_id": "xE6uIFWZoYXAZQxA",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "systems/pe/static/images/conditions/Flinched.svg",
+        "set": "systems/pe/static/images/conditions/Fear.svg"
+      }
+    ]
+  }
+]

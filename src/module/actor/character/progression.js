@@ -44,4 +44,24 @@ function trainerEdgeMax(level) {
     return EDGES_AT_LEVEL_1 + Math.floor(level / EDGES_EVERY) + extraUpTo(level, "edges");
 }
 
-export { EXTRA_BY_LEVEL, trainerFeatMax, trainerEdgeMax }
+/**
+ * "Niveau maximum de contrôle des Pokémon, défini par le level." The Trainer's level, unless
+ * the sheet's override is filled in (an empty override follows the level).
+ * @param {object} trainer a "character" actor
+ * @returns {number}
+ */
+function maxControlLevel(trainer) {
+    const override = trainer?.system?.epopee?.maxControlLevelOverride;
+    if (override !== null && override !== undefined && override !== "" && Number.isFinite(Number(override))) {
+        return Number(override);
+    }
+    return Number(trainer?.system?.level?.current ?? 1) || 1;
+}
+
+/** Was the Contrôle max typed in rather than following the level? */
+function isMaxControlOverridden(trainer) {
+    const override = trainer?.system?.epopee?.maxControlLevelOverride;
+    return override !== null && override !== undefined && override !== "";
+}
+
+export { EXTRA_BY_LEVEL, trainerFeatMax, trainerEdgeMax, maxControlLevel, isMaxControlOverridden }

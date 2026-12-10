@@ -3,8 +3,7 @@ import { PTUModifier } from "../../../actor/modifiers.js";
 import { applyDamageFromMessage } from "../../../message/damage.js";
 import { DamageRoll } from "../../../system/damage/roll.js";
 import { Statistic } from "../../../system/statistic/index.js";
-import { runStatusResistance } from "../../../statuses/engine.js";
-import { ALL_STATUS_DEFINITIONS } from "../../../statuses/definitions.js";
+import { ALL_STATUS_DEFINITIONS, statusDefinition } from "../../../statuses/definitions.js";
 import { BaseEffectPTU } from "../base.js";
 import { localize } from "../../../i18n.js";
 
@@ -70,13 +69,27 @@ class PTUCondition extends BaseEffectPTU {
         await this.actor?.decreaseCondition?.(this);
     }
 
+    /**
+     * Epopee: the statuses of statuses/definitions.js are resisted all together at the
+     * start of the turn, behind one pop-up (statuses/engine.js, called by
+     * PTUCombatant#startTurn) - not one by one here.
+     */
     async onTurnStart(actorUpdates = {}) {
-        if (!this.active || !this.actor) return;
-        await runStatusResistance(this, actorUpdates);
+        return;
     }
 
     async onTurnEnd(options = {}) {
-        if (ALL_STATUS_DEFINITIONS[this.slug]) return;
+        // Epopee: a status of statuses/definitions.js only deals the damage its start-of-turn
+        // roll left for the end of the turn (Brûlure, Engelure).
+        if (ALL_STATUS_DEFINITIONS[this.slug]) {
+            if (this.active && this.actor && this.flags.pe?.status?.pendingHpLoss) {
+                // Loaded on demand: the engine pulls in the roll machinery, which imports
+                // the item classes back.
+                const { applyPendingStatusDamage } = await import("../../../statuses/engine.js");
+                await applyPendingStatusDamage(this);
+            }
+            return;
+        }
 
         const actor = this.actor;
         const token = options?.token ?? actor?.token;
@@ -226,7 +239,14 @@ class PTUCondition extends BaseEffectPTU {
         const systemData = this.system;
         systemData.value.value = systemData.value.isValued ? Number(systemData.value.value) || 1 : null;
 
-        if (this.actor && systemData.value.isValued && (this.badge?.type === "formula"|| this.badge?.type === "counter") && this.badge?.value) {
+        // Epopee: a value that is not a counter is named for what it is - Clonage carries the
+        // clone's HP: "Clonage (12 PV)". The HUD badge still shows the bare number.
+        const unit = statusDefinition(this.slug)?.valueUnit;
+        if (this.actor && systemData.value.isValued && unit === "hp") {
+            const base = String(this._source.name ?? this.name).replace(/ \(\d+ [^)]*\)$/, "").replace(/ \d+$/, "");
+            this.name = `${base} ${localize("PTU.Epopee.Status.ValueSuffix.hp", { value: Number(this._source.system?.value?.value) || 0 })}`;
+        }
+        else if (this.actor && systemData.value.isValued && (this.badge?.type === "formula"|| this.badge?.type === "counter") && this.badge?.value) {
             if(!(/ \d+$/.test(this.name))) {
                 this.name = `${this.name} ${this.badge.type === "formula" ? this.badge.count : this.badge.value}`;
             }
@@ -282,11 +302,36 @@ class PTUCondition extends BaseEffectPTU {
         this.actor.conditions.set(this.id, this);
         this.actor.rollOptions.conditions ??= {};
         this.actor.rollOptions.conditions[this.slug] = true
+
+        // Epopee: the result of the last status roll, "status:paralysis:stuck", until the next one.
+        const band = this.flags?.pe?.status?.band;
+        if (band && this.active) this.actor.rollOptions.all[`status:${this.slug}:${band}`] = true;
     }
 
     /** @override */
     prepareRuleElements(options) {
         return this.active ? super.prepareRuleElements(options) : [];
+    }
+
+    /**
+     * @override
+     * Epopee: a Trap that lengthens when applied again ("Sécrétion : durée prolongée de 2
+     * tours à chaque fois que la victime subit Sécrétion") adds its turns to the one the
+     * bearer already has instead of becoming a second copy.
+     */
+    async _preCreate(data, options, user) {
+        const result = await super._preCreate(data, options, user);
+        if (result === false) return false;
+
+        const extension = statusDefinition(this.slug)?.trap?.extendsOnReapply;
+        const actor = this.actor;
+        if (!extension || !actor) return result;
+
+        const existing = actor.itemTypes.condition.find(c => c.id !== this.id && c.slug === this.slug && c.system.duration?.unit === "rounds");
+        if (!existing) return result;
+
+        await existing.update({ "system.duration.value": (Number(existing.system.duration.value) || 0) + extension });
+        return false;
     }
 
     /** @override */

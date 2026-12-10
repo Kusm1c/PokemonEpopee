@@ -1,0 +1,77 @@
+{
+  "_key": "!items!vd7Sh6RojKr9NM9W",
+  "name": "Engelure",
+  "type": "condition",
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "vd7Sh6RojKr9NM9W",
+  "img": "systems/pe/static/images/conditions/Frostbite.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p>L'Attaque Spéciale de la cible est baissée de 2 Modifications de Statistique (MdS).</p><p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible, Moyenne (100-) :</strong> À la fin de son tour, la cible subit un Fragment de PV.</li><li><strong>Forte (101-125) :</strong> Rien ne se passe.</li><li><strong>Très Forte, Complète (126+) :</strong> La cible est guérie.</li></ul><p>Les Pokémon de type Glace sont immunisés à l'Engelure.</p><p>Les dégâts infligés par un statut n'appliquent pas les Faiblesses, Résistances, Défense ou Défense Spéciale.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spatk.stage.mod",
+        "value": -2,
+        "mode": "add",
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "frostbite",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "effects": [],
+  "sort": 500000,
+  "ownership": {
+    "default": 0,
+    "l2NrXqzAleUmtk3x": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "pe",
+    "systemVersion": "0.1.0",
+    "createdTime": 1786650859496,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "iZ4V1BbZ0OiYcorx",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

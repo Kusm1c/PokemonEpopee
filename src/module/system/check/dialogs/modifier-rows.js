@@ -6,6 +6,8 @@
  * - A variable modifier ("variable": true on a FlatModifier) shows "+???": its value is
  *   typed in the row. Typing a value ticks it; ticking it with no value puts the cursor
  *   in the field.
+ * - An editable modifier (a training's spontaneous bonus) shows its value in a field: the
+ *   value can be changed without ticking or unticking it.
  * - A modifier that does not count because a better one shares its stack key stays in
  *   the list, greyed out with a note, so a bonus that does not stack no longer disappears
  *   without a word - and the player can still pick it instead.
@@ -45,6 +47,20 @@ function activateModifierRows($html, app, rowSelector = ".dialog-row") {
             if (typeof modifier.setValue === "function") modifier.setValue(value);
             else modifier.modifier = value;
             setChoice(modifier, field.value !== "" && value !== 0);
+            app.check.calculateTotal();
+            app.render();
+        });
+    }
+
+    for (const input of $html.find("input.editable-value")) {
+        input.addEventListener("change", (event) => {
+            const field = event.currentTarget;
+            const modifier = app.check.modifiers[Number(field.dataset.modifierIndex)];
+            if (!modifier) return;
+
+            const value = Number(field.value);
+            if (typeof modifier.setValue === "function") modifier.setValue(Number.isFinite(value) ? value : 0);
+            else modifier.modifier = Number.isFinite(value) ? value : 0;
             app.check.calculateTotal();
             app.render();
         });

@@ -1,0 +1,67 @@
+{
+  "_key": "!items!pLKjxFPUOZQHAcXH",
+  "name": "Confusion",
+  "type": "condition",
+  "img": "systems/pe/static/images/conditions/Confused.svg",
+  "system": {
+    "origin": "Automated",
+    "effect": "<p><strong>Résistances (jet de statut au début du tour) :</strong></p><ul><li><strong>Aucune, Faible (75-) :</strong> La cible n'a accès qu'à son Action de Déplacement, et subit des dégâts égaux à sa plus haute valeur « Modérée » d'Attaque ou d'Attaque Spéciale (son Fragment).</li><li><strong>Moyenne (76-100) :</strong> La cible subit des dégâts égaux à sa plus haute valeur « Modérée » d'Attaque ou d'Attaque Spéciale (son Fragment).</li><li><strong>Forte, Très Forte, Complète (101+) :</strong> La cible est guérie.</li></ul><p>Le statut Confusion est purgé si le Pokémon est rappelé dans sa Poké Ball pendant au moins un tour.</p><p>Les dégâts infligés par un statut n'appliquent pas les Faiblesses, Résistances, Défense ou Défense Spéciale.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "confused",
+    "schema": {
+      "version": 0.119,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "duration": {
+      "value": 0,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "value": {
+      "isValued": false,
+      "value": 1,
+      "autoIncrement": false
+    },
+    "references": {
+      "children": [],
+      "overrides": [],
+      "overriddenBy": []
+    },
+    "overrides": [],
+    "persistent": null,
+    "tokenIcon": {
+      "show": true
+    }
+  },
+  "folder": "1JtEEpRjAtsgZxIT",
+  "_id": "pLKjxFPUOZQHAcXH",
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0,
+    "DsHOL7PqMABKgssN": 3
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "4.1.4",
+    "coreVersion": "14.368",
+    "createdTime": 1691878068601,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": "iZ4V1BbZ0OiYcorx",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

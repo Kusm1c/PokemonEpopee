@@ -26,6 +26,7 @@ if (!Number.prototype.signedString) {
  * @property {string?} stackKey Modifiers sharing a stack key do not stack: only the best one counts. Defaults to the slug.
  * @property {boolean?} manual The modifier is offered unticked in the roll dialog ("manual" predicate): never hidden.
  * @property {boolean?} variable The roll dialog asks for its value ("+???") instead of using a fixed one.
+ * @property {boolean?} editable The roll dialog shows its value in a field the player may change (a training's spontaneous bonus).
  */
 
 /**
@@ -69,7 +70,7 @@ if (!Number.prototype.signedString) {
 class PTUModifier {
     #originalValue;
 
-    constructor({ label, slug, modifier, adjustments, enabled, ignored, source, predicate, hideIfDisabled, item, notes, critical, stackKey, manual, variable } = {}) {
+    constructor({ label, slug, modifier, adjustments, enabled, ignored, source, predicate, hideIfDisabled, item, notes, critical, stackKey, manual, variable, editable } = {}) {
         this.label = game.i18n.localize(label);
         this.slug = sluggify(slug ?? label);
         // Epopee: what decides stacking. Two modifiers with the same key do not add up
@@ -79,6 +80,7 @@ class PTUModifier {
         this.stackKey = stackKey ?? this.slug;
         this.manual = manual ?? false;
         this.variable = variable ?? false;
+        this.editable = editable ?? false;
         
         this.#originalValue = this.modifier = modifier ?? 0;
 
@@ -109,7 +111,7 @@ class PTUModifier {
     }
 
     /**
-     * Set by the roll dialog: the value typed for a variable modifier.
+     * Set by the roll dialog: the value typed for a variable or editable modifier.
      * @param {number} value
      */
     setValue(value) {

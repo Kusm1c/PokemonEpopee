@@ -1,0 +1,76 @@
+{
+  "_key": "!items!Pd7tNuePdrDtn0x1",
+  "_id": "Pd7tNuePdrDtn0x1",
+  "name": "Détonation de Poudre",
+  "type": "move",
+  "img": "/systems/pe/static/css/images/types2/BugIC_Icon.png",
+  "folder": "StatutsPEmv0Fldr",
+  "sort": 100000,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true,
+      "statusAction": "powder-cloud-detonation"
+    }
+  },
+  "system": {
+    "origin": "",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "detonation-de-poudre",
+    "effect": "<p>Utilisez cette Capacité dès que vous utilisez une Capacité de type Feu en portant la @UUID[Compendium.pe.effects.Item.jpgdzREpKNaSSQrq]{Nuée de Poudre} : la Nuée explose. Vous subissez 4 Fragments de PV par niveau d'intensité de la Nuée (dégâts de statut : ni Faiblesses, ni Résistances, ni Défense, ni Défense Spéciale), puis la Nuée de Poudre prend fin, et cette Capacité avec elle.</p><p><em>Capacité naturelle donnée par la Nuée de Poudre ; elle n'occupe pas d'emplacement.</em></p>",
+    "schema": {
+      "version": 0.12,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "sheerForce": false,
+    "toughClaws": false,
+    "technician": false,
+    "reckless": false,
+    "ironFist": false,
+    "megaLauncher": false,
+    "punkRock": false,
+    "strongJaw": false,
+    "type": "Bug",
+    "category": "Status",
+    "damageBase": "--",
+    "frequency": "At-Will - Free Action",
+    "ac": "--",
+    "range": "Self",
+    "contestType": "",
+    "stab": false,
+    "damageBonus": 0,
+    "isStruggle": false,
+    "acquisition": "natural",
+    "free": true,
+    "common": false,
+    "commonLoyalty": 0,
+    "contestAppeal": 0,
+    "contestTags": [],
+    "automation": []
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.49",
+    "coreVersion": "14.368",
+    "createdTime": 1797010000000,
+    "modifiedTime": 1797010000000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

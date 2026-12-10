@@ -1,3 +1,11 @@
+import { applyLevelGain } from "../../module/actor/pokemon/training.js";
+import { localize } from "../../module/i18n.js";
+
+/** Jet d'Entraînement: once a gain is taken, the card says which instead of the button. */
+function showTrainingGain($html, gain) {
+    $html.find(".training-gain").replaceWith(`<p class="training-gain" style="margin:2px 0;"><em>${gain}</em></p>`);
+}
+
 export const RenderChatMessage = {
     listen() {
         Hooks.on("renderChatMessageHTML", async (message, html) => {
@@ -27,6 +35,24 @@ export const RenderChatMessage = {
                 const action = $button.data("action");
 
                 switch (action) {
+                    // Jet d'Entraînement réussi: [NIVEAU], once.
+                    case "training-level": {
+                        // message.actor reads attack flags only: the Pokémon is the roll's origin.
+                        const origin = message.flags.pe?.origin?.actor;
+                        const actor = origin ? await fromUuid(origin) : ChatMessage.getSpeakerActor(message.speaker);
+                        if (!actor) return;
+                        if (!game.user.isGM && !actor.isOwner) return;
+                        if (message.flags.pe?.training?.gain) return;
+                        if (!message.isOwner) {
+                            ui.notifications.warn(localize("PTU.Epopee.Training.NotAuthor"));
+                            return;
+                        }
+
+                        $button.prop("disabled", true);
+                        const gain = await applyLevelGain(actor);
+                        showTrainingGain($html, gain);
+                        return await message.update({ "flags.pe.training.gain": gain });
+                    }
                     case "damage": {
                         const { actor } = message;
                         if (!actor) return;
@@ -56,6 +82,9 @@ export const RenderChatMessage = {
                     }
                 }
             });
+
+            // Jet d'Entraînement whose gain was already taken
+            if (message.flags.pe?.training?.gain) showTrainingGain($html, message.flags.pe.training.gain);
 
             // Handle reverted damage display
             if (message.flags.pe?.appliedDamage && message.flags.pe.appliedDamage?.isReverted) {

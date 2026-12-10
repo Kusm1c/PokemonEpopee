@@ -1,4 +1,5 @@
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
+import { statusHeaderButtons, activateStatusListeners } from "../../statuses/sheet-buttons.js";
 import { InventoryConfigSheet } from "../sheet/inventory-config.js";
 import { PTUPartySheet } from "../../apps/party/sheet.js";
 import { Statistic } from "../../system/statistic/index.js";
@@ -8,7 +9,9 @@ import { bindLinkedFields, prepareCommonMoves, prepareEpopeeSheetData, skillOpti
 import { runOriginWizard } from "./origin-wizard.js";
 import { PERIODS, resetUses } from "../../usage/engine.js";
 import { localize } from "../../i18n.js";
+import { isMaxControlOverridden, maxControlLevel } from "./progression.js";
 import { clampStages } from "../../combat-math/formula.js";
+import { SheetLayoutConfig, applySheetLayout } from "../sheet/sheet-layout.js";
 
 /** Inventory category a dropped item lands in when it is not dropped on one. */
 const DROP_CATEGORY = "Temporaire";
@@ -120,11 +123,9 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		const ep = this.actor.system.epopee ?? {};
 
 		// "Niveau maximum de controle des Pokemon, defini par le level." The override is
-		// a deliberate escape hatch, so null means "follow the level".
-		const override = ep.maxControlLevelOverride;
-		const maxControlLevel = Number.isFinite(Number(override)) && override !== null
-			? Number(override)
-			: level;
+		// a deliberate escape hatch: empty means "follow the level". Shared with the
+		// Training roll's warning (character/progression.js).
+		const maxControl = maxControlLevel(this.actor);
 
 		// "Systeme de limite de place ... Une instance d'un objet peut etre configuree
 		// Free Slot pour ne pas prendre de place." Whether a stack counts per copy or as
@@ -139,8 +140,8 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		return {
 			...prepareEpopeeSheetData(this.actor, { includeFlavours: false }),
-			maxControlLevel,
-			maxControlOverridden: override !== null && override !== undefined && override !== "",
+			maxControlLevel: maxControl,
+			maxControlOverridden: isMaxControlOverridden(this.actor),
 			hideExperience: ep.hideExperience === true,
 			listOrder: this._prepareListOrder(),
 			slotsUsed,
@@ -181,6 +182,8 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		let buttons = super._getHeaderButtons();
 
 		if (this.actor.isOwner) {
+			// Epopee: "Jets de statut" and "Rappel" (Pokémon), listed after Repos.
+			buttons.unshift(...statusHeaderButtons(this.actor));
 			buttons.unshift({
 				label: localize("PTU.Epopee.Sheet.Button.Rest"),
 				class: "rest-until-next-day",
@@ -224,6 +227,14 @@ export class PTUCharacterSheet extends PTUActorSheet {
 				class: "dex-screen",
 				icon: "fas fa-tablet-alt",
 				onclick: () => new PTUDexSheet(this.actor, this.ballStyle).render(true)
+			});
+			// Epopee: which tabs and panels this sheet shows - e.g. name, picture and
+			// inventory only, for a merchant. See sheet/sheet-layout.js.
+			buttons.unshift({
+				label: localize("PTU.Epopee.Sheet.Button.Layout"),
+				class: "sheet-layout",
+				icon: "fas fa-eye",
+				onclick: () => SheetLayoutConfig.open(this.actor)
 			});
 		}
 
@@ -343,11 +354,16 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 	activateListeners(html) {
 		super.activateListeners(html);
+		activateStatusListeners(html, this.actor);
 
 		this._itemSummaryRenderer = new ItemSummaryRenderer(this);
 		this._itemSummaryRenderer.activateListeners(html);
 
 		bindLinkedFields(this);
+
+		// Before anything else reads the layout: hides the tabs and panels switched off
+		// in the "Display" menu, and leaves a hidden tab if the sheet was on one.
+		applySheetLayout(this, html);
 
 		html.find('.list-order-toggle').click(async () => {
 			const rotation = Number(this.actor.getFlag("pe", "listOrder")) || 0;

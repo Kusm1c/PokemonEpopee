@@ -627,7 +627,27 @@ class PTUActor extends Actor {
 
         applications.push(...additionalApplications);
 
-        const hpUpdate = this.calculateHealthDelta(finalDamage <= 0 ? finalDamage : Math.max(1, finalDamage));
+        // Epopee: Clonage. "Les dégâts subis par le porteur affectent d'abord cette 2nd barre
+        // de points de vie. Si le clone meurt, les dégâts de trop ne sont pas transmis [...].
+        // Les capacités Son ignorent le clone." The clone's HP are the condition's value.
+        // A status' own damage (flat) is not an attack and goes to the bearer.
+        let damageToBearer = finalDamage;
+        let cloneStatement = null;
+        const clone = !flatDamage && finalDamage > 0
+            ? this.conditions.active.find(c => c.slug === "substitute" && this.items.has(c.id))
+            : null;
+        const isSound = (item?.system?.keywords ?? []).some(k => ["son", "sound"].includes(String(k).trim().toLowerCase()));
+        if (clone && !isSound) {
+            const cloneHp = Math.max(0, Number(clone.system.value?.value) || 0);
+            const left = Math.max(0, cloneHp - finalDamage);
+            damageToBearer = 0;
+            applications.push({ category: "clone", type: String(clone._source?.name ?? clone.name).replace(/ \d+$/, ""), adjustment: -1 * finalDamage });
+            if (left <= 0) await clone.delete();
+            else await clone.update({ "system.value.value": left });
+            cloneStatement = localize(left <= 0 ? "PTU.Epopee.Status.Chat.CloneBroken" : "PTU.Epopee.Status.Chat.CloneHit", { actor: this.link, hp: Math.min(cloneHp, finalDamage), left });
+        }
+
+        const hpUpdate = this.calculateHealthDelta(damageToBearer <= 0 ? damageToBearer : Math.max(1, damageToBearer));
         const hpDamage = hpUpdate.totalApplied;
 
         const preUpdateSource = this.toObject();
@@ -688,7 +708,7 @@ class PTUActor extends Actor {
             ? game.i18n.format("PTU.ApplyDamage.GainedTempHp", { actor: this.link, hpDamage: hpUpdate.tempHpIncreased })
             : null;
 
-        const statements = [hpStatement, tempHpStatement, bossStatement].filter(s => s).join("<br>");
+        const statements = [cloneStatement, hpStatement, tempHpStatement, bossStatement].filter(s => s).join("<br>");
         const enrichedHtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(statements, { async: true })
         const canUndoDamage = !!hpDamage
 
