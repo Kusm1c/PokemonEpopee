@@ -399,15 +399,15 @@ const SEPARATOR = "separator";
  * The menu's entries, in the order of the rules.
  * @param {Actor} actor
  * @param {object} handlers
- * @param {Function} handlers.training      (event) => void - the sheet's Entraînement
+ * @param {Function} [handlers.training]   (event) => void - Pokémon: the Jet d'Entraînement (Trainers have none)
  * @param {Function} [handlers.handOver]    () => Promise<string[]> - Pokémon: Objet Trouvé to the trainer
  */
-function quickActionEntries(actor, { training, handOver = null }) {
-    return [
+function quickActionEntries(actor, { training = null, handOver = null }) {
+    const entries = [
         { key: "EndOfScene", icon: "fas fa-hourglass-end", run: () => endOfScene(actor, { handOver }) },
         { key: "EndOfDay", icon: "fas fa-moon", run: () => endOfDay(actor, { handOver }) },
         { key: "Heal", icon: "fas fa-heart", run: () => healFully(actor) },
-        { key: "Training", icon: "fas fa-dumbbell", run: (event) => training(event) },
+        training ? { key: "Training", icon: "fas fa-dumbbell", run: (event) => training(event) } : null,
         { key: "StatusRolls", icon: "fas fa-dice-d20", run: (event) => rollStatuses(actor, event) },
         SEPARATOR,
         { key: "FullRest", icon: "fas fa-bed", run: () => fullRest(actor, { handOver }) },
@@ -415,6 +415,7 @@ function quickActionEntries(actor, { training, handOver = null }) {
         { key: "CompleteFatigue", icon: "fas fa-face-tired", run: () => completeFatigue(actor) },
         { key: "ShareRations", icon: "fas fa-utensils", run: () => shareRations(actor) }
     ];
+    return entries.filter(Boolean);
 }
 
 /** The open menu, if any: one at a time. */

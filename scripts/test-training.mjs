@@ -31,7 +31,7 @@ test("spontaneous bonuses: Fatigue +25, liked food +10, Macho Brace +15", () => 
 });
 
 test("training types, chosen before the roll: roll option and selector", () => {
-    assert.deepEqual(TRAINING_TYPES, ["level", "quest", "move", "hatch", "class"]);
+    assert.deepEqual(TRAINING_TYPES, ["level", "quest", "move", "class"]);
     assert.equal(trainingRollOption("quest"), "training:quest");
     assert.equal(trainingSelector("quest"), "training-quest-check");
 });

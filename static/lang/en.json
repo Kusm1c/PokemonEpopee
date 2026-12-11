@@ -172,7 +172,6 @@
           "level": "Level",
           "quest": "Quest",
           "move": "Move",
-          "hatch": "Hatching",
           "class": "Class"
         },
         "DcLabel": "Training DC",
@@ -183,7 +182,6 @@
           "level": "[LEVEL] Gain 1 Level, or its worth in experience.",
           "quest": "[QUEST] Create a new personal quest.",
           "move": "[MOVE] Learn a technical move through a TR (owning the item) or a Trait.",
-          "hatch": "[HATCH] One Session less before an egg you carry hatches.",
           "class": "[CLASS] Apply the unique effect of a Trait from a Class."
         },
         "GainLine": "Gain: {gain}",

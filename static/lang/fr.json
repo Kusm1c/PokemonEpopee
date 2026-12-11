@@ -167,7 +167,6 @@
           "level": "Niveau",
           "quest": "Quête",
           "move": "Capacité",
-          "hatch": "Éclosion",
           "class": "Classe"
         },
         "DcLabel": "DD d'Entraînement",
@@ -178,7 +177,6 @@
           "level": "[NIVEAU] Gagner 1 Niveau, ou son équivalent en points d'expérience.",
           "quest": "[QUÊTE] Créer une nouvelle quête personnelle.",
           "move": "[CAPACITÉ] Apprendre une capacité technique via une DT (en possédant l'objet) ou un Trait.",
-          "hatch": "[ÉCLOSION] Réduire de 1 Session le temps d'éclosion d'un œuf sur soi.",
           "class": "[CLASSE] Appliquer l’effet unique d’un Trait issu d’une Classe."
         },
         "GainLine": "Gain : {gain}",

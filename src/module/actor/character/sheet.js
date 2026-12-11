@@ -183,12 +183,10 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		let buttons = super._getHeaderButtons();
 
 		if (this.actor.isOwner) {
-			// Epopee: Fin de Scène, Repos, Entraînement, Jets de statut and Soigner live in
-			// the "Actions rapides" drop-down (actor/quick-actions.js).
+			// Epopee: Fin de Scène, Repos, Jets de statut and Soigner live in the "Actions
+			// rapides" drop-down (actor/quick-actions.js). No Entraînement: only Pokémon train.
 			buttons = buttons.filter(b => b.class !== "heal-character");
-			buttons.unshift(quickActionsHeaderButton(this.actor, {
-				training: () => new CONFIG.PTU.ui.pokemonTraining.sheetClass({ actor: this.actor }).render(true)
-			}));
+			buttons.unshift(quickActionsHeaderButton(this.actor, {}));
 			buttons.unshift({
 				label: localize("PTU.Epopee.Sheet.Button.Party"),
 				class: "party-screen",

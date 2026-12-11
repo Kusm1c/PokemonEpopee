@@ -10,7 +10,6 @@
  *  [NIVEAU] 1 level, or its worth in experience - applied by the chat card's button;
  *  [QUÊTE] a new personal quest;
  *  [CAPACITÉ] a technical move, through a DT the Trainer owns or a Trait;
- *  [ÉCLOSION] one Session less before an egg the Trainer carries hatches;
  *  [CLASSE] the unique effect of a Trait from a Class.
  *
  * Spontaneous bonuses, offered unticked in the roll dialog (their value can be changed):
@@ -37,7 +36,7 @@ const SUCCESS_DIFFICULTY_CHANGE = 25;
 const FAILURE_DIFFICULTY_CHANGE = -15;
 
 /** The training types, i.e. what a success grants, in the rules' order. */
-const TRAINING_TYPES = ["level", "quest", "move", "hatch", "class"];
+const TRAINING_TYPES = ["level", "quest", "move", "class"];
 
 /** The roll option a training type sets, for predicates: "training:quest". */
 function trainingRollOption(type) {
