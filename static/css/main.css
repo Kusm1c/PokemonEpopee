@@ -9113,3 +9113,95 @@ a.content-link img {
   opacity: 0.7;
   margin: 0;
 }
+
+
+/* Epopee: the "Actions rapides" header button and its drop-down (actor/quick-actions.js). */
+.window-app .window-header .header-button.pe-quick-actions::after {
+  content: "\f0d7";
+  font-family: var(--font-awesome, "Font Awesome 6 Pro");
+  font-weight: 900;
+  margin-left: 4px;
+}
+
+.pe-quick-actions-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 190px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: #23221d;
+  border: 1px solid #000;
+  border-radius: 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  color: #f0f0e0;
+  font-size: 13px;
+}
+
+.pe-quick-actions-menu .pe-quick-actions-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pe-quick-actions-menu .pe-quick-actions-item i {
+  width: 16px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.pe-quick-actions-menu .pe-quick-actions-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  text-shadow: 0 0 6px #ff6400;
+}
+
+.pe-quick-actions-menu .pe-quick-actions-separator {
+  height: 0;
+  margin: 4px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* The "Partager les Rations" window. */
+.pe-ration-share .pe-ration-hint {
+  margin: 2px 0 4px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.pe-ration-share .pe-ration-list {
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 4px;
+}
+
+.pe-ration-share .pe-ration-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+  cursor: pointer;
+}
+
+.pe-ration-share .pe-ration-row img {
+  border: none;
+  object-fit: cover;
+}
+
+.pe-ration-share .pe-ration-preview {
+  margin: 6px 0 2px;
+  font-weight: bold;
+}
+
+/* The "Jets de statut" dice beside the Statuts title: room for its label, away from the title. */
+.pe.sheet.gen8.actor .item-list-header .item-controls.pe-status-controls {
+  flex: 0 0 auto;
+  margin-left: 12px;
+  flex-wrap: nowrap;
+}
+
+.pe.sheet.gen8.actor .item-list-header .item-controls.pe-status-controls .status-rolls {
+  white-space: nowrap;
+}

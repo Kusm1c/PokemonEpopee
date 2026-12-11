@@ -672,6 +672,70 @@
         "spdef": "SPDEF",
         "spd": "SPD"
       },
+      "QuickActions": {
+        "Label": "Quick Actions",
+        "Action": {
+          "EndOfScene": "End of Scene",
+          "EndOfDay": "End of Day",
+          "Heal": "Heal",
+          "Training": "Training",
+          "StatusRolls": "Status Rolls",
+          "FullRest": "Full Rest",
+          "PartialFatigue": "Partial Fatigue",
+          "CompleteFatigue": "Complete Fatigue",
+          "ShareRations": "Share Rations"
+        },
+        "Hint": {
+          "EndOfScene": "Refills the per-scene uses.",
+          "EndOfDay": "End of Scene, then resets the daily-limited effects.",
+          "Heal": "Restores 100% HP and removes every Status and Effect.",
+          "Training": "Training.",
+          "StatusRolls": "Rolls this turn's status rolls (resistances).",
+          "FullRest": "Recovers 5 HP Fragments, removes every Fatigue penalty, then End of Day.",
+          "PartialFatigue": "Athletics and Focus checks, DC 75. Failed Athletics: -5 HP Fragments. Failed Focus: -25 to the Modifiers.",
+          "CompleteFatigue": "-5 HP Fragments and -25 to every Modifier, stacking, until the next Full Rest.",
+          "ShareRations": "Splits the damage and Modifier losses of missing food between several characters."
+        },
+        "Fatigue": {
+          "Source": "Fatigue",
+          "DcLabel": "Fatigue",
+          "RollTitle": "Partial Fatigue: {skill} (DC {dc})"
+        },
+        "Share": {
+          "Title": "Share Rations: {name}",
+          "Intro": "Partial food is shared: every ticked character takes a share of the damage and Modifier losses of the missing food.",
+          "Missing": "Missing rations",
+          "Participants": "Characters sharing their rations:",
+          "NoCandidates": "No other player character.",
+          "Preview": "{count} character(s): {fragments} HP Fragment(s) and -{modifier} to the Modifiers each.",
+          "Confirm": "Share",
+          "Cancel": "Cancel",
+          "Chat": "Rations shared ({missing} missing, {count} character(s)): {fragments} HP Fragment(s) and -{modifier} to the Modifiers each.",
+          "Line": "{name}: -{hp} HP, -{modifier} to the Modifiers (total Fatigue: -{total}).",
+          "Failed": "{name}: penalty not applied."
+        },
+        "Notify": {
+          "RefilledPart": "{n} daily/scene use(s) refilled",
+          "DaySummary": "{name}: end of day - {parts}.",
+          "DayNothing": "{name}: end of day, nothing to refill.",
+          "HealNothing": "{name} is already at full HP with no Status or Effect.",
+          "HealFull": "{name} is already at full HP.",
+          "HealCleared": "Statuses and Effects removed: {list}.",
+          "RestHealedPart": "{heal} HP recovered ({n} Fragments)",
+          "RestFatiguePart": "Fatigue removed (-{value} to the Modifiers)",
+          "RestSummary": "{name}: Full Rest - {parts}.",
+          "FatigueComplete": "{name} suffers a Complete Fatigue: -{hp} HP ({n} Fragments) and -{modifier} to every Modifier (total Fatigue: -{total}).",
+          "FatiguePartial": "{name} suffers a Partial Fatigue:",
+          "PartialSuccess": "{skill}: success.",
+          "PartialFailure": "{skill}: failure, {effect}.",
+          "PartialSkipped": "{skill}: roll cancelled.",
+          "HpPart": "-{hp} HP ({n} Fragments)",
+          "ModifierPart": "-{modifier} to every Modifier (total Fatigue: -{total})",
+          "FatigueCancelled": "{name}: Partial Fatigue cancelled.",
+          "NoSkill": "{name} has no {skill} skill.",
+          "Failed": "The \"{action}\" action failed, see the console."
+        }
+      },
       "Sheet": {
         "FragAbbr": "Frag",
         "CombatStagesAbbr": "CS",

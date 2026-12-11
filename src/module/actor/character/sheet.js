@@ -1,5 +1,6 @@
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
-import { statusHeaderButtons, activateStatusListeners } from "../../statuses/sheet-buttons.js";
+import { activateStatusListeners } from "../../statuses/sheet-buttons.js";
+import { quickActionsHeaderButton } from "../quick-actions.js";
 import { InventoryConfigSheet } from "../sheet/inventory-config.js";
 import { PTUPartySheet } from "../../apps/party/sheet.js";
 import { Statistic } from "../../system/statistic/index.js";
@@ -182,40 +183,12 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		let buttons = super._getHeaderButtons();
 
 		if (this.actor.isOwner) {
-			// Epopee: "Jets de statut" and "Rappel" (Pokémon), listed after Repos.
-			buttons.unshift(...statusHeaderButtons(this.actor));
-			buttons.unshift({
-				label: localize("PTU.Epopee.Sheet.Button.Rest"),
-				class: "rest-until-next-day",
-				icon: "fas fa-bed",
-				onclick: async () => {
-					const max = this.actor.system.health.max ?? 0;
-					const current = this.actor.system.health.value ?? 0;
-					const heal = Math.ceil(max / 20) * 4;
-					await this.actor.update({ "system.health.value": Math.min(max, current + heal) });
-					const refilled = await resetUses(this.actor, PERIODS.DAILY);
-					ui.notifications.info(refilled.length
-						? localize("PTU.Epopee.Notify.RestHealedRefilled", { name: this.actor.name, heal, n: refilled.length })
-						: localize("PTU.Epopee.Notify.RestHealed", { name: this.actor.name, heal }));
-				}
-			});
-			buttons.unshift({
-				label: localize("PTU.Epopee.Sheet.Button.EndOfScene"),
-				class: "end-of-scene",
-				icon: "fas fa-hourglass-end",
-				onclick: async () => {
-					const refilled = await resetUses(this.actor, PERIODS.SCENE);
-					ui.notifications.info(refilled.length
-						? localize("PTU.Epopee.Notify.SceneRefilled", { name: this.actor.name, n: refilled.length, list: refilled.join(", ") })
-						: localize("PTU.Epopee.Notify.SceneNothing", { name: this.actor.name }));
-				}
-			});
-			buttons.unshift({
-				label: localize("PTU.Epopee.Sheet.Button.Training"),
-				class: "training-screen",
-				icon: "fas fa-dumbbell",
-				onclick: () => new CONFIG.PTU.ui.pokemonTraining.sheetClass({ actor: this.actor }).render(true)
-			});
+			// Epopee: Fin de Scène, Repos, Entraînement, Jets de statut and Soigner live in
+			// the "Actions rapides" drop-down (actor/quick-actions.js).
+			buttons = buttons.filter(b => b.class !== "heal-character");
+			buttons.unshift(quickActionsHeaderButton(this.actor, {
+				training: () => new CONFIG.PTU.ui.pokemonTraining.sheetClass({ actor: this.actor }).render(true)
+			}));
 			buttons.unshift({
 				label: localize("PTU.Epopee.Sheet.Button.Party"),
 				class: "party-screen",

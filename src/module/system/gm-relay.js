@@ -13,6 +13,8 @@ import { localize } from "../i18n.js";
 
 const CREATE = "items.create";
 const CREATED = "items.created";
+const UPDATE = "actor.update";
+const UPDATED = "actor.updated";
 const TIMEOUT_MS = 15000;
 
 /** requestId -> resolve */
@@ -75,4 +77,62 @@ onSocket(CREATED, ({ requestId, userId, created }) => {
     resolve?.(created ?? []);
 });
 
-export { createItemsOn };
+/**
+ * Update an actor, directly when the user owns it, through the GM otherwise.
+ *
+ * Used by "Partager les Rations": the player sharing their food applies the shared
+ * Fatigue to companions they do not own.
+ *
+ * @param {object} actor
+ * @param {object} data the update
+ * @returns {Promise<boolean>} whether the update was made
+ */
+async function updateActorOn(actor, data) {
+    if (!actor || !data) return false;
+    if (actor.isOwner) {
+        await actor.update(data);
+        return true;
+    }
+
+    const gm = game.users.activeGM;
+    if (!gm) {
+        ui.notifications.warn(localize("PTU.Epopee.Notify.RelayNoGm", { actor: actor.name }));
+        return false;
+    }
+
+    const requestId = foundry.utils.randomID();
+    return new Promise((resolve) => {
+        const timer = setTimeout(() => {
+            pending.delete(requestId);
+            ui.notifications.warn(localize("PTU.Epopee.Notify.RelayTimeout", { actor: actor.name }));
+            resolve(false);
+        }, TIMEOUT_MS);
+
+        pending.set(requestId, (ok) => {
+            clearTimeout(timer);
+            resolve(ok === true);
+        });
+
+        emitSocket(UPDATE, { requestId, userId: game.user.id, gmId: gm.id, actorUuid: actor.uuid, data });
+    });
+}
+
+onSocket(UPDATE, async ({ requestId, userId, gmId, actorUuid, data }) => {
+    if (game.user.id !== gmId) return;
+    const actor = await fromUuid(actorUuid);
+    let ok = false;
+    if (actor && data) {
+        await actor.update(data);
+        ok = true;
+    }
+    emitSocket(UPDATED, { requestId, userId, created: ok });
+});
+
+onSocket(UPDATED, ({ requestId, userId, created }) => {
+    if (game.user.id !== userId) return;
+    const resolve = pending.get(requestId);
+    pending.delete(requestId);
+    resolve?.(created === true);
+});
+
+export { createItemsOn, updateActorOn };

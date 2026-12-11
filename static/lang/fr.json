@@ -15,11 +15,11 @@
   "TYPES.Item.dexentry": "Entrée Pokédex",
   "TYPES.Item.effect": "Effet",
   "TYPES.Item.effectPlural": "Effets",
-  "TYPES.Item.conditionPlural": "États",
+  "TYPES.Item.conditionPlural": "Statuts",
   "TYPES.Item.contestmove": "Capacité de Concours",
   "TYPES.Item.contestmovePlural": "Capacités de Concours",
   "TYPES.Item.species": "Espèce",
-  "TYPES.Item.condition": "État",
+  "TYPES.Item.condition": "Statut",
   "TYPES.Item.reference": "Référence",
   "TYPES.Item.spiritaction": "Action spirituelle",
   "ITEM": {
@@ -216,7 +216,7 @@
       "JirachiWishHint": "Cochez ou décochez librement.",
       "HpFragment": "Frag. PV 5%",
       "HpFragmentHint": "Fragment de PV : 5 % des PV max ({max}), arrondi au supérieur",
-      "StatusesOver": "{count} / {max} États : limite dépassée",
+      "StatusesOver": "{count} / {max} Statuts : limite dépassée",
       "CommonCapabilities": "Capacités Communes",
       "Struggle": "Lutte",
       "StruggleHint": "Toujours disponible. Ignore les défenses de l'attaquant et de la cible, et inflige un contrecoup égal aux dégâts infligés.",
@@ -661,6 +661,70 @@
         "spatk": "ATQ SPÉ",
         "spdef": "DÉF SPÉ",
         "spd": "VIT"
+      },
+      "QuickActions": {
+        "Label": "Actions rapides",
+        "Action": {
+          "EndOfScene": "Fin de Scène",
+          "EndOfDay": "Fin de Jour",
+          "Heal": "Soigner",
+          "Training": "Entraînement",
+          "StatusRolls": "Jets de Statut",
+          "FullRest": "Repos Complet",
+          "PartialFatigue": "Fatigue Partielle",
+          "CompleteFatigue": "Fatigue Complète",
+          "ShareRations": "Partager les Rations"
+        },
+        "Hint": {
+          "EndOfScene": "Recharge les utilisations par scène.",
+          "EndOfDay": "Fin de Scène, puis réinitialise les effets à contrainte journalière.",
+          "Heal": "Rend 100 % des PV et retire tous les Statuts et Effets.",
+          "Training": "Entraînement.",
+          "StatusRolls": "Lance les jets de statut de ce tour (résistances).",
+          "FullRest": "Récupère 5 Fragments de PV, supprime toute pénalité de Fatigue, puis Fin de Jour.",
+          "PartialFatigue": "Jets d'Athlétisme et de Concentration DD 75. Échec en Athlétisme : -5 Fragments de PV. Échec en Concentration : -25 aux Modifiers.",
+          "CompleteFatigue": "-5 Fragments de PV et -25 à tous les Modifiers, cumulables, jusqu'au prochain Repos Complet.",
+          "ShareRations": "Répartit entre plusieurs personnages les dégâts et les pertes de Modifiers d'un manque de Vivres."
+        },
+        "Fatigue": {
+          "Source": "Fatigue",
+          "DcLabel": "Fatigue",
+          "RollTitle": "Fatigue Partielle : {skill} (DD {dc})"
+        },
+        "Share": {
+          "Title": "Partager les Rations : {name}",
+          "Intro": "Les Vivres partiels sont répartis : chaque personnage coché se partage les dégâts et les pertes de Modifiers du manque de nourriture.",
+          "Missing": "Rations manquantes",
+          "Participants": "Personnages qui partagent leurs rations :",
+          "NoCandidates": "Aucun autre personnage joueur.",
+          "Preview": "{count} personnage(s) : {fragments} Fragment(s) de PV et -{modifier} aux Modifiers chacun.",
+          "Confirm": "Partager",
+          "Cancel": "Annuler",
+          "Chat": "Rations partagées ({missing} manquante(s), {count} personnage(s)) : {fragments} Fragment(s) de PV et -{modifier} aux Modifiers chacun.",
+          "Line": "{name} : -{hp} PV, -{modifier} aux Modifiers (Fatigue totale : -{total}).",
+          "Failed": "{name} : pénalité non appliquée."
+        },
+        "Notify": {
+          "RefilledPart": "{n} utilisation(s) par jour/scène rechargée(s)",
+          "DaySummary": "{name} : fin de journée - {parts}.",
+          "DayNothing": "{name} : fin de journée, rien à recharger.",
+          "HealNothing": "{name} a déjà tous ses PV et n'a aucun Statut ni Effet.",
+          "HealFull": "{name} a déjà tous ses PV.",
+          "HealCleared": "Statuts et Effets retirés : {list}.",
+          "RestHealedPart": "{heal} PV récupérés ({n} Fragments)",
+          "RestFatiguePart": "Fatigue supprimée (-{value} aux Modifiers)",
+          "RestSummary": "{name} : Repos Complet - {parts}.",
+          "FatigueComplete": "{name} subit une Fatigue Complète : -{hp} PV ({n} Fragments) et -{modifier} à tous ses Modifiers (Fatigue totale : -{total}).",
+          "FatiguePartial": "{name} subit une Fatigue Partielle :",
+          "PartialSuccess": "{skill} : réussite.",
+          "PartialFailure": "{skill} : échec, {effect}.",
+          "PartialSkipped": "{skill} : jet annulé.",
+          "HpPart": "-{hp} PV ({n} Fragments)",
+          "ModifierPart": "-{modifier} à tous les Modifiers (Fatigue totale : -{total})",
+          "FatigueCancelled": "{name} : Fatigue Partielle annulée.",
+          "NoSkill": "{name} n'a pas de compétence {skill}.",
+          "Failed": "L'action « {action} » a échoué, voir la console."
+        }
       },
       "Sheet": {
         "FragAbbr": "Frag",
@@ -2236,11 +2300,11 @@
         },
         "AutoFaint": {
           "Name": "K.O. automatique",
-          "Hint": "Ajouter automatiquement l'état K.O. à un Pokémon lorsqu'il atteint 0 PV."
+          "Hint": "Ajouter automatiquement le statut K.O. à un Pokémon lorsqu'il atteint 0 PV."
         },
         "AutoFaintRecovery": {
           "Name": "Récupération après K.O. automatique",
-          "Hint": "Retirer automatiquement l'état K.O. d'un Pokémon lorsqu'il est soigné au-dessus de 0 PV."
+          "Hint": "Retirer automatiquement le statut K.O. d'un Pokémon lorsqu'il est soigné au-dessus de 0 PV."
         },
         "MassiveDamageThreshold": {
           "Name": "Dégâts massifs (%)",

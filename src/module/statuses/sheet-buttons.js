@@ -1,6 +1,6 @@
 /**
  * Epopee: the status buttons of the actor sheets.
- *   - header: "Jets de statut" (every actor), "Rappel" (Pokémon), next to Repos / Équipe;
+ *   - header: "Rappel" (Pokémon); "Jets de statut" is in the "Actions rapides" menu;
  *   - the dice beside the title of the status list (item-display-partial.hbs, `.status-rolls`).
  * The engine is imported when a button is clicked, as PTUCombatant#startTurn does.
  */
@@ -26,16 +26,22 @@ async function recallStatuses(actor) {
 /**
  * The header buttons, for `_getHeaderButtons` (unshifted: listed in this order).
  * @param {Actor} actor
+ * @param {object} [options]
+ * @param {boolean} [options.roll=true] include "Jets de statut" - the sheets leave it
+ *        out: it is in their "Actions rapides" menu (actor/quick-actions.js)
  * @returns {object[]}
  */
-function statusHeaderButtons(actor) {
+function statusHeaderButtons(actor, { roll = true } = {}) {
     if (!actor?.isOwner) return [];
-    const buttons = [{
-        label: localize(`${K}.Roll`),
-        class: "status-rolls",
-        icon: "fas fa-dice-d20",
-        onclick: (event) => rollStatuses(actor, event)
-    }];
+    const buttons = [];
+    if (roll) {
+        buttons.push({
+            label: localize(`${K}.Roll`),
+            class: "status-rolls",
+            icon: "fas fa-dice-d20",
+            onclick: (event) => rollStatuses(actor, event)
+        });
+    }
     if (actor.type === "pokemon") {
         buttons.push({
             label: localize(`${K}.Recall`),

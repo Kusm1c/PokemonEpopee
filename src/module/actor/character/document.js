@@ -6,6 +6,7 @@ import { sluggify } from "../../../util/misc.js";
 import { localize } from "../../i18n.js";
 import { TRAINER_INITIATIVE_BONUS } from "../../combat-math/config.js";
 import { stabValue } from "../../combat-math/formula.js";
+import { applyFatiguePenalty } from "../fatigue.js";
 
 class PTUTrainerActor extends PTUActor {
 
@@ -117,6 +118,9 @@ class PTUTrainerActor extends PTUActor {
 
         const system = this.system;
         // Prepare data with Mods.
+
+        // Epopee: the stacked Fatigue penalty (Attrition), before the totals are summed.
+        applyFatiguePenalty(this);
 
         // Prepare data with Mods
         for (let [key, mod] of Object.entries(system.modifiers)) {

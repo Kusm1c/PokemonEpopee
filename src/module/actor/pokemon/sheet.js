@@ -1,5 +1,6 @@
 import { MAX_MOVES_PER_KIND, MAX_STATUSES } from "./config.js";
 import { statusHeaderButtons, activateStatusListeners } from "../../statuses/sheet-buttons.js";
+import { quickActionsHeaderButton } from "../quick-actions.js";
 import { STATUS_DEFINITIONS } from "../../statuses/definitions.js";
 import { PERIODS, itemUsage, resetUses } from "../../usage/engine.js";
 import { localize } from "../../i18n.js";
@@ -231,49 +232,17 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		let buttons = super._getHeaderButtons();
 
 		if (this.actor.isOwner) {
-			// Epopee: "Jets de statut" and "Rappel" (Pokémon), listed after Repos.
-			buttons.unshift(...statusHeaderButtons(this.actor));
-			buttons.unshift({
-				label: localize("PTU.Epopee.Sheet.Button.Rest"),
-				class: "rest-until-next-day",
-				icon: "fas fa-bed",
-				onclick: async () => {
-					const max = this.actor.system.health.max ?? 0;
-					const current = this.actor.system.health.value ?? 0;
-					const heal = Math.ceil(max / 20) * 4;
-					await this.actor.update({ "system.health.value": Math.min(max, current + heal) });
-
-					// "Reinitialise les usages maximums par jour." Cascades into Scene and
-					// EOT pools as well - see resetUses().
-					const refilled = await resetUses(this.actor, PERIODS.DAILY);
-					ui.notifications.info(refilled.length
-						? localize("PTU.Epopee.Notify.RestHealedRefilled", { name: this.actor.name, heal, n: refilled.length })
-						: localize("PTU.Epopee.Notify.RestHealed", { name: this.actor.name, heal }));
-				}
-			});
-			buttons.unshift({
-				label: localize("PTU.Epopee.Sheet.Button.EndOfScene"),
-				class: "end-of-scene",
-				icon: "fas fa-hourglass-end",
-				onclick: async () => {
-					const refilled = await resetUses(this.actor, PERIODS.SCENE);
-					const moved = await this._handOverFoundItems();
-
-					const parts = [];
-					if (refilled.length) parts.push(localize("PTU.Epopee.Notify.SceneRefilledPart", { n: refilled.length }));
-					if (moved.length) parts.push(localize("PTU.Epopee.Notify.SceneHandedPart", { list: moved.join(", ") }));
-					ui.notifications.info(parts.length
-						? localize("PTU.Epopee.Notify.SceneSummary", { name: this.actor.name, parts: parts.join("; ") })
-						: localize("PTU.Epopee.Notify.SceneNothingPokemon", { name: this.actor.name }));
-				}
-			});
-			buttons.unshift({
-				label: localize("PTU.Epopee.Sheet.Button.Training"),
-				class: "training-screen",
-				icon: "fas fa-dumbbell",
+			// Epopee: "Rappel" stays a header button; Fin de Scène, Repos, Entraînement,
+			// Jets de statut and Soigner live in the "Actions rapides" drop-down
+			// (actor/quick-actions.js).
+			buttons = buttons.filter(b => b.class !== "heal-character");
+			buttons.unshift(...statusHeaderButtons(this.actor, { roll: false }));
+			buttons.unshift(quickActionsHeaderButton(this.actor, {
 				// Epopee: the Jet d'Entraînement, as the button beside the Training DC.
-				onclick: (event) => runTraining(this.actor, event)
-			});
+				training: (event) => runTraining(this.actor, event),
+				// "En fin de scène, un objet Trouvé va dans l'inventaire du dresseur."
+				handOver: () => this._handOverFoundItems()
+			}));
 			buttons.unshift({
 				label: localize("PTU.Epopee.Sheet.Button.Party"),
 				class: "part-screen",

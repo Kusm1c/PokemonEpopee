@@ -8,6 +8,7 @@ import { PokemonGenerator } from "./generator.js";
 import { PTUModifier } from "../modifiers.js";
 import { stabValue } from "../../combat-math/formula.js";
 import { resolvePartyTrainer } from "./party.js";
+import { applyFatiguePenalty } from "../fatigue.js";
 
 class PTUPokemonActor extends PTUActor {
 
@@ -237,6 +238,9 @@ class PTUPokemonActor extends PTUActor {
             return console.warn(`Unable to prepare derived data for ${this.name} as its species has no system data, this is most likely caused due to having a temporary species set on reload. If so you may ignore this message.`);
         }
 
+
+        // Epopee: the stacked Fatigue penalty (Attrition), before the totals are summed.
+        applyFatiguePenalty(this);
 
         // Prepare data with Mods
         for (let [key, mod] of Object.entries(system.modifiers)) {
