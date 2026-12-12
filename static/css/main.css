@@ -4316,12 +4316,6 @@ a.content-link img {
   flex: 0 0 auto;
   min-height: 100%;
 }
-/* The learnable technical moves can run to dozens: they scroll in their own box. */
-.pe.level-up form .pe-learnable-technical .pe-learnable-list {
-  max-height: 14rem;
-  overflow-y: auto;
-  padding: 2px 0;
-}
 .pe.level-up form .stats {
   align-items: center;
   padding: 0.25rem;
@@ -9204,4 +9198,58 @@ a.content-link img {
 
 .pe.sheet.gen8.actor .item-list-header .item-controls.pe-status-controls .status-rolls {
   white-space: nowrap;
+}
+.pe.sheet .pe-species-tools {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.pe.sheet .pe-species-tools .pe-evolution-select {
+  flex: 1;
+  min-width: 0;
+}
+.pe.sheet .pe-species-tools button {
+  flex: 0 0 28px;
+  padding: 0;
+  line-height: 24px;
+}
+.pe.sheet .pe-species-tools button i {
+  margin: 0;
+}
+.pe-species-diff {
+  max-height: 70vh;
+  overflow-y: auto;
+  min-width: 300px;
+  text-align: left;
+}
+.pe-species-diff h4 {
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+.pe-species-diff h5 {
+  margin: 8px 0 2px;
+  font-weight: bold;
+  border-bottom: 1px solid #8884;
+}
+.pe-species-diff table {
+  margin: 0;
+  border: unset;
+  background: unset;
+  color: inherit;
+}
+.pe-species-diff tr {
+  background: unset !important;
+}
+.pe-species-diff th {
+  width: 35%;
+  text-align: left;
+  vertical-align: top;
+  font-weight: normal;
+  text-shadow: none;
+}
+.pe-species-diff td.up {
+  color: #2e8b57;
+}
+.pe-species-diff td.down {
+  color: #c0392b;
 }

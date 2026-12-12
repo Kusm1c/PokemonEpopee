@@ -590,7 +590,7 @@
                                     </div>
                                 {{else}}
                                     <div class="color-wrapper" data-category="{{category}}">
-                                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(peLocalize "PTU.Epopee.Sheet.CategoryTitle" items=(localize "ITEM.TypeItemPlural") category=(peCategory category)) type="item" items=(lookup ../items_categorized category) settings="columns"}}
+                                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(peLocalize "PTU.Epopee.Sheet.CategoryTitle" items=(localize "ITEM.TypeItemPlural") category=(peCategory category ../categoryLabels)) type="item" items=(lookup ../items_categorized category) settings="columns" sectionKey=(sectionKeyIf ../owner category)}}
                                     </div>
                                 {{/if}}
                             {{/each}}
@@ -742,7 +742,7 @@
                                     </div>
                                 {{else}}
                                     <div class="color-wrapper" data-category="{{category}}">
-                                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(peLocalize "PTU.Epopee.Sheet.CategoryTitle" items=(localize "ITEM.TypeItemPlural") category=(peCategory category)) type="item" items=(lookup ../items_categorized category) settings="columns"}}
+                                        {{> "systems/pe/static/templates/partials/item-display-partial.hbs" title=(peLocalize "PTU.Epopee.Sheet.CategoryTitle" items=(localize "ITEM.TypeItemPlural") category=(peCategory category ../categoryLabels)) type="item" items=(lookup ../items_categorized category) settings="columns" sectionKey=(sectionKeyIf ../owner category)}}
                                     </div>
                                 {{/if}}
                             {{/each}}

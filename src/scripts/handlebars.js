@@ -17,10 +17,16 @@ function _registerPTUHelpers() {
     Handlebars.registerHelper("peLocalize", function (key, options) { return localize(key, options?.hash); });
     // Inventory categories are stored by name. The built-in ones show translated; one a
     // player created shows as typed.
-    Handlebars.registerHelper("peCategory", function (category) {
+    // The actor's own name for a section (see actor/sheet/inventory-sections.js) wins when
+    // the template passes the actor's labels as a second argument.
+    Handlebars.registerHelper("peCategory", function (category, labels) {
+        const custom = labels && typeof labels === "object" && !labels.hash ? labels[category] : undefined;
+        if (typeof custom === "string" && custom.trim()) return custom;
         const key = `PTU.Epopee.Inventory.Category.${category}`;
         return game.i18n.has(key) ? localize(key) : category;
     });
+    // The section key for a title bar's rename button: only an owner gets one.
+    Handlebars.registerHelper("sectionKeyIf", function (owner, category) { return owner ? category : ""; });
     Handlebars.registerHelper("getProperty", foundry.utils.getProperty); // native foundry function
 
     Handlebars.registerHelper("range", function (start, end) {

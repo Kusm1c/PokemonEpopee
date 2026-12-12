@@ -7635,3 +7635,70 @@ a.content-link {
 .pe.sheet.gen8.actor .item-list-header .item-controls.pe-status-controls .status-rolls {
   white-space: nowrap;
 }
+
+// Epopee: species tools on the Pokemon sheet, and the species comparison of the level-up.
+.pe.sheet .pe-species-tools {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    .pe-evolution-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    button {
+        flex: 0 0 28px;
+        padding: 0;
+        line-height: 24px;
+
+        i {
+            margin: 0;
+        }
+    }
+}
+
+.pe-species-diff {
+    max-height: 70vh;
+    overflow-y: auto;
+    min-width: 300px;
+    text-align: left;
+
+    h4 {
+        font-weight: bold;
+        margin: 0 0 4px;
+    }
+
+    h5 {
+        margin: 8px 0 2px;
+        font-weight: bold;
+        border-bottom: 1px solid #8884;
+    }
+
+    table {
+        margin: 0;
+        border: unset;
+        background: unset;
+        color: inherit;
+    }
+
+    tr {
+        background: unset !important;
+    }
+
+    th {
+        width: 35%;
+        text-align: left;
+        vertical-align: top;
+        font-weight: normal;
+        text-shadow: none;
+    }
+
+    td.up {
+        color: #2e8b57;
+    }
+
+    td.down {
+        color: #c0392b;
+    }
+}

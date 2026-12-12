@@ -923,7 +923,9 @@
             "Tm": "Learns a TM / TR: add it to the Technical moves.",
             "Other": "Class training: apply its effect."
           }
-        }
+        },
+        "ResetSprite": "Restore the species' default sprite",
+        "ResetToken": "Restore the species' default token (image and size)"
       },
       "Inventory": {
         "Category": {
@@ -943,7 +945,19 @@
         "Available": "Available",
         "MoveToAvailable": "Move to Available",
         "MoveToLeft": "Move to Left Column",
-        "MoveToRight": "Move to Right Column"
+        "MoveToRight": "Move to Right Column",
+        "Sections": {
+          "NewPlaceholder": "New section name (e.g. Alice's bag)",
+          "Add": "Add section",
+          "Exists": "A section \"{name}\" already exists.",
+          "Rename": "Rename",
+          "RenameTitle": "Rename section",
+          "RenamePrompt": "Shown name (empty to restore the original)",
+          "Delete": "Delete section",
+          "DeleteTitle": "Delete section",
+          "DeleteEmpty": "Delete the section \"{name}\"?",
+          "DeleteWithItems": "Delete the section \"{name}\"? Its {count} item(s) move to \"Temporary\"."
+        }
       },
       "Notify": {
         "RestHealedRefilled": "{name}: healed {heal} HP, refilled {n} daily/scene use(s).",
@@ -1017,7 +1031,8 @@
             "mow": "Mow",
             "wash": "Wash"
           }
-        }
+        },
+        "NoSpeciesImage": "No image found for {species}."
       },
       "ItemSheet": {
         "Tab": {
@@ -1213,7 +1228,9 @@
         },
         "LevelUp": {
           "Title": "Level-Up Menu!",
-          "Header": "{name}'s Level Up. {from} ▶ {to}"
+          "Header": "{name}'s Level Up. {from} ▶ {to}",
+          "EvolutionTitle": "Evolution",
+          "EvolutionHeader": "{name}'s evolution (level {level})"
         },
         "NpcQuickBuild": {
           "Title": "NPC Quick Build",
@@ -1592,9 +1609,9 @@
     "MoveEffect": "Effect",
     "Move": {
       "Category": {
-        "Status":"Status",
-        "Physical":"Physical",
-        "Special":"Special"
+        "Status": "Status",
+        "Physical": "Physical",
+        "Special": "Special"
       }
     },
 
@@ -1864,12 +1881,8 @@
       "Base": "Base",
       "Level": "Level Stats",
       "Final": "Final",
-      "Current": "Current",
       "KnownMoves": "Known Moves",
       "AvailableMoves": "Available Moves",
-      "NoTechnical": "No Technical Move known.",
-      "LearnableTechnical": "Learnable Technical Moves ({count})",
-      "LearnableTechnicalHint": "The species' TM and tutor moves the Pokémon does not know yet. For reference: they are not learnt by levelling up.",
       "Move": "Move",
       "Keep": "Keep?",
       "Abilities": {
@@ -1880,7 +1893,15 @@
         "Locked": "Locked until Level",
         "Select": "Select Ability"
       },
-      "EvolutionHint": "It appears {name} is ready to evolve. Would you like to evolve it now?"
+      "EvolutionHint": "It appears {name} is ready to evolve. Would you like to evolve it now?",
+      "Spent": "Spent",
+      "Added": "Added",
+      "ChooseSpecies": "Species of {name}:",
+      "ResetPoints": "Reset level points",
+      "UndoResetPoints": "Keep the spent points",
+      "ResetPointsHint": "Forgets the level points already spent so they can be spent again. Applied on submit.",
+      "NotLearnableByLevel": "This species does not learn {move} by level (up to level {level}).",
+      "TechnicalDropHint": "Drop a level-up move here to take it as a Technical Move."
     },
 
     "MassGenerator": {
@@ -2283,8 +2304,8 @@
           "Hint": "Allow the level-up window to appear whenever a Pokémon levels up."
         },
         "MaxEvasion": {
-            "Name": "Max Evasion",
-            "Hint": "The maximum evasion a creature can have. (Default 9)"
+          "Name": "Max Evasion",
+          "Hint": "The maximum evasion a creature can have. (Default 9)"
         },
         "RemoveExpiredEffects": {
           "Name": "Remove Expired Effects",
@@ -2489,7 +2510,7 @@
       "Title": "Type Chart"
     },
     "CompendiumBrowser": {
-      "Enrichment":{
+      "Enrichment": {
         "UnknownFilterSetting": "Unknown filter \"{filterName}\" for tab {tabName}",
         "UnknownTab": "Unknown Compendium Browser Tab \"{tabName}\"",
         "LikelyMalformedExpressionBrowserCrashed": "The expression is likely malformed and caused the Compendium Browser to crash when trying to open."
@@ -2528,7 +2549,7 @@
         "LearnableMoves": "Learnable Moves",
         "Abilities": "Obtainable Abilities",
         "Capabilities": "Obtainable Capabilities",
-        "Keywords":"Keywords"
+        "Keywords": "Keywords"
       },
       "Search": {
         "Placeholder": "Your query...",
@@ -2547,7 +2568,20 @@
       "Opposition": "Opposition",
       "Party": "Party"
     },
-    "RulebookJournalSheetName": "Rulebook Sheet"
+    "RulebookJournalSheetName": "Rulebook Sheet",
+    "SpeciesDiff": {
+      "Button": "{count} differences",
+      "FromLevel": "Lv. {level}",
+      "Types": "Types",
+      "BaseStats": "Base stats",
+      "Total": "Total",
+      "Size": "Size and weight",
+      "Capabilities": "Movement and capabilities",
+      "Skills": "Skills",
+      "Abilities": "Possible abilities",
+      "Moves": "Learnable moves",
+      "Other": "Other"
+    }
   },
 
   "physical-evasion": "Physical Evasion",

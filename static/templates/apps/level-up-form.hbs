@@ -1,7 +1,11 @@
 <form class="{{cssClass}} ball-themes {{data.ballStyle}} gradient container-fluid" autocomplete="off">
     <div class="d-flex flex-column h-100">
         <div class="d-flex flex-row justify-content-center header-bar ball-themes {{data.ballStyle}} highlight">
+            {{#if data.targetStage}}
+            <h3 class="fb-100 center-text">{{peLocalize "PTU.Epopee.Apps.LevelUp.EvolutionHeader" name=data.pokemon.name level=data.level.current}}</h3>
+            {{else}}
             <h3 class="fb-100 center-text">{{peLocalize "PTU.Epopee.Apps.LevelUp.Header" name=data.pokemon.name from=data.level.current to=data.level.new}}</h3>
+            {{/if}}
         </div>
 
         <div class="d-flex flex-row justify-content-center mt-2 mb-2">
@@ -17,47 +21,69 @@
         </div>
 
         {{#if (gt data.evolutions.available.length 1)}}
-            <div class="d-flex flex-row justify-content-center mb-2 evolution-bar">
-                <span class="fb-60 center-text d-flex justify-content-center">
-                    <div class="fb-75">
+            <div class="d-flex flex-row justify-content-center align-items-center mb-2 evolution-bar">
+                <span class="fb-50 center-text">
+                    {{#if data.targetStage}}
+                        {{peLocalize "PTU.LevelUpForm.ChooseSpecies" name=data.pokemon.name}}
+                    {{else}}
                         {{localize "PTU.LevelUpForm.EvolutionHint" (formatLocalize "name" data.pokemon.name)}}
-                    </div>
+                    {{/if}}
                 </span>
-                <div class="fb-25" style="align-self: center;">
+                <div class="fb-35">
                     <select id="evolve-select">
                         {{selectOptions data.evolutions.available selected=data.evolutions.current.slug valueAttr="slug"}}
                     </select>
                 </div>
+                {{#if data.diff}}
+                <div class="fb-15 center-text">
+                    <a class="pe-species-diff-toggle">
+                        <i class="fas fa-list-ul"></i> {{peLocalize "PTU.SpeciesDiff.Button" count=data.diff.count}}
+                    </a>
+                    <div class="pe-species-diff-content" hidden>
+                        <div class="pe-species-diff">
+                            <h4>{{data.diff.from}} ▶ {{data.diff.to}}</h4>
+                            {{#each data.diff.sections as |section|}}
+                                <h5>{{section.title}}</h5>
+                                <table>
+                                    {{#each section.rows as |row|}}
+                                        <tr><th>{{row.label}}</th><td class="{{row.tone}}">{{row.text}}</td></tr>
+                                    {{/each}}
+                                </table>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+                {{/if}}
             </div>
         {{/if}}
 
         <div class="stats-bar d-flex flex-row justify-content-evenly mt-2 center-text header-bar ball-themes {{data.ballStyle}} highlight">
-            <span class="fb-25">{{localize "PTU.LevelUpForm.Stats"}}</span>
-            {{#if (notEqual data.evolutions.current.slug data.pokemon.species.slug)}}
-                <span class="fb-20">{{localize "PTU.LevelUpForm.Base"}}</span>
-            {{else}}
-                <span class="fb-20">{{localize "PTU.LevelUpForm.Current"}}</span>
-            {{/if}}
-            <span class="fb-20">{{localize "PTU.LevelUpForm.Level"}}</span>
+            <span class="fb-20">{{localize "PTU.LevelUpForm.Stats"}}</span>
+            <span class="fb-20">{{localize "PTU.LevelUpForm.Base"}}</span>
+            <span class="fb-20">{{localize "PTU.LevelUpForm.Spent"}}</span>
+            <span class="fb-20">{{localize "PTU.LevelUpForm.Added"}}</span>
             <span class="fb-20">{{localize "PTU.LevelUpForm.Final"}}</span>
         </div>
 
-        {{#each data.pokemon.system.stats as | value key |}}
-            <div class="d-flex flex-row {{key}} stats justify-content-evenly mt-2 center-text header-bar ball-themes {{data.ballStyle}} highlight">
-                <span class="stats-keys {{key}} key {{natureCheck ../data.pokemon.system.nature.value key}} fb-25">{{localize (concat "PTU.Stats." key)}}</span>
-                {{#if (notEqual ../data.evolutions.current.slug ../data.pokemon.species.slug)}}
-                    <span class="fb-20">{{value.value}}</span>
-                {{else}}
-                    <span class="fb-20">{{value.total}}</span>
-                {{/if}}
-                {{#with (lookup ../data.stats key) as | dataStats |}}
-                    <span class="fb-20"><input type="number" name="stats.{{key}}.newLevelUp" value="{{dataStats.newLevelUp}}"/></span>
-                    <span class="fb-20">{{dataStats.newTotal}}{{#if dataStats.altered}}<span class="tooltip" title="{{dataStats.altered}}">*</span>{{/if}}</span>
-                {{/with}}
+        {{#each data.stats as | dataStats key |}}
+            <div class="d-flex flex-row {{key}} stats justify-content-evenly mt-2 center-text header-bar ball-themes {{../data.ballStyle}} highlight">
+                <span class="stats-keys {{key}} key {{natureCheck ../data.pokemon.system.nature.value key}} fb-20">{{localize (concat "PTU.Stats." key)}}</span>
+                <span class="fb-20">{{dataStats.value}}</span>
+                <span class="fb-20">{{dataStats.keptLevelUp}}</span>
+                <span class="fb-20"><input type="number" name="stats.{{key}}.newLevelUp" value="{{dataStats.newLevelUp}}"/></span>
+                <span class="fb-20">{{dataStats.newTotal}}{{#if dataStats.altered}}<span class="tooltip" title="{{dataStats.altered}}">*</span>{{/if}}{{#if dataStats.delta}} <small class="pe-muted">({{dataStats.delta}})</small>{{/if}}</span>
             </div>
         {{/each}}
-        <div class="d-flex flex-row justify-content-evenly mt-2 center-text header-bar stats">
-            <span class="fb-25"></span><span class="fb-20"></span>
+        <div class="d-flex flex-row justify-content-evenly align-items-center mt-2 center-text header-bar stats">
+            <span class="fb-60">
+                <button type="button" class="pe-reset-level-points" title="{{localize "PTU.LevelUpForm.ResetPointsHint"}}">
+                    {{#if data.resetLevelPoints}}
+                        <i class="fas fa-rotate-left"></i> {{localize "PTU.LevelUpForm.UndoResetPoints"}}
+                    {{else}}
+                        <i class="fas fa-eraser"></i> {{localize "PTU.LevelUpForm.ResetPoints"}}
+                    {{/if}}
+                </button>
+            </span>
             <span class="fb-20"><input type="number" value="{{data.levelUpPoints}}" disabled></span>
             <span class="fb-20">{{localize "PTU.Stats.LevelUpPointsRemaining"}}</span>
         </div>
@@ -100,42 +126,26 @@
         </div>
         {{!-- {{/if}} --}}
 
-        {{!-- Epopee: TM / tutor moves do not change on a level-up; shown so the whole
-              set is in view while choosing the Natural ones, with the ones the species
-              could still learn folded underneath. --}}
-        <div class="d-flex flex-column mt-2 center-text moves">
-            <div class="d-flex flex-row justify-content-center header-bar ball-themes {{data.ballStyle}} highlight">
-                <h3>{{peLocalize "PTU.Epopee.Sheet.TechnicalTitle" count=data.moves.technical.length max=data.moves.max}}</h3>
-            </div>
-            {{#if data.moves.technical.length}}
-            <div class="d-flex flex-row flex-wrap justify-content-center pt-2 pb-2" style="gap:4px;">
-                {{#each data.moves.technical as | move |}}
-                    <div class="d-flex flex-row justify-content-center move">
-                        <span class="linked-item">@UUID[{{move.uuid}}]</span>
-                    </div>
-                {{/each}}
-            </div>
-            {{else}}
-            <p class="pe-muted pt-2 pb-2 mb-0">{{peLocalize "PTU.LevelUpForm.NoTechnical"}}</p>
-            {{/if}}
-
-            {{#if data.moves.learnableTechnical.length}}
-            <details class="pe-learnable-technical pb-2" {{#if learnableOpen}}open{{/if}}>
-                <summary style="cursor: pointer;">{{peLocalize "PTU.LevelUpForm.LearnableTechnical" count=data.moves.learnableTechnical.length}}</summary>
-                <p class="pe-muted mb-1">{{peLocalize "PTU.LevelUpForm.LearnableTechnicalHint"}}</p>
-                <div class="pe-learnable-list d-flex flex-row flex-wrap justify-content-center" style="gap:4px;">
-                    {{#each data.moves.learnableTechnical as | move |}}
+        {{!-- Epopee: a move the species learns by level can also be dropped here. --}}
+        <div class="d-flex flex-row mt-2 center-text moves">
+            <div class="d-flex flex-column w-100 moves-dropzone" data-zone="technical">
+                <div class="d-flex flex-row justify-content-center header-bar ball-themes {{data.ballStyle}} highlight">
+                    <h3>{{peLocalize "PTU.Epopee.Sheet.TechnicalTitle" count=data.moves.technical.length max=data.moves.max}}</h3>
+                </div>
+                {{#if data.technicalOver}}
+                <div class="center-text" style="background:#c0392b;color:#fff;padding:2px;font-size:11px;">
+                    {{peLocalize "PTU.Epopee.Sheet.TechnicalOver" count=data.moves.technical.length max=data.moves.max}}
+                </div>
+                {{/if}}
+                <div class="d-flex flex-row flex-wrap justify-content-center pt-2 pb-2" style="gap:4px;">
+                    {{#each data.moves.technical as | move |}}
                         <div class="d-flex flex-row justify-content-center move">
-                            {{#if move.uuid}}
-                            <a class="content-link" draggable="true" data-link data-uuid="{{move.uuid}}" data-type="Item"><i class="fas fa-suitcase"></i>{{move.label}}</a>
-                            {{else}}
-                            <span>{{move.label}}</span>
-                            {{/if}}
+                            <span class="linked-item">@UUID[{{move.uuid}}]</span>
                         </div>
                     {{/each}}
                 </div>
-            </details>
-            {{/if}}
+                <p class="pe-muted pb-2 mb-0">{{localize "PTU.LevelUpForm.TechnicalDropHint"}}</p>
+            </div>
         </div>
 
         <div class="d-flex flex-row justify-content-center center-text header-bar ball-themes {{data.ballStyle}} highlight">

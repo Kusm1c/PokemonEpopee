@@ -445,7 +445,6 @@
       "Base": "Base",
       "Level": "Subida de Estads.",
       "Final": "Final",
-      "Current": "Actual",
       "KnownMoves": "Movimientos conocidos",
       "AvailableMoves": "Movimientos disponibles",
       "Move": "Movimiento",
@@ -458,7 +457,15 @@
         "Locked": "Bloqueado hasta nivel",
         "Select": "Seleccionar Habilidad"
       },
-      "EvolutionHint": "Parece que {name} está listo para evolucionar. Te gustaría que evolucionara ahora?"
+      "EvolutionHint": "Parece que {name} está listo para evolucionar. Te gustaría que evolucionara ahora?",
+      "Spent": "Puntos gastados",
+      "Added": "Añadir",
+      "ChooseSpecies": "Especie de {name}:",
+      "ResetPoints": "Reiniciar los puntos de nivel",
+      "UndoResetPoints": "Conservar los puntos gastados",
+      "ResetPointsHint": "Olvida los puntos de nivel ya repartidos para repartirlos de nuevo. Se aplica al confirmar.",
+      "NotLearnableByLevel": "Esta especie no aprende {move} por nivel (hasta el nivel {level}).",
+      "TechnicalDropHint": "Suelta aquí un movimiento aprendido por nivel para tomarlo como Movimiento Técnico."
     },
 
     "MassGenerator": {
@@ -1064,6 +1071,34 @@
       "Neutral": "Neutral",
       "Opposition": "Contrincante",
       "Party": "Equipo"
+    },
+    "SpeciesDiff": {
+      "Button": "{count} diferencias",
+      "FromLevel": "niv. {level}",
+      "Types": "Tipos",
+      "BaseStats": "Estadísticas base",
+      "Total": "Total",
+      "Size": "Tamaño y peso",
+      "Capabilities": "Desplazamientos y capacidades",
+      "Skills": "Habilidades",
+      "Abilities": "Talentos posibles",
+      "Moves": "Movimientos aprendibles",
+      "Other": "Varios"
+    },
+    "Epopee": {
+      "Apps": {
+        "LevelUp": {
+          "EvolutionTitle": "Evolución",
+          "EvolutionHeader": "Evolución de {name} (nivel {level})"
+        }
+      },
+      "Sheet": {
+        "ResetSprite": "Restaurar el sprite por defecto de la especie",
+        "ResetToken": "Restaurar el token por defecto de la especie (imagen y tamaño)"
+      },
+      "Notify": {
+        "NoSpeciesImage": "No se ha encontrado ninguna imagen para {species}."
+      }
     }
   },
 

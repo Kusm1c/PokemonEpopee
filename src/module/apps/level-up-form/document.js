@@ -1,37 +1,46 @@
-import { getItemFromCompendium, formatSlug } from "../../../util/misc.js";
+import { getItemFromCompendium } from "../../../util/misc.js";
 import { calculateStatTotal } from "../../actor/helpers.js";
 import { PTUPokemonActor } from "../../actor/index.js"
 import { PokemonGenerator } from "../../actor/pokemon/generator.js";
 import { MAX_MOVES_PER_KIND } from "../../actor/pokemon/config.js";
+import { matchesEntry, speciesStages, stageLabel } from "../../actor/pokemon/species-helpers.js";
+import { speciesDiff } from "./species-diff.js";
 
 class LevelUpData {
-    constructor(pokemon, { newExp, newLevel }) {
+    /**
+     * @param {PTUPokemonActor} pokemon
+     * @param {object} options
+     * @param {number} options.newExp
+     * @param {number} options.newLevel
+     * @param {{uuid: string, slug: string}} [options.targetStage] Set when the window is opened
+     *        from the sheet's "Évolutions" list: no level is gained, and the species can be
+     *        changed to any stage of the line (to evolve, or to undo an evolution).
+     */
+    constructor(pokemon, { newExp, newLevel, targetStage }) {
         if (!(pokemon instanceof PTUPokemonActor)) throw new Error("LevelUpData must be constructed with a PTUPokemonActor");
 
         this.pokemon = pokemon;
         this.newExp = newExp;
         this.newLevel = newLevel;
+        this.targetStage = targetStage ?? null;
 
         this.evolution = undefined;
+        // The level-up points already spent are kept unless the player asks to reset them.
+        this.resetLevelPoints = false;
 
         this.stats = {}
         for (const [stat, value] of Object.entries(this.pokemon.system.stats)) {
             this.stats[stat] = {
                 value: value.value,
                 oldLevelUp: value.levelUp,
+                keptLevelUp: value.levelUp,
                 oldTotal: value.total,
+                newTotal: value.total,
                 newLevelUp: 0,
                 stage: value.stage,
                 mod: value.mod,
                 baseMod: this.pokemon.system.modifiers?.baseStats?.[stat]?.total ?? 0,
                 altered: ((value.stage?.value ?? 0) + (value.stage?.mod ?? 0)) !== 0 || ((value.mod.value ?? 0) + (value.mod.mod ?? 0)) !== 0
-            }
-
-            if (this.evolving) {
-                this.stats[stat].newTotal = value.base;
-            }
-            else {
-                this.stats[stat].newTotal = value.total;
             }
         }
 
@@ -42,162 +51,130 @@ class LevelUpData {
         this.#setAbilities(this.pokemon.species);
     }
 
+    /** Forget the level-up points already spent (or take them back), to spend them again. */
+    toggleLevelPointsReset() {
+        this.resetLevelPoints = !this.resetLevelPoints;
+        for (const stat of Object.values(this.stats)) stat.newLevelUp = 0;
+    }
+
+    /**
+     * The chosen ability of each tier, and what can still be chosen. Changing species swaps
+     * each chosen ability for the one at the same place in the new species' list, whatever
+     * the level, so that going back to the previous species restores the previous ability.
+     */
     #setAbilities(species) {
-        const currentAbilities = this.pokemon.itemTypes.ability;
+        const owned = this.pokemon.itemTypes.ability;
+        const changing = species !== this.pokemon.species && species.slug !== this.pokemon.species.slug;
+        const thresholds = { basic: 0, advanced: 20, high: 40 };
 
-        this.abilities = {
-            basic: [],
-            advanced: [],
-            high: [],
-            current: {
-                basic: currentAbilities.find(a => a.flags.pe?.abilityChosen === "basic"),
-                advanced: currentAbilities.find(a => a.flags.pe?.abilityChosen === "advanced"),
-                high: currentAbilities.find(a => a.flags.pe?.abilityChosen === "high")
-            },
-            index: {
-                basic: this.abilities?.index?.basic ?? -1,
-                advanced: this.abilities?.index?.advanced ?? -1,
-                high: this.abilities?.index?.high ?? -1
-            },
-            helpText: {
-                advanced: this.level.current < 20 && this.newLevel >= 20 ? "select" : "locked",
-                high: this.level.current < 40 && this.newLevel >= 40 ? "select" : "locked"
-            },
-            remove: []
-        }
+        this.abilities = { basic: [], advanced: [], high: [], current: {}, helpText: {}, remove: [] };
 
-        for (const ability of species.system.abilities.basic) {
+        for (const [tier, threshold] of Object.entries(thresholds)) {
+            const list = species.system.abilities[tier] ?? [];
+            let current = owned.find(a => a.flags.pe?.abilityChosen === tier);
 
-            if (this.abilities.current.basic && currentAbilities.some(a => a.slug === ability.slug)) {
-                if (this.abilities.index.basic === -1)
-                    this.abilities.index.basic = species.system.abilities.basic.findIndex(a => a.slug === ability.slug);
-                continue;
+            if (changing && current && !list.some(entry => matchesEntry(current, entry))) {
+                const place = (this.pokemon.species.system.abilities[tier] ?? []).findIndex(entry => matchesEntry(current, entry));
+                // An ability that is not from the species' list (given by hand) stays.
+                const replacement = place >= 0 ? list[Math.min(place, list.length - 1)] : null;
+                if (replacement) {
+                    this.abilities.remove.push(current);
+                    current = replacement;
+                }
             }
-            // If the species is evolving, check if basic ability has been changed
-            if (this.abilities.index.basic !== -1 && species.slug != this.pokemon.species.slug) {
-                if (this.pokemon.species.system.abilities.basic[this.abilities.index.basic].slug === ability.slug) {
-                    continue;
-                }
+            this.abilities.current[tier] = current;
 
-                this.abilities.remove.push(this.abilities.current.basic);
-
-                this.abilities.current.basic = ability;
-                this.abilities.index.basic = species.system.abilities.basic.findIndex(a => a.slug === ability.slug);
-                continue;
+            // An empty slot opens once the level allows it. Basic is never "locked".
+            const unlocked = this.newLevel >= threshold;
+            this.abilities.helpText[tier] = current ? "locked" : unlocked ? "select" : "locked";
+            if (!current && unlocked) {
+                this.abilities[tier] = list.filter(entry => !owned.some(a => matchesEntry(a, entry)));
             }
-            this.abilities.basic.push(ability);
-        }
-
-        if (this.level.current < 20 && this.newLevel >= 20) {
-            for (const ability of species.system.abilities.advanced) {
-                if (this.abilities.current.advanced && currentAbilities.some(a => a.slug === ability.slug)) {
-                    if (this.abilities.index.advanced === -1)
-                        this.abilities.index.advanced = species.system.abilities.advanced.findIndex(a => a.slug === ability.slug);
-                    continue;
-                }
-                // If the species is evolving, check if advanced ability has been changed
-                if (this.abilities.index.advanced !== -1 && species.slug != this.pokemon.species.slug) {
-                    if (this.pokemon.species.system.abilities.advanced[this.abilities.index.advanced].slug === ability.slug) {
-                        continue;
-                    }
-
-                    this.abilities.remove.push(this.abilities.current.advanced);
-
-                    this.abilities.current.advanced = ability;
-                    this.abilities.index.advanced = species.system.abilities.advanced.findIndex(a => a.slug === ability.slug);
-                    continue;
-                }
-                this.abilities.advanced.push(ability);
-            }
-        }
-        if (this.level.current < 40 && this.newLevel >= 40) {
-            for (const ability of species.system.abilities.high) {
-                if (this.abilities.current.high && currentAbilities.some(a => a.slug === ability.slug)) {
-                    if (this.abilities.index.high === -1)
-                        this.abilities.index.high = species.system.abilities.high.findIndex(a => a.slug === ability.slug);
-                    continue;
-                }
-                // If the species is evolving, check if high ability has been changed
-                if (this.abilities.index.high !== -1 && species.slug != this.pokemon.species.slug) {
-                    if (this.pokemon.species.system.abilities.high[this.abilities.index.high].slug === ability.slug) {
-                        continue;
-                    }
-
-                    this.abilities.remove.push(this.abilities.current.high);
-
-                    this.abilities.current.high = ability;
-                    this.abilities.index.high = species.system.abilities.high.findIndex(a => a.slug === ability.slug);
-                    continue;
-                }
-                this.abilities.high.push(ability);
-            }
-        }
-
-        if (this.abilities.current.basic) this.abilities.helpText.basic = "locked";
-        if (this.abilities.current.advanced) this.abilities.helpText.advanced = "locked";
-        if (this.abilities.current.high) this.abilities.helpText.high = "locked";
-
-        if (this.abilities.helpText.basic === "locked" && this.abilities.helpText.advanced === "locked" && this.abilities.helpText.high === "locked") {
-            this.abilities.basic = [];
-            this.abilities.advanced = [];
-            this.abilities.high = [];
         }
     }
 
     /**
-     * Level-up moves are Natural moves, so only those can be swapped here, against the
-     * Epopee cap of 4. Technical moves (TM / tutor) are listed for reference only: the ones
-     * the Pokémon knows, and the ones its species (or the stage it evolves into) could learn.
+     * The Pokémon's two move lists, and the moves of the species offered by this level-up:
+     * those of the levels gained, the "Evo" ones and, on a change of species, those the new
+     * species learnt by now that the previous one never does.
+     *
+     * A level-up move is Natural by default; it can also be dropped on the Technical list.
+     * Technical moves already known stay where they are.
      */
     #setMoves(species) {
-        const availableMoves = species.system.moves.level.filter(move => (move.level > this.level.current && move.level <= this.newLevel) || move.level == "Evo").map(move => ({
-            uuid: move.uuid,
-            slug: move.slug,
-        }));
-        const toEntry = move => ({ uuid: move.uuid, slug: move.slug });
+        const changing = species !== this.pokemon.species && species.slug !== this.pokemon.species.slug;
+        const previous = new Set((this.pokemon.species.system.moves.level ?? []).map(move => move.slug));
+        const offered = (species.system.moves.level ?? []).filter(move => {
+            if (!move.uuid) return false;
+            if (move.level === "Evo") return true;
+            if (move.level > this.level.current && move.level <= this.newLevel) return true;
+            return changing && move.level <= this.newLevel && !previous.has(move.slug);
+        });
+
+        const toEntry = move => ({ uuid: move.uuid, slug: move.slug, owned: true, id: move.id });
         const knownMoves = this.pokemon.moves.filter(m => m.system.acquisition !== "technical").map(toEntry);
-        const technicalMoves = this.pokemon.moves.filter(m => m.system.acquisition === "technical").map(toEntry);
+        const technicalMoves = this.pokemon.moves.filter(m => m.system.acquisition === "technical")
+            .map(move => ({ ...toEntry(move), fixed: true }));
         const learnt = [...knownMoves, ...technicalMoves];
 
         this.moves = {
             known: knownMoves,
             technical: technicalMoves,
-            learnableTechnical: this.#learnableTechnical(species, learnt),
-            available: availableMoves.filter(m => !learnt.some(km => km.slug === m.slug)),
+            available: offered
+                .filter((move, i) => offered.findIndex(m => m.slug === move.slug) === i)
+                .filter(move => !learnt.some(km => km.slug === move.slug))
+                .map(move => ({ uuid: move.uuid, slug: move.slug })),
             max: MAX_MOVES_PER_KIND
         }
     }
 
-    /**
-     * The species' TM and tutor moves the Pokémon does not know, sorted by name.
-     *
-     * Named from the compendium index, which is already in memory, rather than through
-     * `@UUID` links: those fetch every document on each render, and the form re-renders on
-     * every drag while this list can run to dozens of moves.
-     */
-    #learnableTechnical(species, learnt) {
-        const nameOf = (uuid) => {
-            try { return fromUuidSync(uuid, { strict: false })?.name ?? null; }
-            catch { return null; }
-        };
-        const knownSources = new Set(this.pokemon.moves
-            .flatMap(m => [m._stats?.compendiumSource, m.flags?.core?.sourceId])
-            .filter(Boolean));
+    /** The entry of the chosen species that teaches this move by level, up to the new level. */
+    #levelEntry({ uuid, slug }) {
+        const species = (this.evolving && this.evolution) || this.pokemon.species;
+        return (species.system.moves.level ?? []).find(move =>
+            (move.level === "Evo" || move.level <= this.newLevel)
+            && ((uuid && move.uuid === uuid) || (slug && move.slug === slug)));
+    }
 
-        const seen = new Set();
-        return [...(species.system.moves.machine ?? []), ...(species.system.moves.tutor ?? [])]
-            .filter(move => {
-                const key = move.uuid || move.slug;
-                if (!key || seen.has(key)) return false;
-                seen.add(key);
-                if (move.uuid && knownSources.has(move.uuid)) return false;
-                return !learnt.some(km => km.slug === move.slug);
-            })
-            .map(move => ({
-                uuid: move.uuid || null,
-                label: (move.uuid && nameOf(move.uuid)) || formatSlug(move.slug ?? "")
-            }))
-            .sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+    /**
+     * A move dropped on one of the lists ("known", "technical" or "available"). It comes
+     * from another of them, or from outside the window if the species learns it by level.
+     * @returns {Promise<boolean>} whether anything moved
+     */
+    async moveDropped(uuid, zone) {
+        const lists = ["known", "technical", "available"];
+        if (!lists.includes(zone)) return false;
+
+        const from = lists.find(name => this.moves[name].some(m => m.uuid === uuid));
+        let entry = from ? this.moves[from].find(m => m.uuid === uuid) : null;
+        if (from === zone || entry?.fixed) return false;
+
+        if (!entry) {
+            if (zone === "available") return false;
+            const item = await fromUuid(uuid);
+            if (item?.type !== "move") return false;
+            entry = { uuid, slug: item.slug };
+            // Already on one of the lists under another UUID.
+            if (lists.some(name => this.moves[name].some(m => m.slug === entry.slug && name !== "available"))) return false;
+            if (!this.#levelEntry(entry)) return this.#refuseMove(item.name);
+            this.moves.available = this.moves.available.filter(m => m.slug !== entry.slug);
+        }
+        else if (zone === "technical" && !this.#levelEntry(entry)) {
+            return this.#refuseMove(fromUuidSync(uuid, { strict: false })?.name ?? entry.slug);
+        }
+
+        if (from) this.moves[from] = this.moves[from].filter(m => m.uuid !== uuid);
+        this.moves[zone].push(entry);
+        return true;
+    }
+
+    #refuseMove(name) {
+        ui.notifications.warn(game.i18n.format("PTU.LevelUpForm.NotLearnableByLevel", { move: name, level: this.newLevel }));
+        return false;
+    }
+
+    get technicalOver() {
+        return this.moves.technical.length > this.moves.max;
     }
 
     get knownOver() {
@@ -226,7 +203,19 @@ class LevelUpData {
     }
 
     async refresh() {
-        if (!this.evolutions) {
+        if (!this.evolutions && this.targetStage) {
+            const species = this.pokemon.species;
+            const stages = speciesStages(species);
+            const current = stages.find(e => e.slug === species.slug) ?? { uuid: species.uuid, slug: species.slug };
+            if (!stages.includes(current)) stages.unshift(current);
+
+            const available = stages.map(stage => ({ uuid: stage.uuid, slug: stage.slug, level: stage.level, label: stageLabel(stage) }));
+            this.evolutions = {
+                available,
+                current: available.find(e => e.slug === this.targetStage.slug) ?? available.find(e => e.slug === current.slug)
+            };
+        }
+        else if (!this.evolutions) {
             this.evolutions = {
                 available: [],
                 current: {
@@ -244,13 +233,13 @@ class LevelUpData {
                         uuid: evolution.uuid,
                         slug: evolution.slug,
                         level: evolution.level,
-                        label: formatSlug(evolution.slug)
+                        label: stageLabel(evolution)
                     });
                     continue;
                 }
 
                 if (evolution.other?.restrictions) {
-                    if (PokemonGenerator.isEvolutionRestricted(evolution, this.pokemon.gender)) continue;
+                    if (PokemonGenerator.isEvolutionRestricted(evolution, { gender: this.pokemon.system.gender })) continue;
                 }
 
                 if (evolution.level <= this.level.new && this.pokemon.species.system.evolutions.findIndex(e => e.slug === (this.evolution?.slug ?? this.pokemon.species.slug)) < i) {
@@ -258,7 +247,7 @@ class LevelUpData {
                         uuid: evolution.uuid,
                         slug: evolution.slug,
                         level: evolution.level,
-                        label: formatSlug(evolution.slug)
+                        label: stageLabel(evolution)
                     });
                 }
             }
@@ -285,10 +274,10 @@ class LevelUpData {
             if (!this.evolving) {
                 // Staying in the same species: keep the actor's own base stats.
                 this.evolution = null;
+                this.diff = null;
                 this.#setMoves(this.pokemon.species);
                 this.#setAbilities(this.pokemon.species);
                 for (const key of Object.keys(this.stats)) {
-                    this.stats[key].newLevelUp = 0;
                     this.stats[key].value = this.pokemon.system.stats[key].value;
                 }
             }
@@ -301,20 +290,31 @@ class LevelUpData {
 
                     this.#setAbilities(this.evolution);
 
+                    this.diff = {
+                        from: this.pokemon.species.name,
+                        to: this.evolution.name,
+                        ...speciesDiff(this.pokemon.species, this.evolution)
+                    };
+
+                    const base = this.#baseStats(this.evolution);
                     for (const key of Object.keys(this.stats)) {
-                        this.stats[key].newLevelUp = 0;
-                        this.stats[key].value = this.evolution.system.stats[key] + this.stats[key].baseMod;
+                        this.stats[key].value = base[key] + this.stats[key].baseMod;
                     }
                 }
-                else console.warn("Could not find evolution", this.evolutions.current.uuid, this.evolutions.current.slug);
+                else {
+                    console.warn("Could not find evolution", this.evolutions.current.uuid, this.evolutions.current.slug);
+                    this.diff = null;
+                }
             }
         }
 
-        const evolving = this.evolving && !!this.evolution;
+        for (const stat of Object.values(this.stats)) {
+            stat.keptLevelUp = this.resetLevelPoints ? 0 : stat.oldLevelUp;
+        }
         const actualStats = Object.entries(this.stats).reduce((stats, [stat, value]) => {
             stats[stat] = {
                 value: value.value,
-                levelUp: evolving ? value.newLevelUp : value.newLevelUp + value.oldLevelUp,
+                levelUp: value.keptLevelUp + value.newLevelUp,
                 stage: value.stage,
                 mod: value.mod
             }
@@ -333,25 +333,69 @@ class LevelUpData {
         //calculate final stats
         for (const stat of Object.keys(this.stats)) {
             this.stats[stat].newTotal = results.stats[stat].total;
+            const delta = this.stats[stat].newTotal - this.stats[stat].oldTotal;
+            this.stats[stat].delta = delta ? `${delta > 0 ? "+" : ""}${delta}` : "";
         }
 
         //calculate remaining level up points
         this.levelUpPoints = (10 + this.level.new + this.pokemon.system.modifiers.statPoints.total ?? 0) - results.pointsSpend;
     }
 
+    /** A species' base stats as this Pokémon reads them (hybrid Pokeedges even them out). */
+    #baseStats(species) {
+        const base = { ...species.system.stats };
+        const options = this.pokemon.rollOptions.all;
+        const even = (a, b) => { base[a] = base[b] = Math.ceil((base[a] + base[b]) / 2); };
+        if (options["pokeedge:hybrid-attacker"]) even("atk", "spatk");
+        if (options["pokeedge:hybrid-defender"]) even("def", "spdef");
+        return base;
+    }
+
+    /**
+     * The species' own Capabilities ("other") are items: on a change of species, those
+     * only the old one has leave and those only the new one has arrive.
+     */
+    async #capabilityChanges() {
+        const before = this.pokemon.species.system.capabilities?.other ?? [];
+        const after = this.evolution.system.capabilities?.other ?? [];
+        const owned = this.pokemon.itemTypes.capability;
+
+        const remove = owned
+            .filter(item => !item.flags.pe?.grantedBy
+                && before.some(entry => matchesEntry(item, entry))
+                && !after.some(entry => matchesEntry(item, entry)))
+            .map(item => item.id);
+
+        const add = [];
+        for (const entry of after) {
+            if (!entry.uuid || owned.some(item => matchesEntry(item, entry))) continue;
+            const capability = await fromUuid(entry.uuid);
+            if (!capability) continue;
+            const data = capability.toObject();
+            data.flags.core = { ...data.flags.core, sourceId: entry.uuid };
+            add.push(data);
+        }
+
+        return { add, remove };
+    }
+
     async finalize() {
         const evolving = this.evolving && !!this.evolution;
-        const movesToAdd = [], movesToRemove = [];
+        const movesToAdd = [], movesToRemove = [], movesToUpdate = [];
         for (const move of this.moves.available) {
-            if (move.uuid.startsWith("Actor")) {
-                movesToRemove.push((await fromUuid(move.uuid)).toObject());
-            }
+            if (move.owned) movesToRemove.push(this.pokemon.items.get(move.id).toObject());
         }
-        for (const move of this.moves.known) {
-            if (!move.uuid.startsWith("Actor")) {
+        for (const [list, acquisition] of [[this.moves.known, "natural"], [this.moves.technical, "technical"]]) {
+            for (const move of list) {
+                if (move.owned) {
+                    const item = this.pokemon.items.get(move.id);
+                    const current = item.system.acquisition === "technical" ? "technical" : "natural";
+                    if (current !== acquisition) movesToUpdate.push({ _id: move.id, "system.acquisition": acquisition });
+                    continue;
+                }
                 const source = (await fromUuid(move.uuid)).toObject();
-                // Learnt by levelling up: a Natural move.
-                source.system = { ...source.system, acquisition: "natural" };
+                // Learnt by levelling up: a Natural move, unless dropped on the Technical list.
+                source.system = { ...source.system, acquisition };
                 movesToAdd.push(source);
             }
         }
@@ -372,7 +416,7 @@ class LevelUpData {
                     stats: {
                         ...Object.entries(this.stats).reduce((stats, [stat, value]) => {
                             stats[stat] = {
-                                levelUp: evolving ? value.newLevelUp : value.newLevelUp + value.oldLevelUp,
+                                levelUp: (this.resetLevelPoints ? 0 : value.oldLevelUp) + value.newLevelUp,
                             }
                             return stats;
                         }, {})
@@ -381,12 +425,14 @@ class LevelUpData {
             },
             moves: {
                 add: movesToAdd,
-                remove: movesToRemove
+                remove: movesToRemove,
+                update: movesToUpdate
             },
             abilities: {
                 add: abilities,
                 remove: this.abilities.remove.map(a => a.toObject?.()).filter(a => a)
             },
+            capabilities: evolving ? await this.#capabilityChanges() : { add: [], remove: [] },
             // Only a real evolution: the actor swaps its species item on any evolution it
             // is handed.
             evolution: evolving ? this.evolution : null

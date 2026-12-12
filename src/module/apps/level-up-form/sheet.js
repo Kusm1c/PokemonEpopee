@@ -33,6 +33,13 @@ class LevelUpForm extends FormApplication {
     }
 
     /** @override */
+    get title() {
+        return this.data.targetStage
+            ? localize("PTU.Epopee.Apps.LevelUp.EvolutionTitle")
+            : localize("PTU.Epopee.Apps.LevelUp.Title");
+    }
+
+    /** @override */
     _canDragStart(selector) {
         return this.isEditable;
     }
@@ -48,8 +55,6 @@ class LevelUpForm extends FormApplication {
         return {
             ...data,
             data: this.data,
-            // The form re-renders on every drag; keep the learnable list as the user left it.
-            learnableOpen: this.learnableOpen ?? false,
             cssClass: ``,
         };
     }
@@ -58,11 +63,13 @@ class LevelUpForm extends FormApplication {
     activateListeners($html) {
         super.activateListeners($html);
 
-        $html.find("details.pe-learnable-technical").on("toggle", (event) => {
-            this.learnableOpen = event.currentTarget.open;
-            // Refit the window to the list, within the screen (setPosition caps it there).
-            this.setPosition({ height: "auto" });
+        $html.find(".pe-reset-level-points").on("click", (event) => {
+            event.preventDefault();
+            this.data.toggleLevelPointsReset();
+            this.render(true);
         });
+
+        this.#activateSpeciesDiff($html);
 
         $html.find('.stats .tooltip').tooltipster({
 			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
@@ -92,6 +99,49 @@ class LevelUpForm extends FormApplication {
         $html.find("button[type='submit']").on("click", () => this.close({properClose: true}));
     }
 
+    /**
+     * The floating list of what differs between the current species and the chosen one,
+     * beside the species choice. It opens by itself when another species is picked.
+     */
+    #activateSpeciesDiff($html) {
+        this.#closeSpeciesDiff();
+        const button = $html.find(".pe-species-diff-toggle");
+        if (!button.length) {
+            this.shownDiff = null;
+            return;
+        }
+
+        const content = $html.find(".pe-species-diff-content").html();
+        button.tooltipster({
+            theme: `tooltipster-shadow ball-themes ${this.data.ballStyle}`,
+            side: ["right", "left", "bottom"],
+            trigger: "custom",
+            triggerOpen: { mouseenter: true, touchstart: true },
+            triggerClose: { click: true, originClick: true, tap: true },
+            interactive: true,
+            contentAsHTML: true,
+            content,
+            maxWidth: 420
+        });
+        this.diffTooltip = button;
+
+        const chosen = this.data.evolutions.current.slug;
+        if (this.shownDiff !== chosen) {
+            this.shownDiff = chosen;
+            // Once the window has taken its place on screen.
+            setTimeout(() => {
+                if (this.diffTooltip === button && button[0].isConnected) button.tooltipster("open");
+            }, 250);
+        }
+    }
+
+    /** The list lives outside the window: it has to be taken down with it. */
+    #closeSpeciesDiff() {
+        const button = this.diffTooltip;
+        this.diffTooltip = null;
+        if (button?.hasClass("tooltipstered")) button.tooltipster("destroy");
+    }
+
     /** @override */
     _onDragStart(event) {
         const li = event.currentTarget;
@@ -114,18 +164,7 @@ class LevelUpForm extends FormApplication {
             const zone = event.currentTarget?.dataset?.zone;
             if(!zone) return;
 
-            if(zone == "known") {
-                if(this.data.moves.known.find(m => m.uuid == data.uuid)) return;
-                if(!this.data.moves.available.find(m => m.uuid == data.uuid)) return;
-                this.data.moves.available.splice(this.data.moves.available.findIndex(m => m.uuid == data.uuid), 1);
-                this.data.moves.known.push({uuid: data.uuid});
-            }
-            else if(zone == "available") {
-                if(this.data.moves.available.find(m => m.uuid == data.uuid)) return;
-                if(!this.data.moves.known.find(m => m.uuid == data.uuid)) return;
-                this.data.moves.known.splice(this.data.moves.known.findIndex(m => m.uuid == data.uuid), 1);
-                this.data.moves.available.push({uuid: data.uuid});
-            }
+            if (!await this.data.moveDropped(data.uuid, zone)) return;
             return this.render(true);
         }
 
@@ -191,6 +230,7 @@ class LevelUpForm extends FormApplication {
 
     /** @override */
     async close(options) {
+        this.#closeSpeciesDiff();
         if(options?.properClose) {
             this.resolve(await this.data.finalize());
         }

@@ -25,6 +25,9 @@
     {{#unless (or (is type "effect") (is type "condition"))}}
         {{#unless no-add}}
             <div class="item-controls">
+                {{#if sectionKey}}
+                    <a class="item-control category-rename center-self mr-1" title="{{peLocalize "PTU.Epopee.Inventory.Sections.Rename"}}" data-category="{{sectionKey}}"><i class="fas fa-pen"></i></a>
+                {{/if}}
                 {{#if settings}}
                     <a class="item-control item-settings center-self mr-1" title="{{peLocalize "PTU.Epopee.ItemList.Settings"}}" data-setting="{{settings}}"><i class="fas fa-cog"></i></a>
                 {{/if}}

@@ -13,9 +13,7 @@ import { localize } from "../../i18n.js";
 import { isMaxControlOverridden, maxControlLevel } from "./progression.js";
 import { clampStages } from "../../combat-math/formula.js";
 import { SheetLayoutConfig, applySheetLayout } from "../sheet/sheet-layout.js";
-
-/** Inventory category a dropped item lands in when it is not dropped on one. */
-const DROP_CATEGORY = "Temporaire";
+import { DROP_CATEGORY, getCategoryLabels, promptRenameSection } from "../sheet/inventory-sections.js";
 
 export class PTUCharacterSheet extends PTUActorSheet {
 
@@ -70,6 +68,9 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		data['totalWealth'] = this.actor.itemTypes.item.reduce((total, item) => total + (!isNaN(Number(item.system.cost)) ? Number(item.system.cost) * (Number(item.system.quantity) ?? 0) : 0), Number(this.actor.system.money));
 
 		data["ballStyle"] = this.ballStyle;
+
+		// Epopee: the names this actor gave its inventory sections.
+		data.categoryLabels = getCategoryLabels(this.actor);
 
 		// Setup Item Columns
 		if (this.actor.getFlag("pe", "itemColumns") === undefined) {
@@ -443,6 +444,14 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		html.find('.item-control.item-settings').click((ev) => {
 			const config = new InventoryConfigSheet(this);
 			config.render(true);
+		});
+
+		// Epopee: rename an inventory section from its title bar.
+		html.find('.item-control.category-rename').click(async (ev) => {
+			ev.preventDefault();
+			const category = ev.currentTarget.dataset.category;
+			if (!category) return;
+			await promptRenameSection(this.actor, category);
 		});
 
 		html.find('.rollable.skill').click(this._onSkillRoll.bind(this));

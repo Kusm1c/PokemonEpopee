@@ -12,6 +12,7 @@ import { Statistic } from "../../system/statistic/index.js";
 import { PTUActorSheet } from "../sheet.js";
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
 import { runTraining } from "../../system/check/training.js";
+import { getSpeciesImages, speciesStages, stageLabel, tokenSize } from "./species-helpers.js";
 
 export class PTUPokemonSheet extends PTUActorSheet {
 	/** @override */
@@ -95,6 +96,13 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		}
 
 		data.epopee = this._prepareEpopeeData();
+
+		// Epopee: the "Évolutions" list beside the species.
+		const species = this.actor.itemTypes.species[0];
+		data.speciesStages = speciesStages(species).map(stage => ({
+			slug: stage.slug,
+			label: stage.slug === species.slug ? `✓ ${stageLabel(stage)}` : stageLabel(stage)
+		}));
 
 		return data;
 	}
@@ -500,6 +508,10 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		// Everything below here is only needed if the sheet is editable
 		if (!this.options.editable) return;
 
+		html.find('.pe-evolution-select').change((ev) => this._onPickStage(ev));
+		html.find('.pe-reset-sprite').click(() => this._onResetSprite());
+		html.find('.pe-reset-token').click(() => this._onResetToken());
+
 		html.find('.rollable.skill').click(this._onSkillRoll.bind(this));
 		html.find('.rollable.move').click(async (event) => {
 			const attackId = $(event.currentTarget).closest("li.item").data("item-id");
@@ -562,6 +574,57 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		html.find('.item-delete').click(this._onItemDelete.bind(this));
 
 		this._contextMenu(html);
+	}
+
+	/**
+	 * A stage picked in the "Évolutions" list opens the level-up window on it: nothing
+	 * changes until it is submitted.
+	 */
+	async _onPickStage(event) {
+		// Not a field of the sheet: keep it from submitting the whole form.
+		event.stopPropagation();
+		const select = event.currentTarget;
+		const slug = select.value;
+		select.value = "";
+
+		const stage = speciesStages(this.actor.itemTypes.species[0]).find(s => s.slug === slug);
+		if (stage) await this.actor.openSpeciesChange(stage);
+	}
+
+	/** The species' default images for this Pokémon, or null with a warning. */
+	async _defaultImages() {
+		const species = this.actor.itemTypes.species[0];
+		if (!species) return null;
+		const images = await getSpeciesImages(species, { gender: this.actor.system.gender, shiny: this.actor.system.shiny });
+		if (images.img) return images;
+		ui.notifications.warn(localize("PTU.Epopee.Notify.NoSpeciesImage", { species: species.name }));
+		return null;
+	}
+
+	async _onResetSprite() {
+		const images = await this._defaultImages();
+		if (images) await this.actor.update({ img: images.img });
+	}
+
+	/** Token image and footprint, on the prototype and on the tokens linked to it. */
+	async _onResetToken() {
+		const images = await this._defaultImages();
+		if (!images) return;
+
+		const { width, height } = tokenSize(this.actor.itemTypes.species[0].system.size.sizeClass);
+		const update = { "texture.src": images.tokenImg, width, height };
+
+		// The sheet of an unlinked token changes that token only.
+		if (this.actor.isToken) return this.actor.token.update(update);
+
+		await this.actor.update({
+			"prototypeToken.texture.src": images.tokenImg,
+			"prototypeToken.width": width,
+			"prototypeToken.height": height
+		});
+		for (const token of this.actor.getActiveTokens(false, true)) {
+			if (token.actorLink) await token.update(update);
+		}
 	}
 
 	_contextMenu(html) {

@@ -913,7 +913,9 @@
             "Tm": "Apprend une CT/DT : à ajouter aux Capacités Techniques.",
             "Other": "Entraînement de classe : applique son effet."
           }
-        }
+        },
+        "ResetSprite": "Remettre le sprite par défaut de l'espèce",
+        "ResetToken": "Remettre le token par défaut de l'espèce (image et taille)"
       },
       "Inventory": {
         "Category": {
@@ -933,7 +935,19 @@
         "Available": "Disponibles",
         "MoveToAvailable": "Déplacer vers Disponibles",
         "MoveToLeft": "Déplacer vers la colonne de gauche",
-        "MoveToRight": "Déplacer vers la colonne de droite"
+        "MoveToRight": "Déplacer vers la colonne de droite",
+        "Sections": {
+          "NewPlaceholder": "Nom d'une nouvelle section (ex. : Sac d'Alice)",
+          "Add": "Ajouter une section",
+          "Exists": "Une section « {name} » existe déjà.",
+          "Rename": "Renommer",
+          "RenameTitle": "Renommer la section",
+          "RenamePrompt": "Nom affiché (vide pour revenir au nom d'origine)",
+          "Delete": "Supprimer la section",
+          "DeleteTitle": "Supprimer la section",
+          "DeleteEmpty": "Supprimer la section « {name} » ?",
+          "DeleteWithItems": "Supprimer la section « {name} » ? Ses {count} objet(s) passent dans « Temporaire »."
+        }
       },
       "Notify": {
         "RestHealedRefilled": "{name} : {heal} PV soignés, {n} utilisation(s) par jour/scène rechargée(s).",
@@ -1007,7 +1021,8 @@
             "mow": "Tonte",
             "wash": "Lavage"
           }
-        }
+        },
+        "NoSpeciesImage": "Aucune image trouvée pour {species}."
       },
       "ItemSheet": {
         "Tab": {
@@ -1203,7 +1218,9 @@
         },
         "LevelUp": {
           "Title": "Montée de niveau !",
-          "Header": "Montée de niveau de {name}. {from} ▶ {to}"
+          "Header": "Montée de niveau de {name}. {from} ▶ {to}",
+          "EvolutionTitle": "Évolution",
+          "EvolutionHeader": "Évolution de {name} (niveau {level})"
         },
         "NpcQuickBuild": {
           "Title": "Création rapide de PNJ",
@@ -1719,8 +1736,7 @@
 	
     "WeatherLabel": "Météo & effets globaux",
     "WeatherHint": "<h4>Définissez et modifiez la météo ou les autres effets globaux persistants !</h4><p>Créez de nouveaux effets globaux en faisant glisser n'importe quel Objet Effet sur cette fenêtre.<br>Vous pouvez définir la météo pour les « Joueurs », l'« Opposition » ou « Tous » les personnages.</p>",
-    
-	"DexButtonName": "Pokédex",
+    "DexButtonName": "Pokédex",
     "DexButtonHintHeading": "Pokédex",
     "DexButtonHintContent": "Scanner le Pokémon avec votre Pokédex",
     "SearchButtonName": "Recherche PE",
@@ -1855,12 +1871,8 @@
       "Base": "Base",
       "Level": "Niveau Statistiques",
       "Final": "Final",
-      "Current": "Actuel",
       "KnownMoves": "Capacités connues",
       "AvailableMoves": "Capacités disponibles",
-      "NoTechnical": "Aucune capacité technique connue.",
-      "LearnableTechnical": "Capacités techniques apprenables ({count})",
-      "LearnableTechnicalHint": "CT et tuteurs de l'espèce que le Pokémon ne connaît pas encore. Pour référence : elles ne s'apprennent pas en montant de niveau.",
       "Move": "Capacité",
       "Keep": "Conserver ?",
       "Abilities": {
@@ -1871,7 +1883,15 @@
         "Locked": "Verrouillé jusqu'au niveau",
         "Select": "Sélectionner un talent"
       },
-      "EvolutionHint": "Il semble que {name} soit prêt à évoluer. Voulez-vous le faire évoluer maintenant ?"
+      "EvolutionHint": "Il semble que {name} soit prêt à évoluer. Voulez-vous le faire évoluer maintenant ?",
+      "Spent": "Points acquis",
+      "Added": "Ajout",
+      "ChooseSpecies": "Espèce de {name} :",
+      "ResetPoints": "Réinitialiser les points de niveau",
+      "UndoResetPoints": "Reprendre les points acquis",
+      "ResetPointsHint": "Oublie les points de niveau déjà placés pour les répartir à nouveau. Appliqué à la validation.",
+      "NotLearnableByLevel": "{move} ne s'apprend pas par niveau (jusqu'au niveau {level}) pour cette espèce.",
+      "TechnicalDropHint": "Glissez ici une capacité apprise par niveau pour la prendre comme Capacité Technique."
     },
     "MassGenerator": {
       "Title": "Générateur de masse",
@@ -2537,7 +2557,20 @@
       "Opposition": "Opposition",
       "Party": "Équipe"
     },
-    "RulebookJournalSheetName": "Rulebook Sheet"
+    "RulebookJournalSheetName": "Rulebook Sheet",
+    "SpeciesDiff": {
+      "Button": "{count} différences",
+      "FromLevel": "niv. {level}",
+      "Types": "Types",
+      "BaseStats": "Stats de base",
+      "Total": "Total",
+      "Size": "Taille et poids",
+      "Capabilities": "Déplacements et aptitudes",
+      "Skills": "Compétences",
+      "Abilities": "Talents possibles",
+      "Moves": "Capacités apprenables",
+      "Other": "Divers"
+    }
   },
   
   "physical-evasion": "Evasion Physique",

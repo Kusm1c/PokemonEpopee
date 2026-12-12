@@ -1,4 +1,5 @@
 import { localize } from "../../i18n.js";
+import { createSection, getCategoryLabels, isBuiltInCategory, DROP_CATEGORY, promptDeleteSection, promptRenameSection } from "./inventory-sections.js";
 class InventoryConfigSheet extends FormApplication {
 
     /** @override */
@@ -8,7 +9,7 @@ class InventoryConfigSheet extends FormApplication {
 			classes: ['pe', 'sheet', 'actor', 'gen8', "inventory", "config"],
 			template: 'systems/pe/static/templates/config/inventory-config-sheet.hbs',
 			width: 600,
-			height: 250,
+			height: 330,
             resizable: true,
             dragDrop: [{dragSelector: ".item-list .item", dropSelector: ".swsh-box, .item-list .item"}]
 		});
@@ -33,6 +34,14 @@ class InventoryConfigSheet extends FormApplication {
 
         data.ballStyle = this.object.ballStyle;
 
+        // Epopee: the names the actor gave its sections, and which ones can be deleted
+        // (the ones the player created).
+        data.categoryLabels = getCategoryLabels(this.object.actor);
+        data.deletable = Object.fromEntries(
+            [...data.columns.available, ...data.columns.one, ...data.columns.two]
+                .map(category => [category, !isBuiltInCategory(category) && category !== DROP_CATEGORY])
+        );
+
 		return data;
 	}
 
@@ -56,6 +65,17 @@ class InventoryConfigSheet extends FormApplication {
         html.find('.move-one').click((ev) => this._moveCategory(ev, "one"));
         html.find('.move-two').click((ev) => this._moveCategory(ev, "two"));
 
+        // Epopee: sections a player creates, renames and deletes.
+        html.find('.add-section').click((ev) => this._addSection(ev, html));
+        html.find('input[name="newSection"]').on('keydown', (ev) => {
+            // Enter adds the section; it must not submit (and so close) the window.
+            if (ev.key !== 'Enter') return;
+            ev.preventDefault();
+            this._addSection(ev, html);
+        });
+        html.find('.rename-section').click((ev) => this._renameSection(ev));
+        html.find('.delete-section').click((ev) => this._deleteSection(ev));
+
         html.find('li.item[draggable="true"]').each((i, li) => {
             li.addEventListener('dragstart', this._dragStart.bind(this), false);
         });
@@ -70,6 +90,29 @@ class InventoryConfigSheet extends FormApplication {
         columns[column] = columns[column].filter(c => c !== category);
         columns[destination].push(category);
         this.object.actor.setFlag("pe", "itemColumns", columns).then(() => this.render(true, {source: this.id}));
+    }
+
+    async _addSection(event, html) {
+        event.preventDefault();
+        const input = html.find('input[name="newSection"]');
+        const key = await createSection(this.object.actor, input.val());
+        if (!key) return;
+        input.val("");
+        this.render(true, {source: this.id});
+    }
+
+    async _renameSection(event) {
+        event.preventDefault();
+        const category = event.currentTarget.closest("li.item")?.dataset.category;
+        if (!category) return;
+        if (await promptRenameSection(this.object.actor, category) !== null) this.render(true, {source: this.id});
+    }
+
+    async _deleteSection(event) {
+        event.preventDefault();
+        const category = event.currentTarget.closest("li.item")?.dataset.category;
+        if (!category) return;
+        if (await promptDeleteSection(this.object.actor, category)) this.render(true, {source: this.id});
     }
 
     _dragStart(event) {

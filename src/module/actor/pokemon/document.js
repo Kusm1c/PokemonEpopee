@@ -4,7 +4,7 @@ import { calculateLevel } from "./level.js";
 import { LevelUpForm } from "../../apps/level-up-form/sheet.js";
 import { sluggify } from "../../../util/misc.js";
 import { localize } from "../../i18n.js";
-import { PokemonGenerator } from "./generator.js";
+import { getSpeciesImages, tokenSize } from "./species-helpers.js";
 import { PTUModifier } from "../modifiers.js";
 import { stabValue } from "../../combat-math/formula.js";
 import { resolvePartyTrainer } from "./party.js";
@@ -638,16 +638,7 @@ class PTUPokemonActor extends PTUActor {
         const newLevel = calculateLevel(changed.system.level.exp, this.system.level.current);
         if (newLevel <= this.system.level.current) return super._preUpdate(changed, options, userId);
 
-        const actor = this;
-
-        const result = await new Promise((resolve, _) => {
-            const form = new LevelUpForm(actor, {
-                newExp: changed.system.level.exp,
-                newLevel,
-                resolve
-            })
-            form.render(true);
-        });
+        const result = await this.#promptLevelUp({ newExp: changed.system.level.exp, newLevel });
 
         if (result) {
             if (result.changed) foundry.utils.mergeObject(changed, result.changed);
@@ -655,98 +646,122 @@ class PTUPokemonActor extends PTUActor {
 
         await super._preUpdate(changed, options, userId);
 
+        if (!result) return;
+
+        // Read against the species still held: the items are swapped just after.
+        const { actorUpdate, tokenUpdate } = await this.#speciesChange(result.evolution);
+        if (Object.keys(actorUpdate).length > 0) {
+            foundry.utils.mergeObject(changed, foundry.utils.expandObject(actorUpdate));
+        }
+        await this.#updateTokens(tokenUpdate);
+        await this.#applyLevelUpItems(result);
+    }
+
+    /**
+     * Epopee: the level-up window opened from the sheet's "Évolutions" list, with no level
+     * gained: evolve, undo an evolution, or spend the level-up points again. Nothing changes
+     * if the window is closed without submitting.
+     * @param {{uuid: string, slug: string}} targetStage the stage picked in the list
+     * @returns {Promise<boolean>} whether the window was submitted
+     */
+    async openSpeciesChange(targetStage) {
+        const result = await this.#promptLevelUp({
+            newExp: this.system.level.exp,
+            newLevel: this.system.level.current,
+            targetStage
+        });
+        if (!result) return false;
+
+        const { actorUpdate, tokenUpdate } = await this.#speciesChange(result.evolution);
+        await this.update(foundry.utils.mergeObject(result.changed, foundry.utils.expandObject(actorUpdate)));
+        await this.#updateTokens(tokenUpdate);
+        await this.#applyLevelUpItems(result);
+        return true;
+    }
+
+    #promptLevelUp(options) {
+        return new Promise((resolve) => {
+            new LevelUpForm(this, { ...options, resolve }).render(true);
+        });
+    }
+
+    /**
+     * What a change of species does to the actor and its tokens besides its items. Sprite,
+     * token image and name only follow if they were still the previous species' own.
+     */
+    async #speciesChange(evolution) {
+        const actorUpdate = {};
+        const tokenUpdate = {};
+        const previous = this.species;
+        if (!evolution || evolution.slug === previous.slug) return { actorUpdate, tokenUpdate };
+
+        const look = { gender: this.system.gender, shiny: this.system.shiny };
+        const before = await getSpeciesImages(previous, look);
+        const after = await getSpeciesImages(evolution, look);
+
+        if (after.img && this.img === before.img) actorUpdate.img = after.img;
+        if (after.tokenImg && this.prototypeToken.texture.src === before.tokenImg) {
+            actorUpdate["prototypeToken.texture.src"] = after.tokenImg;
+            tokenUpdate["texture.src"] = after.tokenImg;
+        }
+
+        if (sluggify(this.name) == previous.dexSlug) {
+            actorUpdate.name = Handlebars.helpers.capitalizeFirst(evolution.name);
+            tokenUpdate.name = actorUpdate.name;
+        }
+
+        if (previous.system.size.sizeClass != evolution.system.size.sizeClass) {
+            const { width, height } = tokenSize(evolution.system.size.sizeClass);
+            actorUpdate["prototypeToken.width"] = tokenUpdate.width = width;
+            actorUpdate["prototypeToken.height"] = tokenUpdate.height = height;
+        }
+
+        return { actorUpdate, tokenUpdate };
+    }
+
+    async #updateTokens(tokenUpdate) {
+        if (Object.keys(tokenUpdate).length === 0) return;
+        for (const token of this.getActiveTokens()) {
+            await token.document.update(tokenUpdate);
+        }
+    }
+
+    /** The species, moves, abilities and capabilities the level-up window settled on. */
+    async #applyLevelUpItems(result) {
         const toAdd = [];
         const toRemove = [];
 
-        if (result?.evolution && result.evolution.slug !== this.species.slug) {
+        if (result.evolution && result.evolution.slug !== this.species.slug) {
             toAdd.push(result.evolution.toObject());
-            const update = {}
-            const tokenUpdates = {};
-
-            const curImg = await PokemonGenerator.getImage(this.species, { gender: this.system.gender, shiny: this.system.shiny });
-            const curTokenImg = (() => {
-                const tokenImageExtension = game.settings.get("pe", "generation.defaultTokenImageExtension");
-                if(curImg.endsWith(tokenImageExtension)) return curImg;
-                const actorImageExtension = game.settings.get("pe", "generation.defaultImageExtension");
-                return curImg.replace(actorImageExtension, tokenImageExtension);
-            })();
-            const newImg = await PokemonGenerator.getImage(result.evolution, { gender: this.system.gender, shiny: this.system.shiny });
-            const newTokenImg = (() => {
-                const tokenImageExtension = game.settings.get("pe", "generation.defaultTokenImageExtension");
-                if(newImg.endsWith(tokenImageExtension)) return newImg;
-                const actorImageExtension = game.settings.get("pe", "generation.defaultImageExtension");
-                return newImg.replace(actorImageExtension, tokenImageExtension);
-            })();
-
-            if (this.img === curImg) update.img = newImg;
-            if (this.prototypeToken.texture.src === curTokenImg) {
-                update["prototypeToken.texture.src"] = newTokenImg;
-                tokenUpdates["texture.src"] = update["prototypeToken.texture.src"];
-            }
-
-            if (sluggify(this.name) == this.species.dexSlug) {
-                update.name = Handlebars.helpers.capitalizeFirst(result.evolution.name);
-                tokenUpdates["name"] = update.name;
-            }
-
-            if (this.species.system.size.sizeClass != result.evolution.system.size.sizeClass) {
-                const newSize = (() => {
-                    const size = result.evolution.system.size.sizeClass;
-                    switch (size) {
-                        case "Tiny": return { width: 0.5, height: 0.5 };
-                        case "Small": return { width: 1, height: 1 };
-                        case "Medium": return { width: 1, height: 1 };
-                        case "Large": return { width: 2, height: 2 };
-                        case "Huge": return { width: 3, height: 3 };
-                        case "Gigantic": return { width: 4, height: 4 };
-                        default: return { width: 1, height: 1 };
-                    }
-                })();
-                update["prototypeToken.width"] = newSize.width;
-                update["prototypeToken.height"] = newSize.height;
-                tokenUpdates["width"] = update["prototypeToken.width"];
-                tokenUpdates["height"] = update["prototypeToken.height"];
-            }
-
-            if (Object.keys(update).length > 0) {
-                foundry.utils.mergeObject(changed, foundry.utils.expandObject(update));
-            }
-            if (Object.keys(tokenUpdates).length > 0) {
-                for (const token of this.getActiveTokens()) {
-                    await token.document.update(tokenUpdates);
-                }
-            }
         }
 
-        if (result?.moves.add?.length > 0 || result?.moves.remove?.length > 0) {
-            const movesToAdd = result.moves.add;
-            const movesToRemove = result.moves.remove;
-            if (movesToAdd.length > 0) toAdd.push(...movesToAdd);
-            if (movesToRemove.length > 0) toRemove.push(...movesToRemove.map(m => m.id ?? m._id));
-        }
+        toAdd.push(...(result.moves?.add ?? []));
+        toRemove.push(...(result.moves?.remove ?? []).map(m => m.id ?? m._id));
 
-        if (result?.abilities?.add?.length > 0) {
-            for (const ability of result.abilities.add) {
-                const currentAbility = this.itemTypes.ability.find(a => a.slug === ability.slug);
-                if (currentAbility && !currentAbility.flags?.pe?.abilityChosen) {
-                    await currentAbility.update({
-                        "flags.pe.abilityChosen": ability.tier
-                    });
-                }
-                else if (!currentAbility) {
-                    const newAbility = (await fromUuid(ability.uuid)).toObject();
-                    newAbility.flags.pe = foundry.utils.mergeObject(newAbility.flags?.pe ?? {}, {
-                        abilityChosen: ability.tier
-                    });
-                    toAdd.push(newAbility);
-                }
+        for (const ability of result.abilities?.add ?? []) {
+            const currentAbility = this.itemTypes.ability.find(a => a.slug === ability.slug);
+            if (currentAbility && !currentAbility.flags?.pe?.abilityChosen) {
+                await currentAbility.update({
+                    "flags.pe.abilityChosen": ability.tier
+                });
+            }
+            else if (!currentAbility) {
+                const newAbility = (await fromUuid(ability.uuid)).toObject();
+                newAbility.flags.pe = foundry.utils.mergeObject(newAbility.flags?.pe ?? {}, {
+                    abilityChosen: ability.tier
+                });
+                toAdd.push(newAbility);
             }
         }
-        if (result?.abilities?.remove?.length > 0) {
-            toRemove.push(...result.abilities.remove.map(a => a.id ?? a._id));
-        }
+        toRemove.push(...(result.abilities?.remove ?? []).map(a => a.id ?? a._id));
 
-        if (toRemove.length > 0) await this.deleteEmbeddedDocuments("Item", toRemove);
+        toAdd.push(...(result.capabilities?.add ?? []));
+        toRemove.push(...(result.capabilities?.remove ?? []));
+
+        if (result.moves?.update?.length > 0) await this.updateEmbeddedDocuments("Item", result.moves.update);
+        // Removing an item can take the items it granted with it.
+        const ids = [...new Set(toRemove)].filter(id => this.items.has(id));
+        if (ids.length > 0) await this.deleteEmbeddedDocuments("Item", ids);
         if (toAdd.length > 0) await this.createEmbeddedDocuments("Item", toAdd);
     }
 }

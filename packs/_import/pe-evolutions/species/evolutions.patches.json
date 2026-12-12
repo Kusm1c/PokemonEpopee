@@ -1,0 +1,7835 @@
+[
+ {
+  "_id": "QE7WhquxeuebiEVQ",
+  "_key": "!items!QE7WhquxeuebiEVQ",
+  "name": "Bulbizarre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "82FKtTasFOdAefkZ",
+  "_key": "!items!82FKtTasFOdAefkZ",
+  "name": "Herbizarre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "39vCZexadq6EWF7z",
+  "_key": "!items!39vCZexadq6EWF7z",
+  "name": "Florizarre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "dz1n99NZGRyMwCwJ",
+  "_key": "!items!dz1n99NZGRyMwCwJ",
+  "name": "Méga-Florizarre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "WqQrMFs2dVB0vh1l",
+  "_key": "!items!WqQrMFs2dVB0vh1l",
+  "name": "Salamèche",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "eahXGXlNfrUFuZRV",
+  "_key": "!items!eahXGXlNfrUFuZRV",
+  "name": "Reptincel",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "dn9dly2jnGJmkae5",
+  "_key": "!items!dn9dly2jnGJmkae5",
+  "name": "Dracaufeu",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "JsxdbL4HqPIz1KKk",
+  "_key": "!items!JsxdbL4HqPIz1KKk",
+  "name": "Méga-Dracaufeu X",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "FShKe55sheGWkSvQ",
+  "_key": "!items!FShKe55sheGWkSvQ",
+  "name": "Méga-Dracaufeu Y",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "72ITxiefg7cckeiH",
+  "_key": "!items!72ITxiefg7cckeiH",
+  "name": "Carapuce",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "HYVlJoqwG023Uw9M",
+  "_key": "!items!HYVlJoqwG023Uw9M",
+  "name": "Carabaffe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "avtXcKmKX4MCZ6EM",
+  "_key": "!items!avtXcKmKX4MCZ6EM",
+  "name": "Méga-Tortank",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "EQ24mVBrZXjg07Tg",
+  "_key": "!items!EQ24mVBrZXjg07Tg",
+  "name": "Tortank",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "RriSr9AfZCwAmn1G",
+  "_key": "!items!RriSr9AfZCwAmn1G",
+  "name": "Chenipan",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 7
+   }
+  ]
+ },
+ {
+  "_id": "re4gFj8gasIb2Xn9",
+  "_key": "!items!re4gFj8gasIb2Xn9",
+  "name": "Chrysacier",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 7
+   }
+  ]
+ },
+ {
+  "_id": "6l0LA3HHFuefbvzu",
+  "_key": "!items!6l0LA3HHFuefbvzu",
+  "name": "Papilusion",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 7
+   }
+  ]
+ },
+ {
+  "_id": "lOsj81c2zlTF3LLE",
+  "_key": "!items!lOsj81c2zlTF3LLE",
+  "name": "Aspicot",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 7
+   }
+  ]
+ },
+ {
+  "_id": "KOZovoxDCjPY1MWa",
+  "_key": "!items!KOZovoxDCjPY1MWa",
+  "name": "Coconfort",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 7
+   }
+  ]
+ },
+ {
+  "_id": "1uabFwfSOqCgeeUg",
+  "_key": "!items!1uabFwfSOqCgeeUg",
+  "name": "Dardargnan",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 7
+   }
+  ]
+ },
+ {
+  "_id": "FfxPE8IbItVpP2ri",
+  "_key": "!items!FfxPE8IbItVpP2ri",
+  "name": "Méga-Dardargnan",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 7
+   }
+  ]
+ },
+ {
+  "_id": "ahFk22OKDM9EkDF0",
+  "_key": "!items!ahFk22OKDM9EkDF0",
+  "name": "Roucool",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "fQrMaWuWzSe1i6MI",
+  "_key": "!items!fQrMaWuWzSe1i6MI",
+  "name": "Roucoups",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "ESsLDDnYUCL54v3m",
+  "_key": "!items!ESsLDDnYUCL54v3m",
+  "name": "Méga-Roucarnage",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "1VEdDC2thAnLLnkG",
+  "_key": "!items!1VEdDC2thAnLLnkG",
+  "name": "Roucarnage",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "KHUUSzLEi6WfYaZW",
+  "_key": "!items!KHUUSzLEi6WfYaZW",
+  "name": "Arbok",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "SjhPuBi66mC2WUt8",
+  "_key": "!items!SjhPuBi66mC2WUt8",
+  "name": "Pikachu",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 20
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 25,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "HlI9gr5j8hVqFiPi",
+  "_key": "!items!HlI9gr5j8hVqFiPi",
+  "name": "Raichu",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "qREc2YB4qerJX7O9",
+  "_key": "!items!qREc2YB4qerJX7O9",
+  "name": "Raichu d'Alola",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "we9JbdVh0MbduVd8",
+  "_key": "!items!we9JbdVh0MbduVd8",
+  "name": "Sabelette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "p3Xy6k8mx8dVS2eE",
+  "_key": "!items!p3Xy6k8mx8dVS2eE",
+  "name": "Sablaireau",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "h9nSrVqwOCKx1I9E",
+  "_key": "!items!h9nSrVqwOCKx1I9E",
+  "name": "Nidoran Femelle",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "CHDcHmiZdHaHn3dz",
+  "_key": "!items!CHDcHmiZdHaHn3dz",
+  "name": "Nidorina",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "nRRFrdN5K1O0rAp1",
+  "_key": "!items!nRRFrdN5K1O0rAp1",
+  "name": "Nidoqueen",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "6cZTG6cV939Cg14b",
+  "_key": "!items!6cZTG6cV939Cg14b",
+  "name": "Nidoran Mâle",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "PmYpsdZvQOlw5GhU",
+  "_key": "!items!PmYpsdZvQOlw5GhU",
+  "name": "Nidorino",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "rARAQMSQ46wVBD10",
+  "_key": "!items!rARAQMSQ46wVBD10",
+  "name": "Méga-Nidoking",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "Vxlh5C8OjqFsQe1b",
+  "_key": "!items!Vxlh5C8OjqFsQe1b",
+  "name": "Nidoking",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "z2YDRPXvtldJJ6qO",
+  "_key": "!items!z2YDRPXvtldJJ6qO",
+  "name": "Nosferapti",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "WNB48Q3LpOqzXc7N",
+  "_key": "!items!WNB48Q3LpOqzXc7N",
+  "name": "Nosferalto",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "PoGOh2Mdhy7gp9xH",
+  "_key": "!items!PoGOh2Mdhy7gp9xH",
+  "name": "Mystherbe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 31
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "8595n2S1LGZW6iUt",
+  "_key": "!items!8595n2S1LGZW6iUt",
+  "name": "Ortide",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 31
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "bU2prQRqgd416wBM",
+  "_key": "!items!bU2prQRqgd416wBM",
+  "name": "Rafflesia",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "LKA4owxXRnOAYJPG",
+  "_key": "!items!LKA4owxXRnOAYJPG",
+  "name": "Paras",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "qG3tgDTgjte4QSvS",
+  "_key": "!items!qG3tgDTgjte4QSvS",
+  "name": "Parasect",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "QYggX251msnOjt59",
+  "_key": "!items!QYggX251msnOjt59",
+  "name": "Mimitoss",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "C04DJ14VjOqUA4HR",
+  "_key": "!items!C04DJ14VjOqUA4HR",
+  "name": "Taupiqueur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "g67wyLF5lqEwNgr9",
+  "_key": "!items!g67wyLF5lqEwNgr9",
+  "name": "Taupiqueur d'Alola",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "UR4y5OWyanBaWjKo",
+  "_key": "!items!UR4y5OWyanBaWjKo",
+  "name": "Triopikeur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "rM3WJkGLydXkMe8n",
+  "_key": "!items!rM3WJkGLydXkMe8n",
+  "name": "Triopikeur d'Alola",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "OP5yObVSwRspStna",
+  "_key": "!items!OP5yObVSwRspStna",
+  "name": "Psykokwak",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "NbsWwvJXY3HmrLzX",
+  "_key": "!items!NbsWwvJXY3HmrLzX",
+  "name": "Férosinge",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 28
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "pguuAxogxKNVFegL",
+  "_key": "!items!pguuAxogxKNVFegL",
+  "name": "Colossinge",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 28
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "k2hIIfS6Exwrcrts",
+  "_key": "!items!k2hIIfS6Exwrcrts",
+  "name": "Ptitard",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "yxgMCSyJLQ3xijCF",
+  "_key": "!items!yxgMCSyJLQ3xijCF",
+  "name": "Têtarte",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "2qOkWS63XPduA3Uy",
+  "_key": "!items!2qOkWS63XPduA3Uy",
+  "name": "Tartard",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "kICphW9jGrSVZqya",
+  "_key": "!items!kICphW9jGrSVZqya",
+  "name": "Abra",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 38,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "26yAzT2esdIilE8Y",
+  "_key": "!items!26yAzT2esdIilE8Y",
+  "name": "Kadabra",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "ugEfWwfcuRqGZIW0",
+  "_key": "!items!ugEfWwfcuRqGZIW0",
+  "name": "Alakazam",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 38,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "qUWABJUMukXo7YMR",
+  "_key": "!items!qUWABJUMukXo7YMR",
+  "name": "Méga-Alakazam",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "Kr3QcxB2HksSl3Hw",
+  "_key": "!items!Kr3QcxB2HksSl3Hw",
+  "name": "Machop",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 28
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "4enpR3FusC4ESjdP",
+  "_key": "!items!4enpR3FusC4ESjdP",
+  "name": "Machopeur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 28
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "veKbJozG6HrnKupb",
+  "_key": "!items!veKbJozG6HrnKupb",
+  "name": "Mackogneur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 28
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "PgWOZC8AtihSojgJ",
+  "_key": "!items!PgWOZC8AtihSojgJ",
+  "name": "Chétiflor",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "ED6cKm0fWi3AJcqg",
+  "_key": "!items!ED6cKm0fWi3AJcqg",
+  "name": "Boustiflor",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "QXw0r9ZytkcAdfdH",
+  "_key": "!items!QXw0r9ZytkcAdfdH",
+  "name": "Empiflor",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "T1GsQv1dPxZXqTIJ",
+  "_key": "!items!T1GsQv1dPxZXqTIJ",
+  "name": "Tentacool",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "07C1xktkoENBPgjs",
+  "_key": "!items!07C1xktkoENBPgjs",
+  "name": "Tentacruel",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "2HZXzBLJxiXWFc8M",
+  "_key": "!items!2HZXzBLJxiXWFc8M",
+  "name": "Ponyta",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "SlPY02boB6sEFkJ0",
+  "_key": "!items!SlPY02boB6sEFkJ0",
+  "name": "Ponyta de Galar",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "QgZ5OAH9aBeYauYG",
+  "_key": "!items!QgZ5OAH9aBeYauYG",
+  "name": "Galopa",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "7eLKZ3KNV4T24wZR",
+  "_key": "!items!7eLKZ3KNV4T24wZR",
+  "name": "Galopa de Galar",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "ATJmQ7flkPZAhXK9",
+  "_key": "!items!ATJmQ7flkPZAhXK9",
+  "name": "Ramoloss",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "Kao099stoq3kDnzL",
+  "_key": "!items!Kao099stoq3kDnzL",
+  "name": "Flagadoss",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "LHNvBlIGlyZ76n4I",
+  "_key": "!items!LHNvBlIGlyZ76n4I",
+  "name": "Méga-Flagadoss",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "Pq3LZxB0myyFEDvY",
+  "_key": "!items!Pq3LZxB0myyFEDvY",
+  "name": "Doduo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "Dmsjw7fJJjXeh6LS",
+  "_key": "!items!Dmsjw7fJJjXeh6LS",
+  "name": "Dodrio",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "nDEGfyoAXscDDRS1",
+  "_key": "!items!nDEGfyoAXscDDRS1",
+  "name": "Otaria",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "vp8ZImt7HCVr1Gz7",
+  "_key": "!items!vp8ZImt7HCVr1Gz7",
+  "name": "Lamantine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "ZYHSslDUL8XpLo9s",
+  "_key": "!items!ZYHSslDUL8XpLo9s",
+  "name": "Tadmorv",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "uFGnCiEY7OkMr6bu",
+  "_key": "!items!uFGnCiEY7OkMr6bu",
+  "name": "Tadmorv d'Alola",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "6RU9LEISRDloOtwl",
+  "_key": "!items!6RU9LEISRDloOtwl",
+  "name": "Grotadmorv",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "n76SnZWqYOgVKqfu",
+  "_key": "!items!n76SnZWqYOgVKqfu",
+  "name": "Grotadmorv d'Alola",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "eE7KbLWP5hL4dZrO",
+  "_key": "!items!eE7KbLWP5hL4dZrO",
+  "name": "Fantominus",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 38,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "pd1UPTfiwwhLnGEg",
+  "_key": "!items!pd1UPTfiwwhLnGEg",
+  "name": "Spectrum",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 38,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "z2tr8yRLv3ICUZKY",
+  "_key": "!items!z2tr8yRLv3ICUZKY",
+  "name": "Ectoplasma",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 38,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "TQu7O3e3TOeFpmX5",
+  "_key": "!items!TQu7O3e3TOeFpmX5",
+  "name": "Méga-Ectoplasma",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 38,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "ppvI6OQwOKPT6y3S",
+  "_key": "!items!ppvI6OQwOKPT6y3S",
+  "name": "Soporifik",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "eCalJ1WUghjNuJ6v",
+  "_key": "!items!eCalJ1WUghjNuJ6v",
+  "name": "Hypnomade",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "Wyw1DOWHh1jTIIXj",
+  "_key": "!items!Wyw1DOWHh1jTIIXj",
+  "name": "Krabby",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "SGfKh1iRy7e8RpDR",
+  "_key": "!items!SGfKh1iRy7e8RpDR",
+  "name": "Krabboss",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "KlayP4VCdN4x25LO",
+  "_key": "!items!KlayP4VCdN4x25LO",
+  "name": "Osselait",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "bCBxqDk2zJFgHspo",
+  "_key": "!items!bCBxqDk2zJFgHspo",
+  "name": "Ossatueur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "L3Xn2ZrTY8LOt1mz",
+  "_key": "!items!L3Xn2ZrTY8LOt1mz",
+  "name": "Ossatueur d'Alola",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "PvCR3F4My1rUMYDU",
+  "_key": "!items!PvCR3F4My1rUMYDU",
+  "name": "Smogo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "TxowAcMPdzmnbXzW",
+  "_key": "!items!TxowAcMPdzmnbXzW",
+  "name": "Smogogo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "0DnVp6TazfQRxtfY",
+  "_key": "!items!0DnVp6TazfQRxtfY",
+  "name": "Smogogo de Galar",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "ponVDDjo8A0iKahN",
+  "_key": "!items!ponVDDjo8A0iKahN",
+  "name": "Rhinocorne",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 53,
+    "set": 52
+   }
+  ]
+ },
+ {
+  "_id": "2lktlsd2Qs6MnmSm",
+  "_key": "!items!2lktlsd2Qs6MnmSm",
+  "name": "Rhinoféros",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 53,
+    "set": 52
+   }
+  ]
+ },
+ {
+  "_id": "mjMQHsAk1okVfwTp",
+  "_key": "!items!mjMQHsAk1okVfwTp",
+  "name": "Hypotrempe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "lRu9VtE89K7G2ATZ",
+  "_key": "!items!lRu9VtE89K7G2ATZ",
+  "name": "Hypocéan",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "ldl4hqwki903T0o2",
+  "_key": "!items!ldl4hqwki903T0o2",
+  "name": "Poissirène",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "aTmT7uNPXLRdQ2SH",
+  "_key": "!items!aTmT7uNPXLRdQ2SH",
+  "name": "Poissoroy",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "QO26nVznJW7B7Ern",
+  "_key": "!items!QO26nVznJW7B7Ern",
+  "name": "M. Mime Galarian",
+  "_ops": [
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "E9qgOLqr2UbJ3Y1z",
+  "_key": "!items!E9qgOLqr2UbJ3Y1z",
+  "name": "Amonita",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "FGUfO3VJ7m9PWcMP",
+  "_key": "!items!FGUfO3VJ7m9PWcMP",
+  "name": "Amonistar",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "ZvUnfbbCP9qG6SDi",
+  "_key": "!items!ZvUnfbbCP9qG6SDi",
+  "name": "Kabuto",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "zFyzWHW6FVKaQc0F",
+  "_key": "!items!zFyzWHW6FVKaQc0F",
+  "name": "Kabutops",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "nXU5UKHrExQ1iQPW",
+  "_key": "!items!nXU5UKHrExQ1iQPW",
+  "name": "Minidraco",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 55
+   }
+  ]
+ },
+ {
+  "_id": "qNKW6sKbfOU2rsu2",
+  "_key": "!items!qNKW6sKbfOU2rsu2",
+  "name": "Draco",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 55
+   }
+  ]
+ },
+ {
+  "_id": "JOjBazLK3c4fi51m",
+  "_key": "!items!JOjBazLK3c4fi51m",
+  "name": "Dracolosse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 55
+   }
+  ]
+ },
+ {
+  "_id": "B7L5LSXtauPnBAZG",
+  "_key": "!items!B7L5LSXtauPnBAZG",
+  "name": "Germignon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "tI1RqSzRB3ArdHFC",
+  "_key": "!items!tI1RqSzRB3ArdHFC",
+  "name": "Macronium",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "Ft9tysq56b45FbJa",
+  "_key": "!items!Ft9tysq56b45FbJa",
+  "name": "Méganium",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "oXK3ghZxul4TT7sz",
+  "_key": "!items!oXK3ghZxul4TT7sz",
+  "name": "Héricendre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "SpSbQeRKYomj9jbD",
+  "_key": "!items!SpSbQeRKYomj9jbD",
+  "name": "Feurisson",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "Ud30bFd1oUZ1vUf3",
+  "_key": "!items!Ud30bFd1oUZ1vUf3",
+  "name": "Typhlosion",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "bPALsGF8jgeoXvwe",
+  "_key": "!items!bPALsGF8jgeoXvwe",
+  "name": "Typhlosion de Hisui",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "EgoAdYYoNfG3YqvG",
+  "_key": "!items!EgoAdYYoNfG3YqvG",
+  "name": "Kaiminus",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "t4vvb0FnHN58BVTv",
+  "_key": "!items!t4vvb0FnHN58BVTv",
+  "name": "Crocrodil",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "tLHiY3Vab1fEkSnW",
+  "_key": "!items!tLHiY3Vab1fEkSnW",
+  "name": "Mimigal",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "KSBSOu7LdFFJA6m6",
+  "_key": "!items!KSBSOu7LdFFJA6m6",
+  "name": "Migalos",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "pBk3WezFovoBvQDO",
+  "_key": "!items!pBk3WezFovoBvQDO",
+  "name": "Nostenfer",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "mJ3MCOTTOlPPgYsG",
+  "_key": "!items!mJ3MCOTTOlPPgYsG",
+  "name": "Loupio",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "bh4rPN3ctDfoLocY",
+  "_key": "!items!bh4rPN3ctDfoLocY",
+  "name": "Lanturn",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "Jteq9o1fh9PVt7yH",
+  "_key": "!items!Jteq9o1fh9PVt7yH",
+  "name": "Pichu",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 20
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 25,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "Rs6k9nxQy1MXbtoi",
+  "_key": "!items!Rs6k9nxQy1MXbtoi",
+  "name": "Togepi",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "V5oLnglePqoNCOWh",
+  "_key": "!items!V5oLnglePqoNCOWh",
+  "name": "Togetic",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "KonBzkO4rdBFNCGG",
+  "_key": "!items!KonBzkO4rdBFNCGG",
+  "name": "Joliflor",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "dvUquCRGPr4qV2d6",
+  "_key": "!items!dvUquCRGPr4qV2d6",
+  "name": "Marill",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 20,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "CULepe81Fpr8zFtx",
+  "_key": "!items!CULepe81Fpr8zFtx",
+  "name": "Azumarill",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 20,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "GV3sLBufogCkOPxb",
+  "_key": "!items!GV3sLBufogCkOPxb",
+  "name": "Tarpaud",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "2CGSPSbq8k40KBla",
+  "_key": "!items!2CGSPSbq8k40KBla",
+  "name": "Granivol",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "rDHDHKftidYicKqU",
+  "_key": "!items!rDHDHKftidYicKqU",
+  "name": "Floravol",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "uEcyITiY2jm3aTh7",
+  "_key": "!items!uEcyITiY2jm3aTh7",
+  "name": "Jumpluff",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "C4fEbsZjxcM8G1sN",
+  "_key": "!items!C4fEbsZjxcM8G1sN",
+  "name": "Pomdepik",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "8c8mOqUuqpuyLirq",
+  "_key": "!items!8c8mOqUuqpuyLirq",
+  "name": "Forretress",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "EtKX4IYrYia7ZLuC",
+  "_key": "!items!EtKX4IYrYia7ZLuC",
+  "name": "Snubbull",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 23
+   }
+  ]
+ },
+ {
+  "_id": "4XAPfWJlofR3MR1D",
+  "_key": "!items!4XAPfWJlofR3MR1D",
+  "name": "Granbull",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 23
+   }
+  ]
+ },
+ {
+  "_id": "MT1BfXHTobdNEkJK",
+  "_key": "!items!MT1BfXHTobdNEkJK",
+  "name": "Teddiursa",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "FY8xfSdysNgjEK1L",
+  "_key": "!items!FY8xfSdysNgjEK1L",
+  "name": "Ursaring",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "h6KPS25O2vQGzMd5",
+  "_key": "!items!h6KPS25O2vQGzMd5",
+  "name": "Limagma",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "4Dr7JAB0OHRipou3",
+  "_key": "!items!4Dr7JAB0OHRipou3",
+  "name": "Méga-Volcaropod",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "C89QpaeSJegy5teP",
+  "_key": "!items!C89QpaeSJegy5teP",
+  "name": "Volcaropod",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "iMejggjZWW5Hn3vH",
+  "_key": "!items!iMejggjZWW5Hn3vH",
+  "name": "Marcacrin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 33
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 43
+   }
+  ]
+ },
+ {
+  "_id": "DuAzCaM9gYeMgjBa",
+  "_key": "!items!DuAzCaM9gYeMgjBa",
+  "name": "Cochignon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 33
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 43
+   }
+  ]
+ },
+ {
+  "_id": "b9K7E1FAtWKNtmsU",
+  "_key": "!items!b9K7E1FAtWKNtmsU",
+  "name": "Corayon de Galar",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "AFDqKys135pwsyHp",
+  "_key": "!items!AFDqKys135pwsyHp",
+  "name": "Malosse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "BOMisgbLaFnSHdop",
+  "_key": "!items!BOMisgbLaFnSHdop",
+  "name": "Démolosse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "hTtEvW1EoROwxnvp",
+  "_key": "!items!hTtEvW1EoROwxnvp",
+  "name": "Méga-Démolosse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "p27kQT1V6wLOeFqo",
+  "_key": "!items!p27kQT1V6wLOeFqo",
+  "name": "Hyporoi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "hLO1HpD8zHTjvkTb",
+  "_key": "!items!hLO1HpD8zHTjvkTb",
+  "name": "Embrylex",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 55
+   }
+  ]
+ },
+ {
+  "_id": "HNvTxkHvICYiEsjk",
+  "_key": "!items!HNvTxkHvICYiEsjk",
+  "name": "Ymphect",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 55
+   }
+  ]
+ },
+ {
+  "_id": "D7lYxWihNKyk7Mib",
+  "_key": "!items!D7lYxWihNKyk7Mib",
+  "name": "Méga-Tyranocif",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 55
+   }
+  ]
+ },
+ {
+  "_id": "cEt1fGBJld972G3b",
+  "_key": "!items!cEt1fGBJld972G3b",
+  "name": "Tyranocif",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 55
+   }
+  ]
+ },
+ {
+  "_id": "7sM5BJy0F7kVNFqr",
+  "_key": "!items!7sM5BJy0F7kVNFqr",
+  "name": "Arcko",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "vLfuq5PAWyuGs8Mf",
+  "_key": "!items!vLfuq5PAWyuGs8Mf",
+  "name": "Massko",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "rdEurqxr26ByTW9x",
+  "_key": "!items!rdEurqxr26ByTW9x",
+  "name": "Jungko",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "q8NvxY7vmTv8s18x",
+  "_key": "!items!q8NvxY7vmTv8s18x",
+  "name": "Méga-Jungko",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "08vVg10BhDfQUn87",
+  "_key": "!items!08vVg10BhDfQUn87",
+  "name": "Poussifeu",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "TkDMe3pXZ3TD766U",
+  "_key": "!items!TkDMe3pXZ3TD766U",
+  "name": "Galifeu",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "moolj2clw3bGbhVL",
+  "_key": "!items!moolj2clw3bGbhVL",
+  "name": "Braségali",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "ppMny1bSWYV2Dvn4",
+  "_key": "!items!ppMny1bSWYV2Dvn4",
+  "name": "Méga-Braségali",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "206ZTB0LvwGGq5sx",
+  "_key": "!items!206ZTB0LvwGGq5sx",
+  "name": "Gobou",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "JUeDPHpHZsPPi1G8",
+  "_key": "!items!JUeDPHpHZsPPi1G8",
+  "name": "Flobio",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "8KUTb0i002uhEYJa",
+  "_key": "!items!8KUTb0i002uhEYJa",
+  "name": "Laggron",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "HrQCqjyE07TN5937",
+  "_key": "!items!HrQCqjyE07TN5937",
+  "name": "Méga-Laggron",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "s2NwUMBIUK07Hc7y",
+  "_key": "!items!s2NwUMBIUK07Hc7y",
+  "name": "Medhyèna",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "QYVhuponiUUFuaUz",
+  "_key": "!items!QYVhuponiUUFuaUz",
+  "name": "Grahyèna",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "nvk1eDTUpjZ3FI9C",
+  "_key": "!items!nvk1eDTUpjZ3FI9C",
+  "name": "Zigzaton",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "XBiGi89dKtkp2wZU",
+  "_key": "!items!XBiGi89dKtkp2wZU",
+  "name": "Zigzaton de Galar",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "ExymNrsbDFattJjE",
+  "_key": "!items!ExymNrsbDFattJjE",
+  "name": "Linéon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "IU9ad1lTyNy3kptz",
+  "_key": "!items!IU9ad1lTyNy3kptz",
+  "name": "Linéon de Galar",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "JCLL0uZaWIdivJK0",
+  "_key": "!items!JCLL0uZaWIdivJK0",
+  "name": "Chenipotte",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 14,
+    "set": 10
+   },
+   {
+    "path": "system.evolutions.4.level",
+    "expect": 14,
+    "set": 10
+   }
+  ]
+ },
+ {
+  "_id": "NCsjc0YHh65Ty2fW",
+  "_key": "!items!NCsjc0YHh65Ty2fW",
+  "name": "Armulys",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 14,
+    "set": 10
+   }
+  ]
+ },
+ {
+  "_id": "1DGqCJVArEOqAVaG",
+  "_key": "!items!1DGqCJVArEOqAVaG",
+  "name": "Charmillon",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 14,
+    "set": 10
+   }
+  ]
+ },
+ {
+  "_id": "UVvSVwo5G3g50bzF",
+  "_key": "!items!UVvSVwo5G3g50bzF",
+  "name": "Blindalys",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 14,
+    "set": 10
+   }
+  ]
+ },
+ {
+  "_id": "LQZPNkZkp5L6ffiz",
+  "_key": "!items!LQZPNkZkp5L6ffiz",
+  "name": "Papinox",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 14,
+    "set": 10
+   }
+  ]
+ },
+ {
+  "_id": "Q4Bn0CP2jrH4cXog",
+  "_key": "!items!Q4Bn0CP2jrH4cXog",
+  "name": "Nénupiot",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "xufYOi3NGsKP9vC7",
+  "_key": "!items!xufYOi3NGsKP9vC7",
+  "name": "Lombre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "vDpXKkJpFqD18gzw",
+  "_key": "!items!vDpXKkJpFqD18gzw",
+  "name": "Ludicolo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "zjnIRR4bkHZJX4j2",
+  "_key": "!items!zjnIRR4bkHZJX4j2",
+  "name": "Grainipiot",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "YgjnPn6H6XHEmX4Y",
+  "_key": "!items!YgjnPn6H6XHEmX4Y",
+  "name": "Pifeuil",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "DZbCjKEtWfTjXwWH",
+  "_key": "!items!DZbCjKEtWfTjXwWH",
+  "name": "Tengalice",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "HlheH9l79YTjNA8e",
+  "_key": "!items!HlheH9l79YTjNA8e",
+  "name": "Nirondelle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "7xLWqtjcdUmYspTG",
+  "_key": "!items!7xLWqtjcdUmYspTG",
+  "name": "Hélédelle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "zKYtLVcTNgpj2NYl",
+  "_key": "!items!zKYtLVcTNgpj2NYl",
+  "name": "Arakdo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "yNt7satjUeSHqNrO",
+  "_key": "!items!yNt7satjUeSHqNrO",
+  "name": "Maskadra",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "hTuqr67IA6Ut9oWP",
+  "_key": "!items!hTuqr67IA6Ut9oWP",
+  "name": "Parecool",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "eFxWxqM2ybKJJpYk",
+  "_key": "!items!eFxWxqM2ybKJJpYk",
+  "name": "Vigoroth",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "12oVbmpxK9dKiwUY",
+  "_key": "!items!12oVbmpxK9dKiwUY",
+  "name": "Monaflèmit",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "0rs2oVA5JRvDTLQE",
+  "_key": "!items!0rs2oVA5JRvDTLQE",
+  "name": "Makuhita",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "wvLmNnS3rfPKWrtO",
+  "_key": "!items!wvLmNnS3rfPKWrtO",
+  "name": "Hariyama",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "zrC1npjyPxqfbJ5C",
+  "_key": "!items!zrC1npjyPxqfbJ5C",
+  "name": "Azurill",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 20,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "AbTSlx1JPuv5djq1",
+  "_key": "!items!AbTSlx1JPuv5djq1",
+  "name": "Galekid",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "37n1KRuxzD2vUu6O",
+  "_key": "!items!37n1KRuxzD2vUu6O",
+  "name": "Galegon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "HC0KB3PNA9qnBzVg",
+  "_key": "!items!HC0KB3PNA9qnBzVg",
+  "name": "Galeking",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "TCWgJ9Ux3LK2DuCV",
+  "_key": "!items!TCWgJ9Ux3LK2DuCV",
+  "name": "Méga-Galeking",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "fp0wvzLrfkKmTpRJ",
+  "_key": "!items!fp0wvzLrfkKmTpRJ",
+  "name": "Méditikka",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "Jx6lwUZcIWbnhHVl",
+  "_key": "!items!Jx6lwUZcIWbnhHVl",
+  "name": "Charmina",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "1dKtQn2RkngUfodL",
+  "_key": "!items!1dKtQn2RkngUfodL",
+  "name": "Méga-Charmina",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "i8fAmyZjNnguEXgA",
+  "_key": "!items!i8fAmyZjNnguEXgA",
+  "name": "Dynavolt",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "EBIPfyg8zXbsI7e2",
+  "_key": "!items!EBIPfyg8zXbsI7e2",
+  "name": "Méga-Élecsprint",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "Qqu5nmNevTjoiCpZ",
+  "_key": "!items!Qqu5nmNevTjoiCpZ",
+  "name": "Élecsprint",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "boUJ8TFTOzFPi5O7",
+  "_key": "!items!boUJ8TFTOzFPi5O7",
+  "name": "Gloupti",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "GtW4jVMRb00dt5IX",
+  "_key": "!items!GtW4jVMRb00dt5IX",
+  "name": "Avaltout",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "yJLT4xLZNDfnXyW2",
+  "_key": "!items!yJLT4xLZNDfnXyW2",
+  "name": "Wailmer",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "FaqpweN55tMIeRCc",
+  "_key": "!items!FaqpweN55tMIeRCc",
+  "name": "Wailord",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "oeQNQbA00mOf6qwz",
+  "_key": "!items!oeQNQbA00mOf6qwz",
+  "name": "Chamallot",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "MmMquMqJzJ5FHwg4",
+  "_key": "!items!MmMquMqJzJ5FHwg4",
+  "name": "Camérupt",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "5qRFmmKf8yDjKTFm",
+  "_key": "!items!5qRFmmKf8yDjKTFm",
+  "name": "Méga-Camérupt",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "NvD8IAJxX7eR6i3h",
+  "_key": "!items!NvD8IAJxX7eR6i3h",
+  "name": "Spoink",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "UUWjNieTBcIfK1tN",
+  "_key": "!items!UUWjNieTBcIfK1tN",
+  "name": "Groret",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "pOdbiso2yDZ9bTE2",
+  "_key": "!items!pOdbiso2yDZ9bTE2",
+  "name": "Kraknoix",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "fhziHTKfX2W9fp6a",
+  "_key": "!items!fhziHTKfX2W9fp6a",
+  "name": "Vibraninf",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "tTzOmeo13wBM8xGU",
+  "_key": "!items!tTzOmeo13wBM8xGU",
+  "name": "Libégon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "ZVooiC5F5MtEyAIx",
+  "_key": "!items!ZVooiC5F5MtEyAIx",
+  "name": "Cacnea",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "w0n4cDqEWoHUy6wU",
+  "_key": "!items!w0n4cDqEWoHUy6wU",
+  "name": "Cacturne",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "oVPfRfj7bJgZtN5T",
+  "_key": "!items!oVPfRfj7bJgZtN5T",
+  "name": "Tylton",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "nu0o63q5sOFoPavq",
+  "_key": "!items!nu0o63q5sOFoPavq",
+  "name": "Méga-Altaria",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "Hn0DVkbC3EUliOih",
+  "_key": "!items!Hn0DVkbC3EUliOih",
+  "name": "Balbuto",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "JuJS8IWK2RqTT2CK",
+  "_key": "!items!JuJS8IWK2RqTT2CK",
+  "name": "Kaorine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "a1r2y5TjuRJunPoZ",
+  "_key": "!items!a1r2y5TjuRJunPoZ",
+  "name": "Lilia",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "07nGkHcoDnTI6Xbo",
+  "_key": "!items!07nGkHcoDnTI6Xbo",
+  "name": "Vacilys",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "ucivLUVoS3r1CwA4",
+  "_key": "!items!ucivLUVoS3r1CwA4",
+  "name": "Anorith",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "igGakuBFZSJQQiIC",
+  "_key": "!items!igGakuBFZSJQQiIC",
+  "name": "Armaldo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "PGBUsOKzgDiTbtsY",
+  "_key": "!items!PGBUsOKzgDiTbtsY",
+  "name": "Polichombr",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "Ux3gJ5aVMWpBCU2d",
+  "_key": "!items!Ux3gJ5aVMWpBCU2d",
+  "name": "Branette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "Jtczv3IBC7hB4WLx",
+  "_key": "!items!Jtczv3IBC7hB4WLx",
+  "name": "Méga-Branette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "n68JFVB2UVSdHQZy",
+  "_key": "!items!n68JFVB2UVSdHQZy",
+  "name": "Skelénox",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 37
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 47
+   }
+  ]
+ },
+ {
+  "_id": "ttg8DsXzRdD0eK0v",
+  "_key": "!items!ttg8DsXzRdD0eK0v",
+  "name": "Téraclope",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 37
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 47
+   }
+  ]
+ },
+ {
+  "_id": "3YOF5FQPSUpsPaYm",
+  "_key": "!items!3YOF5FQPSUpsPaYm",
+  "name": "Stalgamin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "RC4PC47oIzixvhxn",
+  "_key": "!items!RC4PC47oIzixvhxn",
+  "name": "Méga-Oniglali",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "XE6SQEW4bMjvL3CW",
+  "_key": "!items!XE6SQEW4bMjvL3CW",
+  "name": "Oniglali",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "VNb6yuFidMdAgwY4",
+  "_key": "!items!VNb6yuFidMdAgwY4",
+  "name": "Obalie",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 44
+   }
+  ]
+ },
+ {
+  "_id": "wZ07zB8krFG9fb41",
+  "_key": "!items!wZ07zB8krFG9fb41",
+  "name": "Phogleur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 44
+   }
+  ]
+ },
+ {
+  "_id": "rF0lszZ4QEzebvpP",
+  "_key": "!items!rF0lszZ4QEzebvpP",
+  "name": "Kaimorse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 44
+   }
+  ]
+ },
+ {
+  "_id": "kVDE0Ts5bExnZijI",
+  "_key": "!items!kVDE0Ts5bExnZijI",
+  "name": "Draby",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "iojCYoloMgnHnJnZ",
+  "_key": "!items!iojCYoloMgnHnJnZ",
+  "name": "Drackhaus",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "natvqPKku321L9nX",
+  "_key": "!items!natvqPKku321L9nX",
+  "name": "Drattak",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "LXwwouiGgKne0TSk",
+  "_key": "!items!LXwwouiGgKne0TSk",
+  "name": "Méga-Drattak",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "2IOykUHegok8apFu",
+  "_key": "!items!2IOykUHegok8apFu",
+  "name": "Tortipouss",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "wDgmHngQ37ZIM72T",
+  "_key": "!items!wDgmHngQ37ZIM72T",
+  "name": "Boskara",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "fFLQxKNn6DgyIMAA",
+  "_key": "!items!fFLQxKNn6DgyIMAA",
+  "name": "Torterra",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "uJtmuB9qPDT4ybo2",
+  "_key": "!items!uJtmuB9qPDT4ybo2",
+  "name": "Tiplouf",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "JoPMoG1zIyj9EiVl",
+  "_key": "!items!JoPMoG1zIyj9EiVl",
+  "name": "Prinplouf",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "YAdR8BzACCztejxr",
+  "_key": "!items!YAdR8BzACCztejxr",
+  "name": "Pingoléon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "kwmmyDfRArlW3nT4",
+  "_key": "!items!kwmmyDfRArlW3nT4",
+  "name": "Étourmi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "c8dC2DVLY9Pb9fWT",
+  "_key": "!items!c8dC2DVLY9Pb9fWT",
+  "name": "Étourvol",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "bfZtUN9G5OAG9gvF",
+  "_key": "!items!bfZtUN9G5OAG9gvF",
+  "name": "Étouraptor",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "gmtsp8sJHuZo0DP6",
+  "_key": "!items!gmtsp8sJHuZo0DP6",
+  "name": "Apitrini",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 21
+   }
+  ]
+ },
+ {
+  "_id": "RjCZYVFREI6AVnuu",
+  "_key": "!items!RjCZYVFREI6AVnuu",
+  "name": "Apireine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 21
+   }
+  ]
+ },
+ {
+  "_id": "swX7xiVoywitZ3cT",
+  "_key": "!items!swX7xiVoywitZ3cT",
+  "name": "Mustébouée",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "Fm5Sy4Kqr082hgZ7",
+  "_key": "!items!Fm5Sy4Kqr082hgZ7",
+  "name": "Mustéflott",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "F4LFP5PZcGGDBjz1",
+  "_key": "!items!F4LFP5PZcGGDBjz1",
+  "name": "Baudrive",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "DshVPV6jPgL0WyT6",
+  "_key": "!items!DshVPV6jPgL0WyT6",
+  "name": "Grodrive",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "TtCnZc4rzV2omwRg",
+  "_key": "!items!TtCnZc4rzV2omwRg",
+  "name": "Chaglam",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "Ov34NlYl6XCg3NCk",
+  "_key": "!items!Ov34NlYl6XCg3NCk",
+  "name": "Chaffreux",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "iiCeIz76MFeOyHye",
+  "_key": "!items!iiCeIz76MFeOyHye",
+  "name": "Méga-Chaffreux",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "mDUeFRp6FQvM6Kdu",
+  "_key": "!items!mDUeFRp6FQvM6Kdu",
+  "name": "Moufouette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "09Re92Zj4THsxtck",
+  "_key": "!items!09Re92Zj4THsxtck",
+  "name": "Moufflair",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "DCYijYYkGmrURlUD",
+  "_key": "!items!DCYijYYkGmrURlUD",
+  "name": "Archéomire",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "VKbfmVKeYr86pzCP",
+  "_key": "!items!VKbfmVKeYr86pzCP",
+  "name": "Archéodong",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "XNng8QIl2aTjJsgz",
+  "_key": "!items!XNng8QIl2aTjJsgz",
+  "name": "Mime-Jr.",
+  "_ops": [
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "oGYtkCr1EVxwmx1L",
+  "_key": "!items!oGYtkCr1EVxwmx1L",
+  "name": "Méga-Carchacrok",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "6q3Ugn4tR9DxWzVU",
+  "_key": "!items!6q3Ugn4tR9DxWzVU",
+  "name": "Hippopotas",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "7rioMizVOpAQ7iah",
+  "_key": "!items!7rioMizVOpAQ7iah",
+  "name": "Hippodocus",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "HeogvZK46tcqzAGh",
+  "_key": "!items!HeogvZK46tcqzAGh",
+  "name": "Rapion",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "wb7FtCCPF5hXu557",
+  "_key": "!items!wb7FtCCPF5hXu557",
+  "name": "Drascore",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "nowbmrjTMyepwJez",
+  "_key": "!items!nowbmrjTMyepwJez",
+  "name": "Cradopaud",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "fbnjiLRfNarH0PWR",
+  "_key": "!items!fbnjiLRfNarH0PWR",
+  "name": "Coatox",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "EhX4hsj86RGPUJdP",
+  "_key": "!items!EhX4hsj86RGPUJdP",
+  "name": "Écayon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "DpBMvMT2EsQ5yHwo",
+  "_key": "!items!DpBMvMT2EsQ5yHwo",
+  "name": "Luminéon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "oUyqIrvsDXLc6uJ0",
+  "_key": "!items!oUyqIrvsDXLc6uJ0",
+  "name": "Blizzi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "x9URHcR6jjW64Jeq",
+  "_key": "!items!x9URHcR6jjW64Jeq",
+  "name": "Blizzaroi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "RZGiXvhK4bSV2oJ3",
+  "_key": "!items!RZGiXvhK4bSV2oJ3",
+  "name": "Méga-Blizzaroi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "VvQF9K2YFjb66BV2",
+  "_key": "!items!VvQF9K2YFjb66BV2",
+  "name": "Rhinastoc",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 53,
+    "set": 52
+   }
+  ]
+ },
+ {
+  "_id": "8KazmYPisjhbWvDl",
+  "_key": "!items!8KazmYPisjhbWvDl",
+  "name": "Togekiss",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "7VDVS4AWV1t0lihT",
+  "_key": "!items!7VDVS4AWV1t0lihT",
+  "name": "Mammochon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 33
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 43
+   }
+  ]
+ },
+ {
+  "_id": "b5dNf6vomI1G9rGO",
+  "_key": "!items!b5dNf6vomI1G9rGO",
+  "name": "Noctunoir",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 37
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 47
+   }
+  ]
+ },
+ {
+  "_id": "QAuSZEWnlmajP6kJ",
+  "_key": "!items!QAuSZEWnlmajP6kJ",
+  "name": "Vipélierre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "KdQEufgv65fblJe3",
+  "_key": "!items!KdQEufgv65fblJe3",
+  "name": "Lianaja",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "nO88ZQHX1jdknr80",
+  "_key": "!items!nO88ZQHX1jdknr80",
+  "name": "Majaspic",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "2Ie9Fhs6aoLdwyIP",
+  "_key": "!items!2Ie9Fhs6aoLdwyIP",
+  "name": "Gruikui",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "I2yp8smShiavO8ds",
+  "_key": "!items!I2yp8smShiavO8ds",
+  "name": "Grotichon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "b7pqXMdyeewZDRie",
+  "_key": "!items!b7pqXMdyeewZDRie",
+  "name": "Roitiflam",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "1GQ6lg79KkyJOtJP",
+  "_key": "!items!1GQ6lg79KkyJOtJP",
+  "name": "Moustillon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "6ji7U877ZH49nJOa",
+  "_key": "!items!6ji7U877ZH49nJOa",
+  "name": "Mateloutre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "WEn2R8Bj7LksMzmm",
+  "_key": "!items!WEn2R8Bj7LksMzmm",
+  "name": "Clamiral",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "m2J3uWC9lcUSIxPn",
+  "_key": "!items!m2J3uWC9lcUSIxPn",
+  "name": "Clamiral de Hisui",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "0Igy5WWxII12GJQh",
+  "_key": "!items!0Igy5WWxII12GJQh",
+  "name": "Ponchiot",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "W4vHNLoSCub9EzB2",
+  "_key": "!items!W4vHNLoSCub9EzB2",
+  "name": "Ponchien",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "oki3LtTP5hq99qSZ",
+  "_key": "!items!oki3LtTP5hq99qSZ",
+  "name": "Mastouffe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "diBAC21V6gm5XfDr",
+  "_key": "!items!diBAC21V6gm5XfDr",
+  "name": "Poichigeon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "1GLfiepJEnwOCDAz",
+  "_key": "!items!1GLfiepJEnwOCDAz",
+  "name": "Colombeau",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "cnVdBvXHugD1Ex8o",
+  "_key": "!items!cnVdBvXHugD1Ex8o",
+  "name": "Déflaisan Femelle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "LOh4h9ZiwIBF9mHN",
+  "_key": "!items!LOh4h9ZiwIBF9mHN",
+  "name": "Déflaisan Male",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 21
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "WrI6iGByOAKBVcCU",
+  "_key": "!items!WrI6iGByOAKBVcCU",
+  "name": "Zébibron",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "V0BtO6QnhXzLpjIb",
+  "_key": "!items!V0BtO6QnhXzLpjIb",
+  "name": "Zéblitz",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "2kZczI7Tu4qYa9m4",
+  "_key": "!items!2kZczI7Tu4qYa9m4",
+  "name": "Nodulithe",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "qSYuhyAQSF0K5tTN",
+  "_key": "!items!qSYuhyAQSF0K5tTN",
+  "name": "Géolithe",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "GHd2iLnSo4zSvH1V",
+  "_key": "!items!GHd2iLnSo4zSvH1V",
+  "name": "Gigalith",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "jVZYs5lUXwPNVQrg",
+  "_key": "!items!jVZYs5lUXwPNVQrg",
+  "name": "Rototaupe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "Ks3UDMY9fAlk9Uwy",
+  "_key": "!items!Ks3UDMY9fAlk9Uwy",
+  "name": "Minotaupe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 31
+   }
+  ]
+ },
+ {
+  "_id": "Cu9MqzGmnSlgozbm",
+  "_key": "!items!Cu9MqzGmnSlgozbm",
+  "name": "Charpenti",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 25
+   }
+  ]
+ },
+ {
+  "_id": "b8B8bD1GgnpwBkGa",
+  "_key": "!items!b8B8bD1GgnpwBkGa",
+  "name": "Ouvrifier",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 25
+   }
+  ]
+ },
+ {
+  "_id": "VdX8cWP9TOGGW9CY",
+  "_key": "!items!VdX8cWP9TOGGW9CY",
+  "name": "Bétochef",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 25
+   }
+  ]
+ },
+ {
+  "_id": "7TtLcoZhu9yWiP5Q",
+  "_key": "!items!7TtLcoZhu9yWiP5Q",
+  "name": "Tritonde",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "4VJGrxWzlgbOPlBD",
+  "_key": "!items!4VJGrxWzlgbOPlBD",
+  "name": "Batracné",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "1NZk2ooEEATpbLpc",
+  "_key": "!items!1NZk2ooEEATpbLpc",
+  "name": "Crapustule",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "M82FWNN1qAptvytn",
+  "_key": "!items!M82FWNN1qAptvytn",
+  "name": "Larveyette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "p46ujKq7poRaEOfo",
+  "_key": "!items!p46ujKq7poRaEOfo",
+  "name": "Couverdure",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "p2t30Oy2NWDtPshH",
+  "_key": "!items!p2t30Oy2NWDtPshH",
+  "name": "Manternel",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   }
+  ]
+ },
+ {
+  "_id": "c3U4luLkAATRbMq7",
+  "_key": "!items!c3U4luLkAATRbMq7",
+  "name": "Venipatte",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "d39wl1yOKWNTi4Ot",
+  "_key": "!items!d39wl1yOKWNTi4Ot",
+  "name": "Scobolide",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "9Io4NR0Va4Ey4UG6",
+  "_key": "!items!9Io4NR0Va4Ey4UG6",
+  "name": "Brutapode",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "f2wzor9U5J88Js42",
+  "_key": "!items!f2wzor9U5J88Js42",
+  "name": "Mascaïman",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 29
+   }
+  ]
+ },
+ {
+  "_id": "4PsXdiJ2lv6jrpFl",
+  "_key": "!items!4PsXdiJ2lv6jrpFl",
+  "name": "Escroco",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 29
+   }
+  ]
+ },
+ {
+  "_id": "ZsEBSgCs4ETtJZHf",
+  "_key": "!items!ZsEBSgCs4ETtJZHf",
+  "name": "Crocorible",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 29
+   }
+  ]
+ },
+ {
+  "_id": "NTYDGMtFzpDweYat",
+  "_key": "!items!NTYDGMtFzpDweYat",
+  "name": "Darumarond",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "aSYqN7pN8cXRR866",
+  "_key": "!items!aSYqN7pN8cXRR866",
+  "name": "Darumacho",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "OryRh4Kr0wae5WBM",
+  "_key": "!items!OryRh4Kr0wae5WBM",
+  "name": "Darumacho Mode Transe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "CBC6ZlS3AgVxkLdl",
+  "_key": "!items!CBC6ZlS3AgVxkLdl",
+  "name": "Crabicoque",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "T5X7V08d2lRUzH1T",
+  "_key": "!items!T5X7V08d2lRUzH1T",
+  "name": "Crabaraque",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "GeN5IzdJl3cE9pUN",
+  "_key": "!items!GeN5IzdJl3cE9pUN",
+  "name": "Baggiguane",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 35,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "t0Zujg7TN2b8212R",
+  "_key": "!items!t0Zujg7TN2b8212R",
+  "name": "Baggaïd",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 35,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "6bUROOJqngfiDki2",
+  "_key": "!items!6bUROOJqngfiDki2",
+  "name": "Tutafeh",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "cIsuBlgL1WMmCoof",
+  "_key": "!items!cIsuBlgL1WMmCoof",
+  "name": "Tutankafer",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "M36f5YXSmzHZwbqn",
+  "_key": "!items!M36f5YXSmzHZwbqn",
+  "name": "Carapagos",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "lLEsYkQaLWnSwdT5",
+  "_key": "!items!lLEsYkQaLWnSwdT5",
+  "name": "Mégapagos",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "8dmDiF4yaxasURtc",
+  "_key": "!items!8dmDiF4yaxasURtc",
+  "name": "Arkéapti",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "MX7yHZ54aahd8bZl",
+  "_key": "!items!MX7yHZ54aahd8bZl",
+  "name": "Nucléos",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 41
+   }
+  ]
+ },
+ {
+  "_id": "MQSj1Mbes86jrioM",
+  "_key": "!items!MQSj1Mbes86jrioM",
+  "name": "Méios",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 41
+   }
+  ]
+ },
+ {
+  "_id": "VpaKmN8soEMujbcz",
+  "_key": "!items!VpaKmN8soEMujbcz",
+  "name": "Symbios",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 41
+   }
+  ]
+ },
+ {
+  "_id": "sX6muGQOfL4SePp0",
+  "_key": "!items!sX6muGQOfL4SePp0",
+  "name": "Sorbébé",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 47
+   }
+  ]
+ },
+ {
+  "_id": "bwfqPV4jAUNI4Vy1",
+  "_key": "!items!bwfqPV4jAUNI4Vy1",
+  "name": "Sorboul",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 47
+   }
+  ]
+ },
+ {
+  "_id": "9lLGWicAgFVgT4Wo",
+  "_key": "!items!9lLGWicAgFVgT4Wo",
+  "name": "Sorbouboul",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 47
+   }
+  ]
+ },
+ {
+  "_id": "1RuHtzaJmjhC5Zcl",
+  "_key": "!items!1RuHtzaJmjhC5Zcl",
+  "name": "Viskuse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "19EhBsa4vAvm9sv3",
+  "_key": "!items!19EhBsa4vAvm9sv3",
+  "name": "Moyade",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "sSEf2W8K5NyTWUhl",
+  "_key": "!items!sSEf2W8K5NyTWUhl",
+  "name": "Statitik",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "r6M3ktpmKzaByapX",
+  "_key": "!items!r6M3ktpmKzaByapX",
+  "name": "Mygavolt",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "CvTurEN7pOkLZsPZ",
+  "_key": "!items!CvTurEN7pOkLZsPZ",
+  "name": "Grindur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "LCUg5IW02jcm20an",
+  "_key": "!items!LCUg5IW02jcm20an",
+  "name": "Noacier",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "3aY5ivcokE7FYIQH",
+  "_key": "!items!3aY5ivcokE7FYIQH",
+  "name": "Tic",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 49
+   }
+  ]
+ },
+ {
+  "_id": "W2FkyIxMkt4iVE9T",
+  "_key": "!items!W2FkyIxMkt4iVE9T",
+  "name": "Clic",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 49
+   }
+  ]
+ },
+ {
+  "_id": "exEehHOT5mb36grb",
+  "_key": "!items!exEehHOT5mb36grb",
+  "name": "Cliticlic",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 49
+   }
+  ]
+ },
+ {
+  "_id": "tEbUTZR8OIDLOVvH",
+  "_key": "!items!tEbUTZR8OIDLOVvH",
+  "name": "Anchwatt",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 39
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 49
+   }
+  ]
+ },
+ {
+  "_id": "LA4n2NuATXXDewrc",
+  "_key": "!items!LA4n2NuATXXDewrc",
+  "name": "Lampéroie",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 39
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 49
+   }
+  ]
+ },
+ {
+  "_id": "wv5mX8fP1CeONLw0",
+  "_key": "!items!wv5mX8fP1CeONLw0",
+  "name": "Ohmassacre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 39
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 49
+   }
+  ]
+ },
+ {
+  "_id": "hEDh83qVteNOfaQw",
+  "_key": "!items!hEDh83qVteNOfaQw",
+  "name": "Lewsor",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "LusvdzCcG3LDScWj",
+  "_key": "!items!LusvdzCcG3LDScWj",
+  "name": "Neitram",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "9RbsMnZ5caNtQ6eF",
+  "_key": "!items!9RbsMnZ5caNtQ6eF",
+  "name": "Funécire",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 41
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 51
+   }
+  ]
+ },
+ {
+  "_id": "mVR70KWKiS3zhReP",
+  "_key": "!items!mVR70KWKiS3zhReP",
+  "name": "Mélancolux",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 41
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 51
+   }
+  ]
+ },
+ {
+  "_id": "spuYwZpd31UIjlSe",
+  "_key": "!items!spuYwZpd31UIjlSe",
+  "name": "Lugulabre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 41
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 51
+   }
+  ]
+ },
+ {
+  "_id": "ANq4Bj4a7wPVVcTG",
+  "_key": "!items!ANq4Bj4a7wPVVcTG",
+  "name": "Coupenotte",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "caVLNx4IkIX5nBxt",
+  "_key": "!items!caVLNx4IkIX5nBxt",
+  "name": "Incisache",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "HiEQxariUFPOyqMD",
+  "_key": "!items!HiEQxariUFPOyqMD",
+  "name": "Tranchodon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 38
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "ZVyUS1sGNHGCANdJ",
+  "_key": "!items!ZVyUS1sGNHGCANdJ",
+  "name": "Polarhume",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "BursQnUnaoTjwJ7D",
+  "_key": "!items!BursQnUnaoTjwJ7D",
+  "name": "Polagriffe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "CqXN6bP2aI09i2Wf",
+  "_key": "!items!CqXN6bP2aI09i2Wf",
+  "name": "Kungfouine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "MM3i1wcCYrQx9e2l",
+  "_key": "!items!MM3i1wcCYrQx9e2l",
+  "name": "Shaofouine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "WjSwVJob4oAP3UdF",
+  "_key": "!items!WjSwVJob4oAP3UdF",
+  "name": "Gringolem",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 43
+   }
+  ]
+ },
+ {
+  "_id": "FhrL271NSjgIH20P",
+  "_key": "!items!FhrL271NSjgIH20P",
+  "name": "Golemastoc",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 43
+   }
+  ]
+ },
+ {
+  "_id": "3J3T6um9bktiCYxB",
+  "_key": "!items!3J3T6um9bktiCYxB",
+  "name": "Scalpion",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 52
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 52,
+    "set": 62
+   }
+  ]
+ },
+ {
+  "_id": "C1lZLDOUU68fLhX9",
+  "_key": "!items!C1lZLDOUU68fLhX9",
+  "name": "Scalproie",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 52
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 52,
+    "set": 62
+   }
+  ]
+ },
+ {
+  "_id": "oEloDPEyPLyAusmi",
+  "_key": "!items!oEloDPEyPLyAusmi",
+  "name": "Furaiglon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 54
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "N3IuFDYb2Kp2zJ0B",
+  "_key": "!items!N3IuFDYb2Kp2zJ0B",
+  "name": "Gueriaigle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "ogFge5xpV8cFVkPq",
+  "_key": "!items!ogFge5xpV8cFVkPq",
+  "name": "Gueriaigle de Hisui",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "1MDX6jR5jDv4EQMC",
+  "_key": "!items!1MDX6jR5jDv4EQMC",
+  "name": "Vostourno",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "msFTf6EICSeV3oWA",
+  "_key": "!items!msFTf6EICSeV3oWA",
+  "name": "Vaututrice",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "mHoNrMRHE5SSx078",
+  "_key": "!items!mHoNrMRHE5SSx078",
+  "name": "Solochi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 50
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 64
+   }
+  ]
+ },
+ {
+  "_id": "2dulWk2IDCU5y7Pa",
+  "_key": "!items!2dulWk2IDCU5y7Pa",
+  "name": "Diamat",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 50
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 64
+   }
+  ]
+ },
+ {
+  "_id": "6FUSlURnk8PFNTd9",
+  "_key": "!items!6FUSlURnk8PFNTd9",
+  "name": "Trioxhydre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 50
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 64
+   }
+  ]
+ },
+ {
+  "_id": "9kHXtDJQxJ1NhXGm",
+  "_key": "!items!9kHXtDJQxJ1NhXGm",
+  "name": "Pyronille",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 59
+   }
+  ]
+ },
+ {
+  "_id": "uLEW6ueLvrAyGyC7",
+  "_key": "!items!uLEW6ueLvrAyGyC7",
+  "name": "Pyrax",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 59
+   }
+  ]
+ },
+ {
+  "_id": "0hnLztbSRYMCf4eQ",
+  "_key": "!items!0hnLztbSRYMCf4eQ",
+  "name": "Marisson",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "C9weMo9le2sQiV5A",
+  "_key": "!items!C9weMo9le2sQiV5A",
+  "name": "Boguérisse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "0T76sb5df0RmBZIr",
+  "_key": "!items!0T76sb5df0RmBZIr",
+  "name": "Blindépique",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "FWranlRGJOe7x6aw",
+  "_key": "!items!FWranlRGJOe7x6aw",
+  "name": "Grenousse",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "C7gpGPIczGtWXJlH",
+  "_key": "!items!C7gpGPIczGtWXJlH",
+  "name": "Croâporal",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "Y2wS2LzOPESpNmoA",
+  "_key": "!items!Y2wS2LzOPESpNmoA",
+  "name": "Amphinobi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "51GGK7yA1WYCVhfu",
+  "_key": "!items!51GGK7yA1WYCVhfu",
+  "name": "Passerouge",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "fMPUNhutBex9baJd",
+  "_key": "!items!fMPUNhutBex9baJd",
+  "name": "Braisillon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "71xHNFjfULPzo6RB",
+  "_key": "!items!71xHNFjfULPzo6RB",
+  "name": "Talonflame",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "xYMcDRTQo5icwBKf",
+  "_key": "!items!xYMcDRTQo5icwBKf",
+  "name": "Lépidonille",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 9
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 10,
+    "set": 12
+   }
+  ]
+ },
+ {
+  "_id": "xSBxy5du2LfGp9Yz",
+  "_key": "!items!xSBxy5du2LfGp9Yz",
+  "name": "Pérégrain",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 9
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 10,
+    "set": 12
+   }
+  ]
+ },
+ {
+  "_id": "aGa2E9dycwCVwQBh",
+  "_key": "!items!aGa2E9dycwCVwQBh",
+  "name": "Prismillon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 5,
+    "set": 9
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 10,
+    "set": 12
+   }
+  ]
+ },
+ {
+  "_id": "rVSlnlD6VovEY2FQ",
+  "_key": "!items!rVSlnlD6VovEY2FQ",
+  "name": "Hélionceau",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "y4sDVQ4IXWvJ2JRc",
+  "_key": "!items!y4sDVQ4IXWvJ2JRc",
+  "name": "Némélios",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "w2umpxPjqV99mnUR",
+  "_key": "!items!w2umpxPjqV99mnUR",
+  "name": "Flabébé",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 19
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 29
+   }
+  ]
+ },
+ {
+  "_id": "H5HUoJWnWf6ysTWw",
+  "_key": "!items!H5HUoJWnWf6ysTWw",
+  "name": "Floette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 19
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 29
+   }
+  ]
+ },
+ {
+  "_id": "fnQQQDZAppjLbvU7",
+  "_key": "!items!fnQQQDZAppjLbvU7",
+  "name": "Florges",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 19
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 29
+   }
+  ]
+ },
+ {
+  "_id": "KVm4qxGpIEKDNHyU",
+  "_key": "!items!KVm4qxGpIEKDNHyU",
+  "name": "Cabriolaine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "fSDmCc0nxPuebYGF",
+  "_key": "!items!fSDmCc0nxPuebYGF",
+  "name": "Chevroum",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "e8CeEaxKvQYXG4f1",
+  "_key": "!items!e8CeEaxKvQYXG4f1",
+  "name": "Pandespiègle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "2begcKbJJrezSOZP",
+  "_key": "!items!2begcKbJJrezSOZP",
+  "name": "Pandarbare",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 32
+   }
+  ]
+ },
+ {
+  "_id": "CW4vD7MiPYvvHz7V",
+  "_key": "!items!CW4vD7MiPYvvHz7V",
+  "name": "Monorpale",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "ZlH9AHktXwIbu0CO",
+  "_key": "!items!ZlH9AHktXwIbu0CO",
+  "name": "Dimoclès",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "c7d9DjeaqEzOye0y",
+  "_key": "!items!c7d9DjeaqEzOye0y",
+  "name": "Exagide (Forme Assaut)",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "KPbpCDAdBcKmdsyz",
+  "_key": "!items!KPbpCDAdBcKmdsyz",
+  "name": "Exagide (Forme Parade)",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "MTtokyp3jIlaj6b1",
+  "_key": "!items!MTtokyp3jIlaj6b1",
+  "name": "Opermine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "e5JJqxfo04L0Sf5d",
+  "_key": "!items!e5JJqxfo04L0Sf5d",
+  "name": "Golgopathe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "X2kt21ojJnSBCSFZ",
+  "_key": "!items!X2kt21ojJnSBCSFZ",
+  "name": "Venalgue",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "UTl1jGyEfJ33ronS",
+  "_key": "!items!UTl1jGyEfJ33ronS",
+  "name": "Kravarech",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "idETn2uwVWVuFgwh",
+  "_key": "!items!idETn2uwVWVuFgwh",
+  "name": "Flingouste",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "Bbu9oDERiWKOo8Tf",
+  "_key": "!items!Bbu9oDERiWKOo8Tf",
+  "name": "Gamblast",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "6GuDDN4aRcLqCAm0",
+  "_key": "!items!6GuDDN4aRcLqCAm0",
+  "name": "Ptyranidur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "EKxyFeiu5sXzG37z",
+  "_key": "!items!EKxyFeiu5sXzG37z",
+  "name": "Rexillius",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "5hC1ZOe4CxvzrdSd",
+  "_key": "!items!5hC1ZOe4CxvzrdSd",
+  "name": "Amagara",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "wksrt0HepSP9D0dY",
+  "_key": "!items!wksrt0HepSP9D0dY",
+  "name": "Dragmara",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "JGdA7GyOyNTAxzVz",
+  "_key": "!items!JGdA7GyOyNTAxzVz",
+  "name": "Mucuscule",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 40
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 20,
+    "set": 40
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 40,
+    "set": 50
+   },
+   {
+    "path": "system.evolutions.4.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "gf3Q2vv3aVEfaFRN",
+  "_key": "!items!gf3Q2vv3aVEfaFRN",
+  "name": "Colimucus",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 40
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "6LinrOW2HoR49lWt",
+  "_key": "!items!6LinrOW2HoR49lWt",
+  "name": "Colimucus de Hisui",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 40
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "58VSIQjKf2lwb0Nn",
+  "_key": "!items!58VSIQjKf2lwb0Nn",
+  "name": "Muplodocus",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 40
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "lRn7YH6sUxjxJCs5",
+  "_key": "!items!lRn7YH6sUxjxJCs5",
+  "name": "Muplodocus de Hisui",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 40
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 50
+   }
+  ]
+ },
+ {
+  "_id": "Dbpdr4XzmNQTaybH",
+  "_key": "!items!Dbpdr4XzmNQTaybH",
+  "name": "Grelaçon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "mLP8KHfsynytkVwu",
+  "_key": "!items!mLP8KHfsynytkVwu",
+  "name": "Séracrawl",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "7J9ykWTqLypTc4fO",
+  "_key": "!items!7J9ykWTqLypTc4fO",
+  "name": "Séracrawl de Hisui",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 37
+   }
+  ]
+ },
+ {
+  "_id": "R5p1IfIVJrXhE95m",
+  "_key": "!items!R5p1IfIVJrXhE95m",
+  "name": "Sonistrelle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "DsdW0Ff6J3D7BNfT",
+  "_key": "!items!DsdW0Ff6J3D7BNfT",
+  "name": "Bruyverne",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 48
+   }
+  ]
+ },
+ {
+  "_id": "JgfHJZAfmXPdzT6O",
+  "_key": "!items!JgfHJZAfmXPdzT6O",
+  "name": "Otaquin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "qoEthyRA3dsqFEaM",
+  "_key": "!items!qoEthyRA3dsqFEaM",
+  "name": "Otarlette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "bkK27wncHgLgQPx7",
+  "_key": "!items!bkK27wncHgLgQPx7",
+  "name": "Oratoria",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 17
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "9UF8HbERdrKdfqXl",
+  "_key": "!items!9UF8HbERdrKdfqXl",
+  "name": "Picassaut",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "ywYMN4NOqxtQtTBO",
+  "_key": "!items!ywYMN4NOqxtQtTBO",
+  "name": "Piclairon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "RxtsCQSLfXfMFuRg",
+  "_key": "!items!RxtsCQSLfXfMFuRg",
+  "name": "Bazoucan",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 14
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "HbhPQReEOfDYq1rI",
+  "_key": "!items!HbhPQReEOfDYq1rI",
+  "name": "Vorastérie",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "KPSNJUJ7RmSXDRCp",
+  "_key": "!items!KPSNJUJ7RmSXDRCp",
+  "name": "Prédastérie",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "6m8tViV45oS4p8Io",
+  "_key": "!items!6m8tViV45oS4p8Io",
+  "name": "Araqua",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "GtqdzGUUqSRdQSH2",
+  "_key": "!items!GtqdzGUUqSRdQSH2",
+  "name": "Tarenbulle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "Kiws5gdQXpumUFws",
+  "_key": "!items!Kiws5gdQXpumUFws",
+  "name": "Mimantis",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "9woMecBIhOJavDuN",
+  "_key": "!items!9woMecBIhOJavDuN",
+  "name": "Floramantis",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "6vpL0SZxRZoZtNrR",
+  "_key": "!items!6vpL0SZxRZoZtNrR",
+  "name": "Spododo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "cb4GL8ItKGFnmw3k",
+  "_key": "!items!cb4GL8ItKGFnmw3k",
+  "name": "Lampignon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "OYderFX8NpTCkWzu",
+  "_key": "!items!OYderFX8NpTCkWzu",
+  "name": "Tritox",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "jXtmKsXKasKNpZUS",
+  "_key": "!items!jXtmKsXKasKNpZUS",
+  "name": "Malamandre",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 33
+   }
+  ]
+ },
+ {
+  "_id": "VtM44O7vwXCbWUPh",
+  "_key": "!items!VtM44O7vwXCbWUPh",
+  "name": "Nounourson",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "MvlaOOAZNmGvD5a7",
+  "_key": "!items!MvlaOOAZNmGvD5a7",
+  "name": "Chelours",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 27
+   }
+  ]
+ },
+ {
+  "_id": "KjN5NMaIARfxVBTD",
+  "_key": "!items!KjN5NMaIARfxVBTD",
+  "name": "Croquine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "ZylVjWBtYR6lQOzj",
+  "_key": "!items!ZylVjWBtYR6lQOzj",
+  "name": "Candine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "dTboHZf4dOMhKdvY",
+  "_key": "!items!dTboHZf4dOMhKdvY",
+  "name": "Sucreine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "akNO6p4xc5Xpihca",
+  "_key": "!items!akNO6p4xc5Xpihca",
+  "name": "Sovkipou",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "lPaGBFAzipkOAsJX",
+  "_key": "!items!lPaGBFAzipkOAsJX",
+  "name": "Sarmuraï",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "Gtb1PzYhYVc6v4Yj",
+  "_key": "!items!Gtb1PzYhYVc6v4Yj",
+  "name": "Bacabouh",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "GpCXK4x9bGFYmOyu",
+  "_key": "!items!GpCXK4x9bGFYmOyu",
+  "name": "Trépassable",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "LPhIt4U1fd49dyc6",
+  "_key": "!items!LPhIt4U1fd49dyc6",
+  "name": "Bébécaille",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "X8N8JKQkvDOOscib",
+  "_key": "!items!X8N8JKQkvDOOscib",
+  "name": "Écaïd",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "ILilRN1xKP4PzO64",
+  "_key": "!items!ILilRN1xKP4PzO64",
+  "name": "Ékaïser",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 35
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 45
+   }
+  ]
+ },
+ {
+  "_id": "h8xBR4CJTuO0UMyG",
+  "_key": "!items!h8xBR4CJTuO0UMyG",
+  "name": "Cosmog",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 43
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 53
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 40,
+    "set": 53
+   }
+  ]
+ },
+ {
+  "_id": "yrNmpcezIp1QWXoN",
+  "_key": "!items!yrNmpcezIp1QWXoN",
+  "name": "Cosmovum",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 43
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 53
+   },
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 40,
+    "set": 53
+   }
+  ]
+ },
+ {
+  "_id": "AYmAUADUnNN4ml7F",
+  "_key": "!items!AYmAUADUnNN4ml7F",
+  "name": "Solgaleo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 43
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 53
+   }
+  ]
+ },
+ {
+  "_id": "UXCzqI0GbDOSYNyU",
+  "_key": "!items!UXCzqI0GbDOSYNyU",
+  "name": "Lunala",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 43
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 53
+   }
+  ]
+ },
+ {
+  "_id": "PkiH0308StjTW8BH",
+  "_key": "!items!PkiH0308StjTW8BH",
+  "name": "Ouistempo",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "Gs6pKghOORkbcAJR",
+  "_key": "!items!Gs6pKghOORkbcAJR",
+  "name": "Badabouin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "Fs0QNVESdR7GFTiF",
+  "_key": "!items!Fs0QNVESdR7GFTiF",
+  "name": "Gorythmic",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "U3WYd0GbKrhZgUBZ",
+  "_key": "!items!U3WYd0GbKrhZgUBZ",
+  "name": "Flambino",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "VBrKVYFGfEOCmMQz",
+  "_key": "!items!VBrKVYFGfEOCmMQz",
+  "name": "Lapyro",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "38fAztxkS7AMrF2Y",
+  "_key": "!items!38fAztxkS7AMrF2Y",
+  "name": "Pyrobut",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "QSdcJpKWXXCOeo1O",
+  "_key": "!items!QSdcJpKWXXCOeo1O",
+  "name": "Larméléon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "Igb78gNMkNl9n4YW",
+  "_key": "!items!Igb78gNMkNl9n4YW",
+  "name": "Arrozard",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "IfPQyzbcwLkJlwot",
+  "_key": "!items!IfPQyzbcwLkJlwot",
+  "name": "Lézargus",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "Dosxd8SpZxs0vevJ",
+  "_key": "!items!Dosxd8SpZxs0vevJ",
+  "name": "Rongourmand",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "Clooe4PMVmF0uzZl",
+  "_key": "!items!Clooe4PMVmF0uzZl",
+  "name": "Rongrigou",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "vYxNKRCOW8uNjMNk",
+  "_key": "!items!vYxNKRCOW8uNjMNk",
+  "name": "Goupilou",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "6e9DUkKaaikliNju",
+  "_key": "!items!6e9DUkKaaikliNju",
+  "name": "Roublenard",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   }
+  ]
+ },
+ {
+  "_id": "fi7g4pISZD4WKI6x",
+  "_key": "!items!fi7g4pISZD4WKI6x",
+  "name": "Moumouton",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "oXjBvB5KOJ8A2drZ",
+  "_key": "!items!oXjBvB5KOJ8A2drZ",
+  "name": "Moumouflon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "cOX7owMMngoUwMuc",
+  "_key": "!items!cOX7owMMngoUwMuc",
+  "name": "Khélocrok",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "AQ9qifYrieLVBOPi",
+  "_key": "!items!AQ9qifYrieLVBOPi",
+  "name": "Torgamord",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "RMMpk9DUZ9w8WKMG",
+  "_key": "!items!RMMpk9DUZ9w8WKMG",
+  "name": "Charbi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "uCnQbaxNhVAxZxko",
+  "_key": "!items!uCnQbaxNhVAxZxko",
+  "name": "Wagomine",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "a1wb87izDWK7wCra",
+  "_key": "!items!a1wb87izDWK7wCra",
+  "name": "Monthracite",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "A0sBewaxj0epSaUU",
+  "_key": "!items!A0sBewaxj0epSaUU",
+  "name": "Verpom",
+  "_ops": [
+   {
+    "path": "system.evolutions.4.level",
+    "expect": 40,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "bWYtW02JhEhlfeyl",
+  "_key": "!items!bWYtW02JhEhlfeyl",
+  "name": "Dunaja",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "xiYkNYfaMVjRk5is",
+  "_key": "!items!xiYkNYfaMVjRk5is",
+  "name": "Dunaconda",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "NxuuVfoktLTY7u5s",
+  "_key": "!items!NxuuVfoktLTY7u5s",
+  "name": "Embrochet",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "a3EntQYiPJedHdXV",
+  "_key": "!items!a3EntQYiPJedHdXV",
+  "name": "Hastacuda",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "OagS41k7bv7Z4xHc",
+  "_key": "!items!OagS41k7bv7Z4xHc",
+  "name": "Toxizap",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "pSsgHsezw2wW3osW",
+  "_key": "!items!pSsgHsezw2wW3osW",
+  "name": "Salarsen",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "8COAhJVFwnNwuRkY",
+  "_key": "!items!8COAhJVFwnNwuRkY",
+  "name": "Bibichut",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "oVOsvITiEQtVgwJL",
+  "_key": "!items!oVOsvITiEQtVgwJL",
+  "name": "Chapotus",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "BTHXItDXeFYCSfl9",
+  "_key": "!items!BTHXItDXeFYCSfl9",
+  "name": "Sorcilence",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "okYNWJgMsds9EBBB",
+  "_key": "!items!okYNWJgMsds9EBBB",
+  "name": "Grimalin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "wdTwL5OJEtf1rROj",
+  "_key": "!items!wdTwL5OJEtf1rROj",
+  "name": "Fourbelin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "UOHpvGB85niPBIFJ",
+  "_key": "!items!UOHpvGB85niPBIFJ",
+  "name": "Angoliath",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 32
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "exPkpcHcH3mkLAmm",
+  "_key": "!items!exPkpcHcH3mkLAmm",
+  "name": "Ixon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 20
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "R2MTSFGbjnqfhX50",
+  "_key": "!items!R2MTSFGbjnqfhX50",
+  "name": "Corayôme",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "MM130pPnlDaECIJz",
+  "_key": "!items!MM130pPnlDaECIJz",
+  "name": "M. Glaquette",
+  "_ops": [
+   {
+    "path": "system.evolutions.3.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "B7aWbXcrUg4QgjcD",
+  "_key": "!items!B7aWbXcrUg4QgjcD",
+  "name": "Charibari",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "qOaRvjLpZlM8p75a",
+  "_key": "!items!qOaRvjLpZlM8p75a",
+  "name": "Pachyradjah",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 34
+   }
+  ]
+ },
+ {
+  "_id": "OyxN2yM9rtfIZjTj",
+  "_key": "!items!OyxN2yM9rtfIZjTj",
+  "name": "Fantyrm",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 50
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 60
+   }
+  ]
+ },
+ {
+  "_id": "wa3o8AQVV7WNgMRm",
+  "_key": "!items!wa3o8AQVV7WNgMRm",
+  "name": "Dispareptil",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 50
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 60
+   }
+  ]
+ },
+ {
+  "_id": "9KbqPIv9oHukUfQY",
+  "_key": "!items!9KbqPIv9oHukUfQY",
+  "name": "Lanssorien",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 50
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 60
+   }
+  ]
+ },
+ {
+  "_id": "8dNSG4cMA6qGeg8l",
+  "_key": "!items!8dNSG4cMA6qGeg8l",
+  "name": "Ursaking",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "DS9ztGc1otikvdEL",
+  "_key": "!items!DS9ztGc1otikvdEL",
+  "name": "Ursaking Lune Vermeille",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 30
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 35,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "WleT1OgzCIv6T9Pf",
+  "_key": "!items!WleT1OgzCIv6T9Pf",
+  "name": "Coiffeton",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "uredGuKpwMZPvKSX",
+  "_key": "!items!uredGuKpwMZPvKSX",
+  "name": "Canarbello",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "K5fuZQCKkVy4jHPc",
+  "_key": "!items!K5fuZQCKkVy4jHPc",
+  "name": "Palmaval",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 16
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 36
+   }
+  ]
+ },
+ {
+  "_id": "eQhJkBto4mwFDAjW",
+  "_key": "!items!eQhJkBto4mwFDAjW",
+  "name": "Lilliterelle",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "tYChVtVHj3Gw45rh",
+  "_key": "!items!tYChVtVHj3Gw45rh",
+  "name": "Gambex",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 24
+   }
+  ]
+ },
+ {
+  "_id": "5FDsGdJgYsxQN06U",
+  "_key": "!items!5FDsGdJgYsxQN06U",
+  "name": "Pohm",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "tqclQivBDUVdp1Mt",
+  "_key": "!items!tqclQivBDUVdp1Mt",
+  "name": "Pohmotte",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "1pFql1hcnwppyvZq",
+  "_key": "!items!1pFql1hcnwppyvZq",
+  "name": "Pohmarmotte",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 18
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "awtuugIhvIiKzuAQ",
+  "_key": "!items!awtuugIhvIiKzuAQ",
+  "name": "Pâtachiot",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "rLoDpvIjAWn2GTw1",
+  "_key": "!items!rLoDpvIjAWn2GTw1",
+  "name": "Briochien",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "WlPrKgLQcmwhfoeZ",
+  "_key": "!items!WlPrKgLQcmwhfoeZ",
+  "name": "Olivini",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "W7ZQ7HbwcIw4OQcI",
+  "_key": "!items!W7ZQ7HbwcIw4OQcI",
+  "name": "Olivado",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 25
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "mBK3OqwDBhdUBx67",
+  "_key": "!items!mBK3OqwDBhdUBx67",
+  "name": "Arboliva",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 25
+   }
+  ]
+ },
+ {
+  "_id": "RSXAqkKksFScVBHF",
+  "_key": "!items!RSXAqkKksFScVBHF",
+  "name": "Selutin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 24
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "pKU9dmDzgBf5MXym",
+  "_key": "!items!pKU9dmDzgBf5MXym",
+  "name": "Amassel",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 24
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "9JcF2NI1V0EJlc17",
+  "_key": "!items!9JcF2NI1V0EJlc17",
+  "name": "Gigansel",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 24
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "8rttm23K8iWNwYf6",
+  "_key": "!items!8rttm23K8iWNwYf6",
+  "name": "Gribouraigne",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "WRvoxJMpoBAcuYbZ",
+  "_key": "!items!WRvoxJMpoBAcuYbZ",
+  "name": "Tag-Tag",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 28
+   }
+  ]
+ },
+ {
+  "_id": "iFuiBYLue3j5oXyv",
+  "_key": "!items!iFuiBYLue3j5oXyv",
+  "name": "Flotillon",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "Cl379ErmeYZzaiSu",
+  "_key": "!items!Cl379ErmeYZzaiSu",
+  "name": "Cléopsytra",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "L7b09YELPuxKmk4g",
+  "_key": "!items!L7b09YELPuxKmk4g",
+  "name": "Forgerette",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 24
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "PzsTqk3mmbQapWt7",
+  "_key": "!items!PzsTqk3mmbQapWt7",
+  "name": "Forgella",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 24
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "1iGVCSUD7Kuu5V2Y",
+  "_key": "!items!1iGVCSUD7Kuu5V2Y",
+  "name": "Forgelina",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 15,
+    "set": 24
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "mH6roPWWC3uv4Cc1",
+  "_key": "!items!mH6roPWWC3uv4Cc1",
+  "name": "Taupikeau",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "P9nP3xDM0tqeqiSD",
+  "_key": "!items!P9nP3xDM0tqeqiSD",
+  "name": "Triopikeau",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 26
+   }
+  ]
+ },
+ {
+  "_id": "tHVM9407ZhO7XaOu",
+  "_key": "!items!tHVM9407ZhO7XaOu",
+  "name": "Dofin",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "2DQAPWNuTQaQHOMW",
+  "_key": "!items!2DQAPWNuTQaQHOMW",
+  "name": "Superdofin (Forme Ordinaire)",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "bsN60L9oZQ3DM31I",
+  "_key": "!items!bsN60L9oZQ3DM31I",
+  "name": "Superdofin (Forme Super)",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 35,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "jVe1WVSlIH2mf132",
+  "_key": "!items!jVe1WVSlIH2mf132",
+  "name": "Vrombi",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "h2zVIMFEgX7UTmcm",
+  "_key": "!items!h2zVIMFEgX7UTmcm",
+  "name": "Vrombotor",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 40
+   }
+  ]
+ },
+ {
+  "_id": "EmX1wmsIG0gShzrs",
+  "_key": "!items!EmX1wmsIG0gShzrs",
+  "name": "Germéclat",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "zAHrb8P2gjaqglo7",
+  "_key": "!items!zAHrb8P2gjaqglo7",
+  "name": "Floréclat",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "RhidZYWXVMIU7xDq",
+  "_key": "!items!RhidZYWXVMIU7xDq",
+  "name": "Toutombe",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "oqtDzuiAagthVQJ0",
+  "_key": "!items!oqtDzuiAagthVQJ0",
+  "name": "Tomberro",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 25,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "U0hmoL9rpAg3tnN0",
+  "_key": "!items!U0hmoL9rpAg3tnN0",
+  "name": "Courrousinge",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 28
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 30,
+    "set": 38
+   }
+  ]
+ },
+ {
+  "_id": "3Z1v650coi2TaDMt",
+  "_key": "!items!3Z1v650coi2TaDMt",
+  "name": "Scalpereur",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 52
+   },
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 52,
+    "set": 62
+   }
+  ]
+ },
+ {
+  "_id": "k0M1P8yzMsQZHvyr",
+  "_key": "!items!k0M1P8yzMsQZHvyr",
+  "name": "Frigodo",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 50,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "PaUtPZnl7cYzBcld",
+  "_key": "!items!PaUtPZnl7cYzBcld",
+  "name": "Cryodo",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 50,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "gYUSA5DAXKW9LLqw",
+  "_key": "!items!gYUSA5DAXKW9LLqw",
+  "name": "Glaivodo",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 50,
+    "set": 54
+   }
+  ]
+ },
+ {
+  "_id": "dkQPNz0RLbgzWMLq",
+  "_key": "!items!dkQPNz0RLbgzWMLq",
+  "name": "Pomdramour",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "jAIJeRtRc1sUekjO",
+  "_key": "!items!jAIJeRtRc1sUekjO",
+  "name": "Pomdorochi",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 40,
+    "set": 30
+   }
+  ]
+ },
+ {
+  "_id": "ZGnXMq7X6HWu7M1J",
+  "_key": "!items!ZGnXMq7X6HWu7M1J",
+  "name": "Opermine de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "6staOhiNSmqEAEAx",
+  "_key": "!items!6staOhiNSmqEAEAx",
+  "name": "Golgopathe de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 39
+   }
+  ]
+ },
+ {
+  "_id": "JkNOAHd4EobqdSPx",
+  "_key": "!items!JkNOAHd4EobqdSPx",
+  "name": "SPOILER03 de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "MG3JIO2iCQ9rg87K",
+  "_key": "!items!MG3JIO2iCQ9rg87K",
+  "name": "SPOILER04 de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 30,
+    "set": 42
+   }
+  ]
+ },
+ {
+  "_id": "cF4HahgpZMODx9s8",
+  "_key": "!items!cF4HahgpZMODx9s8",
+  "name": "SPOILER05 de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 45,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "fR2uUZd35XRT0XbP",
+  "_key": "!items!fR2uUZd35XRT0XbP",
+  "name": "SPOILER06 de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 45,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "F5vgjbVAsn6Prr6C",
+  "_key": "!items!F5vgjbVAsn6Prr6C",
+  "name": "SPOILER07 de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.2.level",
+    "expect": 45,
+    "set": 35
+   }
+  ]
+ },
+ {
+  "_id": "Tq7mWx2LpR9dKf4B",
+  "_key": "!items!Tq7mWx2LpR9dKf4B",
+  "name": "SPOILER14 de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ },
+ {
+  "_id": "Hn3vYc8ZsE5gJa6Q",
+  "_key": "!items!Hn3vYc8ZsE5gJa6Q",
+  "name": "SPOILER15 de Teleta",
+  "_ops": [
+   {
+    "path": "system.evolutions.1.level",
+    "expect": 20,
+    "set": 22
+   }
+  ]
+ }
+]

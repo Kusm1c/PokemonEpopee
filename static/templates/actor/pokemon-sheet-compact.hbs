@@ -453,6 +453,22 @@
                         <input type="text" name="system.species" value="{{actor.system.species}}" data-dtype="String" disabled />
                         {{/if}}
                     </div>
+                    {{#if (and actor.species editable)}}
+                    <div class="swsh-body mb-1 pe-species-tools">
+                        <select class="pe-evolution-select">
+                            <option value="" selected disabled>{{localize "SPECIES.Evolutions"}}…</option>
+                            {{#each speciesStages as |stage|}}
+                            <option value="{{stage.slug}}">{{stage.label}}</option>
+                            {{/each}}
+                        </select>
+                        <button type="button" class="pe-reset-sprite" title="{{peLocalize "PTU.Epopee.Sheet.ResetSprite"}}">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button type="button" class="pe-reset-token" title="{{peLocalize "PTU.Epopee.Sheet.ResetToken"}}">
+                            <i class="fas fa-circle-user"></i>
+                        </button>
+                    </div>
+                    {{/if}}
                 </div>
 
                 <div class="swsh-box" style="text-align: center;">
