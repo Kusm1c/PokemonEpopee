@@ -7702,3 +7702,29 @@ a.content-link {
         color: #c0392b;
     }
 }
+
+/* Epopee: the title bar of an inventory section - rename, settings and add on one row, not wrapped under each other. */
+.pe.sheet.gen8.actor .item-list-header .item-controls.pe-section-controls {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.pe.sheet.gen8.actor .item-list-header .item-controls.pe-section-controls .item-control.category-rename,
+.pe.sheet.gen8.actor .item-list-header .item-controls.pe-section-controls .item-control.item-settings {
+  flex: 0 0 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  background: #ffffffa6;
+  color: rgba(0, 0, 0, 0.6);
+  border-radius: 5px;
+}
+
+.pe.sheet.gen8.actor .item-list-header .item-controls.pe-section-controls .item-control.category-rename:hover,
+.pe.sheet.gen8.actor .item-list-header .item-controls.pe-section-controls .item-control.item-settings:hover {
+  background: #788898cc;
+  text-shadow: unset;
+}

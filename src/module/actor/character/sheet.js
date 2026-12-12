@@ -13,7 +13,9 @@ import { localize } from "../../i18n.js";
 import { isMaxControlOverridden, maxControlLevel } from "./progression.js";
 import { clampStages } from "../../combat-math/formula.js";
 import { SheetLayoutConfig, applySheetLayout } from "../sheet/sheet-layout.js";
-import { DROP_CATEGORY, getCategoryLabels, promptRenameSection } from "../sheet/inventory-sections.js";
+import { DROP_CATEGORY, getCategoryLinks, ownerActor, prepareLinkedSections, promptConfigureSection } from "../sheet/inventory-sections.js";
+import { giveItem, transferItem } from "../sheet/inventory-transfer.js";
+import { createItemsOn, updateItemsOn } from "../../system/gm-relay.js";
 
 export class PTUCharacterSheet extends PTUActorSheet {
 
@@ -69,8 +71,14 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		data["ballStyle"] = this.ballStyle;
 
-		// Epopee: the names this actor gave its inventory sections.
-		data.categoryLabels = getCategoryLabels(this.actor);
+		// Epopee: the names this actor gave its inventory sections, and the sections that
+		// show another character's inventory instead of items of their own.
+		const linked = prepareLinkedSections(this.actor);
+		data.categoryLabels = linked.labels;
+		data.linkedActorIds = linked.actorIds;
+		if (data.items_categorized) {
+			for (const [category, items] of Object.entries(linked.items)) data.items_categorized[category] = items;
+		}
 
 		// Setup Item Columns
 		if (this.actor.getFlag("pe", "itemColumns") === undefined) {
@@ -446,12 +454,13 @@ export class PTUCharacterSheet extends PTUActorSheet {
 			config.render(true);
 		});
 
-		// Epopee: rename an inventory section from its title bar.
+		// Epopee: configure an inventory section from its title bar - its name, and the
+		// inventory it references.
 		html.find('.item-control.category-rename').click(async (ev) => {
 			ev.preventDefault();
 			const category = ev.currentTarget.dataset.category;
 			if (!category) return;
-			await promptRenameSection(this.actor, category);
+			await promptConfigureSection(this.actor, category);
 		});
 
 		html.find('.rollable.skill').click(this._onSkillRoll.bind(this));
@@ -482,8 +491,9 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		html.find('.item .item-icon.rollable').click((event) => {
 			event.preventDefault();
-			const itemId = $(event.currentTarget).closest("li.item").data("item-id");
-			const item = this.actor.items.get(itemId);
+			// An item of a referenced inventory is rolled by the character who carries it.
+			const li = $(event.currentTarget).closest("li.item");
+			const item = ownerActor(this.actor, li[0]).items.get(li.data("item-id"));
 			if (!item) return;
 
 			return item.roll?.(event);
@@ -519,32 +529,40 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		html.find('.item-enable').click((ev) => {
 			const li = $(ev.currentTarget).parents('.item');
+			const owner = ownerActor(this.actor, li[0]);
+			if (!this._canEditOn(owner)) return;
 			/** @type {PTUItem} */
-			const item = this.actor.items.get(li.data('itemId'));
+			const item = owner.items.get(li.data('itemId'));
 			return item?.toggleEnableState?.();
 		});
 
 		html.find('.item-to-chat').click((ev) => {
 			const li = $(ev.currentTarget).parents('.item');
 			// Common moves are not embedded: they only exist among the attacks.
-			const item = this.actor.items.get(li.data('itemId')) ?? this.actor.attacks?.get(li.data('itemId'))?.item;
+			const owner = ownerActor(this.actor, li[0]);
+			const item = owner.items.get(li.data('itemId')) ?? owner.attacks?.get(li.data('itemId'))?.item;
 			return item?.sendToChat?.();
 		});
 
-		html.find(".item-quantity input[type='number']").change((ev) => {
+		html.find(".item-quantity input[type='number']").change(async (ev) => {
 			const value = Number(ev.currentTarget.value);
 			const id = ev.currentTarget.dataset.itemId;
-			if (value >= 0 && id) {
-				const item = this.actor.items.get(id);
-				item?.update({ "system.quantity": value });
-			}
+			if (!(value >= 0) || !id) return;
+
+			// The quantity of a referenced inventory's item changes on its own character,
+			// through the GM when the user does not own them.
+			const owner = ownerActor(this.actor, ev.currentTarget);
+			if (owner !== this.actor) return updateItemsOn(owner, [{ _id: id, "system.quantity": value }]);
+
+			const item = this.actor.items.get(id);
+			item?.update({ "system.quantity": value });
 		});
 
 		// Update Inventory Item
 		html.find('.item-edit').click((ev) => {
 			const li = $(ev.currentTarget).parents('.item');
-			const item = this.actor.items.get(li.data('itemId'));
-			item.sheet.render(true);
+			const item = ownerActor(this.actor, li[0]).items.get(li.data('itemId'));
+			item?.sheet.render(true);
 		});
 
 		html.find('.item-delete').click(this._onItemDelete.bind(this));
@@ -583,7 +601,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		const binding = $(t).data("binding");
 
 
-		const item = this.actor.items.get(id);
+		const item = ownerActor(this.actor, t).items.get(id);
 		const updateParams = {};
 		updateParams[binding] = value;
 		if (item) { item.update(updateParams, {}); }
@@ -599,6 +617,12 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		const itemData = item.toObject();
 
 		const category = $(event.target).closest(".color-wrapper").data("category");
+
+		// Epopee: sections that reference another character's inventory.
+		if (item.type === "item") {
+			const handled = await this._onDropLinkedItem(item, itemData, category);
+			if (handled !== undefined) return handled;
+		}
 
 		const dropTarget = event.target?.closest("[data-item-id]");
 		if (item.category === "feat" && dropTarget) {
@@ -658,6 +682,67 @@ export class PTUCharacterSheet extends PTUActorSheet {
 	}
 
 	/**
+	 * Epopee: a drop that involves a referenced inventory - onto one of its sections, or
+	 * out of one. Moving between characters is a transfer, not a copy: the source loses it.
+	 *
+	 * @returns {Promise<boolean|undefined>} what the drop handler returns, or undefined
+	 *          when the drop has nothing to do with a referenced inventory
+	 */
+	async _onDropLinkedItem(item, itemData, category) {
+		const links = getCategoryLinks(this.actor);
+		const linkedIds = new Set(Object.values(links).map(link => link?.actorId).filter(Boolean));
+		const source = item.parent instanceof Actor ? item.parent : null;
+		const link = category ? links[category] : null;
+
+		// Onto a section that shows another character's items: they go to that character.
+		if (link) {
+			const target = game.actors.get(link.actorId);
+			if (!target || !target.testUserPermission(game.user, "OBSERVER")) {
+				ui.notifications.warn(localize("PTU.Epopee.Inventory.Sections.NotVisible"));
+				return false;
+			}
+			if (source?.id === target.id) return false;
+			if (source && (source.id === this.actor.id || linkedIds.has(source.id))) {
+				await transferItem(item, target);
+				return false;
+			}
+			await giveItem(target, itemData);
+			return false;
+		}
+
+		// Out of a referenced inventory, onto a section of this one.
+		if (source && source.id !== this.actor.id && linkedIds.has(source.id)) {
+			await transferItem(item, this.actor, { category: category || DROP_CATEGORY });
+			return false;
+		}
+
+		return undefined;
+	}
+
+	/** Whether the user can change an item of `actor` from this sheet: their own, or one they own. */
+	_canEditOn(actor) {
+		if (actor === this.actor || actor.isOwner) return true;
+		ui.notifications.warn(localize("PTU.Epopee.Inventory.Sections.NoPermission", { actor: actor.name }));
+		return false;
+	}
+
+	/**
+	 * An item of a referenced inventory is dragged as the item of the character who
+	 * carries it, not of this sheet's actor.
+	 * @override
+	 */
+	_onDragStart(event) {
+		const li = event.currentTarget;
+		const owner = ownerActor(this.actor, li);
+		if (owner === this.actor || !li.dataset.itemId) return super._onDragStart(event);
+
+		if ("link" in event.target.dataset) return;
+		const item = owner.items.get(li.dataset.itemId);
+		if (!item) return;
+		event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
+	}
+
+	/**
 	 * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
 	 * @param {Event} event   The originating click event
 	 * @private
@@ -669,6 +754,9 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		const type = header.dataset.type;
 		// Grab any data associated with this control.
 		const data = foundry.utils.duplicate(header.dataset);
+		// Epopee: the "+" of a section that references an inventory adds to that character.
+		const linkedActorId = data.linkedActor;
+		delete data.linkedActor;
 		// Initialize a default name.
 		const name = `New ${game.i18n.localize(`TYPES.Item.${type}`)}`;
 		// Prepare the item object.
@@ -686,7 +774,8 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		// Finally, create the item!
 		console.debug("Created new item", itemData);
-		return this.actor.createEmbeddedDocuments("Item", [itemData]);
+		const target = (linkedActorId && game.actors.get(linkedActorId)) || this.actor;
+		return createItemsOn(target, [itemData]);
 	}
 
 	/**
@@ -697,7 +786,11 @@ export class PTUCharacterSheet extends PTUActorSheet {
 	_onItemDelete(event) {
 		const li = $(event.currentTarget).parents('.item');
 		const itemId = li.data('itemId');
-		const item = this.actor.items.get(itemId);
+		// An item of a referenced inventory is deleted from the character who carries it,
+		// and only by someone who owns them.
+		const owner = ownerActor(this.actor, li[0]);
+		if (!this._canEditOn(owner)) return;
+		const item = owner.items.get(itemId);
 		if (!item) throw new Error(`Item ${itemId} not found`);
 
 		const deleteItem = async () => {
@@ -708,7 +801,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 			return deleteItem();
 		}
 
-		const granter = this.actor.items.get(item.flags.pe?.grantedBy?.id ?? "");
+		const granter = owner.items.get(item.flags.pe?.grantedBy?.id ?? "");
 		if (granter) {
 			const parentGrant = Object.values(granter?.flags.pe?.itemGrants ?? {}).find((g) => g.id === item.id);
 
@@ -722,7 +815,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		if (item.flags.pe?.itemGrants) {
 			for (const grant of Object.values(item.flags.pe.itemGrants)) {
-				const grantee = this.actor.items.get(grant.id);
+				const grantee = owner.items.get(grant.id);
 				if (grantee && grantee.flags.pe.grantedBy.onDelete === "restrict") {
 					return Dialog.prompt({
 						title: game.i18n.localize("DIALOG.DeleteItem.Title"),

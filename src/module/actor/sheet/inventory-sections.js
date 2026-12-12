@@ -12,6 +12,11 @@ import { localize } from "../../i18n.js";
  *
  * That makes an expedition inventory possible: the GM sets a few empty sections and each
  * player renames one to their own name.
+ *
+ * A section can also *reference* another character's inventory
+ * (`flags.pe.itemCategoryLinks`, `{ [key]: { actorId, showAll } }`): the section then shows
+ * that character's own items - by default only those that take inventory slots - and what
+ * is done with them (roll, edit, move) is done on the character they belong to.
  */
 
 /** Inventory category a dropped item lands in when it is not dropped on one. */
@@ -19,6 +24,9 @@ export const DROP_CATEGORY = "Temporaire";
 
 /** Actor flag holding the shown names, by section key. */
 export const LABELS_FLAG = "itemCategoryLabels";
+
+/** Actor flag holding the referenced inventories, by section key. */
+export const LINKS_FLAG = "itemCategoryLinks";
 
 /** Longest shown name; a section title has to fit a sheet column. */
 export const MAX_LABEL_LENGTH = 40;
@@ -67,24 +75,6 @@ function knownCategories(actor) {
     const known = new Set([...(columns.one ?? []), ...(columns.two ?? []), ...(columns.available ?? [])]);
     for (const item of actor.itemTypes.item ?? []) known.add(item.system.category || "Misc");
     return known;
-}
-
-/**
- * Set a section's shown name. An empty name goes back to the default one.
- *
- * @param {Actor} actor
- * @param {string} category the section's key
- * @param {string} name
- */
-export async function renameSection(actor, category, name) {
-    const label = cleanName(name);
-    const labels = foundry.utils.duplicate(getCategoryLabels(actor));
-
-    if (!label || label === defaultCategoryLabel(category)) delete labels[category];
-    else labels[category] = label;
-
-    // "==" replaces the whole object: a plain update would merge, and could not drop a key.
-    await actor.update({ [`flags.pe.==${LABELS_FLAG}`]: labels });
 }
 
 /**
@@ -143,39 +133,204 @@ export async function deleteSection(actor, category) {
     await actor.setFlag("pe", "itemColumns", columns);
 
     const labels = foundry.utils.duplicate(getCategoryLabels(actor));
-    if (category in labels) {
+    const links = foundry.utils.duplicate(getCategoryLinks(actor));
+    if (category in labels || category in links) {
         delete labels[category];
-        await actor.update({ [`flags.pe.==${LABELS_FLAG}`]: labels });
+        delete links[category];
+        await actor.update({
+            [`flags.pe.==${LABELS_FLAG}`]: labels,
+            [`flags.pe.==${LINKS_FLAG}`]: links
+        });
     }
     return true;
 }
 
-/** Ask for a section's new name, then apply it. Resolves to the name, or null if cancelled. */
-export async function promptRenameSection(actor, category) {
-    const labels = getCategoryLabels(actor);
-    const current = categoryLabel(category, labels);
+/**
+ * Set a section's shown name and the inventory it references, in one update.
+ *
+ * @param {Actor} actor
+ * @param {string} category the section's key
+ * @param {{label: string, actorId: string, showAll: boolean}} config `actorId` empty for a section of its own
+ */
+export async function configureSection(actor, category, { label, actorId, showAll }) {
+    const labels = foundry.utils.duplicate(getCategoryLabels(actor));
+    const links = foundry.utils.duplicate(getCategoryLinks(actor));
 
-    const name = await Dialog.prompt({
-        title: localize("PTU.Epopee.Inventory.Sections.RenameTitle"),
-        content: `<form><div class="form-group"><label>${localize("PTU.Epopee.Inventory.Sections.RenamePrompt")}</label>`
-            + `<input type="text" name="pe-section-name" maxlength="${MAX_LABEL_LENGTH}" autofocus></div></form>`,
-        label: localize("PTU.Epopee.Inventory.Sections.Rename"),
+    const name = cleanName(label);
+    if (!name || name === defaultCategoryLabel(category)) delete labels[category];
+    else labels[category] = name;
+
+    if (actorId) links[category] = { actorId, showAll: showAll === true };
+    else delete links[category];
+
+    // "==" replaces the whole object: a plain update would merge, and could not drop a key.
+    await actor.update({
+        [`flags.pe.==${LABELS_FLAG}`]: labels,
+        [`flags.pe.==${LINKS_FLAG}`]: links
+    });
+}
+
+/** The characters an inventory can reference: other trainers the user can see. */
+export function linkableActors(actor) {
+    return game.actors
+        .filter(other => other.type === "character"
+            && other.id !== actor.id
+            && !other.getFlag("pe", "sharedInventory")
+            && other.testUserPermission(game.user, "OBSERVER"))
+        .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * The "Configurer" window of a section: its shown name, and the inventory it references.
+ * Resolves to true once saved, null if cancelled.
+ */
+export async function promptConfigureSection(actor, category) {
+    const labels = getCategoryLabels(actor);
+    const link = getCategoryLinks(actor)[category] ?? null;
+    const defaultLabel = defaultCategoryLabel(category);
+    const current = categoryLabel(category, labels);
+    const ownCount = (actor.itemTypes.item ?? []).filter(item => (item.system.category || "Misc") === category).length;
+
+    const candidates = linkableActors(actor);
+    // A reference to an actor the user cannot list any more must survive a save.
+    const kept = link?.actorId && !candidates.some(c => c.id === link.actorId) ? game.actors.get(link.actorId) : null;
+    if (kept) candidates.push(kept);
+
+    const esc = foundry.utils.escapeHTML;
+    const options = candidates
+        .map(c => `<option value="${c.id}"${c.id === link?.actorId ? " selected" : ""}>${esc(c.name)}</option>`)
+        .join("");
+    const T = key => localize(`PTU.Epopee.Inventory.Sections.${key}`);
+
+    const content = `<form class="pe-section-config">`
+        + `<div class="form-group"><label>${T("Name")}</label>`
+        + `<input type="text" name="label" maxlength="${MAX_LABEL_LENGTH}" autocomplete="off"></div>`
+        + `<p class="notes">${T("NameHint")}</p>`
+        + `<div class="form-group"><label>${T("LinkedInventory")}</label>`
+        + `<select name="actorId"><option value="">${T("LinkNone")}</option>${options}</select></div>`
+        + `<p class="notes">${T("LinkHint")}</p>`
+        + `<div class="form-group"><label>${T("ShowAll")}</label>`
+        + `<input type="checkbox" name="showAll"${link?.showAll ? " checked" : ""}></div>`
+        + `<p class="notes">${T("ShowAllHint")}</p>`
+        + (ownCount ? `<p class="notes">${localize("PTU.Epopee.Inventory.Sections.OwnItemsHidden", { count: ownCount })}</p>` : "")
+        + `</form>`;
+
+    const result = await Dialog.prompt({
+        title: T("ConfigureTitle"),
+        content,
+        label: T("Save"),
         render: html => {
-            const input = html.find('input[name="pe-section-name"]');
-            input.val(current).trigger("select");
+            const name = html.find('input[name="label"]');
+            const select = html.find('select[name="actorId"]');
+            const showAll = html.find('input[name="showAll"]');
+            let lastAuto = defaultLabel;
+
+            name.val(current).trigger("select");
+            const sync = () => showAll.prop("disabled", !select.val());
+            sync();
+
+            // Choosing an inventory names the section after its character, unless it was named by hand.
+            select.on("change", () => {
+                const chosen = game.actors.get(select.val());
+                const typed = name.val().trim();
+                if (chosen && (!typed || typed === lastAuto || typed === defaultLabel)) {
+                    name.val(chosen.name);
+                    lastAuto = chosen.name;
+                }
+                sync();
+            });
+
             // Enter confirms, instead of submitting the dialog's own form and reloading it.
-            input.on("keydown", event => {
+            name.on("keydown", event => {
                 if (event.key !== "Enter") return;
                 event.preventDefault();
                 html.closest(".app").find(".dialog-button").first().trigger("click");
             });
         },
-        callback: html => html.find('input[name="pe-section-name"]').val()
+        callback: html => ({
+            label: html.find('input[name="label"]').val(),
+            actorId: html.find('select[name="actorId"]').val(),
+            showAll: html.find('input[name="showAll"]').prop("checked")
+        })
     }).catch(() => null);
 
-    if (name === null || name === undefined) return null;
-    await renameSection(actor, category, name);
-    return name;
+    if (!result) return null;
+    await configureSection(actor, category, result);
+    return true;
+}
+
+/** The actor's referenced inventories, `{ key: { actorId, showAll } }`. Never null. */
+export function getCategoryLinks(actor) {
+    const stored = actor?.getFlag?.("pe", LINKS_FLAG);
+    return stored && typeof stored === "object" ? stored : {};
+}
+
+/**
+ * The actor an element of the sheet belongs to: the one a section references when the
+ * element sits inside an item of that section (`data-actor-id`), the sheet's own actor
+ * otherwise. Everything that acts on an item from the sheet - roll it, edit it, change
+ * its quantity - asks this first, so a Poke Ball shown in the expedition inventory is
+ * thrown by the character who carries it.
+ *
+ * @param {Actor} sheetActor
+ * @param {Element} element
+ * @returns {Actor}
+ */
+export function ownerActor(sheetActor, element) {
+    const id = element?.closest?.("[data-actor-id]")?.dataset?.actorId;
+    if (!id || id === sheetActor.id) return sheetActor;
+    return game.actors.get(id) ?? sheetActor;
+}
+
+/** Slots an actor's items take, against what its inventory holds. Same rule as the sheet's own counter. */
+export function inventorySlots(actor) {
+    const perItem = game.settings.get("pe", "inventoryCountMode") === "types";
+    const used = (actor.itemTypes.item ?? []).reduce(
+        (n, item) => n + (item.system.free ? 0 : (perItem ? 1 : (Number(item.system.quantity) || 1))),
+        0
+    );
+    return { used, max: Number(actor.system.epopee?.itemSlots ?? 20) };
+}
+
+/**
+ * The items of a referenced inventory a section shows: those that take slots, or all of
+ * them. A bag that takes no slot still shows when something inside it does.
+ */
+function linkedItems(target, showAll) {
+    return (target.itemTypes.item ?? [])
+        .filter(item => showAll || !item.system.free || (item.grants ?? []).some(grant => !grant.system.free))
+        .sort((a, b) => (a.sort || 0) - (b.sort || 0));
+}
+
+/**
+ * What the sheet needs to draw the sections that reference another inventory.
+ *
+ * @param {Actor} actor
+ * @returns {{items: object, labels: object, actorIds: object}} the referenced items by
+ *          section, every section's shown name (the referenced character's slots appended),
+ *          and the referenced character by section - only for one the user can see
+ */
+export function prepareLinkedSections(actor) {
+    const labels = getCategoryLabels(actor);
+    const result = { items: {}, labels: { ...labels }, actorIds: {} };
+
+    for (const [category, link] of Object.entries(getCategoryLinks(actor))) {
+        const target = game.actors.get(link?.actorId);
+        const named = typeof labels[category] === "string" && labels[category].trim() ? labels[category] : null;
+        const base = named ?? target?.name ?? defaultCategoryLabel(category);
+
+        if (!target || !target.testUserPermission(game.user, "OBSERVER")) {
+            result.items[category] = [];
+            result.labels[category] = `${base} (${localize("PTU.Epopee.Inventory.Sections.Inaccessible")})`;
+            continue;
+        }
+
+        const { used, max } = inventorySlots(target);
+        result.items[category] = linkedItems(target, link.showAll === true);
+        result.labels[category] = `${base} (${used}/${max})`;
+        result.actorIds[category] = target.id;
+    }
+    return result;
 }
 
 /** Ask before deleting a section, then delete it. */

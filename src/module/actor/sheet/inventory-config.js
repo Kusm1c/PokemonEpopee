@@ -1,5 +1,5 @@
 import { localize } from "../../i18n.js";
-import { createSection, getCategoryLabels, isBuiltInCategory, DROP_CATEGORY, promptDeleteSection, promptRenameSection } from "./inventory-sections.js";
+import { createSection, prepareLinkedSections, isBuiltInCategory, DROP_CATEGORY, promptDeleteSection, promptConfigureSection } from "./inventory-sections.js";
 class InventoryConfigSheet extends FormApplication {
 
     /** @override */
@@ -36,7 +36,7 @@ class InventoryConfigSheet extends FormApplication {
 
         // Epopee: the names the actor gave its sections, and which ones can be deleted
         // (the ones the player created).
-        data.categoryLabels = getCategoryLabels(this.object.actor);
+        data.categoryLabels = prepareLinkedSections(this.object.actor).labels;
         data.deletable = Object.fromEntries(
             [...data.columns.available, ...data.columns.one, ...data.columns.two]
                 .map(category => [category, !isBuiltInCategory(category) && category !== DROP_CATEGORY])
@@ -73,7 +73,7 @@ class InventoryConfigSheet extends FormApplication {
             ev.preventDefault();
             this._addSection(ev, html);
         });
-        html.find('.rename-section').click((ev) => this._renameSection(ev));
+        html.find('.rename-section').click((ev) => this._configureSection(ev));
         html.find('.delete-section').click((ev) => this._deleteSection(ev));
 
         html.find('li.item[draggable="true"]').each((i, li) => {
@@ -101,11 +101,11 @@ class InventoryConfigSheet extends FormApplication {
         this.render(true, {source: this.id});
     }
 
-    async _renameSection(event) {
+    async _configureSection(event) {
         event.preventDefault();
         const category = event.currentTarget.closest("li.item")?.dataset.category;
         if (!category) return;
-        if (await promptRenameSection(this.object.actor, category) !== null) this.render(true, {source: this.id});
+        if (await promptConfigureSection(this.object.actor, category) !== null) this.render(true, {source: this.id});
     }
 
     async _deleteSection(event) {

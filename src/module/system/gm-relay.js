@@ -135,4 +135,89 @@ onSocket(UPDATED, ({ requestId, userId, created }) => {
     resolve?.(created === true);
 });
 
-export { createItemsOn, updateActorOn };
+/**
+ * Update or delete items of an actor, directly when the user owns it, through the GM
+ * otherwise.
+ *
+ * Used by the expedition inventory, which shows - and moves items between - the
+ * inventories of several characters, most of which the user does not own.
+ */
+const ITEMS_EDIT = "items.edit";
+const ITEMS_EDITED = "items.edited";
+
+function relayItemEdit(actor, operation, payload) {
+    const gm = game.users.activeGM;
+    if (!gm) {
+        ui.notifications.warn(localize("PTU.Epopee.Notify.RelayNoGm", { actor: actor.name }));
+        return Promise.resolve(false);
+    }
+
+    const requestId = foundry.utils.randomID();
+    return new Promise((resolve) => {
+        const timer = setTimeout(() => {
+            pending.delete(requestId);
+            ui.notifications.warn(localize("PTU.Epopee.Notify.RelayTimeout", { actor: actor.name }));
+            resolve(false);
+        }, TIMEOUT_MS);
+
+        pending.set(requestId, (ok) => {
+            clearTimeout(timer);
+            resolve(ok === true);
+        });
+
+        emitSocket(ITEMS_EDIT, { requestId, userId: game.user.id, gmId: gm.id, actorUuid: actor.uuid, operation, payload });
+    });
+}
+
+/**
+ * @param {object} actor
+ * @param {object[]} updates embedded item updates, each with its `_id`
+ * @returns {Promise<boolean>} whether the update was made
+ */
+async function updateItemsOn(actor, updates) {
+    if (!actor || !Array.isArray(updates) || updates.length === 0) return false;
+    if (actor.isOwner) {
+        await actor.updateEmbeddedDocuments("Item", updates);
+        return true;
+    }
+    return relayItemEdit(actor, "update", updates);
+}
+
+/**
+ * @param {object} actor
+ * @param {string[]} ids ids of the actor's items
+ * @returns {Promise<boolean>} whether the items were deleted
+ */
+async function deleteItemsOn(actor, ids) {
+    if (!actor || !Array.isArray(ids) || ids.length === 0) return false;
+    if (actor.isOwner) {
+        await actor.deleteEmbeddedDocuments("Item", ids);
+        return true;
+    }
+    return relayItemEdit(actor, "delete", ids);
+}
+
+onSocket(ITEMS_EDIT, async ({ requestId, userId, gmId, actorUuid, operation, payload }) => {
+    if (game.user.id !== gmId) return;
+    const actor = await fromUuid(actorUuid);
+    let ok = false;
+    if (actor && Array.isArray(payload)) {
+        if (operation === "update") {
+            await actor.updateEmbeddedDocuments("Item", payload);
+            ok = true;
+        } else if (operation === "delete") {
+            await actor.deleteEmbeddedDocuments("Item", payload);
+            ok = true;
+        }
+    }
+    emitSocket(ITEMS_EDITED, { requestId, userId, ok });
+});
+
+onSocket(ITEMS_EDITED, ({ requestId, userId, ok }) => {
+    if (game.user.id !== userId) return;
+    const resolve = pending.get(requestId);
+    pending.delete(requestId);
+    resolve?.(ok === true);
+});
+
+export { createItemsOn, updateActorOn, updateItemsOn, deleteItemsOn };

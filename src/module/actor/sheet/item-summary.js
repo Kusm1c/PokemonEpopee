@@ -1,3 +1,5 @@
+import { ownerActor } from "./inventory-sections.js";
+
 class ItemSummaryRenderer {
 
     constructor(sheet) {
@@ -20,7 +22,7 @@ class ItemSummaryRenderer {
         const element = el.closest('[data-item-id], .expandable');
         if(!element) return;
 
-        const item = this.getItem(element.dataset.itemId);
+        const item = this.getItem(element.dataset.itemId, element);
         if(!item) return;
         
         const sheetState = game.user.getFlag("pe", "sheetStates")?.[this.sheet.actor.id];
@@ -31,8 +33,9 @@ class ItemSummaryRenderer {
     }
 
     /** Common moves are not embedded: they only exist among the attacks, under their realId. */
-    getItem(itemId) {
-        const { actor } = this.sheet;
+    getItem(itemId, element) {
+        // An item of a referenced inventory (see inventory-sections.js) belongs to another actor.
+        const actor = ownerActor(this.sheet.actor, element);
         return actor.items.get(itemId) ?? actor.attacks?.get(itemId)?.item ?? null;
     }
 
@@ -43,7 +46,7 @@ class ItemSummaryRenderer {
 
         const duration = 0.4;
 
-        const item = this.getItem(itemId);
+        const item = this.getItem(itemId, element);
         if(!item) return;
 
         const summary = await (async () => {

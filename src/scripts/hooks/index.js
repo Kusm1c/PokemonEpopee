@@ -18,6 +18,7 @@ import { Travel } from "./travel.js";
 import { UsageHooks } from "./usage.js";
 import { KeywordHooks } from "./keywords.js";
 import { CommonMoveHooks } from "./common-moves.js";
+import { InventoryLinksHooks } from "./inventory-links.js";
 
 export const PtuHooks = {
     listen() {
@@ -42,7 +43,8 @@ export const PtuHooks = {
             Travel,
             UsageHooks,
             KeywordHooks,
-            CommonMoveHooks
+            CommonMoveHooks,
+            InventoryLinksHooks
         ]
         for(const listener of listeners) listener.listen();
     }
