@@ -6,14 +6,14 @@ import { activateModifierRows, modifierRowsData } from "./modifier-rows.js";
 
 /**
  * Epopee: the "Nombre de jets" field, for every roll but damage - advantage applies to
- * checks. Where a low result wins (the capture check), the lowest is kept.
+ * checks. The highest is kept.
  */
-function rollCountData({ count, type, lowerIsBetter }) {
+function rollCountData({ count, type }) {
     return {
         showRollCount: type !== "damage-roll",
         rollCount: clampRollCount(count),
         maxRollCount: MAX_ROLL_COUNT,
-        rollCountHint: localize(lowerIsBetter ? "PTU.Epopee.Dialog.RollCountHintLowest" : "PTU.Epopee.Dialog.RollCountHint")
+        rollCountHint: localize("PTU.Epopee.Dialog.RollCountHint")
     };
 }
 
@@ -283,8 +283,7 @@ export class CheckModifiersDialog extends Application {
             misfortune,
             ...rollCountData({
                 count: this.context.rollCount ?? 1,
-                type: this.context.type,
-                lowerIsBetter: this.context.type === "capture-calculation"
+                type: this.context.type
             })
         };
     }

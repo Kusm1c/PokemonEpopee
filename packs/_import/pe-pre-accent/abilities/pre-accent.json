@@ -1,0 +1,86 @@
+[
+  {
+    "_key": "!items!0ZCwJWZGK0ke7MMg",
+    "_id": "0ZCwJWZGK0ke7MMg",
+    "name": "Hopeful",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Target: 1 Adjacent Ally\nEffect:For the next 5 rounds, the target gains +2 MdS Précision (PRE), a +2 bonus to Skill checks and a +5 bonus to damage and Damage Reduction.",
+        "set": "Target: 1 Adjacent Ally\nEffect:For the next 5 rounds, the target gains +2 MdS Précision (PRÉ), a +2 bonus to Skill checks and a +5 bonus to damage and Damage Reduction."
+      }
+    ]
+  },
+  {
+    "_key": "!items!fqivRgdWsOTnf0Vq",
+    "_id": "fqivRgdWsOTnf0Vq",
+    "name": "Stench",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The Pokémon’s Moves Flinch Targets on a roll of 85+. If a move already has a chance of Flinching foes, the effect Range is increased by +15 instead. Whenever the user Flinches a foe with an attack, that foe gains -2 MdS Précision (PRE) for 1 full round.",
+        "set": "The Pokémon’s Moves Flinch Targets on a roll of 85+. If a move already has a chance of Flinching foes, the effect Range is increased by +15 instead. Whenever the user Flinches a foe with an attack, that foe gains -2 MdS Précision (PRÉ) for 1 full round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!pMSDhQp6Tx0Cojng",
+    "_id": "pMSDhQp6Tx0Cojng",
+    "name": "Omen",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Choose a Pokémon or Trainer within 5 meters. The target's Précision (PRE) is lowered by 2 MdS.",
+        "set": "Choose a Pokémon or Trainer within 5 meters. The target's Précision (PRÉ) is lowered by 2 MdS."
+      }
+    ]
+  },
+  {
+    "_key": "!items!puTGxpPSu6cws6KB",
+    "_id": "puTGxpPSu6cws6KB",
+    "name": "Hunger Switch",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "At the beginning of each of the user’s turns, the user must choose whether it’s in Full Belly Mode or Hangry Mode until the beginning of its next turn. In Full Belly Mode, it gains +2 MdS Précision (PRE). In Hangry Mode, it gains a +5 Bonus to Damage Rolls.",
+        "set": "At the beginning of each of the user’s turns, the user must choose whether it’s in Full Belly Mode or Hangry Mode until the beginning of its next turn. In Full Belly Mode, it gains +2 MdS Précision (PRÉ). In Hangry Mode, it gains a +5 Bonus to Damage Rolls."
+      }
+    ]
+  },
+  {
+    "_key": "!items!rlnJ3Qo2U9bHJWnW",
+    "_id": "rlnJ3Qo2U9bHJWnW",
+    "name": "Ambush",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may activate this Ability to use a Move with a Damage Base of 6 (before applying STAB or other modifiers) or lower as if it had the Priority keyword. If it hits, the target is Flinched and has -2 MdS Précision (PRE) for 1 full round.",
+        "set": "The user may activate this Ability to use a Move with a Damage Base of 6 (before applying STAB or other modifiers) or lower as if it had the Priority keyword. If it hits, the target is Flinched and has -2 MdS Précision (PRÉ) for 1 full round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!su90TtsmN1w7QqyN",
+    "_id": "su90TtsmN1w7QqyN",
+    "name": "Shell Cannon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "When Blastoise uses Aqua Jet, Dive, Flash Cannon, Hydro Cannon, Hydro Pump, Tackle, Waterfall, Water Gun, and Water Spout they may activate this Ability to gain +2 MdS Précision (PRE) and deals +4 Bonus Damage with Damage Rolls. When using Aqua Jet, Dive, Tackle, or Waterfall, Blastoise must shift in a straight line to their target to activate this Ability, but their Overland and Swim Speeds are increased by +2 when doing so.",
+        "set": "When Blastoise uses Aqua Jet, Dive, Flash Cannon, Hydro Cannon, Hydro Pump, Tackle, Waterfall, Water Gun, and Water Spout they may activate this Ability to gain +2 MdS Précision (PRÉ) and deals +4 Bonus Damage with Damage Rolls. When using Aqua Jet, Dive, Tackle, or Waterfall, Blastoise must shift in a straight line to their target to activate this Ability, but their Overland and Swim Speeds are increased by +2 when doing so."
+      }
+    ]
+  },
+  {
+    "_key": "!items!wxQ2OjTbX4tdeTkV",
+    "_id": "wxQ2OjTbX4tdeTkV",
+    "name": "Helper",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains +1 MdS Précision (PRE) and a +1 Bonus to Skill Checks until the end of the user’s next turn.",
+        "set": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains +1 MdS Précision (PRÉ) and a +1 Bonus to Skill Checks until the end of the user’s next turn."
+      }
+    ]
+  }
+]

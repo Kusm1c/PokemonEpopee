@@ -1,0 +1,19 @@
+[
+  {
+    "_id": "CTPJylo6as0PPQ2R",
+    "_key": "!items!CTPJylo6as0PPQ2R",
+    "name": "01a - Sous les feux des projecteurs",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Au début de votre tour, vous pouvez réaliser l'une des actions suivantes :</p><ul><li>Échanger votre initiative avec celle d'un autre Dresseur allié, avec son accord. Si vous déplacez ainsi votre propre initiative alors que c'est votre tour, celui-ci prend fin.</li><li>Échanger l'initiative de l'un de vos Pokémon avec celle d'un Pokémon allié, avec l'accord de ce Pokémon ou de son Dresseur.</li></ul><blockquote><p><em>Il est temps de changer de rythme, tu inverses les positions de chacun pour créer la meilleure harmonie possible.</em></p></blockquote>",
+        "set": "<p>Au début de votre tour, vous pouvez réaliser l'une des actions suivantes :</p><ul><li>Échanger votre initiative avec celle d'un autre Dresseur allié, avec son accord. Si vous déplacez ainsi votre propre initiative alors que c'est votre tour, celui-ci prend fin.</li><li>Échanger l'initiative de l'un de vos Pokémon avec celle d'un Pokémon allié, avec l'accord de ce Pokémon ou de son Dresseur.</li></ul><p>L'échange dure jusqu'à la fin du combat ; un combattant qui a déjà joué durant la manche ne rejoue pas.</p><blockquote><p><em>Il est temps de changer de rythme, tu inverses les positions de chacun pour créer la meilleure harmonie possible.</em></p></blockquote>"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.122,
+        "set": 0.125
+      }
+    ]
+  }
+]

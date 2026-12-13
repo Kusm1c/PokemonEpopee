@@ -1,0 +1,82 @@
+[
+  {
+    "_id": "59YR4zQr6EDY1s6B",
+    "_key": "!items!59YR4zQr6EDY1s6B",
+    "name": "Captured Momentum",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger - You successfully Capture a Pokémon\nChoose One Effect:\n»You or your Pokémon gain a +2 bonus to their next Accuracy Roll during this combat.\n»You subtract your highest Skill Rank out of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception from your next Capture Roll during this combat.\n»You gain 1 Temporary Action Point that disappears after one full round.",
+        "set": "Trigger - You successfully Capture a Pokémon\nChoose One Effect:\n»You or your Pokémon gain a +2 bonus to their next Accuracy Roll during this combat.\n»You add your highest Skill Rank out of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception to your next Capture Roll during this combat.\n»You gain 1 Temporary Action Point that disappears after one full round."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "DMyXo7FQIOLXIcAr",
+    "_key": "!items!DMyXo7FQIOLXIcAr",
+    "name": "Arcane Favour [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger: Your Pokémon uses a Fairy-Type Move\nEffect: Your Pokémon and all of its Allies on the Field (including you) gain a +2 Bonus to all d20 and Skill Rolls, and -10 to all Capture Calculations, for one full round.",
+        "set": "Trigger: Your Pokémon uses a Fairy-Type Move\nEffect: Your Pokémon and all of its Allies on the Field (including you) gain a +2 Bonus to all d20 and Skill Rolls, and +10 to all Capture Rolls, for one full round."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "vabusVvoCI8AWfsn",
+    "_key": "!items!vabusVvoCI8AWfsn",
+    "name": "Acquired Knowledge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "capture-check",
+            "value": "@actor.system.skills.pokemonEd.value.total * -2"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "capture-check",
+            "value": "@actor.system.skills.pokemonEd.value.total * 2"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "w4SnYTHnYwa9mFz5",
+    "_key": "!items!w4SnYTHnYwa9mFz5",
+    "name": "Gotta Catch 'Em All",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger - Your make a Capture Roll.\nEffect: You may switch the rolled digits on your 1d100 roll. For example, if you roll a 91, that can be switched to a 19. This does not turn a roll of 1 into a “Natural” roll of 100.",
+        "set": "Trigger - Your make a Capture Roll.\nEffect: You may switch the rolled digits on your 1d100 roll. For example, if you roll a 19, that can be switched to a 91. This does not turn a roll of 1 into a “Natural” roll of 100."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  }
+]

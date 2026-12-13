@@ -18,4 +18,9 @@ export { Migration117Esquive } from './117-esquive.js';
 export { Migration118Accuracy } from './118-accuracy.js';
 export { Migration119Rules } from './119-rules.js';
 export { Migration120Rules } from './120-rules.js';
+export { Migration121Rules } from './121-rules.js';
+export { Migration122Classes } from './122-classes.js';
+export { Migration123ClassNames } from './123-class-names.js';
+export { Migration124Capture } from './124-capture.js';
+export { Migration125TurnOrder } from './125-turn-order.js';
 

@@ -278,6 +278,17 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             skipIWR
         });
 
+        // Epopee: a damaging move that moves its target in the turn order (Bash! on 70+).
+        const { turnAction, turnThreshold } = message.item?.flags?.pe ?? {};
+        if (turnAction && message.actor) {
+            const accuracy = Number(message.flags.pe.context?.accuracyRollResult ?? 0);
+            const { effectRangeBonus } = await import("../rules/rule-element/apply-effect.js");
+            if (accuracy + effectRangeBonus(message.actor, message.item) >= Number(turnThreshold ?? 0)) {
+                const { runTurnAction } = await import("../combat/turn-actions.js");
+                await runTurnAction(message.item, { targets: [token], spend: false });
+            }
+        }
+
         // Epopee: Finis-le ! - the Trainer learns that the target is down to 10 % of its HP.
         if (damage.total > 0) await notifyFinishThem(message.actor, token.actor);
 

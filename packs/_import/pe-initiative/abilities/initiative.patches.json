@@ -1,0 +1,252 @@
+[
+  {
+    "_id": "CdFsUXWLeP4uOL7R",
+    "_key": "!items!CdFsUXWLeP4uOL7R",
+    "name": "Stall",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "In a round’s queue, a Pokémon with Stall is always last. If a Pokémon goes to the end of the queue, the Pokémon with Stall is still the last to move. The user’s actions taken on their Initiative Count (not Priority or Interrupt) cannot be Interrupted.",
+        "set": "<p>Vous jouez toujours en dernier dans la manche, même derrière un combattant envoyé en fin de file, et quels que soient les effets qui vous déplacent (Distorsion et Après Vous compris).</p><p>Vos actions prises à votre tour (hors Priorité et Interruption) ne peuvent pas être interrompues.</p>"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "vNiEP8rYfaNJ1rYF",
+    "_key": "!items!vNiEP8rYfaNJ1rYF",
+    "name": "Mycelium Might",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "In a round’s queue, a Pokémon with Mycelium Might must act last if it wishes to use a Status Move. If a Pokémon goes to the end of the queue, the Pokémon with Mycelium Might is still the last to move. The user’s status moves used on their Initiative Count (not Priority or Interrupt) cannot be Interrupted, Intercepted, and will affect the target regardless of ability.",
+        "set": "<p>Pour utiliser une Capacité de Statut, vous devez jouer en dernier dans la manche : utilisez ce Talent avant la fin de votre tour. Il vaut jusqu'à la fin de la manche.</p><p>Vos Capacités de Statut utilisées à votre tour (hors Priorité et Interruption) ne peuvent être ni interrompues ni interceptées, et affectent la cible quel que soit son Talent.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "round-last"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "PBD9xVRQv7z5DAts",
+    "_key": "!items!PBD9xVRQv7z5DAts",
+    "name": "Quick Charge",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<b>Trigger</b>: A Round begins\n<b>Effect</b>: The user may take their turn at the top of the round. Priority, Interrupt, or Reaction Moves or Abilities cannot be declared in response to the user’s turn\n<b>Bonus</b>: The user’s Overland capability is increased by +2.",
+        "set": "<p><strong>Déclencheur :</strong> une manche commence.</p><p><strong>Effet :</strong> vous pouvez jouer en premier dans cette manche, tant qu'aucun combattant n'a terminé son tour. Aucune Capacité ni aucun Talent de Priorité, d'Interruption ou de Réaction ne peut être déclaré en réponse à ce tour.</p><p><strong>Bonus :</strong> +2 à votre Aptitude Overland.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "round-first"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "UpQj3d2jpjtCDwfx",
+    "_key": "!items!UpQj3d2jpjtCDwfx",
+    "name": "Rocket",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger - A Round begins\nThe user may take their turn at the top of the round. Priority, Interrupt, or Reaction Moves or Abilities cannot be declared in response to the user’s turn. The user’s Sky capability is increased by +2",
+        "set": "<p><strong>Déclencheur :</strong> une manche commence.</p><p><strong>Effet :</strong> vous pouvez jouer en premier dans cette manche, tant qu'aucun combattant n'a terminé son tour. Aucune Capacité ni aucun Talent de Priorité, d'Interruption ou de Réaction ne peut être déclaré en réponse à ce tour.</p><p><strong>Bonus :</strong> +2 à votre Aptitude Sky.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "round-first"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "Fde8lr6rqzojSY7D",
+    "_key": "!items!Fde8lr6rqzojSY7D",
+    "name": "Dazzling",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Target - An Adjacent Foe\\nFor the rest of the Scene, the target's Initiative is lowered by 10 and it cannot use Priority Moves. Interrupt Moves may not be declared in response to the user's actions.",
+        "set": "<p>Cible : un adversaire adjacent. Jusqu'à la fin de la scène, l'Initiative de la cible est réduite de 10 et elle ne peut pas utiliser de Capacités de Priorité. Aucune Capacité d'Interruption ne peut être déclarée en réponse à vos actions.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "effect-targets"
+      },
+      {
+        "path": "system.referenceEffect",
+        "expect": "",
+        "set": "Compendium.pe.effects.Item.peInitDazzling01"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "kR8HfJPAQkQtVzxA",
+    "_key": "!items!kR8HfJPAQkQtVzxA",
+    "name": "Steadfast",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger - The user would be Flinched\\nThe user’s Speed is raised by +1 Combat Stage. The user’s Initiative is increased by +5.",
+        "set": "<p><strong>Déclencheur :</strong> vous allez subir un Flinch.</p><p><strong>Effet :</strong> +1 MdS en Vitesse et +5 en Initiative jusqu'à la fin du combat. Le +5 en Initiative ne se cumule pas.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "effect-self"
+      },
+      {
+        "path": "system.referenceEffect",
+        "expect": "",
+        "set": "Compendium.pe.effects.Item.peInitSteadfast1"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "uM561WHxXwcdrMWl",
+    "_key": "!items!uM561WHxXwcdrMWl",
+    "name": "Attention",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "L'utilisateur ne peut pas être Réprimé (à part par un Objet Choix), Effrayé, et son Initiative ne peut pas être baissée involontairement par le moindre effet. Défensif.",
+        "set": "<p>Vous ne pouvez pas être Réprimé (à part par un Objet Choix) ni Effrayé, et votre Initiative ne peut pas être baissée involontairement par le moindre effet, Paralysie et échange d'Initiative défavorable compris. Défensif.</p>"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "g00ozUCcRuCOuVUg",
+    "_key": "!items!g00ozUCcRuCOuVUg",
+    "name": "Surge Surfer",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "On Electric Terrain or while under half maximum Hit Points, the user’s Initiative is doubled. The user always counts as touching the ground for the purposes of Electric Terrain.",
+        "set": "<p>Sur un Champ Électrifié ou sous 50 % de vos PV max, votre Initiative est doublée. Vous comptez toujours comme touchant le sol pour les effets du Champ Électrifié.</p>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ActiveEffectLike",
+            "predicate": {
+              "not": "effect:electric-terrain"
+            },
+            "mode": "add",
+            "path": "system.modifiers.initiative.mod",
+            "phase": "afterDerived",
+            "value": {
+              "brackets": [
+                {
+                  "start": 50,
+                  "end": 100,
+                  "value": 0
+                },
+                {
+                  "start": -100,
+                  "end": 49,
+                  "value": "@actor.system.initiative.value"
+                }
+              ],
+              "field": "actor|system.health.percent"
+            },
+            "priority": null
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "effect:electric-terrain"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "initiative",
+            "value": "@actor.system.initiative.value"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "LfQUndsQtprQgocE",
+    "_key": "!items!LfQUndsQtprQgocE",
+    "name": "Vanguard",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user gains a +5 Bonus to all Damage Rolls against targets with an initiative lower than itself that have not yet acted that round (having Ante’d up your Action via an Interrupt or similar on a previous round does not count as having acted that round).",
+        "set": "<p>+5 à tous les jets de dégâts contre les cibles dont l'Initiative est inférieure à la vôtre et qui n'ont pas encore joué durant cette manche.</p><p>Avoir dépensé son action en avance (Interruption) à une manche précédente ne compte pas comme avoir joué.</p>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Vanguard: Acting before target?",
+            "hideIfDisabled": false,
+            "selectors": "damage-roll",
+            "value": 5
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "target:initiative:lower-unacted"
+            ],
+            "label": "Vanguard",
+            "hideIfDisabled": false,
+            "selectors": "damage-roll",
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  }
+]

@@ -558,6 +558,17 @@
                             type="move" items=actions.technical ballStyle=ballStyle}}
                         </div>
                     </div>
+
+                    {{!-- Epopee: Capacities from Class Traits, one list per Class; none, no list. --}}
+                    {{#each actions.classGroups as |group|}}
+                    <div class="swsh-box w-100 mt-2">
+                        <div class="swsh-body w-100" style="display: block;">
+                            {{> "systems/pe/static/templates/partials/item-display-partial.hbs"
+                            title=(peLocalize group.titleKey name=group.name) type="move"
+                            items=group.moves actor=@root.actor ballStyle=@root.ballStyle hide-add=true}}
+                        </div>
+                    </div>
+                    {{/each}}
                     {{/if}}
 
                     {{#if actions.struggles.length}}

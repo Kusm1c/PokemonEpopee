@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "EwRmPy3U7goZDgjW",
+    "_key": "!items!EwRmPy3U7goZDgjW",
+    "name": "Motivation Solaire",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>À chaque Entraînement, vous pouvez lancer un autre jet d'Entraînement pour augmenter la Loyauté d'un autre de vos Pokémon (le Pokémon entraîné au départ peut aussi bénéficier de ce jet).</p><p>De plus, tous les Entraînements visant à créer une Quête Personnelle pour un Pokémon réalisés en présence de votre personnage gagnent +20 à leur jet d'Entraînement.</p><blockquote><p><em>Vos Pokémon ont confiance en vous, et vos entraînements inspirent une loyauté sans faille.</em></p></blockquote>",
+        "set": "<p>À chaque Entraînement, vous pouvez lancer un autre jet d'Entraînement pour créer une Quête Personnelle pour un autre de vos Pokémon (le Pokémon entraîné au départ peut aussi bénéficier de ce jet).</p><p>De plus, tous les Entraînements visant à créer une Quête Personnelle pour un Pokémon réalisés en présence de votre personnage gagnent +20 à leur jet d'Entraînement.</p><blockquote><p><em>Vos Pokémon ont confiance en vous, et vos entraînements inspirent une loyauté sans faille.</em></p></blockquote>"
+      }
+    ]
+  }
+]

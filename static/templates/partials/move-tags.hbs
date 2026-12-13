@@ -1,60 +1,46 @@
-{{!-- The tags of a move: frequency, type, category, DB, AC, range, keywords. --}}
+{{!-- The tags of a move: frequency, type, category, DB, PRÉ, range, keywords. --}}
+{{#with (moveView item) as |move|}}
 {{!-- Epopee: uses remaining + recharge moment. Unlimited renders dimmer. --}}
-{{#if item.system.frequency}}
-    <div class="tag gradient{{#if (usageExhausted item)}} exhausted{{/if}}"
-        style="{{#if (usageUnlimited item)}}opacity:.45;{{/if}}"
-        title="{{item.system.frequency}}">
-        <span>{{usageLabel item}}</span>
+{{#with move.frequency as |frequency|}}
+    <div class="tag gradient{{#if frequency.exhausted}} exhausted{{/if}}"
+        style="{{#if frequency.unlimited}}opacity:.45;{{/if}}"
+        title="{{frequency.title}}">
+        <span>{{frequency.label}}</span>
     </div>
-{{/if}}
-{{#if item.system.type}}
+{{/with}}
+{{#with move.type as |type|}}
     <div class="tag gradient">
-        <img src="{{loadTypeImageIcon item.system.type}}" title="{{item.system.type}}"/>
-        <span>{{item.system.type}}</span>
+        <img src="{{loadTypeImageIcon type.img}}" title="{{type.label}}"/>
+        <span>{{type.label}}</span>
     </div>
-{{/if}}
-{{#if item.system.category}}
+{{/with}}
+{{#with move.category as |category|}}
     <div class="tag gradient">
-        <img src="/systems/pe/static/css/images/types2/{{item.system.category}}IC_Icon.png" title="{{item.system.category}}"/>
-        <span>{{item.system.category}}</span>
+        <img src="/systems/pe/static/css/images/types2/{{category.img}}IC_Icon.png" title="{{category.label}}"/>
+        <span>{{category.label}}</span>
     </div>
-{{/if}}
-{{#if item.damageBase}}
-    {{!-- {{#unless (is item.system.category "Status")}} --}}
-        <div class="tag tooltip gradient" title="{{peLocalize "PTU.Epopee.ItemList.DbDice" db=item.damageBase.postStab dice=(moveDbToDice item actor)}}">
-            <span>{{peLocalize "PTU.Epopee.ItemList.Db" db=item.damageBase.postStab}}</span>
-        </div>
-    {{!-- {{/unless}} --}}
-{{/if}}
-{{#if item.system.ac}}
-    {{#unless (is item.system.ac "--")}}
-        <div class="tag gradient" title="{{peLocalize "PTU.Epopee.ItemList.Ac" ac=item.system.ac}}">
-            <span>{{peLocalize "PTU.Epopee.ItemList.Ac" ac=item.system.ac}}</span>
-        </div>
-    {{/unless}}
-{{/if}}
-{{#if item.system.frequency}}
+{{/with}}
+{{!-- Raised values are coloured: green for a bonus on every move, blue for one on this kind of move. --}}
+{{#with move.damage as |damage|}}
+    <div class="tag gradient{{#if damage.tip}} pe-preview{{/if}}{{#if damage.tone}} pe-raised pe-raised-{{damage.tone}}{{/if}}">
+        <span>{{peLocalize "PTU.Epopee.ItemList.Db" db=damage.db}}</span>
+        {{#if damage.tip}}<template>{{> "systems/pe/static/templates/partials/move-tip.hbs" damage.tip}}</template>{{/if}}
+    </div>
+{{/with}}
+{{#with move.accuracy as |accuracy|}}
+    <div class="tag gradient{{#if accuracy.tip}} pe-preview{{/if}}{{#if accuracy.tone}} pe-raised pe-raised-{{accuracy.tone}}{{/if}}">
+        <span>{{accuracy.abbr}} : {{accuracy.ac}}</span>
+        {{#if accuracy.tip}}<template>{{> "systems/pe/static/templates/partials/move-tip.hbs" accuracy.tip}}</template>{{/if}}
+    </div>
+{{/with}}
+{{#each move.ranges}}
+    <div class="tag gradient{{#if help}} tooltip{{/if}}"{{#if help}} title="{{help}}"{{/if}}>
+        <span>{{label}}</span>
+    </div>
+{{/each}}
+{{#each move.keywords}}
     <div class="tag gradient">
-        <span>{{item.system.frequency}}</span>
+        <span>{{this}}</span>
     </div>
-{{/if}}
-{{#if item.system.range}}
-    {{#each (split item.system.range ",") as | range |}}
-        {{#if (helpText range)}}
-            <div class="tag tooltip gradient" title="{{helpText range}}">
-                <span>{{#if (isNumber range)}}{{peLocalize "PTU.Epopee.ItemList.Range" range=range}}{{else}}{{range}}{{/if}}</span>
-            </div>
-        {{else}}
-            <div class="tag gradient">
-                <span>{{range}}</span>
-            </div>
-        {{/if}}
-    {{/each}}
-{{/if}}
-{{#if item.system.keywords}}
-    {{#each item.system.keywords as | keyword |}}
-        <div class="tag gradient">
-            <span>{{keyword}}</span>
-        </div>
-    {{/each}}
-{{/if}}
+{{/each}}
+{{/with}}

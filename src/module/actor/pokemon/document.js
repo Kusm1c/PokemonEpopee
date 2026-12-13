@@ -2,6 +2,7 @@ import { PTUActor, PTUSkills } from "../index.js";
 import { calculateStatTotal } from "../helpers.js";
 import { calculateLevel } from "./level.js";
 import { LevelUpForm } from "../../apps/level-up-form/sheet.js";
+import { promptUserFor, queryUser, LEVEL_UP } from "../../system/prompts.js";
 import { sluggify } from "../../../util/misc.js";
 import { localize } from "../../i18n.js";
 import { getSpeciesImages, tokenSize } from "./species-helpers.js";
@@ -9,6 +10,7 @@ import { PTUModifier } from "../modifiers.js";
 import { stabValue } from "../../combat-math/formula.js";
 import { resolvePartyTrainer } from "./party.js";
 import { applyFatiguePenalty } from "../fatigue.js";
+import { ignoresParalysisInitiative } from "../../combat/turn-order.js";
 
 class PTUPokemonActor extends PTUActor {
 
@@ -322,7 +324,7 @@ class PTUPokemonActor extends PTUActor {
         system.health.tick = Math.floor(system.health.total / 10);
 
         system.initiative = { value: system.stats.spd.total + system.modifiers.initiative.total };
-        if (this.flags?.pe?.is_paralyzed) system.initiative.value = Math.floor(system.initiative.value * 0.5);
+        if (this.flags?.pe?.is_paralyzed && !ignoresParalysisInitiative(this)) system.initiative.value = Math.floor(system.initiative.value * 0.5);
         if (system.modifiers.flinch_count?.value > 0) {
             system.initiative.value -= (system.modifiers.flinch_count.value * 5);
         }
@@ -637,6 +639,16 @@ class PTUPokemonActor extends PTUActor {
 
         const newLevel = calculateLevel(changed.system.level.exp, this.system.level.current);
         if (newLevel <= this.system.level.current) return super._preUpdate(changed, options, userId);
+
+        // A GM giving experience leaves the window to the owning player, whose client makes
+        // the whole update instead of this one (system/prompts.js).
+        const player = game.user.isGM ? promptUserFor(this) : null;
+        if (player && !player.isGM) {
+            const { _id, ...changes } = changed;
+            // false: the player left, the window opens here after all.
+            const delegated = await queryUser(player, LEVEL_UP, { actorUuid: this.uuid, changes }, () => false);
+            if (delegated !== false) return false;
+        }
 
         const result = await this.#promptLevelUp({ newExp: changed.system.level.exp, newLevel });
 

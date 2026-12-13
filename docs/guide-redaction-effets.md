@@ -15,7 +15,7 @@ Un Trait (objet `feat`) se rédige en quatre parties :
 
 | Partie | Champ Foundry | Règle |
 |---|---|---|
-| Nom | `name` | Casse de titre courte : « En avant ! », « Passage sûr ». Ponctuation finale conservée. |
+| Nom | `name` | Numéro (1.3) puis casse de titre courte : « 00 - En avant ! », « 01a - Passage sûr ». Ponctuation finale conservée. |
 | Prérequis | `system.prerequisites` | Une entrée par condition (voir 1.1). Vide si « Aucun ». |
 | Effet mécanique | `system.effect` (HTML) | Paragraphes `<p>`, listes `<ul><li>`. Termes de la section 3. |
 | Texte d'ambiance | fin de `system.effect` | `<blockquote><p><em>…</em></p></blockquote>`, **toujours en dernier**. |
@@ -39,9 +39,39 @@ Deux formes seulement :
 ### 1.2 Classe
 
 Objet `feat` avec le mot-clé `Classe` (reconnu par le code, voir `PTU.Epopee.Keywords.class`).
-Son `system.effect` contient : Archétype/Rôle, Compétences de Classe, Gameplay, puis la liste des
-Traits. Son `system.slug` doit valoir exactement `sluggify(nom)` (accents conservés : `éleveur`,
-`télépathe`) car un Trait est rattaché à sa Classe par `sluggify(system.class)`.
+
+| Champ | Valeur |
+|---|---|
+| `name` | `<Classe>` (« Intello »), **sans numéro** |
+| `system.free` | `true` : la Classe est en **emplacement gratuit**, c'est son Trait de base qui prend la place |
+| `system.slug` | `sluggify(<Classe>)`, **sans** le numéro (accents conservés : `éleveur`, `télépathe`) : un Trait est rattaché à sa Classe par `sluggify(system.class)` |
+| `system.effect` | Archétype/Rôle, Compétences de Classe, Gameplay, puis la liste des Traits |
+
+La liste des Traits est classée **par condition de déblocage** (pas « Trait de Base », « Trait 1 »…) :
+une entrée par condition, la moins exigeante d'abord, et sous elle les Traits sous leur nom numéroté.
+
+```html
+<p><strong>Traits :</strong></p>
+<ul>
+  <li><strong>Aucun prérequis :</strong><ul><li>@UUID[…]{00 - Se préparer au pire}</li></ul></li>
+  <li><strong>1 Trait de "Intello" :</strong><ul><li>@UUID[…]{01a - Lecture de combat}</li><li>@UUID[…]{01b - Conseils Critiques}</li></ul></li>
+  <li><strong>2 Traits de "Intello" :</strong><ul><li>@UUID[…]{02 - Connaissances Studieuses}</li></ul></li>
+</ul>
+```
+
+### 1.3 Numérotation des Traits
+
+Le nom d'un Trait de Classe commence par `00a - ` :
+
+- `00` : le nombre de Traits de la Classe nécessaire pour le prendre (`00` sans prérequis) ;
+- `a`, `b`, `c`… : son rang parmi les Traits de la Classe qui demandent ce nombre. **La lettre ne
+  s'écrit que s'il y en a plusieurs** (« 01a - Sous les feux des projecteurs » et « 01b - Sensibilité
+  Esthétique », mais « 02 - Joie Exubérante »).
+
+La Classe elle-même n'est pas numérotée : « 00 - » ne désigne que le Trait sans prérequis. Le numéro
+n'appartient qu'au nom : `system.slug`, `system.class`, les prérequis, les noms des Capacités de
+Trait, le suffixe « [origine] » d'un objet donné et les titres « Capacités de <Classe> » s'écrivent
+sans lui (`item/feat/numbering.js`, `stripTraitNumber`).
 
 ---
 
@@ -214,8 +244,11 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | « avec les attaques de style <S> » | prédicat `move:contest:<cool\|tough\|beauty\|smart\|cute>` |
 | « jets liés au voyage » | prédicat `travel` (jet du Navigateur) |
 | « +X aux Entraînements visant à <gain> » | `FlatModifier` selector `training-<type>-check` (`level`, `quest`, `move`, `hatch`, `class`), ou `training-check` pour tous ; `"scope": "party"` sur un Trait du Dresseur. Ex. Motivation Solaire (`training-quest-check`, coché d'office, label « … — Dresseur présent ? ») |
-| « … une fois l'attaque résolue » (gagne un compteur, un Effet sur soi) | `ApplyEffect` `affects: "origin"`, selector `{item\|id}-resolved` : posé une fois par utilisation, après le jet de dégâts, ou après le jet de précision s'il ne touche personne ou si la Capacité n'inflige pas de dégâts ; jamais sur une relance. Ex. Atout |
+| « … une fois l'attaque résolue » (gagne un compteur, un Effet sur soi) | `ApplyEffect` `affects: "origin"`, selector `{item\|id}-resolved` : posé une fois par utilisation, après le jet de dégâts, ou après le jet de précision s'il ne touche personne ou si la Capacité n'inflige pas de dégâts ; jamais sur une relance. Ex. Atout. Le même domaine existe en `<id>-missed` (`<slug>-missed`) : quand l'attaque n'a touché personne |
+| « si elle rate, sa Base de Dégâts revient à la base » (compteur qui retombe) | `RemoveEffect` `{"key": "RemoveEffect", "selectors": ["{item\|id}-missed"], "effect": "<slug de l'Effet compteur>"}` : retire de l'utilisateur les Effets de ce `system.slug`, après un jet de précision qui ne touche personne. Ex. Taillade (6.8) |
 | « sa Base de Dégâts augmente de +X par <compteur> » | `FlatModifier` sans slug, selector `<slug de la Capacité>-damage-base`, valeur X, **sur l'Effet compteur** : chaque exemplaire compte (Effet : Compteur d'Atout) |
+| « sa Base de Dégâts augmente de +X à chaque utilisation réussie (jusqu'à N), puis revient à la base si elle rate » | compteur par Effet (6.8) : `ApplyEffect` `{item\|id}-damage-dealt` vers l'Effet compteur, `FlatModifier` `{item\|id}-damage-base` `min(max(@actor.flags.pe.<drapeau>,0), N) * X`, `RemoveEffect` `{item\|id}-missed`. Ex. Taillade, Strafing, Rollout, Ice Ball |
+| « Base de Dégâts de B ; si <condition>, Base de Dégâts de N à la place » (une ou plusieurs conditions) | choix dans la fenêtre du jet de précision (6.9) : une case `RollOption` `toggleable` par Base de Dégâts, annotée « BDD N (au lieu de B) — <condition> » ; un `FlatModifier` de valeur N - B sur `{item\|id}-damage-base` testant l'option. Ex. Poursuite, Assurance, Karma Beam |
 | « gagne +1 MdS en <stat> » | `ActiveEffectLike` `system.stats.<stat>.stage.mod` |
 | « gagne N PV temporaires » | `TempHP` (sur un Effet) |
 | « Vous apprenez la Capacité X » | `GrantItem` vers `Compendium.pe.moves.Item.<id>`, `allowduplicate: false` |
@@ -259,7 +292,8 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | Champ | Valeur |
 |---|---|
 | `name` | Nom du Trait |
-| `system.type` / `category` | `Normal` / `Status` |
+| `system.type` / `category` | `Untyped` / `Status` (toute Capacité issue d'un Trait, c'est-à-dire créée pour lui) |
+| `flags.pe.traitClass` | nom de la Classe, sans numéro : la range sous « Capacités de <Classe> » même glissée à la main sur une fiche |
 | `system.ac` / `damageBase` | `0` / `--` ; `--` / `--` si la Capacité ne doit pas pouvoir rater (pas de jet de précision : bouton « Utiliser », ex. Calmant) |
 | `system.frequency` | Section 4 (`Daily x3 - Standard Action`…) |
 | `system.range` | `Self` si l'effet est sur soi ; sinon `Range 15` (portée standard d'une Capacité de Trait ou d'un ordre du Dresseur à un Pokémon ou un personnage), ou la portée du texte en mètres entiers |
@@ -270,7 +304,13 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | `system.schema.version` | `0.120` |
 
 Le Trait donne la Capacité par `GrantItem` (`allowduplicate: false`) ; son nom n'est pas suffixé
-quand la Capacité porte déjà le nom du Trait.
+quand la Capacité porte déjà le nom du Trait (numéro mis à part).
+
+Sur les fiches de Dresseur et de Pokémon, les Capacités issues d'un Trait de Classe sont listées à
+part, sous « Capacités de <Classe> » (« d'<Classe> » devant une voyelle ou un h muet, `actor/class-moves.js`) : celles que le Trait donne, y compris
+les vraies Capacités qu'il apprend (Bluff, Choc Mental… qui **gardent leur type**), et celles qui
+portent `flags.pe.traitClass`. Sur un Pokémon, elles ne comptent ni comme Naturelles ni comme
+Techniques et ne prennent pas de place. Rien à déclarer pour une Capacité donnée par `GrantItem`.
 
 ### 6.5 Pièges connus
 
@@ -320,6 +360,10 @@ Le « +1 Accuracy » de PTR est une MdS de Précision quand une Capacité ou un 
 donne ; un bonus durable s'écrit ×5 sur la statistique (Migration118 pour les copies des acteurs).
 `system.modifiers.acBonus` ne s'écrit plus.
 
+**Capture** (schéma 0.124) : comme le lancer, le jet de capture cherche le plus haut résultat. Un
+bonus de capture est **positif** (`capture-roll`, `<id>-capture-roll`, `system.modifier` d'une Ball) ;
+sur `capture-dc` (la cible), positif = plus dur. Un dé naturel de 95+ capture d'office. « -10 au jet de capture » de PTR s'écrit « +10 ».
+
 ### 6.7 Durées des Effets
 
 | Texte | `system.duration` |
@@ -329,6 +373,62 @@ donne ; un bonus durable s'écrit ×5 sur la statistique (Migration118 pour les 
 | pendant la scène / la rencontre | `{value: 0, unit: "encounter"}` |
 | 10 minutes | `{value: 10, unit: "minutes"}` (expire avec le temps du monde) |
 | permanent, « tant que » | `{value: -1, unit: "unlimited"}` (retrait manuel) |
+
+### 6.8 Compteur de Base de Dégâts (Taillade, Strafing, Rollout, Ice Ball)
+
+Ce que fait la Capacité : *chaque utilisation qui touche monte la Base de Dégâts de la suivante ; un
+jet qui rate la remet à la base.*
+
+| Pièce | Où | Écriture |
+|---|---|---|
+| Compteur | Effet « Effet : Compteur de <Capacité> » (durée `encounter`, sans expiration) | `ActiveEffectLike` `mode: add`, `path: flags.pe.<drapeau>`, `value: 1` ; `system.slug` `effet-compteur-de-<capacité>` ; chaque exemplaire pèse 1 |
+| Pose | Capacité | `ApplyEffect` `affects: "origin"`, `selectors: ["{item\|id}-damage-dealt"]` : un exemplaire quand la Capacité inflige des dégâts |
+| Base de Dégâts | Capacité | `FlatModifier` `{item\|id}-damage-base`, valeur `min(max(@actor.flags.pe.<drapeau>,0), N) * X` (N compteurs au plus, X par compteur) |
+| Remise à zéro | Capacité | `RemoveEffect` `selectors: ["{item\|id}-missed"]`, `effect: <slug de l'Effet>` |
+
+Le jet qui pose le compteur ne le voit pas : il compte à partir de l'utilisation suivante.
+Restent à la main : le changement de cible (Taillade : « sur la même cible »), le tour sans
+utilisation (Rollout, Ice Ball, Strafing) et une attaque qui touche sans infliger de dégâts : on
+retire l'Effet. Deux Effets de compteurs différents ne doivent pas partager de slug (sinon
+`RemoveEffect` retire les deux) ; `RemoveEffect` ne retire que sur l'acteur qui lance la Capacité.
+
+### 6.9 Plusieurs Bases de Dégâts selon le contexte (cases du jet de précision)
+
+Ce que fait la Capacité : *« Base de Dégâts B ; si <condition>, N à la place »* (Poursuite,
+Assurance, Karma Beam, Brine, Facade…). Le système ne peut pas lire la condition ; il la fait
+choisir au joueur dans la fenêtre du jet de précision, qui reprend la formulation de la source :
+
+```json
+{ "key": "RollOption", "domain": "{item|id}-attack", "option": "move:bdd:reaction", "toggleable": true,
+  "label": "BDD 8 (au lieu de 4) — Réaction : un adversaire adjacent s'est éloigné de la mêlée…" },
+{ "key": "FlatModifier", "slug": "bdd-poursuite", "label": "BDD 8", "predicate": ["move:bdd:reaction"],
+  "hideIfDisabled": false, "selectors": ["{item|id}-damage-base"], "value": 4 }
+```
+
+- Cases décochées d'office : Base de Dégâts de la fiche. Cochée, l'option suit le jet (dégâts compris) et le
+  `FlatModifier` ajoute **N - B** à la Base de Dégâts.
+- Plusieurs Bases de Dégâts possibles (Écho : 8 ou 12) : une case chacune, **même slug** : seule la plus haute
+  compte si plusieurs sont cochées.
+- Libellé : `BDD <N> (au lieu de <B>) — <condition de la source>` ; une limite d'usage (« une fois par
+  Scène ») ou un effet annexe (guérir la Paralysie) s'écrit dans le libellé : le système ne les applique pas.
+- Option `move:bdd:<clé>` (pas `move:damage-base:<n>`, déjà prise par le système). Les tests de
+  `scripts/test-d100.mjs` vérifient le libellé, la valeur et le slug de chaque case.
+- Un tir avec Maj ou sans fenêtre de jet n'a aucune case cochée : Base de Dégâts de la fiche.
+- Les Capacités dont la Base de Dégâts est « X, See Effect » (Round, Relâche, Frustration, Retour, Magnitude, Nœud Herbe…) n'ont pas
+  de valeur de base : elles ne sont pas couvertes.
+
+### 6.10 Ordre du tour (Initiative)
+
+Détail dans [initiative-ordre-du-tour.md](initiative-ordre-du-tour.md). Quand la durée n'est pas claire,
+l'effet dure **jusqu'à la fin du combat**.
+
+| Formulation | Automatisation |
+|---|---|
+| « +X / -X en Initiative » | règle `FlatModifier` `initiative` sur un Effet, ou `ActiveEffectLike` `system.modifiers.initiative.mod` |
+| « l'Initiative de la cible passe à 0 », « joue juste après », « échangez vos Initiatives », « jouez en premier / dernier » | `flags.pe.turnAction` sur la Capacité ou le Talent (jamais un Effet : il ne peut qu'ajouter) |
+| « contre les cibles d'Initiative inférieure qui n'ont pas encore joué » | prédicat `target:initiative:lower-unacted` |
+
+Le texte précise toujours la **durée** et, pour une cible, ce qui se passe **si elle a déjà joué**.
 
 ---
 
@@ -345,3 +445,5 @@ donne ; un bonus durable s'écrit ×5 sur la statistique (Migration118 pour les 
 7. Tout effet « sur vos Pokémon » passe par `"scope": "party"` ou un Effet (6.1).
 8. Valeurs sur le d100 (6.6), Évasion (ÉVA) et pas d'évasion de PTR, MdS de Précision pour une Capacité, `schema.version` 0.120.
 9. `_id` et `slug` uniques ; `source` = `PE` ; portée `Range 15` par défaut.
+10. Traits numérotés (1.3), Classe sans numéro, en emplacement gratuit avec ses Traits classés par condition (1.2),
+    Capacités de Trait en `Untyped` avec `flags.pe.traitClass` (6.4).

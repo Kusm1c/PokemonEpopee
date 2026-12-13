@@ -78,7 +78,7 @@ précision ; `Migration119Rules` (§11.2) donne ses règles à Frost Slash.
 | Tiens-toi prêt ! | +10 en Initiative (`system.modifiers.initiative.mod`) au lieu de la Vitesse |
 | Nature Combattante | Slug `nature-combattante` : se cumule avec le STAB de type (`epopee-stab`) ; valeur `@actor.system.stab` |
 | Se préparer au pire | « en ignorant leurs limites de portée » retiré |
-| Motivation Solaire | « n'importe lequel de vos Pokémon, y compris celui que vous venez d'entraîner » ; +20 et rappel automatiques (§3) |
+| Motivation Solaire | « un autre de vos Pokémon, celui que vous venez d'entraîner pouvant aussi en bénéficier » ; jet supplémentaire pour **créer une Quête Personnelle** (§12.6) ; +20 et rappel automatiques (§3) |
 | Sous les feux des projecteurs | « Si vous déplacez ainsi votre propre initiative alors que c'est votre tour, celui-ci prend fin. » |
 | Suggestion | « tant que vous êtes conscient **et** à X m ou moins » |
 | Toucher Mental | Description de l'Aptitude Télépathe alignée sur celle du Trait (canal mental, pensées simples, jet de Concentration) ; le Trait dit « un Pokémon ou un Dresseur » |
@@ -548,9 +548,11 @@ lancer).
 
 ### 12.1 Motivation Solaire (Éleveur)
 
-Nouveau texte : à chaque Entraînement, un autre jet d'Entraînement pour augmenter la Loyauté d'un
-autre de vos Pokémon (le Pokémon entraîné au départ peut en bénéficier) ; +20 aux Entraînements
-visant à créer une Quête Personnelle réalisés en présence du Dresseur.
+Nouveau texte : à chaque Entraînement, un autre jet d'Entraînement pour créer une Quête Personnelle
+pour un autre de vos Pokémon (le Pokémon entraîné au départ peut en bénéficier) ; +20 aux
+Entraînements visant à créer une Quête Personnelle réalisés en présence du Dresseur. (Première
+version du texte : « augmenter la Loyauté », ce qui n'avait pas de sens, aucun Entraînement ne
+visant la Loyauté : corrigé le 13/12/2026, §12.6.)
 
 | Partie | Automatisation |
 |---|---|
@@ -600,3 +602,210 @@ Vérificateur : 0 erreur, 0 avertissement. Non testé dans Foundry.
 3. Atout : jet de précision puis dégâts → un « Effet : Compteur d'Atout » sur le lanceur ;
    deuxième utilisation : Base de Dégâts 6 + 2 ; troisième : 6 + 4. Un jet de précision raté pose
    aussi un Compteur. Fin du combat : les Compteurs expirent.
+
+### 12.6 Motivation Solaire : le jet supplémentaire crée une Quête (13/12/2026, lot `pe-motivation-solaire-quete`)
+
+Le premier effet parlait d'augmenter la Loyauté, mais l'Entraînement n'a pas de type « Loyauté » :
+le jet supplémentaire sert à **créer une Quête Personnelle** pour un autre de vos Pokémon (le
+Pokémon entraîné au départ peut en bénéficier). Changements : le texte du Trait (correctif
+`system.effect` en compare-and-set) et le rappel de la carte d'Entraînement (`PTU.Epopee.Training.ExtraRoll`,
+`fr.json` et `en.json`, ainsi que la clé `SolarExtra` de la fiche, qui n'est plus utilisée par le code).
+Aucune règle ne change : pas de migration. Import : `.\scripts\pack-tools\pack.ps1 import pe-motivation-solaire-quete`.
+
+## 13. Compteurs et choix de Base de Dégâts (13/12/2026, lot `pe-bdd-choix`, schéma 0.121)
+
+Demande : monter la Base de Dégâts (BDD) par des Effets, « de la même manière qu'Atout » (Taillade et
+les autres), et, pour les Capacités à plusieurs BDD selon le contexte (Poursuite…), un choix de BDD
+annoté de la source dans la fenêtre du jet.
+
+### 13.1 Compteurs par Effet
+
+| Capacité | BDD | Compteur | Effet créé |
+|---|---|---|---|
+| Taillade (`fury-cutter`) | 4, +4 par coup réussi, 16 au maximum | `flags.pe.taillade`, 3 au plus | « Effet : Compteur de Taillade » |
+| Strafing | 3, +4 par utilisation, 15 au maximum | `flags.pe.strafing`, 3 au plus | « Effet : Compteur de Strafing » |
+| Rollout, Ice Ball | déjà automatisés (compteurs existants) | — | remise à zéro ajoutée ; slug de l'Effet d'Ice Ball corrigé (`effect-ice-ball-combo`, il partageait celui de Rollout) |
+| Shadow Reprisal | 7 + 1 par Blessure du lanceur | — (lit `system.health.injuries`, comme Gigotage) | — |
+
+Chaque coup qui inflige des dégâts pose un exemplaire de l'Effet (comme Rollout) ; la BDD lit le
+nombre d'exemplaires (`min(max(@actor.flags.pe.<drapeau>,0), N) * X`). **Remise à zéro** : nouvelle
+règle `RemoveEffect` (`rules/rule-element/remove-effect.js`) sur le domaine `{item|id}-missed`, que
+`PTUMove#resolveUse` exécute quand le jet de précision ne touche personne (avant la pose d'un
+éventuel compteur). `resolveUse` prend un paramètre `{hit}` ; `PTUAttackCheck#afterRoll` le
+renseigne, `PTUDamageCheck#afterRoll` appelle `resolveUse()` (touché).
+
+Restent à la main : changer de cible (Taillade : « même cible »), ne pas utiliser la Capacité durant
+son tour (Rollout, Ice Ball, Strafing), toucher sans infliger de dégâts (immunité) : retirer l'Effet.
+
+### 13.2 Choix de BDD dans la fenêtre du jet de précision
+
+Les modificateurs de BDD ne figurent pas dans la fenêtre des dégâts : la BDD est fixée avant
+qu'elle s'ouvre. Le choix se fait donc dans la fenêtre du **jet de précision**, par le mécanisme de
+Frost Slash (§11.2) : une case `RollOption` `toggleable` par BDD possible, libellée
+« BDD N (au lieu de B) — <condition de la source> », et un `FlatModifier` de N - B sur
+`{item|id}-damage-base`. Plusieurs BDD possibles (Écho) : même slug, la plus haute compte
+(`PTUDamageCheck#prepareStatistic` garde maintenant le **meilleur** modificateur d'une clé de cumul,
+et non plus le premier). 28 Capacités :
+
+| Capacité | Choix |
+|---|---|
+| Poursuite | BDD 8 — Réaction : un adversaire adjacent s'est éloigné de la mêlée avec vous avant que vous ayez joué ; vous vous êtes déplacé à portée de mêlée et lancez Poursuite |
+| Assurance | BDD 12 — la cible a déjà subi des dégâts d'une Capacité durant cette manche (une fois par Scène et par cible) |
+| Karma Beam | BDD 14 — le lanceur a subi des dégâts d'une Capacité super efficace depuis la fin de son dernier tour |
+| Lash Out | BDD 15 — le lanceur a perdu des Niveaux de Combat à cause d'une autre source que lui-même depuis la fin de son dernier tour (une fois par Scène et par adversaire) |
+| Avalanche | BDD 12 — la cible a infligé des dégâts au lanceur durant cette manche |
+| Revenge | BDD 12 — la cible a infligé des dégâts au lanceur durant cette manche |
+| Barreling Charge [CR] | BDD 11 — le lanceur s'est déplacé (Shift) avant d'utiliser cette Capacité |
+| Brine | BDD 13 — les Points de Vie de la cible sont sous 50 % |
+| Facade | BDD 14 — le lanceur est affecté par une Affliction de Statut persistante |
+| Façade | BDD 14 — le lanceur est affecté par une Affliction de Statut persistante |
+| Fickle Beam | BDD 16 — le d10 lancé avant l'attaque donne 8 ou plus |
+| Hex | BDD 13 — la cible a une Affliction de Statut (une fois par Scène) |
+| Infernal Parade | BDD 12 — au moins une cible a une Condition de Statut (une fois par Scène) |
+| Payback | BDD 10 — la cible a touché le lanceur avec une Capacité de dégâts au tour précédent |
+| Perplex | BDD 13 — la cible est Confuse |
+| Psyblade | BDD 12 — le lanceur se trouve sur un Terrain Électrique |
+| Retaliate | BDD 14 — un allié a été mis K.O. par une Capacité de dégâts de la cible durant les 2 dernières manches |
+| Smelling Salts | BDD 14 — la cible est Paralysée (la Paralysie est guérie) |
+| Temper Flare | BDD 15 — la dernière Capacité du lanceur au tour précédent a raté, n'a affecté aucune de ses cibles ou n'a pas pu être utilisée |
+| Trépignement | BDD 15 — la dernière attaque du lanceur a échoué ou raté |
+| Tornade | BDD 8 — la cible est dans les airs suite à Rebond, Vol ou Chute Libre (la Portée est ignorée) |
+| Twister | BDD 8 — la cible est en l'air suite à Bounce, Fly ou Sky Drop au-dessus de l'explosion (la Portée est ignorée) |
+| Venoshock | BDD 13 — la cible est Empoisonnée |
+| Wake-Up Slap | BDD 10 — la cible est Endormie (le Sommeil est guéri) |
+| Wind Shear | BDD 10 — la cible n'a pas encore agi durant cette manche |
+| Acrobatics | BDD 11 — le lanceur ne tient aucun objet |
+| Echo | BDD 8 — Écho a été utilisé par un autre Pokémon ou Dresseur de la Rencontre à une manche précédente (+4) ; BDD 12 — Écho a été utilisé par un autre Pokémon ou Dresseur de la Rencontre durant les deux manches précédentes (+8) |
+| Éclair Croix | BDD 13 — Flamme Croix a été utilisée ce tour ou le précédent par un participant de la Rencontre (+3) |
+
+Non couvertes : les Capacités à BDD « X, See Effect » (Round, Relâche, Frustration, Retour,
+Magnitude, Nœud Herbe, Essorage, Presse, Punishment, Tacle Lourd, Behemoth Bash…), dont la BDD de la fiche
+n'existe pas ou dépend d'un compteur par cible ; Drag Under, Sky Drop, Solar Beam, Terrain Pulse
+et Weather Ball (leur type ou leur déroulé change aussi).
+
+Limites : « une fois par Scène », « guérit la Paralysie / le Sommeil » sont écrits dans le libellé,
+non appliqués.
+
+### 13.3 Migration 0.121
+
+`Migration121Rules` (`migration/data/rules-121.js`, générée avec le lot), sur le modèle de 0.120 : une
+copie de ces Capacités sur un acteur, dont les règles n'ont pas été modifiées, reçoit les nouvelles
+règles. Les copies de Rollout / Ice Ball posées avant le lot gardent leur ancien Effet (le slug
+partagé) : seul Rollout les retire.
+
+### 13.4 Vérifications
+
+`test-d100.mjs` (4 tests ajoutés : migration, libellés / valeurs des cases, compteurs, `RemoveEffect`)
+et `test-training.mjs` passent. Import simulé de `pe-bdd-choix` sur une copie des packs du poste :
+33 Capacités et 2 Effets corrigés, 2 Effets créés, 0 conflit ; second passage sans effet.
+Vérificateur : aucun message sur les documents du lot. Non testé dans Foundry.
+
+### 13.5 À regarder dans Foundry
+
+1. Migration 0.121 au lancement.
+2. Poursuite : la fenêtre du jet de précision montre « BDD 8 (au lieu de 4) — Réaction : … » ; cochée,
+   les dégâts sont lancés en BDD 8 ; décochée, en BDD 4.
+3. Taillade : un coup qui touche et inflige des dégâts → « Effet : Compteur de Taillade » sur le lanceur ;
+   deuxième utilisation BDD 8, troisième 12, quatrième 16 ; un jet qui rate : les Effets disparaissent.
+4. Echo : deux cases, cocher les deux = BDD 12 (pas 16).
+
+## 14. Numérotation, catégorie « Capacités de <Classe> » (13/12/2026, lot `pe-classes-numerotation`, schéma 0.122)
+
+### 14.1 Données
+
+| Changement | Documents |
+|---|---|
+| Traits numérotés « <Traits nécessaires><lettre> - Nom » (lettre seulement s'il y en a plusieurs) | 35 Traits |
+| Classes (nom sans numéro), emplacement gratuit, Traits listés par condition de déblocage | 7 Classes |
+| Capacités de Trait en type `Untyped`, avec `flags.pe.traitClass` | 20 Capacités (dossier « Traits PE ») |
+
+Seul le Trait de base (aucun prérequis) porte « 00 - » ; la Classe n'est pas numérotée.
+Les Capacités que les Traits apprennent sans les créer (Bluff, Choc Mental, Télékinésie,
+Rengorgement, les 5 de Manipulation de l'Attention) sont des entrées communes du compendium : leur
+type ne change pas. Règles de rédaction : guide de rédaction 1.2, 1.3 et 6.4.
+
+### 14.2 Code
+
+| Changement | Fichiers |
+|---|---|
+| Catégorie « Capacités de <Classe> » dans le bloc Capacités des deux fiches, absente s'il n'y en a pas ; sur un Pokémon, hors Naturelles / Techniques et sans emplacement | `actor/class-moves.js` (nouveau, pur), `actor/character/sheet.js`, `actor/pokemon/sheet.js`, les deux gabarits compacts, `item-display-partial.hbs` (`hide-add`), `PTU.Epopee.Sheet.ClassMovesTitle` |
+| Le numéro est ignoré pour rattacher un Trait à sa Classe (création, édition, glisser-déposer) et dans le suffixe « [origine] » d'un objet donné | `item/feat/numbering.js` (nouveau), `item/feat/document.js`, `rules/rule-element/grant-item/rule-element.js` |
+| Migration 122 : copies sur les acteurs (noms, emplacement gratuit, liste de la Classe si elle n'a pas été modifiée, type et Classe des Capacités) | `migration/migrations/122-classes.js`, `migration/data/classes-122.js` (générée avec le lot), `migration/runner/base.js` |
+| Vérificateur : numéro des Traits, Classe sans numéro et gratuite, Capacité de Trait `Untyped` | `scripts/check-content.mjs` |
+
+En Mode Concours, le tableau garde toutes les Capacités ensemble.
+
+### 14.3 Vérifications
+
+`test-classes.mjs` (nouveau, 5 cas) et `test-d100.mjs` passent. Import simulé sur une copie des
+packs du poste : 42 Traits et Classes et 20 Capacités corrigés, 0 conflit ; second passage sans
+effet. Vérificateur : 0 erreur, 0 avertissement sur les 62 documents obtenus. Gabarits rendus avec
+Handlebars. Non testé dans Foundry.
+
+### 14.4 À regarder dans Foundry
+
+1. Migration 0.122 au lancement.
+2. Dresseur Intello : « Intello » ne prend pas d'emplacement ; ses Capacités sont sous
+   « Capacités d'Intello », dans le bloc qui tourne avec les compétences et l'inventaire.
+3. Ajouter un Trait à un Dresseur qui a la Classe : il se range sous elle.
+4. Un Trait qui donne une Capacité d'un autre nom (Toucher Mental → Choc Mental) : suffixe
+   « [Toucher Mental] », sans numéro.
+
+### 14.5 Correctif : noms de Classe et élision (lot `pe-classes-sans-numero`, schéma 0.123)
+
+Les 7 Classes perdent le « 00 - » (`Migration123ClassNames` pour les copies des acteurs) ; le titre de
+la catégorie s'élide (« Capacités d'Intello », « d'Éleveur », « de Ranger » : `needsElision`,
+`PTU.Epopee.Sheet.ClassMovesTitleElided`). À importer après `pe-classes-numerotation`.
+
+## 15. Capture : plus c'est haut, mieux c'est (13/12/2026, lot `pe-capture`, schéma 0.124)
+
+Le lancer de Poké Ball (§11.1) était déjà dans ce sens ; le jet de capture restait celui de PTR,
+à faire **sous** un seuil. Il se lit maintenant comme les autres jets.
+
+| | Avant | Maintenant |
+|---|---|---|
+| Jet | 1d100 - niveau du Dresseur - Ball | 1d100 **+** niveau du Dresseur **+** Ball **+** bonus |
+| Seuil | 100 + modificateurs de la cible | Difficulté : **1** + modificateurs de la cible (positif = plus dur) |
+| Réussite | jet ≤ seuil, ou 1 ou 100 naturel | jet **≥** difficulté, ou **95+** naturel |
+| « Nombre de jets », Fortune | le plus bas gardé (« Nombre de jets ») | le plus haut gardé |
+
+La somme donne les mêmes chances qu'avant (vérifié face par face dans `scripts/test-capture.mjs`).
+Ce qui change : un dé naturel de 95 à 100 capture d'office (6 % au minimum), et un 1 naturel ne
+capture plus d'office.
+
+Difficulté : 1 ; + 2 × niveau ; PV (> 75 % : +30 ; 50 à 75 % : +15 ; 25 à 50 % : 0 ; < 25 % : -15 ;
+1 PV : -30) ; -5 par évolution restante ; chromatique +10 ; légendaire +30 ; statut persistant -15,
+autre statut -8 ; MdS de la cible × 2.
+
+Sur la cible, seul le selector `capture-dc` compte désormais (`all` et `capture-roll` s'ajoutaient au
+seuil : un bonus de la cible à ses propres jets la rendait plus facile à capturer).
+
+Données (lot `pe-capture`) : Poké Balls (`system.modifier` et règles), Lock Case, Shadow Scope, Type
+Study Manual, Acquired Knowledge, Effet « Capture DC: Legendary », textes des objets, Traits et
+références, journal « Capturing Pokémon ». **Capture Expert** valait +1 sur le d100 (le +1 de PTR sur
+d20) : il vaut +5. `import` accepte maintenant les correctifs de pages de journal.
+
+`Migration124Capture` retourne les mêmes valeurs sur les acteurs et les objets du monde, règles
+maison comprises.
+
+Restent à la main : le +10 au jet de capture sur un lancer critique (règle PTR, jamais automatisée),
+la portée de critique de Capture Expert, les Balls Heavy, Quick et Timer (valeur qui change selon la
+cible ou la manche).
+
+## 16. Initiative et ordre du tour (13/12/2026, lot `pe-initiative`, schéma 0.125)
+
+Les Capacités, Talents, Traits et objets qui déplacent un combattant sont automatisés. Fonctionnement,
+table par Capacité et arbitrages à confirmer : [initiative-ordre-du-tour.md](../initiative-ordre-du-tour.md).
+
+- **Décision** : en cas de doute sur la durée, jusqu'à la fin du combat.
+- **Code** : `combat/turn-order.js` (calcul), `combat/turn-actions.js` (actions, relais MJ), suivi de
+  combat (mention, saisie du MJ, retrait).
+- **Données** (lot `pe-initiative`) : 10 Capacités, 1 manœuvre, 9 Talents, 1 Trait, 2 objets, 6 Effets
+  (4 nouveaux) ; textes précisés (Après Vous, À la Queue, Speed Swap, Sous les feux…).
+- **Acteurs** : `Migration125TurnOrder` reporte les actions sur les copies ; un texte ou des règles
+  retouchés à la main sont laissés tels quels.
+- **Vérifié** : les tests du dépôt, import simulé du lot sur une copie des packs (aucun conflit),
+  `check-content.mjs` (0 erreur, 0 avertissement). **Non vérifié** : en jeu, dans Foundry.
+
+À faire : Foundry fermé, `.\scripts\pack-tools\pack.ps1 import pe-initiative` (après les lots de Classes
+et `pe-capture`), puis ouvrir le monde pour la migration.

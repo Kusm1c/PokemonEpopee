@@ -33,7 +33,7 @@ const PERIOD_WORDS = {
 function normalizeHead(raw) {
     // Strip the action suffix: "At Will - Standard Action" -> "At Will". A spaced dash
     // only, so "À-volonté" or "Sang-Froid" are not cut.
-    var head = raw.split(/\s-\s|\s-$/)[0];
+    var head = raw.split(/\s[-–—]\s|\s-$/)[0];
     if (head === raw && raw.indexOf("-") !== -1 && raw.toLowerCase().indexOf("at-will") !== 0) {
         // PTR also writes "At Will-Standard": cut at the first dash followed by a capital.
         head = raw.split(/-(?=\s*[A-Z])/)[0];

@@ -1,15 +1,16 @@
 import { HAZARD_DEFINITIONS } from "./definitions.js";
 import { localize } from "../i18n.js";
+import { confirmAs, promptUserFor } from "../system/prompts.js";
 
-function gridDistanceBetween(a, b) {
-    const size = canvas.grid.size;
+function gridDistanceBetween(a, b, scene = canvas.scene) {
+    const size = scene?.grid?.size ?? canvas.grid.size;
     const dx = Math.abs((a.x - b.x) / size);
     const dy = Math.abs((a.y - b.y) / size);
-    return Math.max(dx, dy) * (canvas.scene?.grid?.distance ?? 1);
+    return Math.max(dx, dy) * (scene?.grid?.distance ?? 1);
 }
 
-function hazardTilesOnScene() {
-    return canvas.scene?.tiles?.filter(t => t.flags.pe?.hazardSlug) ?? [];
+function hazardTilesOnScene(scene = canvas.scene) {
+    return scene?.tiles?.filter(t => t.flags.pe?.hazardSlug) ?? [];
 }
 
 async function placeHazard(x, y, slug) {
@@ -84,15 +85,23 @@ async function applyHazardEffect(token, tile) {
 }
 
 async function checkHazardTrigger(token) {
-    for (const tile of hazardTilesOnScene()) {
+    if (!token.actor) return;
+    // Every client sees the token move: the active GM's handles it and asks the owner.
+    const owner = promptUserFor(token.actor);
+    if (!(game.users.activeGM ?? owner)?.isSelf) return;
+
+    // The token's scene, which need not be the one this client is viewing.
+    const scene = token.parent;
+    for (const tile of hazardTilesOnScene(scene)) {
         const definition = HAZARD_DEFINITIONS[tile.flags.pe.hazardSlug];
         if (!definition) continue;
-        const distance = gridDistanceBetween(tile, token);
+        const distance = gridDistanceBetween(tile, token, scene);
         if (distance > definition.triggerRadius) continue;
 
-        const confirmed = await Dialog.confirm({
-            title: localize("PTU.Epopee.Environment.Hazards.TriggeredTitle"),
-            content: `<p>${localize("PTU.Epopee.Environment.Hazards.TriggeredContent", { token: token.name, name: definition.label })}</p>`
+        const confirmed = await confirmAs(owner, {
+            title: "PTU.Epopee.Environment.Hazards.TriggeredTitle",
+            text: "PTU.Epopee.Environment.Hazards.TriggeredContent",
+            data: { token: token.name, name: definition.label }
         });
         if (confirmed) await applyHazardEffect(token, tile);
     }

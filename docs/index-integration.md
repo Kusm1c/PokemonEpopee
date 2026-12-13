@@ -34,7 +34,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
    0.117, les évasions de PTR des données sont devenues l'Évasion (ÉVA) ; depuis 0.118, leurs bonus
    de précision sont des MdS de Précision (un dé par MdS) ou des valeurs d100 (rapport §10) ; 0.119
    donne ses règles à Frost Slash (rapport §11) ; 0.120 celles de Motivation Solaire et d'Atout
-   (rapport §12).
+   (rapport §12) ; 0.121 les compteurs et les choix de Base de Dégâts (rapport §13).
 4. **Les valeurs injectées et leurs limites.** `{actor|…}`, `{item|…}`, `{rule|…}` sont résolues
    dans les labels, selectors, chemins, prédicats, valeurs et le `slug` d'un `FlatModifier` ; un prédicat
    objet est modifié en place à la résolution ; une valeur texte passe par
@@ -68,12 +68,14 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Liste des compendiums, dossiers | `system.json` (`packs`, `packFolders`) |
 | Extraire, compiler, importer un lot | `scripts/pack-tools/pack.ps1`, `run-cli.mjs`, `import-docs.mjs` (documents, marqueurs `_delete`, correctifs `_ops`) ; `docs/guide-capacites.md` §5 |
 | Passage au d100 (conversion, migration) | `src/module/migration/d100.js`, `migration/migrations/116-d100.js` ; lot `packs/_import/pe-d100` |
-| Évasion (ÉVA) au lieu des évasions de PTR, textes au d100, règles fausses, bonus de précision | `migration/migrations/117-esquive.js`, `118-accuracy.js` (table `migration/data/accuracy-118.js`), `119-rules.js` (table `migration/data/rules-119.js`), `120-rules.js` (table `migration/data/rules-120.js`), tables générées avec le lot ; lots `packs/_import/pe-v3` (son README liste les valeurs et les Capacités) et `pe-motivation-atout` |
+| Évasion (ÉVA) au lieu des évasions de PTR, textes au d100, règles fausses, bonus de précision | `migration/migrations/117-esquive.js`, `118-accuracy.js` (table `migration/data/accuracy-118.js`), `119-rules.js` (table `migration/data/rules-119.js`), `120-rules.js` (table `migration/data/rules-120.js`), `121-rules.js` (table `migration/data/rules-121.js`), tables générées avec le lot ; lots `packs/_import/pe-v3` (son README liste les valeurs et les Capacités), `pe-motivation-atout` et `pe-bdd-choix` |
 | Capacités à précision 20 après le d100 | `docs/integration/d100-precision-20.md` |
 | Lots de contenu à importer | `packs/_import/<lot>/<pack>/` |
 | Vérifier un lot (structure + lexique) | `node scripts/check-content.mjs <dossier> --existing packs/_source/<pack>` |
 | Capacités communes (Lutte, Garde, Réaction) | `src/module/moves/common.js` |
 | Rattachement Trait ↔ Classe | `src/module/item/feat/document.js:20` (`_preCreate`, par `sluggify(system.class)`) |
+| Numéro d'un Trait de Classe (« 01a - ») | `src/module/item/feat/numbering.js` (`stripTraitNumber`) ; guide de rédaction 1.3 |
+| Capacités issues d'un Trait (« Capacités de <Classe> ») | `src/module/actor/class-moves.js` (chaîne `grantedBy`, sinon `flags.pe.traitClass`) ; `actor/character/sheet.js`, `actor/pokemon/sheet.js`, gabarits compacts ; tests `scripts/test-classes.mjs` |
 | Slug d'un objet | `src/module/item/base.js:18` ; algorithme `src/util/misc.js` (`sluggify`, accents conservés) |
 | Mots-clés multilingues | `src/module/keywords/index.js` ; table `PTU.Epopee.Keywords` dans `static/lang/*.json` |
 | Libellés FR (compétences, types, statuts) | `static/lang/fr.json` (`PTU.Skills`, `PTU.Type`, `PTU.Epopee.*`) |
@@ -93,7 +95,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Effet le temps d'un jet (`EphemeralEffect`) | `rule-element/ephemeral-effect.js` |
 | Modifier un champ (`ActiveEffectLike`) | `rule-element/ae-like.js` (modes, phases) |
 | PV temporaires (`TempHP`) | `rule-element/temp-hp.js` (`onCreate`, `removeOnDelete`) |
-| Option de jet (`RollOption`) | `rule-element/roll-option.js` (`toggleable` : case de la fenêtre de jet, `toggleFor` ; `domain` accepte `{item\|id}`) ; cases proposées et ajoutées au jet : `system/check/check.js` (`collectToggles`, `applyToggles`), `dialogs/dialog.js` (`CheckDialog`), taux de critique recalculé : `attack.js` (`applyToggles`) |
+| Option de jet (`RollOption`) | `rule-element/roll-option.js` (`toggleable` : case de la fenêtre de jet, `toggleFor` ; choix de Base de Dégâts : guide de rédaction 6.9 ; `domain` accepte `{item\|id}`) ; cases proposées et ajoutées au jet : `system/check/check.js` (`collectToggles`, `applyToggles`), `dialogs/dialog.js` (`CheckDialog`), taux de critique recalculé : `attack.js` (`applyToggles`) |
 | Prédicats (`and`, `or`, `gte`…) | `src/module/system/predication.js` |
 | Préparation des synthetics | `src/module/actor/base.js:388` (`prepareSynthetics`) ; `src/module/rules/helpers.js` (`extractModifiers`, `extractApplyEffects`) |
 | Cycle création / suppression des règles | `src/module/item/base.js:214` (`createDocuments` → `preCreate`), `:340` (`_onCreate` → `onCreate`) |
@@ -106,12 +108,13 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Selectors d'un jet de compétence | `src/module/actor/base.js:1301` (`prepareSkill`) : `all`, `check`, `skill-check`, `skill-<clé>` |
 | Jet de précision (d100, Évasion, critiques) | `src/module/system/check/attack.js` (mot-clé Soutien `isSupportFor` :23, Évasion et ses dés de MdS dans `execute`, dés de MdS de Précision `extraDice` dans `prepareModifiers`) ; formule `system/check/check.js` (`withExtraDice`) ; CA lue par `src/module/item/move/accuracy.js` (`moveAc` : `--`, `None`, vide = pas de jet) |
 | Jet de dégâts (formule Épopée, STAB) | `src/module/system/check/damage.js` (`prepareModifiers` :72, `epopee-stab` :99, `system.stab` ; Base de Dégâts : une valeur par clé de cumul dans `prepareStatistic`) |
-| Attaque résolue (domaine `<id>-resolved`, Atout) | `src/module/item/move/document.js` (`resolveUse`) ; appelé par `PTUDamageCheck#afterRoll` et `PTUAttackCheck#afterRoll` (aucune cible touchée, ou Capacité sans dégâts) |
+| Attaque résolue (domaines `<id>-resolved` et, si personne n'est touché, `<id>-missed` ; Atout, compteurs de Base de Dégâts) | `src/module/item/move/document.js` (`resolveUse` : `RemoveEffect` puis `ApplyEffect` d'origine) ; règle `rules/rule-element/remove-effect.js` (`RemoveEffect`), `rules/helpers.js` (`extractRemoveEffects`), `actor/base.js` (`synthetics.removeEffects`) ; appelé par `PTUDamageCheck#afterRoll` et `PTUAttackCheck#afterRoll` (aucune cible touchée, ou Capacité sans dégâts) |
 | Jet de compétence (dés d20 + 10/rang) | `src/module/system/check/skill.js` ; `src/module/skills/config.js` ; options de jet de l'appelant : `actor/base.js` (`prepareSkill`, `extraRollOptions`) |
 | Modificateurs : cumul, choix du joueur, valeur saisie | `src/module/actor/modifiers.js` (`StatisticModifier` :210, `calculateTotal` :269, `pickStackingModifiers`) ; `src/module/system/check/dialogs/modifier-rows.js`, `dialog.js` ; `static/templates/chat/check/check-modifiers-dialog.hbs`, `chat/damage/damage-modifiers-dialog.hbs` |
 | Constantes de combat (STAB, d100, critiques en points de d100, MdS) | `src/module/combat-math/config.js` (`critFaces`), `formula.js` |
 | Options de jet d'une Capacité (`move:contest:<style>`…) | `src/module/item/move/document.js` (`prepareBaseData`) |
 | Lancer de Poké Ball (PRE et ses dés contre CA 15 + Évasion (ÉVA) et ses dés) | `src/module/item/item/pokeball.js` (`POKEBALL_THROW_AC`, `throwDifficulty`, `_createAction`) ; dés ajoutés au d100 : `system/check/check.js` (`PTUCheck.roll`, `context.extraDice`) |
+| Jet de capture (1d100 + bonus ≥ difficulté) | `src/module/system/capture.js` (pur), `item/item/pokeball.js` (`action.capture`), schéma 0.124 (`migration/capture-124.js`), tests `scripts/test-capture.mjs` |
 | Précision (PRE) / Évasion (ÉVA) | `src/module/stats/secondary.js` (clé interne `esquive` ; total = base + mod, MdS à part : `secondaryStages`) ; dés de MdS `combat-math/formula.js` (`mdsTerm`, `MDS_DIE_BY_LEVEL`) |
 | Total d'une statistique | `src/module/actor/helpers.js:154` (`calculateStatTotal`) |
 
@@ -121,6 +124,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 |---|---|
 | Lecture des fréquences (anglais, français, `1/tour`) | `src/module/usage/frequency.js:56` (`parseFrequency`) |
 | Compteurs d'usages, recharges | `src/module/usage/engine.js` (`TRACKED_TYPES` dont `feat`, `spendUse` :46, `resetUses` :118, `refreshEotUses`, `refreshTurnUses`) ; `scripts/hooks/usage.js` ; Trait : `item/feat/document.js` (`roll`) |
+| Ordre du tour (placements, Distorsion, Après Vous…) | `src/module/combat/turn-order.js` (pur), `turn-actions.js` (`flags.pe.turnAction`, relais MJ), `document.js`, `tracker.js` ; `docs/initiative-ordre-du-tour.md` ; migration 0.125 ; tests `scripts/test-turn-order.mjs` |
 | Durées et expiration des effets | `src/module/item/effect-types/base.js` |
 | Statuts, Pièges, Manteaux : effets par résultat | `src/module/statuses/definitions.js` (bandes Aucune → Complète par slug de condition, ex. `burned`, `flame-dance`, `mist-coat`), seuils et constantes `config.js`, calculs purs `roll.js`, `apply-effect.js`, `duration.js` ; tests `scripts/test-status-engine.mjs` |
 | Jets de statut (début du tour) | `src/module/statuses/engine.js` (`runStatusResistances` : pop-up de sacrifice d'Actions, un jet par statut, PV appliqués en dégâts fixes ; appelé par `combat/combatant.js` `startTurn`) ; fenêtre de jet `src/module/system/check/status.js` (`PTUStatusCheck`, selectors `status-check`, `status-<slug>-check`, options `status:<slug>`, `status:kind:<kind>`, `status:sacrifice:<action>`) ; boutons de fiche `src/module/statuses/sheet-buttons.js` (en-tête « Jets de statut » et « Rappel », dé de la liste des statuts dans `partials/item-display-partial.hbs`) ; lien « Passer tous les statuts » dans la pop-up |
@@ -134,7 +138,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Entraînement | Règles `src/module/actor/pokemon/training.js` (types, DD, bonus spontanés, `hasExtraTrainingRoll`) ; jet `src/module/system/check/training.js` (`runTraining`, selectors `training-check` et `training-<type>-check`, rappel de Motivation Solaire dans `resultHtml`) |
 | Message Finis-le ! | `src/module/message/damage.js` (`notifyFinishThem`, Dresseur = `partyTrainer`) |
 | Carte d'un objet dans le chat (texte HTML, bouton « Utiliser ») | `src/module/item/base.js` (`sendToChat`) ; `static/templates/chat/chat-items.hbs` ; couleurs claires / sombres `static/css/main.less` (bloc « chat card colours », variables `--pe-chat-*`, recopié dans `main.css`) ; icône d'une Capacité sans CA ni DB → carte : `actor/base.js` (`prepareAttack`) |
-| Migrations d100 / Évasion (ÉVA) / règles | `src/module/migration/d100.js` (`convertItemToD100`, `convertItemEvasionToEsquive`), `migrations/116-d100.js`, `migrations/117-esquive.js`, `118-accuracy.js`, `119-rules.js`, `120-rules.js` ; tests `scripts/test-d100.mjs` |
+| Migrations d100 / Évasion (ÉVA) / règles | `src/module/migration/d100.js` (`convertItemToD100`, `convertItemEvasionToEsquive`), `migrations/116-d100.js`, `migrations/117-esquive.js`, `118-accuracy.js`, `119-rules.js`, `120-rules.js`, `121-rules.js` ; tests `scripts/test-d100.mjs` |
 | Déplacements du Dresseur | `src/module/actor/character/capabilities.js` (`modifiers.capabilities.all`) |
 | Navigation / voyage | `src/module/travel/navigation.js` (`performNavigationRoll`, options `travel:*`) |
 | Socket du système | `src/module/travel/socket.js` (`onSocket`, `emitSocket`) ; relais MJ `src/module/system/gm-relay.js` |
@@ -146,7 +150,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Fiche de Trait | `static/templates/item/feat-sheet.hbs` (affiche `referenceEffect` sous la description) |
 | Fiche de Capacité | `static/templates/item/move-sheet.hbs` (fréquence et portée en texte libre) |
 | Données de fiche commune | `src/module/item/sheet/sheet.js` |
-| Fiche Dresseur : Traits, points | `src/module/actor/character/sheet.js` (Traits non `free` décomptés) |
+| Fiche Dresseur : Traits, points | `src/module/actor/character/sheet.js` (Traits non `free` décomptés ; les Classes sont `free`) |
 
 ---
 

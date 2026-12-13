@@ -1,0 +1,114 @@
+[
+  {
+    "_id": "ikyUPPDlWJEEe8nt",
+    "_key": "!items!ikyUPPDlWJEEe8nt",
+    "name": "Topdresseur",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "00 - Topdresseur",
+        "set": "Topdresseur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.123
+      }
+    ]
+  },
+  {
+    "_id": "0mWqu8r5eulwDsUR",
+    "_key": "!items!0mWqu8r5eulwDsUR",
+    "name": "Éleveur",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "00 - Éleveur",
+        "set": "Éleveur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.123
+      }
+    ]
+  },
+  {
+    "_id": "tMdE1IU5gGlB6u4Q",
+    "_key": "!items!tMdE1IU5gGlB6u4Q",
+    "name": "Coordinateur",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "00 - Coordinateur",
+        "set": "Coordinateur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.123
+      }
+    ]
+  },
+  {
+    "_id": "axgSWlO6XijNJ0u3",
+    "_key": "!items!axgSWlO6XijNJ0u3",
+    "name": "Ranger",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "00 - Ranger",
+        "set": "Ranger"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.123
+      }
+    ]
+  },
+  {
+    "_id": "5wp0lfE1kFwsKcuQ",
+    "_key": "!items!5wp0lfE1kFwsKcuQ",
+    "name": "Intello",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "00 - Intello",
+        "set": "Intello"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.123
+      }
+    ]
+  },
+  {
+    "_id": "SmgtPxgJRV1DwDxW",
+    "_key": "!items!SmgtPxgJRV1DwDxW",
+    "name": "Combattant",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "00 - Combattant",
+        "set": "Combattant"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.123
+      }
+    ]
+  },
+  {
+    "_id": "ZhsEX9jJdda6MrRk",
+    "_key": "!items!ZhsEX9jJdda6MrRk",
+    "name": "Télépathe",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "00 - Télépathe",
+        "set": "Télépathe"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.123
+      }
+    ]
+  }
+]

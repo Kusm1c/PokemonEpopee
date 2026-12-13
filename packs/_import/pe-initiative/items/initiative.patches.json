@@ -1,0 +1,41 @@
+[
+  {
+    "_id": "3qtWGQbViSwE7yuC",
+    "_key": "!items!3qtWGQbViSwE7yuC",
+    "name": "Glue Cap",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "AC: (8 minus Tech Edu Rank, Min 2)\nRange: 8 meters\nEffect: Cause the target to become Slowed, and their Initiative is lowered by 5. On 18+, the target is also Stuck and Trapped.",
+        "set": "AC: (8 minus Tech Edu Rank, Min 2)\nRange: 8 meters\nEffect: Cause the target to become Slowed, and their Initiative is lowered by 5. On 18+, the target is also Stuck and Trapped.\nL'Initiative reste réduite de 5 jusqu'à la fin du combat."
+      },
+      {
+        "path": "system.referenceEffect",
+        "expect": "",
+        "set": "Compendium.pe.effects.Item.peInitGlueCap001"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "NMifK3flozHvSJ3q",
+    "_key": "!items!NMifK3flozHvSJ3q",
+    "name": "Spritz Spray",
+    "_ops": [
+      {
+        "path": "system.referenceEffect",
+        "expect": "",
+        "set": "Compendium.pe.effects.Item.peInitSpritz0001"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.119,
+        "set": 0.125
+      }
+    ]
+  }
+]

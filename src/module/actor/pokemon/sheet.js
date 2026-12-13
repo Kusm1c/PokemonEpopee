@@ -1,4 +1,5 @@
 import { MAX_MOVES_PER_KIND, MAX_STATUSES } from "./config.js";
+import { splitClassMoves } from "../class-moves.js";
 import { statusHeaderButtons, activateStatusListeners } from "../../statuses/sheet-buttons.js";
 import { quickActionsHeaderButton } from "../quick-actions.js";
 import { STATUS_DEFINITIONS } from "../../statuses/definitions.js";
@@ -13,6 +14,7 @@ import { PTUActorSheet } from "../sheet.js";
 import { ItemSummaryRenderer } from "../sheet/item-summary.js";
 import { runTraining } from "../../system/check/training.js";
 import { getSpeciesImages, speciesStages, stageLabel, tokenSize } from "./species-helpers.js";
+import { activateMoveTooltips } from "../../item/move/tooltips.js";
 
 export class PTUPokemonSheet extends PTUActorSheet {
 	/** @override */
@@ -159,7 +161,8 @@ export class PTUPokemonSheet extends PTUActorSheet {
 	 * notification, not a hard block, so a Pokemon mid-reorganisation isn't broken.
 	 */
 	_prepareMoveSplit() {
-		const moves = this.actor.itemTypes?.move ?? [];
+		// Capacities from a Class Trait have their own list and take no slot.
+		const moves = splitClassMoves(this.actor.itemTypes?.move ?? [], (id) => this.actor.items.get(id)).ordinary;
 
 		// Technique is the explicit case; everything else is Naturelle. Matching both
 		// exactly would drop a move carrying an unexpected acquisition out of both lists.
@@ -348,8 +351,11 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			// "egg", a capitalised "Natural" - used to match neither, and the move then
 			// showed in no list at all while still sitting on the Pokemon. Routing the
 			// remainder to Naturelles means nothing can silently disappear.
-			const technical = sorted.filter(m => m.system.acquisition === "technical");
-			const natural = sorted.filter(m => m.system.acquisition !== "technical");
+			// Capacities from Class Traits are listed apart ("Capacités de <Classe>"):
+			// neither Naturelles nor Techniques, and they take no slot.
+			const { ordinary, groups } = splitClassMoves(sorted, (id) => this.actor.items.get(id));
+			const technical = ordinary.filter(m => m.system.acquisition === "technical");
+			const natural = ordinary.filter(m => m.system.acquisition !== "technical");
 			const naturalCount = natural.filter(m => !m.system.free).length;
 			const technicalCount = technical.filter(m => !m.system.free).length;
 
@@ -357,6 +363,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 				moves: sorted,
 				natural,
 				technical,
+				classGroups: groups,
 				// Free moves (system.free) are listed but do not take a slot.
 				naturalCount,
 				technicalCount,
@@ -473,6 +480,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
 			position: 'top'
 		});
+		activateMoveTooltips(html, `tooltipster-shadow ball-themes ${this.ballStyle}`);
 
 		$(html).find('input[name="system.boss.bars"]').tooltipster({
 			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,

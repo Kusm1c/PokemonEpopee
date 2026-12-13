@@ -1,0 +1,36 @@
+[
+  {
+    "_id": "eiHI7pSRauVpiEMD",
+    "_key": "!items!eiHI7pSRauVpiEMD",
+    "name": "Capture DC: Legendary",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "capture-dc",
+            "value": -30,
+            "label": "Legendary"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "capture-dc",
+            "value": 30,
+            "label": "Legendary"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  }
+]

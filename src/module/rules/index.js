@@ -15,6 +15,7 @@ import { EphemeralEffectRuleElement } from "./rule-element/ephemeral-effect.js";
 import { ActionPointsRuleElement } from "./rule-element/ap.js";
 import { ApplyEffectRuleElement } from "./rule-element/apply-effect.js";
 import { ResetUsesRuleElement } from "./rule-element/reset-uses.js";
+import { RemoveEffectRuleElement } from "./rule-element/remove-effect.js";
 
 class RuleElements {
     static builtin = {
@@ -33,6 +34,7 @@ class RuleElements {
         "EphemeralEffect": EphemeralEffectRuleElement,
         "ActionPoint": ActionPointsRuleElement,
         "ApplyEffect": ApplyEffectRuleElement,
+        "RemoveEffect": RemoveEffectRuleElement,
         "ResetUses": ResetUsesRuleElement,
     }
 

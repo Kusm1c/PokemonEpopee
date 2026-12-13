@@ -59,6 +59,22 @@ async function extractApplyEffects({ affects, origin, target, item, domains, opt
     ).flatMap(e => e ?? [])
 }
 
+/**
+ * Epopee: slugs of the Effects the actor's RemoveEffect rules take off it in these domains.
+ * @param {{actor: Actor, domains: string[], options: string[]|Set<string>}} params
+ * @returns {string[]}
+ */
+function extractRemoveEffects({ actor, domains, options }) {
+    if (!actor?.synthetics?.removeEffects) return [];
+    const test = [...options, ...(actor.getSelfRollOptions?.("origin") ?? [])];
+    return [...new Set(
+        domains
+            .flatMap(s => actor.synthetics.removeEffects[s] ?? [])
+            .map(d => d({ test }))
+            .filter(slug => !!slug)
+    )];
+}
+
 function extractRollSubstitutions(substitutions, domains, rollOptions) {
     return domains
         .flatMap((d) => foundry.utils.deepClone(substitutions?.[d] ?? []))
@@ -99,7 +115,7 @@ async function processPreUpdateActorHooks(changed, { pack }) {
     await actor.deleteEmbeddedDocuments("Item", createDeletes.delete, { render: false });
 }
 
-export { extractEphemeralEffects, extractApplyEffects, extractDamageDice, extractNotes, extractModifierAdjustments, extractRollSubstitutions, extractModifiers, processPreUpdateActorHooks }
+export { extractEphemeralEffects, extractApplyEffects, extractRemoveEffects, extractDamageDice, extractNotes, extractModifierAdjustments, extractRollSubstitutions, extractModifiers, processPreUpdateActorHooks }
 
 globalThis.extractEphemeralEffects = extractEphemeralEffects;
 globalThis.extractDamageDice = extractDamageDice;

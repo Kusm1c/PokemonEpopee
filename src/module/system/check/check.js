@@ -11,12 +11,13 @@ import { PTUTokenDocument } from "../../canvas/token/document.js";
 import { CheckModifier } from "../../actor/modifiers.js";
 import { ACCURACY_DIE, critFaces, critFacesOnD20 } from "../../combat-math/config.js";
 import { clampRollCount, multiDie, multiPool } from "./roll-count.js";
+import { captureDegree } from "../capture.js";
 import { localize } from "../../i18n.js";
 
 /** The chat tag for a roll made several times, or none for a single roll. */
-function rollCountTags(count, lowerIsBetter = false) {
+function rollCountTags(count) {
     if (count <= 1) return [];
-    return [localize(lowerIsBetter ? "PTU.Epopee.Dialog.RollCountTagLowest" : "PTU.Epopee.Dialog.RollCountTag", { n: count })];
+    return [localize("PTU.Epopee.Dialog.RollCountTag", { n: count })];
 }
 
 /**
@@ -77,7 +78,7 @@ class PTUDiceCheck {
         this._source = {
             actor: source.actor,
             item: source.item,
-            token: source.token ?? canvas.tokens.controlled.find(t => t.actor === source.actor) ?? source.actor.getActiveTokens().shift() ?? null,
+            token: source.token ?? canvas?.tokens?.controlled.find(t => t.actor === source.actor) ?? source.actor.getActiveTokens().shift() ?? null,
             options: source.options instanceof Set ? source.options : new Set(source.options),
         }
         /** @type {string[]} */
@@ -552,10 +553,8 @@ class PTUCheck {
         const substitutions = context.substitutions ?? [];
         const extraTags = [];
 
-        // Epopee: "Nombre de jets" - rolled that many times and the best kept, which for a
-        // capture check (where a low result wins) is the lowest. Above 1 it takes over from
-        // Fortune; a substitution, which replaces the die altogether, still comes first.
-        const lowerIsBetter = context.type === "capture-calculation";
+        // Epopee: "Nombre de jets" - rolled that many times and the highest kept. Above 1 it
+        // takes over from Fortune; a substitution, which replaces the die, still comes first.
         const rollCount = isReroll ? 1 : clampRollCount(context.rollCount);
 
         const [dice, tagsFromDice] = (() => {
@@ -565,8 +564,8 @@ class PTUCheck {
                 const isOverwrite = context.type === "skill-check";
                 if(isOverwrite) {
                     return [
-                        multiPool(diceStatistic.totalModifier, rollCount, lowerIsBetter),
-                        [...(diceStatistic.tags ?? []), ...rollCountTags(rollCount, lowerIsBetter)]
+                        multiPool(diceStatistic.totalModifier, rollCount),
+                        [...(diceStatistic.tags ?? []), ...rollCountTags(rollCount)]
                     ];
                 }
             }
@@ -596,7 +595,7 @@ class PTUCheck {
                 return [substitution.value.toString(), [extraTag]];
             }
             else if (rollCount > 1) {
-                return [multiDie(faces, rollCount, lowerIsBetter), rollCountTags(rollCount, lowerIsBetter)];
+                return [multiDie(faces, rollCount), rollCountTags(rollCount)];
             }
             else if (context.rollTwice === "keep-higher") {
                 return [`2d${faces}kh`, ["PTU.Trait.Fortune"]];
@@ -706,9 +705,8 @@ class PTUCheck {
                 const dc = target.dc;
 
                 if (roll instanceof CaptureRoll) {
-                    if (result === 1 || result === 100) return [true, "crit-hit"];
-                    if (total <= dc.value) return [true, "hit"];
-                    return [false, "miss"];
+                    const degree = captureDegree({ natural: result, total, dc: dc.value });
+                    return [degree !== "miss", degree];
                 }
 
                 if (dc.flat) {

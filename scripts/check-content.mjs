@@ -14,10 +14,11 @@
  *  - structure: ids, slugs, references, rule fields (docs/guide-redaction-effets.md, 6.x)
  *  - text: the canonical vocabulary and typography of docs/guide-redaction-effets.md, 2-3
  *
- * Exit code 1 when an error is found. Plain node, no dependency.
+ * Exit code 1 when an error is found. Plain node, no npm dependency.
  */
 import fs from "node:fs";
 import path from "node:path";
+import { stripTraitNumber } from "../src/module/item/feat/numbering.js";
 
 // ------------------------------------------------------------------ arguments
 const args = process.argv.slice(2);
@@ -137,7 +138,7 @@ for (const e of all.filter(isItem)) {
 // class feats, for trait ↔ class consistency
 const classes = new Map(all.filter((e) => isItem(e) && e.doc.type === "feat"
     && (e.doc.system?.keywords ?? []).some((k) => ["class", "classe"].includes(String(k).toLowerCase())))
-    .map((e) => [e.doc.name, e]));
+    .map((e) => [stripTraitNumber(e.doc.name), e]));
 
 const D100_SCHEMA = 0.116;
 
@@ -244,9 +245,18 @@ for (const e of checked) {
         for (const pr of prereqs) if (!PREREQ_RE.test(pr)) warn(e, `prérequis hors format : « ${pr} »`);
         const isClass = (sys.keywords ?? []).some((k) => ["class", "classe"].includes(String(k).toLowerCase()));
         if (isClass) {
-            if (sys.slug !== sluggify(doc.name)) error(e, `Classe : slug « ${sys.slug} » ≠ sluggify(nom) « ${sluggify(doc.name)} »`);
+            const bare = stripTraitNumber(doc.name);
+            if (sys.slug !== sluggify(bare)) error(e, `Classe : slug « ${sys.slug} » ≠ sluggify(nom) « ${sluggify(bare)} »`);
+            if (bare !== doc.name) warn(e, "le nom d'une Classe ne porte pas de numéro");
+            if (sys.free !== true) warn(e, "une Classe est en emplacement gratuit (system.free)");
         } else {
             if (sys.class && !classes.has(sys.class)) error(e, `Classe « ${sys.class} » introuvable`);
+            // "00a - Nom": the number of Traits of the Class needed, then a letter if shared.
+            if (sys.class) {
+                const needed = prereqs.map((p) => p.match(/^(\d+) Traits? de "/)).find(Boolean)?.[1] ?? 0;
+                const expected = String(needed).padStart(2, "0");
+                if (!new RegExp(`^${expected}[a-z]? - `).test(doc.name)) warn(e, `nom d'un Trait de Classe : doit commencer par « ${expected} - » (avec une lettre si plusieurs Traits)`);
+            }
             for (const pr of prereqs) {
                 const m = pr.match(/Traits? de "([^"]+)"/);
                 if (m && m[1] !== sys.class) warn(e, `prérequis sur la Classe « ${m[1]} » ≠ system.class « ${sys.class} »`);
@@ -257,6 +267,7 @@ for (const e of checked) {
         if (sys.frequency && !FREQ_RE.test(sys.frequency)) warn(e, `fréquence non lisible par le code : « ${sys.frequency} »`);
     }
     if (doc.type === "move") {
+        if (doc.flags?.pe?.traitClass && sys.type !== "Untyped") warn(e, `Capacité de Trait de type « ${sys.type} » : attendu Untyped`);
         if (!FREQ_RE.test(sys.frequency ?? "")) error(e, `fréquence non lisible par le code : « ${sys.frequency} »`);
         if (!RANGE_RE.test(sys.range ?? "")) warn(e, `portée « ${sys.range} » : seul le premier entier est lu`);
         if (/Range \d+\.\d+/.test(sys.range ?? "")) warn(e, `portée décimale « ${sys.range} » : lue comme ${String(sys.range).match(/\d+/)[0]} m`);

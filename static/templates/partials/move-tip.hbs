@@ -1,0 +1,51 @@
+{{!-- Epopee: the roll a Damage Base or PRÉ tag would make (item/move/preview.js): the formula
+      and its range, then, while Alt is held, where each part comes from. --}}
+<div class="pe-move-tip">
+    <div class="pe-tip-summary">
+        <div>
+            {{#each lines}}
+                <div class="pe-tip-formula">{{#if label}}{{label}} : {{/if}}{{formula}}{{#if this.result}} = <b>{{this.result}}</b>{{/if}}</div>
+            {{/each}}
+        </div>
+        <span class="pe-tip-alt">{{peLocalize "PTU.Epopee.Preview.AltDetails"}}</span>
+    </div>
+    <div class="pe-tip-details">
+        <div class="pe-tip-title">{{title}}</div>
+        {{#if note}}<div class="pe-tip-note">{{note}}</div>{{/if}}
+        {{#each sections}}
+            <div class="pe-tip-section">
+                <div class="pe-tip-heading{{#if tone}} pe-tone-{{tone}}{{/if}}"><span>{{title}}</span><span>{{value}}</span></div>
+                {{#each rows}}
+                    <div class="pe-tip-row{{#if tone}} pe-tone-{{tone}}{{/if}}"><span>{{label}}</span><span>{{value}}</span></div>
+                    {{#each sub}}
+                        <div class="pe-tip-row pe-tip-sub{{#if tone}} pe-tone-{{tone}}{{/if}}"><span>{{label}}</span><span>{{value}}</span></div>
+                    {{/each}}
+                {{/each}}
+            </div>
+        {{/each}}
+        {{#if options.length}}
+            <div class="pe-tip-section">
+                <div class="pe-tip-heading"><span>{{peLocalize "PTU.Epopee.Preview.Options"}}</span></div>
+                {{#each options}}
+                    <div class="pe-tip-row pe-tip-option"><span>{{label}}</span></div>
+                {{/each}}
+            </div>
+        {{/if}}
+        {{#if conditional.length}}
+            <div class="pe-tip-section">
+                <div class="pe-tip-heading"><span>{{peLocalize "PTU.Epopee.Preview.NotCounted"}}</span></div>
+                {{#each conditional}}
+                    <div class="pe-tip-row pe-tip-option"><span>{{label}}</span><span>{{value}}</span></div>
+                {{/each}}
+            </div>
+        {{/if}}
+        {{#if estimates.length}}
+            <div class="pe-tip-estimate">
+                {{#each estimates}}
+                    <div class="pe-tip-row"><span>{{label}}</span><b>{{value}}</b></div>
+                {{/each}}
+            </div>
+        {{/if}}
+        {{#if foot}}<div class="pe-tip-note">{{foot}}</div>{{/if}}
+    </div>
+</div>

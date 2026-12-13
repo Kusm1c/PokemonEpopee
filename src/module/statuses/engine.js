@@ -20,8 +20,9 @@
  * "Un Pokémon ne subit pas les effets de statut en étant dans une Pokéball": a Pokémon
  * with no token on the scene rolls nothing.
  *
- * Called by PTUCombatant#startTurn on the client of the actor's primary updater, and by
- * the sheet buttons (statuses/sheet-buttons.js: header "Jets de statut", dice of the status list).
+ * Called at the start of a turn (requestStatusResistances, on the client of the player who
+ * owns the actor, system/prompts.js), and by the sheet buttons on the client that clicks
+ * (statuses/sheet-buttons.js: header "Jets de statut", dice of the status list).
  */
 
 import { statusDefinition } from "./definitions.js";
@@ -32,6 +33,7 @@ import { combatStages, statForFormula } from "../combat-math/actor.js";
 import { fragment, mdsTerm } from "../combat-math/formula.js";
 import { PTUStatusCheck } from "../system/check/status.js";
 import { localize } from "../i18n.js";
+import { promptUserFor, queryUser, STATUS_ROLLS } from "../system/prompts.js";
 
 const K = "PTU.Epopee.Status";
 
@@ -64,10 +66,10 @@ function immunityOf(actor, definition) {
  * The statuses of an actor, sorted for this turn.
  * @returns {{rolled: {condition, definition}[], immune: {condition, definition, reason}[], frozen: {condition, definition}[], inBall: boolean}}
  */
-function collectStatuses(actor) {
+function collectStatuses(actor, { inPlay = false } = {}) {
     const result = { rolled: [], immune: [], frozen: [], inBall: false };
     if (!actor) return result;
-    if (isInBall(actor)) {
+    if (!inPlay && isInBall(actor)) {
         result.inBall = true;
         return result;
     }
@@ -220,12 +222,13 @@ async function applyConditionChanges(condition, changes, band) {
  * @param {object} [options]
  * @param {Event} [options.event]
  * @param {boolean} [options.silent] say nothing when there is nothing to roll
+ * @param {boolean} [options.inPlay] the caller already saw that the Pokémon is not in its ball
  * @returns {Promise<{rolled: number, hpLoss: number, heal: number}|null>}
  */
-async function runStatusResistances(actor, { event = null, silent = true } = {}) {
+async function runStatusResistances(actor, { event = null, silent = true, inPlay = false } = {}) {
     if (!actor?.isOwner) return null;
 
-    const statuses = collectStatuses(actor);
+    const statuses = collectStatuses(actor, { inPlay });
     if (statuses.inBall || !statuses.rolled.length) {
         if (!silent) ui.notifications.info(localize(statuses.inBall ? `${K}.Notify.InBall` : `${K}.Notify.Nothing`, { name: actor.name }));
         return null;
@@ -290,6 +293,16 @@ async function runStatusResistances(actor, { event = null, silent = true } = {})
     if (net !== 0 && !timeHowl) await actor.applyDamage({ damage: net, effectiveness: -1, skipIWR: true });
 
     return { rolled, hpLoss, heal };
+}
+
+/**
+ * The start of a turn: the rolls are asked of the connected player who owns the actor, of
+ * the GM when there is none. Waits for them, so the turn goes on once they are made.
+ */
+async function requestStatusResistances(actor) {
+    const { rolled, inBall } = collectStatuses(actor);
+    if (inBall || !rolled.length) return;
+    await queryUser(promptUserFor(actor), STATUS_ROLLS, { actorUuid: actor.uuid }, () => runStatusResistances(actor));
 }
 
 /**
@@ -374,4 +387,4 @@ async function runStatusAction(actor, action, { move = null } = {}) {
     return true;
 }
 
-export { collectStatuses, runStatusResistances, applyPendingStatusDamage, purgeOnRecall, runStatusAction, statusLabel, storedValue };
+export { collectStatuses, requestStatusResistances, runStatusResistances, applyPendingStatusDamage, purgeOnRecall, runStatusAction, statusLabel, storedValue };

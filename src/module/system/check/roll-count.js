@@ -3,8 +3,7 @@
  *
  * Expressed as a single Foundry roll, so the chat shows every die and strikes out the
  * ones not kept: a one-die check becomes "3d100kh", a dice pool such as a skill check's
- * "{4d20 + 1d6, 4d20 + 1d6}kh". Where a low result wins (the capture check), "kl" keeps
- * the lowest instead.
+ * "{4d20 + 1d6, 4d20 + 1d6}kh". Every check wants a high result.
  *
  * Pure module - no Foundry globals - so it can be exercised from a test script.
  */
@@ -19,15 +18,15 @@ function clampRollCount(value) {
 }
 
 /** One die rolled `count` times, keeping the best: "1d100", or "3d100kh". */
-function multiDie(faces, count, lowerIsBetter = false) {
+function multiDie(faces, count) {
     const n = clampRollCount(count);
-    return n > 1 ? `${n}d${faces}${lowerIsBetter ? "kl" : "kh"}` : `1d${faces}`;
+    return n > 1 ? `${n}d${faces}kh` : `1d${faces}`;
 }
 
 /** A dice formula rolled `count` times, keeping the best total: "{4d20, 4d20}kh". */
-function multiPool(dice, count, lowerIsBetter = false) {
+function multiPool(dice, count) {
     const n = clampRollCount(count);
-    return n > 1 ? `{${Array(n).fill(dice).join(", ")}}${lowerIsBetter ? "kl" : "kh"}` : dice;
+    return n > 1 ? `{${Array(n).fill(dice).join(", ")}}kh` : dice;
 }
 
 export { MAX_ROLL_COUNT, clampRollCount, multiDie, multiPool };

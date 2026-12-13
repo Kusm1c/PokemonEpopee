@@ -178,13 +178,13 @@ const WALL_DEFINITIONS = {
         get label() { return localize("PTU.Epopee.Environment.Wall.smokescreen"); },
         duration: 5,
         extendedDuration: 8,
-        note: "Moves targeting allies behind it get +3 AC if they have one. Not auto-applied - adjudicate manually."
+        note: "Moves targeting allies behind it get +3 PRÉ if they have one. Not auto-applied - adjudicate manually."
     },
     "telekinesis": {
         get label() { return localize("PTU.Epopee.Environment.Wall.telekinesis"); },
         duration: 5,
         extendedDuration: 8,
-        note: "Moves targeting allies behind it get +3 AC if they have one. Not auto-applied - adjudicate manually."
+        note: "Moves targeting allies behind it get +3 PRÉ if they have one. Not auto-applied - adjudicate manually."
     }
 }
 

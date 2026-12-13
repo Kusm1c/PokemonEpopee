@@ -60,6 +60,10 @@ class BaseEffectPTU extends PTUItem {
             if(this.system.duration.expiry === "turn-start") {
                 result.expired = combatant.actor === (this.origin ?? this.actor);
             }
+            else if(this.system.duration.expiry === "round-end") {
+                // Gone as soon as its last round is over, whoever plays.
+                result.expired = true;
+            }
             else {
                 result.expired = remaining < 0 || currentInitiative < startInitiative;
             }

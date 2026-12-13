@@ -1,0 +1,326 @@
+[
+  {
+    "_key": "!items!19B5NNc6NhocDrms",
+    "_id": "19B5NNc6NhocDrms",
+    "name": "Effect: Take Aim",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) +1 MdS.</p>",
+        "set": "<p>Précision (PRÉ) +1 MdS.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!2NoKcxn3JITM6W68",
+    "_id": "2NoKcxn3JITM6W68",
+    "name": "Effect: Overleveled (10-15 levels)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+10 AC and -10 damage on all attacks",
+        "set": "-10 PRÉ and -10 damage on all attacks"
+      }
+    ]
+  },
+  {
+    "_key": "!items!2sDUz702fnA57uLm",
+    "_id": "2sDUz702fnA57uLm",
+    "name": "Précision +1 MdS",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) +1 MdS.</p>",
+        "set": "<p>Précision (PRÉ) +1 MdS.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!30yB0jRw6hebL9Zo",
+    "_id": "30yB0jRw6hebL9Zo",
+    "name": "Effect: Night Daze",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -1 MdS",
+        "set": "Précision (PRÉ) -1 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!6DECoenDdxGNv3y8",
+    "_id": "6DECoenDdxGNv3y8",
+    "name": "Effect: Overleveled (5-10 Levels)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+5 AC and -5 damage on all attacks",
+        "set": "-5 PRÉ and -5 damage on all attacks"
+      }
+    ]
+  },
+  {
+    "_key": "!items!BAUfU4XZQ6FG68MN",
+    "_id": "BAUfU4XZQ6FG68MN",
+    "name": "Effect: Mud-Slap",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -1 MdS",
+        "set": "Précision (PRÉ) -1 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!BnEsFJWtYoNcHsvN",
+    "_id": "BnEsFJWtYoNcHsvN",
+    "name": "Effect: Helping Hand",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+2 MdS Précision (PRE) on next attack and +10 damage",
+        "set": "+2 MdS Précision (PRÉ) on next attack and +10 damage"
+      }
+    ]
+  },
+  {
+    "_key": "!items!FYbU92RK29nPEEfq",
+    "_id": "FYbU92RK29nPEEfq",
+    "name": "Précision -2 MdS",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) -2 MdS.</p>",
+        "set": "<p>Précision (PRÉ) -2 MdS.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!MPgTZ8QcPNal4lC3",
+    "_id": "MPgTZ8QcPNal4lC3",
+    "name": "Effect: Flash",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -1 MdS",
+        "set": "Précision (PRÉ) -1 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RzJizJiENgnmhr5x",
+    "_id": "RzJizJiENgnmhr5x",
+    "name": "Effect: Leaf Tornado",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "-1 MdS Précision (PRE)",
+        "set": "-1 MdS Précision (PRÉ)"
+      }
+    ]
+  },
+  {
+    "_key": "!items!V7sP1gSelAHT3Ky9",
+    "_id": "V7sP1gSelAHT3Ky9",
+    "name": "Effect: Arcane Empowerment",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Sp.Atk CS, +1 MdS Précision (PRE)",
+        "set": "+1 Sp.Atk CS, +1 MdS Précision (PRÉ)"
+      }
+    ]
+  },
+  {
+    "_key": "!items!WwkHKAosnhprNpkJ",
+    "_id": "WwkHKAosnhprNpkJ",
+    "name": "Effect: Ambush",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) -2 MdS.</p>",
+        "set": "<p>Précision (PRÉ) -2 MdS.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Zg1mu7XntZ0YInPU",
+    "_id": "Zg1mu7XntZ0YInPU",
+    "name": "Effect: Focused",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Focused Pokémon gain +1 MdS Précision (PRE) and +2 to Skill Checks.",
+        "set": "Focused Pokémon gain +1 MdS Précision (PRÉ) and +2 to Skill Checks."
+      }
+    ]
+  },
+  {
+    "_key": "!items!cFMPuhlcnYbpHTMD",
+    "_id": "cFMPuhlcnYbpHTMD",
+    "name": "Effect: Mud Bomb",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -1 MdS",
+        "set": "Précision (PRÉ) -1 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!dZ06WIu0DfK78NlS",
+    "_id": "dZ06WIu0DfK78NlS",
+    "name": "Effect: Muddy Water",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -1 MdS",
+        "set": "Précision (PRÉ) -1 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!eR9gulcKs9v9SF8V",
+    "_id": "eR9gulcKs9v9SF8V",
+    "name": "Effect: Sage's Wards (Lucky Chant)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Lucky Chant: +1 MdS Précision (PRE)",
+        "set": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Lucky Chant: +1 MdS Précision (PRÉ)"
+      }
+    ]
+  },
+  {
+    "_key": "!items!g0Dr7ZmsyNb8ne4U",
+    "_id": "g0Dr7ZmsyNb8ne4U",
+    "name": "Effect: Hone Claws",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Atk CS, +1 MdS Précision (PRE)",
+        "set": "+1 Atk CS, +1 MdS Précision (PRÉ)"
+      }
+    ]
+  },
+  {
+    "_key": "!items!gH0wbGOtZTQcmfY5",
+    "_id": "gH0wbGOtZTQcmfY5",
+    "name": "Effect: Mirror Shot",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -2 MdS",
+        "set": "Précision (PRÉ) -2 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!hLb7ocQlqnlM7BE7",
+    "_id": "hLb7ocQlqnlM7BE7",
+    "name": "Effect: Coil",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Atk CS, +1 Def CS, +1 MdS Précision (PRE)",
+        "set": "+1 Atk CS, +1 Def CS, +1 MdS Précision (PRÉ)"
+      }
+    ]
+  },
+  {
+    "_key": "!items!iEqWJwbrNV48sAXB",
+    "_id": "iEqWJwbrNV48sAXB",
+    "name": "Effect: Omen",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) -2 MdS.</p>",
+        "set": "<p>Précision (PRÉ) -2 MdS.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!kSiliSDfQ3w7MNPW",
+    "_id": "kSiliSDfQ3w7MNPW",
+    "name": "Effect: Hopeful",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) +2 MdS, +2 aux jets de compétence, +5 aux dégâts et à la Réduction de dégâts.</p>",
+        "set": "<p>Précision (PRÉ) +2 MdS, +2 aux jets de compétence, +5 aux dégâts et à la Réduction de dégâts.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!n3v7hO3picQOgFNY",
+    "_id": "n3v7hO3picQOgFNY",
+    "name": "Effect: Supersonic (Miss)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -2 MdS",
+        "set": "Précision (PRÉ) -2 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!nDEV77l0d4x7pnIz",
+    "_id": "nDEV77l0d4x7pnIz",
+    "name": "Effect: Octazooka",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Précision (PRE) -1 MdS",
+        "set": "Précision (PRÉ) -1 MdS"
+      }
+    ]
+  },
+  {
+    "_key": "!items!oy9yit4Z1FNnQZSo",
+    "_id": "oy9yit4Z1FNnQZSo",
+    "name": "Effect: Helper",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains +1 MdS Précision (PRE) and a +1 Bonus to Skill Checks until the end of the user’s next turn.",
+        "set": "Connection - Helping Hand. Whenever the user uses a Move that targets a single Ally, that Ally gains +1 MdS Précision (PRÉ) and a +1 Bonus to Skill Checks until the end of the user’s next turn."
+      }
+    ]
+  },
+  {
+    "_key": "!items!qd3ks0VbFiQ7il4K",
+    "_id": "qd3ks0VbFiQ7il4K",
+    "name": "Précision +2 MdS",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) +2 MdS.</p>",
+        "set": "<p>Précision (PRÉ) +2 MdS.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!tqo4qXcZGSXqcHkZ",
+    "_id": "tqo4qXcZGSXqcHkZ",
+    "name": "Précision -1 MdS",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Précision (PRE) -1 MdS.</p>",
+        "set": "<p>Précision (PRÉ) -1 MdS.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!uDktIvF9lxWbztc6",
+    "_id": "uDktIvF9lxWbztc6",
+    "name": "Effect: Overleveled (15+ levels)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+20 AC and -20 damage on all attacks",
+        "set": "-20 PRÉ and -20 damage on all attacks"
+      }
+    ]
+  }
+]

@@ -1,0 +1,238 @@
+[
+  {
+    "_id": "sUpu5RPeGLR5K7iU",
+    "_key": "!items!sUpu5RPeGLR5K7iU",
+    "name": "À la Queue",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Change the target's Initiative to 0 for the remainder of the round.",
+        "set": "<p>L'Initiative de la cible passe à 0 jusqu'à la fin de la manche.</p><p>Sans effet sur une cible qui a déjà joué durant cette manche.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "quash"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.116,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "x8xJKEwM5Zp3jqGw",
+    "_key": "!items!x8xJKEwM5Zp3jqGw",
+    "name": "Après Vous",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "After You is a Rapid Action. The target takes their turn for the round immediately after the user finishes their turn, ignoring Initiative. After You may only affect a target that has not yet acted that round and can only affect willing targets.",
+        "set": "<p>Action Rapide. La cible, qui doit être consentante, joue son tour de la manche immédiatement après la fin du vôtre, quelle que soit son Initiative. Si vous avez déjà joué durant cette manche, elle joue immédiatement après le combattant dont c'est le tour.</p><p>Ne peut viser qu'une cible qui n'a pas encore joué durant cette manche : sinon la Capacité est refusée et aucun usage n'est dépensé.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "after-you"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "2udtTSHQRCPTNMqG",
+    "_key": "!items!2udtTSHQRCPTNMqG",
+    "name": "Speed Swap",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user and the target trade Initiative values.",
+        "set": "<p>Vous et la cible échangez vos Initiatives jusqu'à la fin du combat.</p><p>Un combattant qui a déjà joué durant la manche ne rejoue pas.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "speed-swap"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.116,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "9GiBgLpKpwkvSkmg",
+    "_key": "!items!9GiBgLpKpwkvSkmg",
+    "name": "Sous les feux des projecteurs",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Au début de votre tour, échangez votre initiative avec celle d'un Dresseur allié consentant, ou celle de l'un de vos Pokémon avec celle d'un Pokémon allié (avec l'accord de ce Pokémon ou de son Dresseur). Si vous déplacez ainsi votre propre initiative alors que c'est votre tour, celui-ci prend fin. L'échange se fait à la main dans le suivi de combat.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.CTPJylo6as0PPQ2R]{Sous les feux des projecteurs}.</em></p>",
+        "set": "<p>Au début de votre tour, échangez votre initiative avec celle d'un Dresseur allié consentant, ou celle de l'un de vos Pokémon avec celle d'un Pokémon allié (avec l'accord de ce Pokémon ou de son Dresseur). Si vous déplacez ainsi votre propre initiative alors que c'est votre tour, celui-ci prend fin. L'échange dure jusqu'à la fin du combat ; un combattant qui a déjà joué durant la manche ne rejoue pas.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.CTPJylo6as0PPQ2R]{Sous les feux des projecteurs}.</em></p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "spotlight"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.122,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "pdMBizDfPChOyey6",
+    "_key": "!items!pdMBizDfPChOyey6",
+    "name": "Bash!",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Bash! lowers the target's Initiative to 0 for 1 full round on 70+.",
+        "set": "<p>Sur 70+, l'Initiative de la cible passe à 0 pour un tour : celui de cette manche si elle n'a pas encore joué, sinon celui de la manche suivante.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "zero-next"
+      },
+      {
+        "path": "flags.pe.turnThreshold",
+        "set": 70
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.119,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "vINbKBHt2nQ7N37v",
+    "_key": "!items!vINbKBHt2nQ7N37v",
+    "name": "Maneuver: Dirty Trick",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You may perform any of the Dirty Tricks listed below. You may use each trick only once each Scene per target.\n\n» Hinder: You and the target make Opposed Athletics Checks. If you win, the target is Slowed and takes a -2 penalty to all Skill Checks for one full round.\n» Blind: You and the target make Opposed Stealth Checks. If you win, the target is Blinded for one full round.\n» Low Blow: You and the target make Opposed Acrobatics Checks. If you win, the target is Vulnerable and has their Initiative set to 0 until the end of your next turn.",
+        "set": "You may perform any of the Dirty Tricks listed below. You may use each trick only once each Scene per target.\n\n» Hinder: You and the target make Opposed Athletics Checks. If you win, the target is Slowed and takes a -2 penalty to all Skill Checks for one full round.\n» Blind: You and the target make Opposed Stealth Checks. If you win, the target is Blinded for one full round.\n» Coup bas (Low Blow) : jet d'Acrobaties en opposition. Si vous l'emportez, la cible est Vulnérable et son Initiative passe à 0 pour un tour : celui de cette manche si elle n'a pas encore joué, sinon celui de la manche suivante."
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "low-blow"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.116,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "Uut6FpUzRObtZvBm",
+    "_key": "!items!Uut6FpUzRObtZvBm",
+    "name": "Trick Room",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Starting at the beginning of the next round, for 5 rounds, the area is considered Rewinding. While Rewinding, Initiative is reversed, and participants instead go from lowest Initiative to highest.",
+        "set": "<p>À partir du début de la manche suivante, et pendant 5 manches, la zone est sous Distorsion (Rewinding) : l'ordre d'Initiative est inversé et les combattants, Dresseurs compris, jouent de la plus basse Initiative à la plus haute.</p><p>Les placements « en premier », « en dernier » et « juste après » (Talents, Après Vous) ne sont pas inversés. Utilisée de nouveau, la Capacité relance les 5 manches.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "trick-room"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "1WQ6vh8cbOaUzhaf",
+    "_key": "!items!1WQ6vh8cbOaUzhaf",
+    "name": "Tailwind",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "For the remainder of the encounter, all allied trainers and Pokémon gain +5 to their Initiative. Multiple instances of Tailwind cannot stack. *Grants: Guster\n\nAlt: @UUID[Compendium.pe.effects.Item.9uDrqDIX9OxOn7th]",
+        "set": "<p>Jusqu'à la fin du combat, tous les Dresseurs et Pokémon alliés gagnent +5 en Initiative. Vent Arrière ne se cumule pas.</p><p>Octroie : Guster.</p><p>Autre méthode (-5 aux adversaires) : @UUID[Compendium.pe.effects.Item.9uDrqDIX9OxOn7th]</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "tailwind"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "DY0SA9QSJAv6LfXa",
+    "_key": "!items!DY0SA9QSJAv6LfXa",
+    "name": "Prise de Bec",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Inflige +10 dégâts contre les cibles ayant une initiative inférieure qui n'ont pas encore agi durant ce tour.",
+        "set": "<p>Inflige +10 dégâts contre une cible dont l'Initiative est inférieure à la vôtre et qui n'a pas encore joué durant cette manche.</p>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "target:initiative:lower-unacted"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-damage",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.116,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "eP5v3fyYhEOi26WC",
+    "_key": "!items!eP5v3fyYhEOi26WC",
+    "name": "Fishious Rend",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Against targets with a lower initiative that have not yet acted this round, Fishious Rend deals +10 damage.",
+        "set": "<p>Inflige +10 dégâts contre une cible dont l'Initiative est inférieure à la vôtre et qui n'a pas encore joué durant cette manche.</p>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "target:initiative:lower-unacted"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-damage",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.116,
+        "set": 0.125
+      }
+    ]
+  }
+]

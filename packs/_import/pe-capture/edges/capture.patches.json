@@ -1,0 +1,39 @@
+[
+  {
+    "_id": "AlaVe40v8FCAz0yc",
+    "_key": "!items!AlaVe40v8FCAz0yc",
+    "name": "Capture Expert",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "pokeball-throw",
+            "value": 1
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "pokeball-throw",
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "Lower the AC for throwing a Pokeball from AC 4 to AC 3, as well as increasing your Crit Range by 1 when throwing a Pokeball.",
+        "set": "You gain a +5 bonus to the accuracy roll when throwing a Pokeball (AC 15 counts as AC 10), and your Crit Range is increased by 5 when throwing a Pokeball."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  }
+]

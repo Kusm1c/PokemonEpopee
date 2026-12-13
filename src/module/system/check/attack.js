@@ -9,6 +9,7 @@ import { ACCURACY_DIE, critFaces } from "../../combat-math/config.js";
 import { hasKeyword } from "../../keywords/index.js";
 import { PTUDiceCheck } from "./check.js";
 import { moveAc } from "../../item/move/accuracy.js";
+import { PRECISION_ABBR } from "../../item/move/labels.js";
 import { localize } from "../../i18n.js";
 import { AttackRoll } from "./rolls/attack-roll.js";
 
@@ -238,7 +239,7 @@ class PTUAttackCheck extends PTUDiceCheck {
                 if (ac !== null) {
                     target.statistic.push(new PTUModifier({
                         slug: "ac",
-                        label: localize("PTU.Epopee.Modifiers.Ac"),
+                        label: PRECISION_ABBR,
                         modifier: ac
                     }));
                 }
@@ -327,7 +328,7 @@ class PTUAttackCheck extends PTUDiceCheck {
         if (this.rolls?.length && typeof this.item?.resolveUse === "function") {
             const outcomes = Object.values(this.rolls[0]?.options?.outcomes ?? {});
             const hit = outcomes.some((o) => o === "hit" || o === "crit-hit");
-            if (!hit || !this.item.isDamaging) await this.item.resolveUse();
+            if (!hit || !this.item.isDamaging) await this.item.resolveUse({ hit });
         }
     }
 

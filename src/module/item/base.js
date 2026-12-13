@@ -60,7 +60,8 @@ class PTUItem extends Item {
     }
 
     get usable() {
-        return false;
+        // A Talent or an object that changes the turn order is used from its chat card.
+        return !!this.flags?.pe?.turnAction;
     }
 
     get range() {
@@ -401,7 +402,9 @@ class PTUItem extends Item {
     }
 
     async use(options = {}) {
-
+        if (!this.flags?.pe?.turnAction || !this.actor || !this.isOwner) return;
+        const { runTurnAction } = await import("../combat/turn-actions.js");
+        return runTurnAction(this, { targets: options.targets ?? [...game.user.targets] });
     }
 
     async sendToChat() {

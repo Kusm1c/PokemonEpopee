@@ -1,0 +1,1642 @@
+[
+  {
+    "_id": "0OIuj8vmHHahGdmu",
+    "_key": "!items!0OIuj8vmHHahGdmu",
+    "name": "Moon Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Use Evo Stone?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Use Evo Stone?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target evolves with an Evolution Stone.",
+        "set": "+25 Modifier if the target evolves with an Evolution Stone."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "0W7lg1gF7uWIYtsU",
+    "_key": "!items!0W7lg1gF7uWIYtsU",
+    "name": "Heavy Ball",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "-5 Modifier for each Weight Class the target is above 1.",
+        "set": "+5 Modifier for each Weight Class the target is above 1."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "0YRlOGROIh3g5pyh",
+    "_key": "!items!0YRlOGROIh3g5pyh",
+    "name": "Gossamer Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:normal",
+                "target:types:fairy"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:normal",
+                "target:types:fairy"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Normal or Fairy type.",
+        "set": "+25 Modifier if the target is Normal or Fairy type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "2CqsSkD7AQQPDcgl",
+    "_key": "!items!2CqsSkD7AQQPDcgl",
+    "name": "Nest Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25,
+            "label": "target under lv10?"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25,
+            "label": "target under lv10?"
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is under level 10.",
+        "set": "+25 Modifier if the target is under level 10."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "2kThT4G7lRriGgkb",
+    "_key": "!items!2kThT4G7lRriGgkb",
+    "name": "Heal Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -5,
+        "set": 5
+      },
+      {
+        "path": "system.effect",
+        "expect": "A caught Pokémon will heal to Max HP immediately upon capture. -5 Modifier.",
+        "set": "A caught Pokémon will heal to Max HP immediately upon capture. +5 Modifier."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "3WZ1SjFAF8nSQfBn",
+    "_key": "!items!3WZ1SjFAF8nSQfBn",
+    "name": "Quick Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -25,
+        "set": 25
+      },
+      {
+        "path": "system.effect",
+        "expect": "+5 to Modifier after 1 round of the encounter, +10 to Modifier after round 2, +25 to modifier after round 3.",
+        "set": "-5 to Modifier after 1 round of the encounter, -10 to Modifier after round 2, -25 to modifier after round 3."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "8bxLUIfAAdhrwPlv",
+    "_key": "!items!8bxLUIfAAdhrwPlv",
+    "name": "Dark Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "target:types:shadow"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -20
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "target:types:shadow"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 20
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "Effect: -20 Modifier, if the target is Shadow Type.",
+        "set": "Effect: +20 Modifier, if the target is Shadow Type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "B7OUx9nLzd2EfmdJ",
+    "_key": "!items!B7OUx9nLzd2EfmdJ",
+    "name": "Net Cap",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "AC: (10 minus Tech Edu Rank)\nRange: 6 Meters\nEffect: Targets hit by a Net Cap gain all the effects below while the net remains on them. Targets may attempt to remove the Net as a Standard Action; if they do, they make a Save Check with a DC of 15, adding their Power Capability as a bonus to their Roll. Targets may automatically remove the Net as an Extended Action.\n\n» If the target is a Wild Pokémon, Capture Rate is increased by +20\n» If the target is Large Size or smaller, they take a -3 penalty to Accuracy Rolls\n» If the target is Medium Size or smaller, they are Slowed and Vulnerable\n» Sky and Levitate Speeds cannot be used; the target is forced to lower themselves to the ground (without taking fall damage).",
+        "set": "AC: (10 minus Tech Edu Rank)\nRange: 6 Meters\nEffect: Targets hit by a Net Cap gain all the effects below while the net remains on them. Targets may attempt to remove the Net as a Standard Action; if they do, they make a Save Check with a DC of 15, adding their Power Capability as a bonus to their Roll. Targets may automatically remove the Net as an Extended Action.\n\n» If the target is a Wild Pokémon, Capture Rolls against it receive a +20 bonus\n» If the target is Large Size or smaller, they take a -3 penalty to Accuracy Rolls\n» If the target is Medium Size or smaller, they are Slowed and Vulnerable\n» Sky and Levitate Speeds cannot be used; the target is forced to lower themselves to the ground (without taking fall damage)."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "BVXqYbshv4HIgOmA",
+    "_key": "!items!BVXqYbshv4HIgOmA",
+    "name": "Net Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:water",
+                "target:types:bug"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:water",
+                "target:types:bug"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Water or Bug type.",
+        "set": "+25 Modifier if the target is Water or Bug type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "Be5yPkNoR5HYkp9h",
+    "_key": "!items!Be5yPkNoR5HYkp9h",
+    "name": "Dive Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Underwater/underground?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Underwater/underground?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target was found underwater or underground.",
+        "set": "+25 Modifier if the target was found underwater or underground."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "BxaZEobXcjiiI1HB",
+    "_key": "!items!BxaZEobXcjiiI1HB",
+    "name": "Solid Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:rock",
+                "target:types:steel"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:rock",
+                "target:types:steel"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Rock or Steel type.",
+        "set": "+25 Modifier if the target is Rock or Steel type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "Cdo6z6GWoZ6EKNS8",
+    "_key": "!items!Cdo6z6GWoZ6EKNS8",
+    "name": "Earth Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:grass",
+                "target:types:ground"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:grass",
+                "target:types:ground"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Grass or Ground type.",
+        "set": "+25 Modifier if the target is Grass or Ground type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "DHGOva7RuJIosngC",
+    "_key": "!items!DHGOva7RuJIosngC",
+    "name": "Timer Ball",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "-5 to the Modifier after every round since the beginning of the encounter, until the Modifier is -25.",
+        "set": "+5 to the Modifier after every round since the beginning of the encounter, until the Modifier is +25."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "GJ4dp8n9Mqy64tqz",
+    "_key": "!items!GJ4dp8n9Mqy64tqz",
+    "name": "Hand Net",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A long net, usually on the end of a long stick, these pieces of two-handed Equipment are usually used for bug catching or fishing. As an AC6 Status Attack, you may attempt to net a Small Pokémon using this item. If you hit, you manage to scoop up the Pokémon, trapping them. You may move with the Pokémon, dragging them with you. Pokémon may still attack from the Hand Net using long-range attacks, or try to attack the net itself, potentially breaking it and freeing themselves. Capture Rolls against Pokémon in a net receive a -20 bonus.\n\nHand Nets with 50 Hit Points cost $100; 100 Hit Points cost $600; and 200 Hit Points cost $1500. Nets aren’t broken until all of their Hit Points are depleted.",
+        "set": "A long net, usually on the end of a long stick, these pieces of two-handed Equipment are usually used for bug catching or fishing. As an AC6 Status Attack, you may attempt to net a Small Pokémon using this item. If you hit, you manage to scoop up the Pokémon, trapping them. You may move with the Pokémon, dragging them with you. Pokémon may still attack from the Hand Net using long-range attacks, or try to attack the net itself, potentially breaking it and freeing themselves. Capture Rolls against Pokémon in a net receive a +20 bonus.\n\nHand Nets with 50 Hit Points cost $100; 100 Hit Points cost $600; and 200 Hit Points cost $1500. Nets aren’t broken until all of their Hit Points are depleted."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "I1tZvsAzQgTNSPib",
+    "_key": "!items!I1tZvsAzQgTNSPib",
+    "name": "Level Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "target 1/2 your level?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "target 1/2 your level?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is under half the level your active Pokémon is.",
+        "set": "+25 Modifier if the target is under half the level your active Pokémon is."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "IVEtmfZSgjCrhAkP",
+    "_key": "!items!IVEtmfZSgjCrhAkP",
+    "name": "Fast Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Is target movement 7+?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Is target movement 7+?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target has a Movement Capability above 7.",
+        "set": "+25 Modifier if the target has a Movement Capability above 7."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "J1ZZKx19Jm46RSJ4",
+    "_key": "!items!J1ZZKx19Jm46RSJ4",
+    "name": "Lure Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Used Bait?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Used Bait?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target was baited into the encounter with food.",
+        "set": "+25 Modifier if the target was baited into the encounter with food."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "KPQtcd2yWdetmck0",
+    "_key": "!items!KPQtcd2yWdetmck0",
+    "name": "Mold Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:poison",
+                "target:types:fighting"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:poison",
+                "target:types:fighting"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Poison or Fighting type.",
+        "set": "+25 Modifier if the target is Poison or Fighting type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "Qbu0j8OSXygKJLzo",
+    "_key": "!items!Qbu0j8OSXygKJLzo",
+    "name": "Heat Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:fire",
+                "target:types:electric"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:fire",
+                "target:types:electric"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Electric or Fire type.",
+        "set": "+25 Modifier if the target is Electric or Fire type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "QsrRnjkh1RRTfiRn",
+    "_key": "!items!QsrRnjkh1RRTfiRn",
+    "name": "Rain Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Rainy?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Rainy?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the weather is rainy when used.",
+        "set": "+25 Modifier if the weather is rainy when used."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "S2VCT7wkPNu4QCGi",
+    "_key": "!items!S2VCT7wkPNu4QCGi",
+    "name": "Park Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -15,
+        "set": 15
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used during Safari hunts. -15 Modifier.",
+        "set": "Used during Safari hunts. +15 Modifier."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "Sb61NnY1QTJf6l1v",
+    "_key": "!items!Sb61NnY1QTJf6l1v",
+    "name": "Lock Case",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Lock Case Attached?",
+            "hideIfDisabled": false,
+            "selectors": "capture-roll",
+            "value": -10
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Lock Case Attached?",
+            "hideIfDisabled": false,
+            "selectors": "capture-roll",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "A Lock Case grants a -10 Capture modifier to any Poké Ball. It also stops Pokémon from exiting Poké Balls unless explicitly released by their owners.",
+        "set": "A Lock Case grants a +10 Capture modifier to any Poké Ball. It also stops Pokémon from exiting Poké Balls unless explicitly released by their owners."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "Sy3rPHhhNa0ZjGaq",
+    "_key": "!items!Sy3rPHhhNa0ZjGaq",
+    "name": "Air Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:flying",
+                "target:types:ice"
+              ]
+            },
+            "value": -25,
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:flying",
+                "target:types:ice"
+              ]
+            },
+            "value": 25,
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll"
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Flying or Ice type.",
+        "set": "+25 Modifier if the target is Flying or Ice type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "U9MTnq3y1K7mvwcP",
+    "_key": "!items!U9MTnq3y1K7mvwcP",
+    "name": "Haunt Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:dark",
+                "target:types:ghost"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:dark",
+                "target:types:ghost"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Dark or Ghost type.",
+        "set": "+25 Modifier if the target is Dark or Ghost type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "UzHgwPWUeA3NRKVH",
+    "_key": "!items!UzHgwPWUeA3NRKVH",
+    "name": "Sun Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25,
+            "label": "Sunny weather?"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25,
+            "label": "Sunny weather?"
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the weather is sunny when used.",
+        "set": "+25 Modifier if the weather is sunny when used."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "XBWS34dzmEdRKfwO",
+    "_key": "!items!XBWS34dzmEdRKfwO",
+    "name": "Friend Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -5,
+        "set": 5
+      },
+      {
+        "path": "system.effect",
+        "expect": "A caught Pokémon will start with +1 Loyalty. -5 Modifier.",
+        "set": "A caught Pokémon will start with +1 Loyalty. +5 Modifier."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "ZMvZKSvurYXBCaxU",
+    "_key": "!items!ZMvZKSvurYXBCaxU",
+    "name": "Sand Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Sandstorm?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Sandstorm?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the weather is a sandstorm when used.",
+        "set": "+25 Modifier if the weather is a sandstorm when used."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "ZnKwJTJTk5p5S6LV",
+    "_key": "!items!ZnKwJTJTk5p5S6LV",
+    "name": "Repeat Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25,
+            "label": "been caught before?"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25,
+            "label": "been caught before?"
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if you already own a Pokémon of the target’s species.",
+        "set": "+25 Modifier if you already own a Pokémon of the target’s species."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "ZrKtdENMsgK0IwAy",
+    "_key": "!items!ZrKtdENMsgK0IwAy",
+    "name": "Power Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25,
+            "label": "target under lv10?"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25,
+            "label": "target under lv10?"
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is under level 10. Target gains 1d4 levels upon capture.",
+        "set": "+25 Modifier if the target is under level 10. Target gains 1d4 levels upon capture."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "a5eburXZhzwHQ2W2",
+    "_key": "!items!a5eburXZhzwHQ2W2",
+    "name": "Sport Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -15,
+        "set": 15
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "bzxiRfiHN2Nnnyol",
+    "_key": "!items!bzxiRfiHN2Nnnyol",
+    "name": "Hail Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Hail?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Hail?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the weather is hailing when used.",
+        "set": "+25 Modifier if the weather is hailing when used."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "cWJvyfb9gAmWkuBB",
+    "_key": "!items!cWJvyfb9gAmWkuBB",
+    "name": "Cherish Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -5,
+        "set": 5
+      },
+      {
+        "path": "system.effect",
+        "expect": "-5 modifier to catch. A decorative Poké Ball often given out during special events.",
+        "set": "+5 modifier to catch. A decorative Poké Ball often given out during special events."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "dQLYYQDlmCbgFHz6",
+    "_key": "!items!dQLYYQDlmCbgFHz6",
+    "name": "Great Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -10,
+        "set": 10
+      },
+      {
+        "path": "system.effect",
+        "expect": "A better Poké Ball with no special effects. -10  Modifier.",
+        "set": "A better Poké Ball with no special effects. +10  Modifier."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "eZK0E0wJRtzFIyKh",
+    "_key": "!items!eZK0E0wJRtzFIyKh",
+    "name": "Safari Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -15,
+        "set": 15
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "h1pK58XM9nHYktm1",
+    "_key": "!items!h1pK58XM9nHYktm1",
+    "name": "Love Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Opposite gender?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -30
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Opposite gender?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 30
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-30 Modifier if the user has an active Pokémon that is of the same evolutionary line as the target, and the opposite gender. Does not work with genderless Pokémon.",
+        "set": "+30 Modifier if the user has an active Pokémon that is of the same evolutionary line as the target, and the opposite gender. Does not work with genderless Pokémon."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "j73NDpHlQCGPJqZ2",
+    "_key": "!items!j73NDpHlQCGPJqZ2",
+    "name": "Mystic Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:dragon",
+                "target:types:psychic"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:dragon",
+                "target:types:psychic"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if the target is Dragon or Psychic type.",
+        "set": "+25 Modifier if the target is Dragon or Psychic type."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "okhcdkoCYYKcNHMD",
+    "_key": "!items!okhcdkoCYYKcNHMD",
+    "name": "Luxury Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -5,
+        "set": 5
+      },
+      {
+        "path": "system.effect",
+        "expect": "A caught Pokémon is easily pleased and starts with a raised happiness. -5 modifier.",
+        "set": "A caught Pokémon is easily pleased and starts with a raised happiness. +5 modifier."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "qQGg8A3eLuLSOaza",
+    "_key": "!items!qQGg8A3eLuLSOaza",
+    "name": "Master Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -100,
+        "set": 100
+      },
+      {
+        "path": "system.effect",
+        "expect": "Incredibly Rare. Worth at least $300,000. Sold nowhere. -100 Modifier.",
+        "set": "Incredibly Rare. Worth at least $300,000. Sold nowhere. +100 Modifier."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "tfnVzPB41TDm0UTY",
+    "_key": "!items!tfnVzPB41TDm0UTY",
+    "name": "Type Study Manual",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ChoiceSet",
+            "flag": "typestudy",
+            "adjustName": true,
+            "choices": [
+              {
+                "label": "Bug",
+                "value": "bug"
+              },
+              {
+                "label": "Dark",
+                "value": "dark"
+              },
+              {
+                "label": "Dragon",
+                "value": "dragon"
+              },
+              {
+                "label": "Electric",
+                "value": "electric"
+              },
+              {
+                "label": "Fairy",
+                "value": "fairy"
+              },
+              {
+                "label": "Fighting",
+                "value": "fighting"
+              },
+              {
+                "label": "Fire",
+                "value": "fire"
+              },
+              {
+                "label": "Flying",
+                "value": "flying"
+              },
+              {
+                "label": "Ghost",
+                "value": "ghost"
+              },
+              {
+                "label": "Grass",
+                "value": "grass"
+              },
+              {
+                "label": "Ground",
+                "value": "ground"
+              },
+              {
+                "label": "Ice",
+                "value": "ice"
+              },
+              {
+                "label": "Normal",
+                "value": "normal"
+              },
+              {
+                "label": "Poison",
+                "value": "poison"
+              },
+              {
+                "label": "Psychic",
+                "value": "psychic"
+              },
+              {
+                "label": "Rock",
+                "value": "rock"
+              },
+              {
+                "label": "Steel",
+                "value": "steel"
+              },
+              {
+                "label": "Water",
+                "value": "water"
+              }
+            ]
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "and": [
+                "target:types:{item|flags.pe.rulesSelections.typestudy}"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "capture-roll",
+            "value": -5
+          }
+        ],
+        "set": [
+          {
+            "key": "ChoiceSet",
+            "flag": "typestudy",
+            "adjustName": true,
+            "choices": [
+              {
+                "label": "Bug",
+                "value": "bug"
+              },
+              {
+                "label": "Dark",
+                "value": "dark"
+              },
+              {
+                "label": "Dragon",
+                "value": "dragon"
+              },
+              {
+                "label": "Electric",
+                "value": "electric"
+              },
+              {
+                "label": "Fairy",
+                "value": "fairy"
+              },
+              {
+                "label": "Fighting",
+                "value": "fighting"
+              },
+              {
+                "label": "Fire",
+                "value": "fire"
+              },
+              {
+                "label": "Flying",
+                "value": "flying"
+              },
+              {
+                "label": "Ghost",
+                "value": "ghost"
+              },
+              {
+                "label": "Grass",
+                "value": "grass"
+              },
+              {
+                "label": "Ground",
+                "value": "ground"
+              },
+              {
+                "label": "Ice",
+                "value": "ice"
+              },
+              {
+                "label": "Normal",
+                "value": "normal"
+              },
+              {
+                "label": "Poison",
+                "value": "poison"
+              },
+              {
+                "label": "Psychic",
+                "value": "psychic"
+              },
+              {
+                "label": "Rock",
+                "value": "rock"
+              },
+              {
+                "label": "Steel",
+                "value": "steel"
+              },
+              {
+                "label": "Water",
+                "value": "water"
+              }
+            ]
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "and": [
+                "target:types:{item|flags.pe.rulesSelections.typestudy}"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "capture-roll",
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "These Books focus on one particular Pokemon Type.\n\nRank 1 - Novice Pokémon Education: You gain a -5 Bonus on Capture Checks against the studied Type.\nRank 2 - Expert Pokémon Education: When you apply Experience Training, you may choose to give one of your Pokémon of the studied Type +10 Bonus Experience. The same Pokémon cannot be chosen two days in a row.",
+        "set": "These Books focus on one particular Pokemon Type.\n\nRank 1 - Novice Pokémon Education: You gain a +5 Bonus on Capture Checks against the studied Type.\nRank 2 - Expert Pokémon Education: When you apply Experience Training, you may choose to give one of your Pokémon of the studied Type +10 Bonus Experience. The same Pokémon cannot be chosen two days in a row."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "twCEGui6ti82vT6n",
+    "_key": "!items!twCEGui6ti82vT6n",
+    "name": "Shadow Scope",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "target:types:shadow"
+            ],
+            "label": "Shadow pokemon?",
+            "hideIfDisabled": false,
+            "selectors": "capture-roll",
+            "value": -10
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "target:types:shadow"
+            ],
+            "label": "Shadow pokemon?",
+            "hideIfDisabled": false,
+            "selectors": "capture-roll",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "This is an advanced, more specialized Aura Scope, designed to be integrated alongside a Snag Machine, being worn as a Head Item. While still allowing the user to see the Auras of living creatures, it is designed to lock out the user from using the Snag Machine’s Snag Balls on anything but another Trainer’s Shadow Pokémon. The Balls upgraded by the integrated Snag Machine receive an additional -10 Modifier to Capture Rolls. The Shadow Scope also notifies the wearer automatically when a Shadow Pokémon is in the user’s field of vision, and specifically pinpoints it via its heads-up display.",
+        "set": "This is an advanced, more specialized Aura Scope, designed to be integrated alongside a Snag Machine, being worn as a Head Item. While still allowing the user to see the Auras of living creatures, it is designed to lock out the user from using the Snag Machine’s Snag Balls on anything but another Trainer’s Shadow Pokémon. The Balls upgraded by the integrated Snag Machine receive an additional +10 Modifier to Capture Rolls. The Shadow Scope also notifies the wearer automatically when a Shadow Pokémon is in the user’s field of vision, and specifically pinpoints it via its heads-up display."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "vwGtLLZ0U1mbHzEk",
+    "_key": "!items!vwGtLLZ0U1mbHzEk",
+    "name": "Dusk Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Darkness?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": -25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Darkness?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "-25 Modifier if it is dark, or if there is very little light out, when used.",
+        "set": "+25 Modifier if it is dark, or if there is very little light out, when used."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  },
+  {
+    "_id": "yJco0xyHka0Bfk0C",
+    "_key": "!items!yJco0xyHka0Bfk0C",
+    "name": "Ultra Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": -20,
+        "set": 20
+      },
+      {
+        "path": "system.effect",
+        "expect": "The best generic Poké Ball. -20 Modifier.",
+        "set": "The best generic Poké Ball. +20 Modifier."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.124
+      }
+    ]
+  }
+]

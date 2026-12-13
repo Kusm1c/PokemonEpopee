@@ -19,6 +19,8 @@ import { UsageHooks } from "./usage.js";
 import { KeywordHooks } from "./keywords.js";
 import { CommonMoveHooks } from "./common-moves.js";
 import { InventoryLinksHooks } from "./inventory-links.js";
+import { CombatJoinPrompt } from "./combat-join-prompt.js";
+import { Prompts } from "../../module/system/prompts.js";
 
 export const PtuHooks = {
     listen() {
@@ -44,7 +46,9 @@ export const PtuHooks = {
             UsageHooks,
             KeywordHooks,
             CommonMoveHooks,
-            InventoryLinksHooks
+            InventoryLinksHooks,
+            CombatJoinPrompt,
+            Prompts
         ]
         for(const listener of listeners) listener.listen();
     }

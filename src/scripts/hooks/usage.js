@@ -7,8 +7,10 @@ import { PERIODS, refreshEotUses, refreshTurnUses, resetUses } from "../../modul
  */
 export const UsageHooks = {
     listen() {
-        Hooks.on("updateCombat", async (combat, changed) => {
+        Hooks.on("updateCombat", async (combat, changed, options) => {
             if (!("turn" in changed) && !("round" in changed)) return;
+            // The order was reshuffled around the combatant playing: no turn started.
+            if (options?.peReorder) return;
             if (!game.users.activeGM?.isSelf) return;
             const actor = combat.combatant?.actor;
             if (!actor) return;

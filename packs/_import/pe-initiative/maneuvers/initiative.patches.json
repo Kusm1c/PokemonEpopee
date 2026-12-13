@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "IFZGvIfd3Usmdktc",
+    "_key": "!items!IFZGvIfd3Usmdktc",
+    "name": "Dirty Trick - Low Blow",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Low Blow - You and the target make Opposed Acrobatics Checks. If you win the target is Vulnerable and has their Initiative set to 0 until the end of your next turn.",
+        "set": "<p>Coup bas : jet d'Acrobaties en opposition avec la cible. Si vous l'emportez, la cible est Vulnérable et son Initiative passe à 0 pour un tour : celui de cette manche si elle n'a pas encore joué, sinon celui de la manche suivante.</p>"
+      },
+      {
+        "path": "flags.pe.turnAction",
+        "set": "low-blow"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.116,
+        "set": 0.125
+      }
+    ]
+  }
+]

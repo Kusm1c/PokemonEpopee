@@ -1,0 +1,14 @@
+[
+  {
+    "_key": "!items!Yx4lm7zJf4fhgzGb",
+    "_id": "Yx4lm7zJf4fhgzGb",
+    "name": "Stat Booster (Accuracy)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants the holder +5 Précision (PRE). Accessory Item for Trainers.",
+        "set": "Grants the holder +5 Précision (PRÉ). Accessory Item for Trainers."
+      }
+    ]
+  }
+]

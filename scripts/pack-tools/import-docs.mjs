@@ -21,6 +21,9 @@
  *     built is reported as a conflict and left alone. An operation without `expect`
  *     always applies. A field already holding `set` counts as done, so re-running is safe.
  *
+ * A journal page ("!journal.pages!<journal id>.<page id>", `_id` the page's) is accepted as a
+ * patch only.
+ *
  * A file may hold a single document or an array of documents.
  *
  * Source files are the fvtt-cli extract format: one JSON per document, with `_key`
@@ -140,10 +143,11 @@ export async function importDocs(source, pack, { log = true, dryRun = false } = 
         const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
         return (Array.isArray(parsed) ? parsed : [parsed]).map((doc) => ({ file, doc }));
     }).map(({ file, doc }) => {
-        if (typeof doc._key !== "string" || !/^!(items|folders)!/.test(doc._key)) {
+        const isPagePatch = typeof doc._key === "string" && doc._key.startsWith("!journal.pages!") && Array.isArray(doc._ops);
+        if (typeof doc._key !== "string" || !(isPagePatch || /^!(items|folders)!/.test(doc._key))) {
             throw new Error(`${path.basename(file)} : _key absent ou non géré (« ${doc._key} »).`);
         }
-        const id = doc._key.split("!").at(-1);
+        const id = doc._key.split(isPagePatch ? "." : "!").at(-1);
         if (id !== doc._id) throw new Error(`${path.basename(file)} : _key et _id ne correspondent pas.`);
         for (const field of EMBEDDED) {
             if (Array.isArray(doc[field]) && doc[field].length > 0) {

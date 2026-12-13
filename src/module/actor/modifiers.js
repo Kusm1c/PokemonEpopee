@@ -70,7 +70,7 @@ if (!Number.prototype.signedString) {
 class PTUModifier {
     #originalValue;
 
-    constructor({ label, slug, modifier, adjustments, enabled, ignored, source, predicate, hideIfDisabled, item, notes, critical, stackKey, manual, variable, editable } = {}) {
+    constructor({ label, slug, modifier, adjustments, enabled, ignored, source, predicate, hideIfDisabled, item, notes, critical, stackKey, manual, variable, editable, selector } = {}) {
         this.label = game.i18n.localize(label);
         this.slug = sluggify(slug ?? label);
         // Epopee: what decides stacking. Two modifiers with the same key do not add up
@@ -81,6 +81,9 @@ class PTUModifier {
         this.manual = manual ?? false;
         this.variable = variable ?? false;
         this.editable = editable ?? false;
+        // Epopee: the rule selector that brought the modifier, so the sheet can tell a bonus
+        // on every attack from one on a kind of attack (item/move/preview.js).
+        this.selector = selector ?? null;
         
         this.#originalValue = this.modifier = modifier ?? 0;
 

@@ -113,8 +113,8 @@ class PTUCombatant extends Combatant {
             try {
                 // Loaded on demand: the engine pulls in the roll machinery, which imports
                 // the actor and item classes back.
-                const { runStatusResistances } = await import("../statuses/engine.js");
-                await runStatusResistances(actor);
+                const { requestStatusResistances } = await import("../statuses/engine.js");
+                await requestStatusResistances(actor);
             } catch (error) {
                 console.error("PokemonEpopee | Status resistance rolls failed:", error);
             }

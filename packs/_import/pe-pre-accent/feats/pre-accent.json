@@ -1,0 +1,26 @@
+[
+  {
+    "_key": "!items!sYMMWi8DL98TscWL",
+    "_id": "sYMMWi8DL98TscWL",
+    "name": "03 - Coup Parfait",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Après une Capacité ayant réussi un Coup Critique, un personnage allié de votre choix gagne +1 Modification de Statistique positive de votre choix, sauf en Évasion (ÉVA) ou en Précision (PRE).</p><blockquote><p><em>Dès que tu vois une ouverture, tu n'hésites pas une seconde avant de la saisir et de changer le cours du combat.</em></p></blockquote>",
+        "set": "<p>Après une Capacité ayant réussi un Coup Critique, un personnage allié de votre choix gagne +1 Modification de Statistique positive de votre choix, sauf en Évasion (ÉVA) ou en Précision (PRÉ).</p><blockquote><p><em>Dès que tu vois une ouverture, tu n'hésites pas une seconde avant de la saisir et de changer le cours du combat.</em></p></blockquote>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!vhD7zTRmETN8T8c3",
+    "_id": "vhD7zTRmETN8T8c3",
+    "name": "02 - Puissance Autoritaire",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>À la fin de votre tour, si vous n'utilisez pas votre Action de Commandement pour donner son tour à un Pokémon, vous gagnez +1 Modification de Statistique dans 4 statistiques aléatoires (4d8 pour les déterminer) :</p><ul><li>1 : PV</li><li>2 : Attaque</li><li>3 : Défense</li><li>4 : Attaque Spéciale</li><li>5 : Défense Spéciale</li><li>6 : Vitesse</li><li>7 : Précision (PRE)</li><li>8 : Évasion (ÉVA)</li></ul><blockquote><p><em>Si tes Pokémon sont tes compagnons, tu n'as pas forcément besoin d'eux pour vaincre tes adversaires, et cela te rend toujours plus fort.</em></p></blockquote>",
+        "set": "<p>À la fin de votre tour, si vous n'utilisez pas votre Action de Commandement pour donner son tour à un Pokémon, vous gagnez +1 Modification de Statistique dans 4 statistiques aléatoires (4d8 pour les déterminer) :</p><ul><li>1 : PV</li><li>2 : Attaque</li><li>3 : Défense</li><li>4 : Attaque Spéciale</li><li>5 : Défense Spéciale</li><li>6 : Vitesse</li><li>7 : Précision (PRÉ)</li><li>8 : Évasion (ÉVA)</li></ul><blockquote><p><em>Si tes Pokémon sont tes compagnons, tu n'as pas forcément besoin d'eux pour vaincre tes adversaires, et cela te rend toujours plus fort.</em></p></blockquote>"
+      }
+    ]
+  }
+]

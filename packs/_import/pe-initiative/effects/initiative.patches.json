@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "kQdPof3rxBVN6BiS",
+    "_key": "!items!kQdPof3rxBVN6BiS",
+    "name": "Effect: Tailwind",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "For the remainder of the encounter, all allied trainers and Pokémon gain +5 to their Initiative. Multiple instances of Tailwind cannot stack. ",
+        "set": "<p>Jusqu'à la fin du combat, +5 en Initiative. Ne se cumule pas.</p>"
+      },
+      {
+        "path": "system.duration",
+        "expect": {
+          "value": -1,
+          "unit": "unlimited",
+          "expiry": null
+        },
+        "set": {
+          "value": 0,
+          "unit": "encounter",
+          "expiry": null
+        }
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.112,
+        "set": 0.125
+      }
+    ]
+  },
+  {
+    "_id": "9uDrqDIX9OxOn7th",
+    "_key": "!items!9uDrqDIX9OxOn7th",
+    "name": "Effect: Inverse Tailwind",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Sometimes it may be easier for you to apply a -5 to the enemy than a +5 to all allies. You can then use this effect instead of @UUID[Compendium.pe.effects.Item.kQdPof3rxBVN6BiS]",
+        "set": "<p>Jusqu'à la fin du combat, -5 en Initiative (à appliquer aux adversaires à la place de Vent Arrière sur les alliés).</p>"
+      },
+      {
+        "path": "system.duration",
+        "expect": {
+          "value": -1,
+          "unit": "unlimited",
+          "expiry": null
+        },
+        "set": {
+          "value": 0,
+          "unit": "encounter",
+          "expiry": null
+        }
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.112,
+        "set": 0.125
+      }
+    ]
+  }
+]

@@ -33,9 +33,9 @@ test("multiDie: a single roll is unchanged", () => {
     assert.equal(multiDie(20, 0), "1d20");
 });
 
-test("multiDie: several rolls keep the highest, or the lowest when low wins", () => {
+test("multiDie: several rolls keep the highest", () => {
     assert.equal(multiDie(100, 2), "2d100kh");
-    assert.equal(multiDie(100, 3, true), "3d100kl");
+    assert.equal(multiDie(100, 3), "3d100kh");
 });
 
 test("multiPool: a single roll is unchanged", () => {
@@ -45,7 +45,6 @@ test("multiPool: a single roll is unchanged", () => {
 test("multiPool: several rolls of a pool keep the best total", () => {
     assert.equal(multiPool("4d20", 2), "{4d20, 4d20}kh");
     assert.equal(multiPool("4d20 + 1d6", 3), "{4d20 + 1d6, 4d20 + 1d6, 4d20 + 1d6}kh");
-    assert.equal(multiPool("2d20", 2, true), "{2d20, 2d20}kl");
 });
 
 if (failures) {

@@ -6,6 +6,7 @@ import { PTUItemItem } from "./document.js";
 import { localize } from "../../i18n.js";
 import { esquiveValue, precisionBonus, secondaryStages } from "../../stats/secondary.js";
 import { mdsTerm } from "../../combat-math/formula.js";
+import { CAPTURE_BASE_DC, captureHpDifficulty } from "../../system/capture.js";
 
 /** PTR's AC 4 for a throw, on the d100 (5t - 5, like the moves' AC since schema 0.116). */
 const POKEBALL_THROW_AC = 15;
@@ -199,39 +200,35 @@ class PokeballItem extends PTUItemItem {
                 viewOnly: params.getFormula ?? false,
             });
 
+            // Epopee: the difficulty of the capture: a positive modifier makes it harder
+            // (system/capture.js).
             const DCModifiers = [];
-            // Capture DC mods
             {
+                DCModifiers.push(new PTUModifier({
+                    slug: "base",
+                    label: localize("PTU.Epopee.Modifiers.Base"),
+                    modifier: CAPTURE_BASE_DC
+                }));
+
                 // Level mods
                 DCModifiers.push(new PTUModifier({
                     slug: "level-modifier",
                     label: localize("PTU.Epopee.Modifiers.Level"),
-                    modifier: (-(target.actor.system?.level?.current ?? 0) * 2)
+                    modifier: (target.actor.system?.level?.current ?? 0) * 2
                 }));
 
                 // HP mods
+                const health = target.actor.system?.health;
                 DCModifiers.push(new PTUModifier({
                     slug: "hp-modifier",
                     label: localize("PTU.Epopee.Modifiers.Hp"),
-                    modifier: (() => {
-                        const health = target.actor?.system?.health;
-                        if (!health) return 0;
-
-                        const hpPercent = health.totalPercent;
-                        if (Number(health.value) == 1) return 30;
-                        if (hpPercent > 75) return -30;
-                        if (hpPercent >= 50) return -15;
-                        if (hpPercent >= 25) return 0;
-                        if (hpPercent > 0) return 15;
-
-                        return 0; // TODO: Add option for "can't capture fainted pokemon"
-                    })()
+                    modifier: health ? captureHpDifficulty(health.value, health.totalPercent) : 0
                 }));
 
                 // Evo stage mods
-                // If 2 remaining add +10
-                // If 1 remaining add +5
-                // If 0 remaining add +0
+                // If 2 remaining subtract 10
+                // If 1 remaining subtract 5
+                // If 0 remaining add 0
                 const species = target.actor.species;
                 const evolutions = species?.system?.evolutions ?? [];
                 // Some forms are not in their own list at all, and get no evolution modifier.
@@ -251,77 +248,73 @@ class PokeballItem extends PTUItemItem {
                         DCModifiers.push(new PTUModifier({
                             slug: "evolution-stage-modifier",
                             label: stage,
-                            modifier: remaining * 5
+                            modifier: remaining * -5
                         }));
                     }
                 }
 
                 // Rarity mods
-                // If shiny subtract 10
+                // If shiny add 10
                 if (target.actor.system?.shiny) {
                     DCModifiers.push(new PTUModifier({
                         slug: "shiny-modifier",
                         label: localize("PTU.Epopee.Modifiers.Shiny"),
-                        modifier: -10
+                        modifier: 10
                     }));
                 }
 
-                // If legendary subtract 30
+                // If legendary add 30
                 // TODO: Add legendary property on pokemon actors
                 if (target.actor.legendary) {
                     DCModifiers.push(new PTUModifier({
                         slug: "legendary-modifier",
                         label: localize("PTU.Epopee.Modifiers.Legendary"),
-                        modifier: -30
+                        modifier: 30
                     }));
                 }
 
                 // Status mods
-                // For each persistent condition add +15
-                // For each other condition add +8
+                // For each persistent condition subtract 15
+                // For each other condition subtract 8
                 const conditions = target.actor.conditions;
                 for (const condition of conditions?.contents) {
                     if (condition.persistent) {
                         DCModifiers.push(new PTUModifier({
                             slug: condition.slug,
                             label: localize("PTU.Epopee.Modifiers.PersistentCondition", { name: condition.name }),
-                            modifier: 15
+                            modifier: -15
                         }));
                     }
                     else {
                         DCModifiers.push(new PTUModifier({
                             slug: condition.slug,
                             label: localize("PTU.Epopee.Modifiers.Condition", { name: condition.name }),
-                            modifier: 8
+                            modifier: -8
                         }));
                     }
                 }
 
-                // Epopee drops Injuries; PTR added +5 to the capture DC per Injury.
+                // Epopee drops Injuries; PTR made a capture easier for each of them.
 
                 // Stage mods
-                // For each combat stage in a stat below 0 add +2 to the capture DC
-                // For each combat stage in a stat above 0 add -2 to the capture DC
+                // For each combat stage in a stat below 0 subtract 2
+                // For each combat stage in a stat above 0 add 2
                 for (const stat of Object.values(target.actor.system.stats)) {
-                    if (stat.stage?.total < 0) {
+                    const stage = Number(stat.stage?.total) || 0;
+                    if (stage !== 0) {
                         DCModifiers.push(new PTUModifier({
                             slug: stat.slug,
                             label: localize("PTU.Epopee.Modifiers.Stage", { stat: stat.label }),
-                            modifier: Math.abs(Number(stat.stage.total)) * 2
-                        }));
-                    }
-                    else if (stat.stage?.total > 0) {
-                        DCModifiers.push(new PTUModifier({
-                            slug: stat.slug,
-                            label: localize("PTU.Epopee.Modifiers.Stage", { stat: stat.label }),
-                            modifier: Number(stat.stage.total) * -2
+                            modifier: stage * 2
                         }));
                     }
                 }
             }
 
+            // Only "capture-dc" on the target: its "all" and "capture-roll" modifiers are
+            // bonuses to its own rolls, not to the difficulty of catching it.
             DCModifiers.push(
-                ...extractModifiers(target.actor.synthetics, ["capture-dc", ...selectors], { injectables: this, test: context.options })
+                ...extractModifiers(target.actor.synthetics, ["capture-dc"], { injectables: this, test: context.options })
             )
 
             const DCCheck = new CheckModifier(
@@ -337,7 +330,7 @@ class PokeballItem extends PTUItemItem {
                 rollModifiers.push(new PTUModifier({
                     slug: "level-modifier",
                     label: localize("PTU.Epopee.Modifiers.Level"),
-                    modifier: (["data-revamp", "short-track"].includes(game.settings.get("pe", "variant.trainerAdvancement")) ? 2 : ["long-track"].includes(game.settings.get("pe", "variant.trainerAdvancement")) ? 0.5 : 1) * -this.actor.system.level.current
+                    modifier: (["data-revamp", "short-track"].includes(game.settings.get("pe", "variant.trainerAdvancement")) ? 2 : ["long-track"].includes(game.settings.get("pe", "variant.trainerAdvancement")) ? 0.5 : 1) * this.actor.system.level.current
                 }));
 
                 // Item mods
@@ -356,7 +349,7 @@ class PokeballItem extends PTUItemItem {
                 type: "capture-calculation",
                 actor: context.self.actor,
                 token: context.self.token,
-                targets: [{ ...context.target, dc: { slug: 'capture-dc', value: 100 + DCCheck.totalModifier }, options: context.options ?? [] }],
+                targets: [{ ...context.target, dc: { slug: 'capture-dc', value: DCCheck.totalModifier }, options: context.options ?? [] }],
                 item: context.self.item,
                 domains: selectors,
                 options: context.options,
@@ -386,14 +379,6 @@ class PokeballItem extends PTUItemItem {
                 await rule.afterRoll?.(selectors, rollContext.options, roll);
 
             return roll;
-            //DC Calculation
-
-            // Roll calc
-            // Roll 1d100
-            // on nat 100 succeed
-            // Subtract trainer level
-            // Add all modifiers
-            // if roll <= dc then capture
         }
 
         return action;

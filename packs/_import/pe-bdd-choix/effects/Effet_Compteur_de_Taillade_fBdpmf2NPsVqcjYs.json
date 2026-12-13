@@ -1,0 +1,78 @@
+{
+  "name": "Effet : Compteur de Taillade",
+  "type": "effect",
+  "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>Un Compteur de Taillade : la Base de Dégâts de Taillade augmente de +4 (jusqu'à 3 Compteurs, soit Base de Dégâts 16).</p><p>Posé sur le lanceur par la Capacité @UUID[Compendium.pe.moves.Item.4W8tzNRKdmn0WRYd]{Taillade} quand elle touche ; retiré automatiquement quand elle rate. Retirez-le à la main si vous changez de cible ou si le lanceur n'utilise pas la Capacité durant son tour.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "flags.pe.taillade",
+        "phase": "applyAEs",
+        "value": 1,
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-compteur-de-taillade",
+    "schema": {
+      "version": 0.121,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "_id": "fBdpmf2NPsVqcjYs",
+  "folder": "vvYHstuSI4986bjM",
+  "sort": 0,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "systemId": "pe",
+    "systemVersion": "0.1.48",
+    "coreVersion": "14.368",
+    "createdTime": 1797000000000,
+    "modifiedTime": 1797000000000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!fBdpmf2NPsVqcjYs"
+}

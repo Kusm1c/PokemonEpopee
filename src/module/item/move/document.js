@@ -1,7 +1,7 @@
 import { sluggify } from '../../../util/misc.js';
 import { PTUCondition, PTUItem } from '../index.js';
 import { ALL_STATUS_DEFINITIONS } from '../../statuses/definitions.js';
-import { extractApplyEffects } from '../../rules/helpers.js';
+import { extractApplyEffects, extractRemoveEffects } from '../../rules/helpers.js';
 import { canUse, spendUse } from '../../usage/engine.js';
 import { keywordKey } from '../../keywords/index.js';
 import { createItemsOn } from '../../system/gm-relay.js';
@@ -46,6 +46,8 @@ class PTUMove extends PTUItem {
     }
 
     get usable() {
+        // Coup bas is an opposed check rolled at the table: its card applies it.
+        if (this.flags?.pe?.turnAction === "low-blow") return true;
         return !this.rollable && this.system.frequency !== "Static";
     }
 
@@ -55,16 +57,6 @@ class PTUMove extends PTUItem {
         if(this.isDamaging && this.damageBase.isStab) {
             options.all['move:is-stab'] = true;
             options.item['move:is-stab'] = true;
-        }
-        if (this.isDamaging && this.damageBase.isStab && !!options.all[`move:damage-base:${this.damageBase.preStab}`]) {
-            delete this.flags.pe.rollOptions.all[`move:damage-base:${this.damageBase.preStab}`];
-            delete this.flags.pe.rollOptions.item[`move:damage-base:${this.damageBase.preStab}`];
-
-            this.flags.pe.rollOptions.all[`move:damage-base:${this.damageBase.postStab}`] = true;
-            this.flags.pe.rollOptions.item[`move:damage-base:${this.damageBase.postStab}`] = true;
-
-            options.all[`move:damage-base:${this.damageBase.postStab}`] = true;
-            options.item[`move:damage-base:${this.damageBase.postStab}`] = true;
         }
         for(const keyword of this.system.keywords) {
             options.all[`move:${sluggify(keyword)}`] = true;
@@ -103,8 +95,10 @@ class PTUMove extends PTUItem {
             postStab: 0,
             isStab: false,
         }
-        result.postStab = result.preStab + (!this.system.isStruggle && this.actor?.types.includes(this.system.type) ? 2 : 0);
-        result.isStab = result.preStab !== result.postStab;
+        // Epopee: STAB is a flat bonus to the damage (PTUDamageCheck), never +2 Damage Base
+        // as in PTR: `postStab` stays the printed value, `isStab` only says the types match.
+        result.postStab = result.preStab;
+        result.isStab = !this.system.isStruggle && !!this.actor?.types.includes(this.system.type);
         return result;
     }
 
@@ -154,6 +148,16 @@ class PTUMove extends PTUItem {
      */
     async use(options = {}) {
         if (this.isDamaging || this.system.frequency === "Static") return;
+
+        // Epopee: a move that changes the turn order (Après Vous, À la Queue...). Its use is
+        // spent only if it can happen; one rolled for accuracy spent it on the roll.
+        if (this.flags?.pe?.turnAction) {
+            if (!this.isOwner) return;
+            const hit = (options.targets ?? [...game.user.targets])
+                .filter(t => !t?.outcome || HIT_OUTCOMES.includes(t.outcome));
+            const { runTurnAction } = await import("../../combat/turn-actions.js");
+            return runTurnAction(this, { targets: hit, spend: !this.rollable });
+        }
 
         // Epopee: a move rolled for accuracy already spent its use on the roll
         // (PTUActor#prepareAttack). One with no roll - Rock Polish, Protect - is used
@@ -290,20 +294,37 @@ class PTUMove extends PTUItem {
 
     /**
      * Epopee: the move's attack is resolved - its damage was rolled, or its accuracy roll
-     * hit no one, so no damage will follow. Runs the ApplyEffect rules of the domains
-     * `<id>-resolved` / `<slug>-resolved` with `"affects": "origin"`, on the user: "the user
-     * gains a Trump Count after the attack is resolved" (Atout). Called once per use, never
-     * for a reroll: by PTUDamageCheck#afterRoll, or by PTUAttackCheck#afterRoll when nothing
-     * was hit or the move deals no damage.
+     * hit no one, so no damage will follow. Runs the rules of the domains `<id>-resolved` /
+     * `<slug>-resolved` on the user, and of `<id>-missed` / `<slug>-missed` too when the
+     * attack hit no one:
+     * - ApplyEffect with `"affects": "origin"`: "the user gains a Trump Count after the
+     *   attack is resolved" (Atout);
+     * - RemoveEffect: "if the move misses, its Damage Base returns to its base value"
+     *   (Taillade) - takes the counter Effects off the user.
+     * Called once per use, never for a reroll: by PTUDamageCheck#afterRoll, or by
+     * PTUAttackCheck#afterRoll when nothing was hit or the move deals no damage.
      *
+     * @param {{hit?: boolean}} [outcome] whether the attack hit (default: it did)
      * @returns {Promise<object[]>} the created effect items
      */
-    async resolveUse() {
+    async resolveUse({ hit = true } = {}) {
         if (!this.actor) return [];
         const options = this.actor.getRollOptions(["all", "attack"]);
+        const domains = [`${this.id}-resolved`, `${this.slug}-resolved`];
+        if (!hit) domains.push(`${this.id}-missed`, `${this.slug}-missed`);
+
+        // Counters first, so a move can drop one counter and gain another in one go.
+        const slugs = extractRemoveEffects({ actor: this.actor, domains, options });
+        if (slugs.length) {
+            const ids = this.actor.items
+                .filter(i => i.type === "effect" && slugs.includes(i.system?.slug))
+                .map(i => i.id);
+            if (ids.length) await this.actor.deleteEmbeddedDocuments("Item", ids);
+        }
+
         const effects = uniqueEffects(await extractApplyEffects({
             affects: "origin", origin: this.actor, target: this.actor, item: this,
-            domains: [`${this.id}-resolved`, `${this.slug}-resolved`], options,
+            domains, options,
             // No threshold: the effect simply happens.
             roll: Infinity
         }));

@@ -6,7 +6,7 @@
             {{#each targets as |target|}}
                 <div class="dice-total">
                     <span class="num-total">{{@root/total}}</span>
-                    <span>≤</span>
+                    <span>≥</span>
                     <span>{{#unless target.isPrivate}}{{target.dc.value}}{{else}}?{{/unless}}</span>
                 </div>
                 <div class="img-row">

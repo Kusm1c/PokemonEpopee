@@ -78,7 +78,8 @@ posée sur la capacité elle-même, `{item|id}` donne son id.
 | Jets de sauvegarde | `save-check` |
 | Mode Hyper | `hypermode` |
 | Lancer de Poké Ball | `all`, `attack-roll`, `pokeball-throw`, `<id>-attack-roll` |
-| Capture | `all`, `capture-roll`, `capture-check`, `capture-dc`, `<id>-capture-roll` |
+| Jet de capture | `all`, `capture-roll`, `capture-check`, `<id>-capture-roll` (positif = bonus) |
+| Difficulté de capture (règle posée sur la cible) | `capture-dc` seul (positif = plus dur à capturer) |
 
 Sur un jet de compétence, `all` est un bonus au total (il n'est plus compté en nombre de dés).
 

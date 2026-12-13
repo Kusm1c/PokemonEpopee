@@ -3,6 +3,8 @@ import { pokeballStyles, pokeballShapes } from "./config/data/pokeball-themes.js
 import { capitalize, formatSlug } from "../util/misc.js";
 import { localize } from "../module/i18n.js";
 import { localizedTypeImage } from "../module/types/images.js";
+import { moveView } from "../module/item/move/preview.js";
+import { tagLabel, frequencyLabel } from "../module/item/move/labels.js";
 
 export function registerHandlebarsHelpers() {
     _registerBasicHelpers();
@@ -136,24 +138,17 @@ function _registerPTUHelpers() {
     });
 
     Handlebars.registerHelper("calcDb", function (move) {
-        return (move.damageBase.toString().match(/^[0-9]+$/) != null) ? move.stab ? parseInt(move.damageBase) + 2 : move.damageBase : move.damageBase;
+        // Epopee: STAB never raises the Damage Base.
+        return move.damageBase;
     });
 
     Handlebars.registerHelper("dbToDice", function (db, actor) {
     });
 
-    Handlebars.registerHelper("moveDbToDice", (item, actor) => {
-        const dbNumber = Number(item.damageBase.postStab ?? item);
-        if (isNaN(dbNumber)) return localize("PTU.Epopee.Frequency.InvalidDb");
-
-        const realDb = Math.clamp(dbNumber, 0, 28);
-        const dbString = CONFIG.PTU.data.dbData[realDb];
-
-        if (!actor) return dbString;
-        const bonus = item.system.category === "Physical" ? actor.system.stats.atk.total + (actor.system.modifiers.damageBonus?.physical?.total ?? 0) : actor.system.stats.spatk.total + (actor.system.modifiers.damageBonus?.special?.total ?? 0);
-
-        return dbString + " + " + bonus;
-    });
+    // Epopee: the tags of a move, with the roll previews of its Damage Base and PRÉ.
+    Handlebars.registerHelper("moveView", (item) => moveView(item));
+    Handlebars.registerHelper("tagLabel", (token) => tagLabel(token));
+    Handlebars.registerHelper("frequencyLabel", (frequency) => frequencyLabel(frequency));
 
     //     Handlebars.registerHelper("calcAc", function (move) {
     //         return -parseInt(move.ac) + parseInt(move.acBonus);

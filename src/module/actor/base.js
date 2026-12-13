@@ -21,6 +21,7 @@ import { commonMoveAccess, commonMoveSources } from "../moves/common.js";
 import { localize } from "../i18n.js";
 import { IWRData, ImmunityData, ResistanceData, WeaknessData, scaleTypeEffectiveness } from "./iwr.js";
 import { PTUModifier, StatisticModifier } from "./modifiers.js";
+import { actsBeforeTarget, ignoresParalysisInitiative } from "../combat/turn-order.js";
 
 /** @typedef {import('../../module/rules/rule-element/base').RuleElementPTU} RuleElementPTU */
 
@@ -244,7 +245,8 @@ class PTUActor extends Actor {
             typeOverride: {},
             effectiveness: [],
             apAdjustments: { drained: [], bound: [] },
-            applyEffects: {}
+            applyEffects: {},
+            removeEffects: {}
         }
 
         super._initialize();
@@ -1184,7 +1186,9 @@ class PTUActor extends Actor {
             item: move,
             type: "move",
             category: move.system.category,
-            options: move.system.options?.value ?? []
+            options: move.system.options?.value ?? [],
+            // Epopee: what the accuracy roll starts from, for the sheet's preview.
+            rollOptions
         });
 
         /** TODO: Add Attack Traits if we decide to add those */
@@ -1444,7 +1448,7 @@ class PTUActor extends Actor {
 
             check.prepareStatistic("initiative")
 
-            if (check.conditionOptions.has("condition:paralysis")) {
+            if (check.conditionOptions.has("condition:paralysis") && !ignoresParalysisInitiative(this)) {
                 check.statistic.push(new PTUModifier({
                     slug: "paralysis",
                     label: localize("PTU.Epopee.Modifiers.Paralysis"),
@@ -1463,7 +1467,7 @@ class PTUActor extends Actor {
         // Trainer, Paralysis), with no die - not even PTR's 1d20 x 0.01 tiebreaker - and
         // no chat message.
         action.roll = async (params = {}) => {
-            const combatant = await PTUCombatant.fromActor(this, false);
+            const combatant = params.combatant ?? await PTUCombatant.fromActor(this, false);
             if (!combatant) return null;
 
             /** @type {PTUDiceCheck} */
@@ -1549,6 +1553,8 @@ class PTUActor extends Actor {
                 if (mark) targetOptions.push(`target:mark:${mark}`);
             }
             targetOptions.push(...(actor?.getFilteredRollOptions("condition").map(o => `target:${o}`) ?? []));
+            // Epopee: acts before a target that has not played this round.
+            if (actsBeforeTarget(this, targetToken)) targetOptions.push("target:initiative:lower-unacted");
             return targetOptions;
         }
 

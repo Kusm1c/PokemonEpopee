@@ -1,0 +1,806 @@
+[
+  {
+    "_id": "XIUq1Al547PHDZXH",
+    "_key": "!items!XIUq1Al547PHDZXH",
+    "name": "Aguav Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Bitter Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Smart Poffin Ingredient. Tier 2.",
+        "set": "Bitter Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Smart Poffin Ingredient. Goût : Amer. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "g7OvsSZcfwkbMiVY",
+    "_key": "!items!g7OvsSZcfwkbMiVY",
+    "name": "Apicot Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Special Defense Combat Stage. Tier 2.",
+        "set": "+1 Special Defense Combat Stage. Goûts : Sec, Acide, Épicé. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "kdQKZJ0UWyT73mHR",
+    "_key": "!items!kdQKZJ0UWyT73mHR",
+    "name": "Babiri Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Steel-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Steel-type move. Goûts : Épicé, Sec. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "cv5eqwzldHxaSdUx",
+    "_key": "!items!cv5eqwzldHxaSdUx",
+    "name": "Baie Ceriz",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Soigne la Paralysie. Ingrédient de Poffin Sang-Froid. Tier 1.",
+        "set": "Soigne la Paralysie. Ingrédient de Poffin Sang-Froid. Goût : Épicé. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "nyubmMDwJSkeLJiM",
+    "_key": "!items!nyubmMDwJSkeLJiM",
+    "name": "Baie Fraive",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Soigne la Brûlure. Ingrédient de Poffin Intelligence. Tier 1.",
+        "set": "Soigne la Brûlure. Ingrédient de Poffin Intelligence. Goût : Amer. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "6Ulf3uG4QRO9sEEK",
+    "_key": "!items!6Ulf3uG4QRO9sEEK",
+    "name": "Baie Framby",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Ingrédient de Poffin Sang-Froid. Tier 1.",
+        "set": "Ingrédient de Poffin Sang-Froid. Goûts : Épicé, Sec. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "UIukeOUhW7aQKDhe",
+    "_key": "!items!UIukeOUhW7aQKDhe",
+    "name": "Baie Kika",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Soigne la Confusion. Tier 1.",
+        "set": "Soigne la Confusion. Goûts : Épicé, Sec, Sucré, Acide. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "Ui1HOOBmxt6iCjqM",
+    "_key": "!items!Ui1HOOBmxt6iCjqM",
+    "name": "Baie Maron",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Soigne le Sommeil. Ingrédient de Poffin Beauté. Tier 1.",
+        "set": "Soigne le Sommeil. Ingrédient de Poffin Beauté. Goût : Sec. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "vlQ41G1No20eQlY9",
+    "_key": "!items!vlQ41G1No20eQlY9",
+    "name": "Baie Nanab",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Ingrédient de Poffin Grâce Tier 1.",
+        "set": "Ingrédient de Poffin Grâce. Goûts : Sucré, Amer. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "AnzVYlXddqWdCUCQ",
+    "_key": "!items!AnzVYlXddqWdCUCQ",
+    "name": "Baie Nanana",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Ingrédient de Poffin Robustesse. Tier 1.",
+        "set": "Ingrédient de Poffin Robustesse. Goûts : Épicé, Acide. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "0txLVYw8LvBMSVdd",
+    "_key": "!items!0txLVYw8LvBMSVdd",
+    "name": "Baie Oran",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Soigne 2 Fragments de PV. Tier 1.",
+        "set": "Soigne 2 Fragments de PV. Goûts : Épicé, Sec, Amer, Acide. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "myUsKao9Dkcrkvky",
+    "_key": "!items!myUsKao9Dkcrkvky",
+    "name": "Baie Pecha",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Soigne l'Empoisonnement. Ingrédient de Poffin Grâce. Tier 1.",
+        "set": "Soigne l'Empoisonnement. Ingrédient de Poffin Grâce. Goût : Sucré. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "LOHaoajMrgco1NjQ",
+    "_key": "!items!LOHaoajMrgco1NjQ",
+    "name": "Baie Remu",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Ingrédient de Poffin Beauté. Tier 1.",
+        "set": "Ingrédient de Poffin Beauté. Goûts : Sec, Sucré. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "4PebEIFVWG5hNGrz",
+    "_key": "!items!4PebEIFVWG5hNGrz",
+    "name": "Baie Repoi",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Ingrédient de Poffin Intelligence. Tier 1.",
+        "set": "Ingrédient de Poffin Intelligence. Goûts : Amer, Acide. Tier 1."
+      }
+    ]
+  },
+  {
+    "_id": "1F4h8ATAl8MlaM7e",
+    "_key": "!items!1F4h8ATAl8MlaM7e",
+    "name": "Baie Willia",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Soigne le Gel, Ingrédient de Poffin Robustesse. Tier 1",
+        "set": "Soigne le Gel, Ingrédient de Poffin Robustesse. Goût : Acide. Tier 1"
+      }
+    ]
+  },
+  {
+    "_id": "34nn2TkdQjNbXL0U",
+    "_key": "!items!34nn2TkdQjNbXL0U",
+    "name": "Belue Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cool or Tough Poffin Ingredient. Tier 2.",
+        "set": "Cool or Tough Poffin Ingredient. Goûts : Acide, Épicé. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "pU0mQdHTnUAYgVNw",
+    "_key": "!items!pU0mQdHTnUAYgVNw",
+    "name": "Charti Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Rock-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Rock-type move. Goûts : Sec, Épicé. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "P1JwCLq7RN39KvIr",
+    "_key": "!items!P1JwCLq7RN39KvIr",
+    "name": "Chilan Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's Normal-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's Normal-type move. Goûts : Sec, Sucré. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "2Hz3FvCYLKM6GxqI",
+    "_key": "!items!2Hz3FvCYLKM6GxqI",
+    "name": "Chople Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Fighting-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Fighting-type move. Goûts : Épicé, Amer. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "UkwrfJYxL3klZLA2",
+    "_key": "!items!UkwrfJYxL3klZLA2",
+    "name": "Coba Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Flying-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Flying-type move. Goûts : Amer, Sec. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "XpOAmnjq70PZgIKI",
+    "_key": "!items!XpOAmnjq70PZgIKI",
+    "name": "Colbur Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Weakens foe’s super effective Dark-type move. Tier 3. Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Dark-type move. Tier 3.",
+        "set": "Weakens foe’s super effective Dark-type move. Tier 3. Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Dark-type move. Goûts : Acide, Amer. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "gdeshTlDpJXxuXOq",
+    "_key": "!items!gdeshTlDpJXxuXOq",
+    "name": "Cornn Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cures Disabled condition. Tier 2.",
+        "set": "Cures Disabled condition. Goûts : Sec, Sucré. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "1RcHGmJQHWKigx54",
+    "_key": "!items!1RcHGmJQHWKigx54",
+    "name": "Custap Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants the Priority keyword to any Move. May only be used at 25% HP or lower. Tier 3.",
+        "set": "Grants the Priority keyword to any Move. May only be used at 25% HP or lower. Goûts : Sucré, Amer. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "Z8CeZSs15ub588jA",
+    "_key": "!items!Z8CeZSs15ub588jA",
+    "name": "Durin Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Smart or Tough Poffin Ingredient. Tier 2.",
+        "set": "Smart or Tough Poffin Ingredient. Goûts : Amer, Acide. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "uahYsx6JSnsISmvH",
+    "_key": "!items!uahYsx6JSnsISmvH",
+    "name": "Enigma Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "User gains Temporary HP equal to 1/6th of their Max HP when hit by a Super Effective Move. Tier 2.",
+        "set": "User gains Temporary HP equal to 1/6th of their Max HP when hit by a Super Effective Move. Goûts : Épicé, Sec. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "KANaICzUllgcccn6",
+    "_key": "!items!KANaICzUllgcccn6",
+    "name": "Figy Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Spicy Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Cool Poffin Ingredient. Tier 2.",
+        "set": "Spicy Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Cool Poffin Ingredient. Goût : Épicé. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "UQZg03UetHtq6tBK",
+    "_key": "!items!UQZg03UetHtq6tBK",
+    "name": "Ganlon Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Defense Combat Stage. Tier 2.",
+        "set": "+1 Defense Combat Stage. Goûts : Sec, Amer, Sucré. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "5c1Ra5oqykO2dMb9",
+    "_key": "!items!5c1Ra5oqykO2dMb9",
+    "name": "Grepa Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lowers Special Defense Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Tier 3.",
+        "set": "Lowers Special Defense Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Goûts : Sec, Sucré, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "b0fjkhUpGjD3pjfN",
+    "_key": "!items!b0fjkhUpGjD3pjfN",
+    "name": "Haban Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Dragon-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Dragon-type move. Goûts : Amer, Sucré. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "gsti929NeOTl8LUN",
+    "_key": "!items!gsti929NeOTl8LUN",
+    "name": "Hondew Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lowers Special Attack Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Tier 3.",
+        "set": "Lowers Special Attack Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Goûts : Épicé, Sec, Amer. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "qHAQPjlnHjtkJ28h",
+    "_key": "!items!qHAQPjlnHjtkJ28h",
+    "name": "Iapapa Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Sour Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Tough Poffin Ingredient. Tier 2.",
+        "set": "Sour Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Tough Poffin Ingredient. Goût : Acide. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "v48SW5lvvEUEIvIt",
+    "_key": "!items!v48SW5lvvEUEIvIt",
+    "name": "Jaboca Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The foe dealing Physical Damage to the user loses 1/8 of their Maximum HP. Tier 2.",
+        "set": "The foe dealing Physical Damage to the user loses 1/8 of their Maximum HP. Goûts : Amer, Acide. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "Zq6Rh3Tw1NCDXEFS",
+    "_key": "!items!Zq6Rh3Tw1NCDXEFS",
+    "name": "Kasib Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Ghost-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Ghost-type move. Goûts : Sucré, Sec. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "seMAAnnI4h7ssAjv",
+    "_key": "!items!seMAAnnI4h7ssAjv",
+    "name": "Kebia Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Poison-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Poison-type move. Goûts : Sec, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "kdAhVEVIFWW0LAJi",
+    "_key": "!items!kdAhVEVIFWW0LAJi",
+    "name": "Kee Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Defense Combat Stage. Activates as a Free Action when hit by a Physical Move. Tier 3.",
+        "set": "+1 Defense Combat Stage. Activates as a Free Action when hit by a Physical Move. Goûts : Épicé, Sec, Sucré, Amer, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "0IBizkBY2Kyq5KkH",
+    "_key": "!items!0IBizkBY2Kyq5KkH",
+    "name": "Kelpsy Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lowers Attack Base Stat by 1 when consumed, only if the Pokémon’s trainer wishes it to. Tier 3.",
+        "set": "Lowers Attack Base Stat by 1 when consumed, only if the Pokémon’s trainer wishes it to. Goûts : Sec, Amer, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "1DRUhFxU6Y72ODAA",
+    "_key": "!items!1DRUhFxU6Y72ODAA",
+    "name": "Lansat Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Increases Critical Range by +1 for the remainder of the encounter. Tier 2.",
+        "set": "Increases Critical Range by +1 for the remainder of the encounter. Goûts : Épicé, Sucré, Acide, Sec, Amer. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "wKKRq8CKmvmmIxJv",
+    "_key": "!items!wKKRq8CKmvmmIxJv",
+    "name": "Leppa Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Restores a Scene Move. Tier 3.",
+        "set": "Restores a Scene Move. Goûts : Épicé, Sucré, Amer, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "JsdmMnIq4DciokB6",
+    "_key": "!items!JsdmMnIq4DciokB6",
+    "name": "Liechi Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Attack Combat Stage. Tier 2.",
+        "set": "+1 Attack Combat Stage. Goûts : Épicé, Sucré, Sec. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "HV1s0SlTRW15Czy4",
+    "_key": "!items!HV1s0SlTRW15Czy4",
+    "name": "Lum Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cures any single status ailment. Tier 2.",
+        "set": "Cures any single status ailment. Goûts : Épicé, Sec, Sucré, Amer. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "QVycESa0ERv6vnVx",
+    "_key": "!items!QVycESa0ERv6vnVx",
+    "name": "Mago Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Sweet Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Cute Poffin Ingredient. Tier 2.",
+        "set": "Sweet Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Cute Poffin Ingredient. Goût : Sucré. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "YvfMvlPLXjg1ObaG",
+    "_key": "!items!YvfMvlPLXjg1ObaG",
+    "name": "Magost Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cures Enraged condition. Tier 2.",
+        "set": "Cures Enraged condition. Goûts : Sucré, Amer. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "gE1PMK51swmhZMuc",
+    "_key": "!items!gE1PMK51swmhZMuc",
+    "name": "Maranga Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Special Defense Combat Stage. Activates as a Free Action when hit by a Special Move. Tier 3.",
+        "set": "+1 Special Defense Combat Stage. Activates as a Free Action when hit by a Special Move. Goûts : Sucré, Amer, Acide, Épicé, Sec. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "ooVt5GkL00bj2IKd",
+    "_key": "!items!ooVt5GkL00bj2IKd",
+    "name": "Micle Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Increases Accuracy by +1. Tier 2.",
+        "set": "Increases Accuracy by +1. Goûts : Sec, Sucré. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "WoqejsstCRWX2tdD",
+    "_key": "!items!WoqejsstCRWX2tdD",
+    "name": "Nomel Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cures Infatuated condition. Tier 2.",
+        "set": "Cures Infatuated condition. Goûts : Acide, Épicé. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "6YJtA57wmDEOVtC7",
+    "_key": "!items!6YJtA57wmDEOVtC7",
+    "name": "Occa Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Fire-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Fire-type move. Goûts : Épicé, Sucré. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "Pt8QZy6atB2PDZgK",
+    "_key": "!items!Pt8QZy6atB2PDZgK",
+    "name": "Pamtre Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cute or Beauty Poffin Ingredient. Tier 2.",
+        "set": "Cute or Beauty Poffin Ingredient. Goûts : Sec, Sucré. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "urfkI8QlslEsvqrV",
+    "_key": "!items!urfkI8QlslEsvqrV",
+    "name": "Passho Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Water-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Water-type move. Goûts : Sec, Amer. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "wz0rz7B6Qrd1xkhD",
+    "_key": "!items!wz0rz7B6Qrd1xkhD",
+    "name": "Payapa Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Psychic-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Psychic-type move. Goûts : Acide, Sucré. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "qYhgTWe598QR5KVp",
+    "_key": "!items!qYhgTWe598QR5KVp",
+    "name": "Petaya Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Special Attack Combat Stage. Tier 2.",
+        "set": "+1 Special Attack Combat Stage. Goûts : Épicé, Amer, Acide. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "XIe5IPZjyb1nxytx",
+    "_key": "!items!XIe5IPZjyb1nxytx",
+    "name": "Pomeg Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lowers HP Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Tier 3.",
+        "set": "Lowers HP Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Goûts : Épicé, Sucré, Amer. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "OB3PSgoyi6o3yr3G",
+    "_key": "!items!OB3PSgoyi6o3yr3G",
+    "name": "Qualot Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lowers Defense Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Tier 3.",
+        "set": "Lowers Defense Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Goûts : Épicé, Sucré, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "UX3xgG5stg8D8cy9",
+    "_key": "!items!UX3xgG5stg8D8cy9",
+    "name": "Rabuta Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cures Suppressed condition. Tier 2.",
+        "set": "Cures Suppressed condition. Goûts : Amer, Acide. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "0UYLtvxxgnwAbDUF",
+    "_key": "!items!0UYLtvxxgnwAbDUF",
+    "name": "Rindo Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Grass-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Grass-type move. Goûts : Amer, Épicé. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "FqoZCJvoWrxmqYCr",
+    "_key": "!items!FqoZCJvoWrxmqYCr",
+    "name": "Roseli Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Fairy-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Fairy-type move. Goûts : Sucré, Amer. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "zSmw6LaCvKSj4mNd",
+    "_key": "!items!zSmw6LaCvKSj4mNd",
+    "name": "Rowap Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The foe dealing Special Damage to the user loses 1/8 of their Maximum HP. Tier 2.",
+        "set": "The foe dealing Special Damage to the user loses 1/8 of their Maximum HP. Goûts : Acide, Épicé. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "xUZ48QKktiO0cifN",
+    "_key": "!items!xUZ48QKktiO0cifN",
+    "name": "Salac Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+1 Speed Combat Stage. Tier 2.",
+        "set": "+1 Speed Combat Stage. Goûts : Sucré, Acide, Amer. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "DcSCtsmyeHIdwbli",
+    "_key": "!items!DcSCtsmyeHIdwbli",
+    "name": "Shuca Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Ground-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Ground-type move. Goûts : Sucré, Épicé. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "aUCBw6tTWR2Jj8EH",
+    "_key": "!items!aUCBw6tTWR2Jj8EH",
+    "name": "Sitrus Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Restores 15 Hit Points. Tier 2.",
+        "set": "Restores 15 Hit Points. Goûts : Sec, Sucré, Amer, Acide. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "pR81Bf8454iI2LPj",
+    "_key": "!items!pR81Bf8454iI2LPj",
+    "name": "Spelon Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cool or Beauty Poffin Ingredient. Tier 2.",
+        "set": "Cool or Beauty Poffin Ingredient. Goûts : Épicé, Sec. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "tLbd4c0hcoukiAT0",
+    "_key": "!items!tLbd4c0hcoukiAT0",
+    "name": "Starf Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "+2 Combat Stage to a random Stat. May be used only at 25% HP or lower. Tier 2.",
+        "set": "+2 Combat Stage to a random Stat. May be used only at 25% HP or lower. Goûts : Épicé, Sucré, Acide, Sec, Amer. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "EG9PIafCznbKmjbK",
+    "_key": "!items!EG9PIafCznbKmjbK",
+    "name": "Tamato Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lowers Speed Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Tier 3.",
+        "set": "Lowers Speed Base Stat by 1 when consumed, only if Pokémon’s trainer wishes it to. Goûts : Épicé, Sec. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "ADMAWB03oV5wv0zd",
+    "_key": "!items!ADMAWB03oV5wv0zd",
+    "name": "Tanga Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Bug-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Bug-type move. Goûts : Épicé, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "sSYi4rXcwYCUR9J0",
+    "_key": "!items!sSYi4rXcwYCUR9J0",
+    "name": "Wacan Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Electric-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Electric-type move. Goûts : Sucré, Acide. Tier 3."
+      }
+    ]
+  },
+  {
+    "_id": "63QJ0JtoxTJQ5nc0",
+    "_key": "!items!63QJ0JtoxTJQ5nc0",
+    "name": "Watmel Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cute or Smart Poffin Ingredient. Tier 2.",
+        "set": "Cute or Smart Poffin Ingredient. Goûts : Sucré, Amer. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "xvhemPoZ4h4wBjUs",
+    "_key": "!items!xvhemPoZ4h4wBjUs",
+    "name": "Wiki Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Dry Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Beauty Poffin Ingredient. Tier 2.",
+        "set": "Dry Treat. Heals 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the user dislikes the treat’s flavor, the user is Confused. Beauty Poffin Ingredient. Goût : Sec. Tier 2."
+      }
+    ]
+  },
+  {
+    "_id": "g6BHkwLi6oMYeTCS",
+    "_key": "!items!g6BHkwLi6oMYeTCS",
+    "name": "Yache Berry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Ice-type move. Tier 3.",
+        "set": "Grants a Food Buff which, when traded in, grants one step of resistance versus a foe's super effective Ice-type move. Goûts : Acide, Sec. Tier 3."
+      }
+    ]
+  }
+]

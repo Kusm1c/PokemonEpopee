@@ -1,0 +1,709 @@
+[
+  {
+    "_id": "ikyUPPDlWJEEe8nt",
+    "_key": "!items!ikyUPPDlWJEEe8nt",
+    "name": "Topdresseur",
+    "_ops": [
+      {
+        "path": "system.free",
+        "expect": false,
+        "set": true
+      },
+      {
+        "path": "system.effect",
+        "expect": "<p><strong>Archétype :</strong> Dresseur</p><p><strong>Compétences de Classe :</strong> Commandement, Culture Pokémon, Culture Générale, Occulte, Intimidation, Ruse, Combat, Athlétisme</p><p><strong>Gameplay :</strong></p><ul><li>Faire des K.O. et manipuler la table des types</li><li>Maintenir le momentum du combat</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.ptnPLdTIqfUUsDKQ]{En avant !}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.Rc76wDmYUQROIR9X]{Finis-le !}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.nLXttym4A55HYqdr]{N'abandonne pas !}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.2moqlTPdOtMXBMjQ]{Tiens-toi prêt !}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.I2eUFDi4MGXS9Djh]{À toi de jouer !}</li></ul>",
+        "set": "<p><strong>Archétype :</strong> Dresseur</p><p><strong>Compétences de Classe :</strong> Commandement, Culture Pokémon, Culture Générale, Occulte, Intimidation, Ruse, Combat, Athlétisme</p><p><strong>Gameplay :</strong></p><ul><li>Faire des K.O. et manipuler la table des types</li><li>Maintenir le momentum du combat</li></ul><p><strong>Traits :</strong></p><ul><li><strong>Aucun prérequis :</strong><ul><li>@UUID[Compendium.pe.feats.Item.ptnPLdTIqfUUsDKQ]{00 - En avant !}</li></ul></li><li><strong>1 Trait de \"Topdresseur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.Rc76wDmYUQROIR9X]{01a - Finis-le !}</li><li>@UUID[Compendium.pe.feats.Item.nLXttym4A55HYqdr]{01b - N'abandonne pas !}</li></ul></li><li><strong>2 Traits de \"Topdresseur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.2moqlTPdOtMXBMjQ]{02 - Tiens-toi prêt !}</li></ul></li><li><strong>3 Traits de \"Topdresseur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.I2eUFDi4MGXS9Djh]{03 - À toi de jouer !}</li></ul></li></ul>"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "ptnPLdTIqfUUsDKQ",
+    "_key": "!items!ptnPLdTIqfUUsDKQ",
+    "name": "00 - En avant !",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "En avant !",
+        "set": "00 - En avant !"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "Rc76wDmYUQROIR9X",
+    "_key": "!items!Rc76wDmYUQROIR9X",
+    "name": "01a - Finis-le !",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Finis-le !",
+        "set": "01a - Finis-le !"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "nLXttym4A55HYqdr",
+    "_key": "!items!nLXttym4A55HYqdr",
+    "name": "01b - N'abandonne pas !",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "N'abandonne pas !",
+        "set": "01b - N'abandonne pas !"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "2moqlTPdOtMXBMjQ",
+    "_key": "!items!2moqlTPdOtMXBMjQ",
+    "name": "02 - Tiens-toi prêt !",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Tiens-toi prêt !",
+        "set": "02 - Tiens-toi prêt !"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "I2eUFDi4MGXS9Djh",
+    "_key": "!items!I2eUFDi4MGXS9Djh",
+    "name": "03 - À toi de jouer !",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "À toi de jouer !",
+        "set": "03 - À toi de jouer !"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "0mWqu8r5eulwDsUR",
+    "_key": "!items!0mWqu8r5eulwDsUR",
+    "name": "Éleveur",
+    "_ops": [
+      {
+        "path": "system.free",
+        "expect": false,
+        "set": true
+      },
+      {
+        "path": "system.effect",
+        "expect": "<p><strong>Archétypes :</strong> Dresseur, Expert</p><p><strong>Compétences de Classe :</strong> Médecine, Culture Pokémon, Intuition, Habileté, Survie, Perception, Discrétion, Athlétisme</p><p><strong>Gameplay :</strong></p><ul><li>Aide</li><li>Gestion de la Loyauté</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.mLXpVl06brWYwJlu]{Exercice Fougueux}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.LO3eNNR1EJmO4vVi]{Ardeur du travail}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.EwRmPy3U7goZDgjW]{Motivation Solaire}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.5e8Fbcqy3impRMFA]{Ferveur Exaltée}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.asyABnseHQPUts5f]{Dévotion Indéfectible}</li></ul>",
+        "set": "<p><strong>Archétypes :</strong> Dresseur, Expert</p><p><strong>Compétences de Classe :</strong> Médecine, Culture Pokémon, Intuition, Habileté, Survie, Perception, Discrétion, Athlétisme</p><p><strong>Gameplay :</strong></p><ul><li>Aide</li><li>Gestion de la Loyauté</li></ul><p><strong>Traits :</strong></p><ul><li><strong>Aucun prérequis :</strong><ul><li>@UUID[Compendium.pe.feats.Item.mLXpVl06brWYwJlu]{00 - Exercice Fougueux}</li></ul></li><li><strong>1 Trait de \"Éleveur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.LO3eNNR1EJmO4vVi]{01a - Ardeur du travail}</li><li>@UUID[Compendium.pe.feats.Item.EwRmPy3U7goZDgjW]{01b - Motivation Solaire}</li></ul></li><li><strong>2 Traits de \"Éleveur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.5e8Fbcqy3impRMFA]{02 - Ferveur Exaltée}</li></ul></li><li><strong>3 Traits de \"Éleveur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.asyABnseHQPUts5f]{03 - Dévotion Indéfectible}</li></ul></li></ul>"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "mLXpVl06brWYwJlu",
+    "_key": "!items!mLXpVl06brWYwJlu",
+    "name": "00 - Exercice Fougueux",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Exercice Fougueux",
+        "set": "00 - Exercice Fougueux"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "LO3eNNR1EJmO4vVi",
+    "_key": "!items!LO3eNNR1EJmO4vVi",
+    "name": "01a - Ardeur du travail",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Ardeur du travail",
+        "set": "01a - Ardeur du travail"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "EwRmPy3U7goZDgjW",
+    "_key": "!items!EwRmPy3U7goZDgjW",
+    "name": "01b - Motivation Solaire",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Motivation Solaire",
+        "set": "01b - Motivation Solaire"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "5e8Fbcqy3impRMFA",
+    "_key": "!items!5e8Fbcqy3impRMFA",
+    "name": "02 - Ferveur Exaltée",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Ferveur Exaltée",
+        "set": "02 - Ferveur Exaltée"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "asyABnseHQPUts5f",
+    "_key": "!items!asyABnseHQPUts5f",
+    "name": "03 - Dévotion Indéfectible",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Dévotion Indéfectible",
+        "set": "03 - Dévotion Indéfectible"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "tMdE1IU5gGlB6u4Q",
+    "_key": "!items!tMdE1IU5gGlB6u4Q",
+    "name": "Coordinateur",
+    "_ops": [
+      {
+        "path": "system.free",
+        "expect": false,
+        "set": true
+      },
+      {
+        "path": "system.effect",
+        "expect": "<p><strong>Archétypes :</strong> Dresseur, Expert, Bestiole</p><p><strong>Compétences de Classe :</strong> Acrobaties, Charme, Habileté, Culture Générale, Ruse, Technologie, Culture Pokémon, Intimidation</p><p><strong>Gameplay :</strong></p><ul><li>Manipulation des concours et de l'attention</li><li>Gestion de l'initiative</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.cUEVt1oP8vfNDfP9]{Manipulation de l'Attention}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.CTPJylo6as0PPQ2R]{Sous les feux des projecteurs}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.ENVdnqnsSVQ75bSy]{Sensibilité Esthétique}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.QvoPzA0maQkVudKu]{Joie Exubérante}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.rkntZijyaZKL75lY]{Entrée Maîtrisée}</li></ul>",
+        "set": "<p><strong>Archétypes :</strong> Dresseur, Expert, Bestiole</p><p><strong>Compétences de Classe :</strong> Acrobaties, Charme, Habileté, Culture Générale, Ruse, Technologie, Culture Pokémon, Intimidation</p><p><strong>Gameplay :</strong></p><ul><li>Manipulation des concours et de l'attention</li><li>Gestion de l'initiative</li></ul><p><strong>Traits :</strong></p><ul><li><strong>Aucun prérequis :</strong><ul><li>@UUID[Compendium.pe.feats.Item.cUEVt1oP8vfNDfP9]{00 - Manipulation de l'Attention}</li></ul></li><li><strong>1 Trait de \"Coordinateur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.CTPJylo6as0PPQ2R]{01a - Sous les feux des projecteurs}</li><li>@UUID[Compendium.pe.feats.Item.ENVdnqnsSVQ75bSy]{01b - Sensibilité Esthétique}</li></ul></li><li><strong>2 Traits de \"Coordinateur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.QvoPzA0maQkVudKu]{02 - Joie Exubérante}</li></ul></li><li><strong>3 Traits de \"Coordinateur\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.rkntZijyaZKL75lY]{03 - Entrée Maîtrisée}</li></ul></li></ul>"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "cUEVt1oP8vfNDfP9",
+    "_key": "!items!cUEVt1oP8vfNDfP9",
+    "name": "00 - Manipulation de l'Attention",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Manipulation de l'Attention",
+        "set": "00 - Manipulation de l'Attention"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "CTPJylo6as0PPQ2R",
+    "_key": "!items!CTPJylo6as0PPQ2R",
+    "name": "01a - Sous les feux des projecteurs",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Sous les feux des projecteurs",
+        "set": "01a - Sous les feux des projecteurs"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "ENVdnqnsSVQ75bSy",
+    "_key": "!items!ENVdnqnsSVQ75bSy",
+    "name": "01b - Sensibilité Esthétique",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Sensibilité Esthétique",
+        "set": "01b - Sensibilité Esthétique"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "QvoPzA0maQkVudKu",
+    "_key": "!items!QvoPzA0maQkVudKu",
+    "name": "02 - Joie Exubérante",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Joie Exubérante",
+        "set": "02 - Joie Exubérante"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "rkntZijyaZKL75lY",
+    "_key": "!items!rkntZijyaZKL75lY",
+    "name": "03 - Entrée Maîtrisée",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Entrée Maîtrisée",
+        "set": "03 - Entrée Maîtrisée"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "axgSWlO6XijNJ0u3",
+    "_key": "!items!axgSWlO6XijNJ0u3",
+    "name": "Ranger",
+    "_ops": [
+      {
+        "path": "system.free",
+        "expect": false,
+        "set": true
+      },
+      {
+        "path": "system.effect",
+        "expect": "<p><strong>Archétype :</strong> Expert</p><p><strong>Compétences de Classe :</strong> Survie, Charme, Commandement, Acrobaties, Intuition, Athlétisme, Discrétion, Technologie</p><p><strong>Gameplay :</strong></p><ul><li>Sauvetage et interventions d'urgence</li><li>Étude de l'environnement</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.jmNvH276o0SkxjhD]{Paré à tout}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.oQrdr4MQycbSmY9i]{Passage sûr}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.clTXwE9MhcXb4Lom]{Ralliement}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.yOBGhd7r5oNLGtnr]{Calmant}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.CerZMOsJG2YLu8Tj]{In Extremis}</li></ul>",
+        "set": "<p><strong>Archétype :</strong> Expert</p><p><strong>Compétences de Classe :</strong> Survie, Charme, Commandement, Acrobaties, Intuition, Athlétisme, Discrétion, Technologie</p><p><strong>Gameplay :</strong></p><ul><li>Sauvetage et interventions d'urgence</li><li>Étude de l'environnement</li></ul><p><strong>Traits :</strong></p><ul><li><strong>Aucun prérequis :</strong><ul><li>@UUID[Compendium.pe.feats.Item.jmNvH276o0SkxjhD]{00 - Paré à tout}</li></ul></li><li><strong>1 Trait de \"Ranger\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.oQrdr4MQycbSmY9i]{01a - Passage sûr}</li><li>@UUID[Compendium.pe.feats.Item.clTXwE9MhcXb4Lom]{01b - Ralliement}</li></ul></li><li><strong>2 Traits de \"Ranger\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.yOBGhd7r5oNLGtnr]{02 - Calmant}</li></ul></li><li><strong>3 Traits de \"Ranger\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.CerZMOsJG2YLu8Tj]{03 - In Extremis}</li></ul></li></ul>"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "jmNvH276o0SkxjhD",
+    "_key": "!items!jmNvH276o0SkxjhD",
+    "name": "00 - Paré à tout",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Paré à tout",
+        "set": "00 - Paré à tout"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "oQrdr4MQycbSmY9i",
+    "_key": "!items!oQrdr4MQycbSmY9i",
+    "name": "01a - Passage sûr",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Passage sûr",
+        "set": "01a - Passage sûr"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "clTXwE9MhcXb4Lom",
+    "_key": "!items!clTXwE9MhcXb4Lom",
+    "name": "01b - Ralliement",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Ralliement",
+        "set": "01b - Ralliement"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "yOBGhd7r5oNLGtnr",
+    "_key": "!items!yOBGhd7r5oNLGtnr",
+    "name": "02 - Calmant",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Calmant",
+        "set": "02 - Calmant"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "CerZMOsJG2YLu8Tj",
+    "_key": "!items!CerZMOsJG2YLu8Tj",
+    "name": "03 - In Extremis",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "In Extremis",
+        "set": "03 - In Extremis"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "5wp0lfE1kFwsKcuQ",
+    "_key": "!items!5wp0lfE1kFwsKcuQ",
+    "name": "Intello",
+    "_ops": [
+      {
+        "path": "system.free",
+        "expect": false,
+        "set": true
+      },
+      {
+        "path": "system.effect",
+        "expect": "<p><strong>Archétypes :</strong> Dresseur, Expert</p><p><strong>Compétences de Classe :</strong> Technologie, Culture Générale, Concentration, Perception, Occulte, Intuition, Survie, Médecine</p><p><strong>Gameplay :</strong></p><ul><li>Prise d'informations</li><li>Gestion des Coups Critiques</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.2JIlZpqmb4lxjemk]{Se préparer au pire}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.EDSdfzByKuKFGqMx]{Lecture de combat}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.IPgos4C9JOiOnBAH]{Conseils Critiques}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.fQgiwt6r0Et5w0yb]{Connaissances Studieuses}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.sYMMWi8DL98TscWL]{Coup Parfait}</li></ul>",
+        "set": "<p><strong>Archétypes :</strong> Dresseur, Expert</p><p><strong>Compétences de Classe :</strong> Technologie, Culture Générale, Concentration, Perception, Occulte, Intuition, Survie, Médecine</p><p><strong>Gameplay :</strong></p><ul><li>Prise d'informations</li><li>Gestion des Coups Critiques</li></ul><p><strong>Traits :</strong></p><ul><li><strong>Aucun prérequis :</strong><ul><li>@UUID[Compendium.pe.feats.Item.2JIlZpqmb4lxjemk]{00 - Se préparer au pire}</li></ul></li><li><strong>1 Trait de \"Intello\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.EDSdfzByKuKFGqMx]{01a - Lecture de combat}</li><li>@UUID[Compendium.pe.feats.Item.IPgos4C9JOiOnBAH]{01b - Conseils Critiques}</li></ul></li><li><strong>2 Traits de \"Intello\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.fQgiwt6r0Et5w0yb]{02 - Connaissances Studieuses}</li></ul></li><li><strong>3 Traits de \"Intello\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.sYMMWi8DL98TscWL]{03 - Coup Parfait}</li></ul></li></ul>"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "2JIlZpqmb4lxjemk",
+    "_key": "!items!2JIlZpqmb4lxjemk",
+    "name": "00 - Se préparer au pire",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Se préparer au pire",
+        "set": "00 - Se préparer au pire"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "EDSdfzByKuKFGqMx",
+    "_key": "!items!EDSdfzByKuKFGqMx",
+    "name": "01a - Lecture de combat",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Lecture de combat",
+        "set": "01a - Lecture de combat"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "IPgos4C9JOiOnBAH",
+    "_key": "!items!IPgos4C9JOiOnBAH",
+    "name": "01b - Conseils Critiques",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Conseils Critiques",
+        "set": "01b - Conseils Critiques"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "fQgiwt6r0Et5w0yb",
+    "_key": "!items!fQgiwt6r0Et5w0yb",
+    "name": "02 - Connaissances Studieuses",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Connaissances Studieuses",
+        "set": "02 - Connaissances Studieuses"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "sYMMWi8DL98TscWL",
+    "_key": "!items!sYMMWi8DL98TscWL",
+    "name": "03 - Coup Parfait",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Coup Parfait",
+        "set": "03 - Coup Parfait"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "SmgtPxgJRV1DwDxW",
+    "_key": "!items!SmgtPxgJRV1DwDxW",
+    "name": "Combattant",
+    "_ops": [
+      {
+        "path": "system.free",
+        "expect": false,
+        "set": true
+      },
+      {
+        "path": "system.effect",
+        "expect": "<p><strong>Archétype :</strong> Bestiole</p><p><strong>Compétences de Classe :</strong> Athlétisme, Combat, Intimidation, Acrobaties, Habileté, Commandement, Médecine, Concentration</p><p><strong>Gameplay :</strong></p><ul><li>Participer aux combats sans Pokémon</li><li>Accumulation de Modifications de Statistique</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.Zch4GdsjyLxvpiCQ]{Nature Combattante}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.7U9u8S3v243Vo3xb]{Bonne Préparation}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.DnGiri2YK74Y2Aa3]{Réaction Imprévisible}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.vhD7zTRmETN8T8c3]{Puissance Autoritaire}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.HH6c0rqL9Zk7aYBf]{Sursaut de Combat}</li></ul>",
+        "set": "<p><strong>Archétype :</strong> Bestiole</p><p><strong>Compétences de Classe :</strong> Athlétisme, Combat, Intimidation, Acrobaties, Habileté, Commandement, Médecine, Concentration</p><p><strong>Gameplay :</strong></p><ul><li>Participer aux combats sans Pokémon</li><li>Accumulation de Modifications de Statistique</li></ul><p><strong>Traits :</strong></p><ul><li><strong>Aucun prérequis :</strong><ul><li>@UUID[Compendium.pe.feats.Item.Zch4GdsjyLxvpiCQ]{00 - Nature Combattante}</li></ul></li><li><strong>1 Trait de \"Combattant\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.7U9u8S3v243Vo3xb]{01a - Bonne Préparation}</li><li>@UUID[Compendium.pe.feats.Item.DnGiri2YK74Y2Aa3]{01b - Réaction Imprévisible}</li></ul></li><li><strong>2 Traits de \"Combattant\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.vhD7zTRmETN8T8c3]{02 - Puissance Autoritaire}</li></ul></li><li><strong>3 Traits de \"Combattant\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.HH6c0rqL9Zk7aYBf]{03 - Sursaut de Combat}</li></ul></li></ul>"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "Zch4GdsjyLxvpiCQ",
+    "_key": "!items!Zch4GdsjyLxvpiCQ",
+    "name": "00 - Nature Combattante",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Nature Combattante",
+        "set": "00 - Nature Combattante"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "7U9u8S3v243Vo3xb",
+    "_key": "!items!7U9u8S3v243Vo3xb",
+    "name": "01a - Bonne Préparation",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Bonne Préparation",
+        "set": "01a - Bonne Préparation"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "DnGiri2YK74Y2Aa3",
+    "_key": "!items!DnGiri2YK74Y2Aa3",
+    "name": "01b - Réaction Imprévisible",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Réaction Imprévisible",
+        "set": "01b - Réaction Imprévisible"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "vhD7zTRmETN8T8c3",
+    "_key": "!items!vhD7zTRmETN8T8c3",
+    "name": "02 - Puissance Autoritaire",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Puissance Autoritaire",
+        "set": "02 - Puissance Autoritaire"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "HH6c0rqL9Zk7aYBf",
+    "_key": "!items!HH6c0rqL9Zk7aYBf",
+    "name": "03 - Sursaut de Combat",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Sursaut de Combat",
+        "set": "03 - Sursaut de Combat"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "ZhsEX9jJdda6MrRk",
+    "_key": "!items!ZhsEX9jJdda6MrRk",
+    "name": "Télépathe",
+    "_ops": [
+      {
+        "path": "system.free",
+        "expect": false,
+        "set": true
+      },
+      {
+        "path": "system.effect",
+        "expect": "<p><strong>Archétypes :</strong> Bestiole, Expert</p><p><strong>Compétences de Classe :</strong> Discrétion, Occulte, Perception, Concentration, Combat, Charme, Ruse, Intuition</p><p><strong>Gameplay :</strong></p><ul><li>Capacités télékinésiques</li><li>Communication télépathique</li></ul><p><strong>Traits :</strong></p><ul><li>Trait de Base — @UUID[Compendium.pe.feats.Item.cfMlL6bLL1rqlzc0]{Toucher Mental}</li><li>Trait 1 — @UUID[Compendium.pe.feats.Item.G3vjsOZMA0S0KQRr]{Sensibilité Élémentaire}</li><li>Trait 2 — @UUID[Compendium.pe.feats.Item.eiDWRjCzMLOitvwI]{Téléguidage}</li><li>Trait 3 — @UUID[Compendium.pe.feats.Item.fUfP9o5ojcdB6qbC]{Coordination Psychique}</li><li>Trait 4 — @UUID[Compendium.pe.feats.Item.hXSyIVJdmYPKS9aG]{Suggestion}</li></ul>",
+        "set": "<p><strong>Archétypes :</strong> Bestiole, Expert</p><p><strong>Compétences de Classe :</strong> Discrétion, Occulte, Perception, Concentration, Combat, Charme, Ruse, Intuition</p><p><strong>Gameplay :</strong></p><ul><li>Capacités télékinésiques</li><li>Communication télépathique</li></ul><p><strong>Traits :</strong></p><ul><li><strong>Aucun prérequis :</strong><ul><li>@UUID[Compendium.pe.feats.Item.cfMlL6bLL1rqlzc0]{00 - Toucher Mental}</li></ul></li><li><strong>1 Trait de \"Télépathe\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.G3vjsOZMA0S0KQRr]{01a - Sensibilité Élémentaire}</li><li>@UUID[Compendium.pe.feats.Item.eiDWRjCzMLOitvwI]{01b - Téléguidage}</li></ul></li><li><strong>2 Traits de \"Télépathe\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.fUfP9o5ojcdB6qbC]{02 - Coordination Psychique}</li></ul></li><li><strong>3 Traits de \"Télépathe\" :</strong><ul><li>@UUID[Compendium.pe.feats.Item.hXSyIVJdmYPKS9aG]{03 - Suggestion}</li></ul></li></ul>"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "cfMlL6bLL1rqlzc0",
+    "_key": "!items!cfMlL6bLL1rqlzc0",
+    "name": "00 - Toucher Mental",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Toucher Mental",
+        "set": "00 - Toucher Mental"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "G3vjsOZMA0S0KQRr",
+    "_key": "!items!G3vjsOZMA0S0KQRr",
+    "name": "01a - Sensibilité Élémentaire",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Sensibilité Élémentaire",
+        "set": "01a - Sensibilité Élémentaire"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "eiDWRjCzMLOitvwI",
+    "_key": "!items!eiDWRjCzMLOitvwI",
+    "name": "01b - Téléguidage",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Téléguidage",
+        "set": "01b - Téléguidage"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "fUfP9o5ojcdB6qbC",
+    "_key": "!items!fUfP9o5ojcdB6qbC",
+    "name": "02 - Coordination Psychique",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Coordination Psychique",
+        "set": "02 - Coordination Psychique"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "hXSyIVJdmYPKS9aG",
+    "_key": "!items!hXSyIVJdmYPKS9aG",
+    "name": "03 - Suggestion",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Suggestion",
+        "set": "03 - Suggestion"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  }
+]

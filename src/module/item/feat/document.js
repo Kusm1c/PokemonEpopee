@@ -1,4 +1,5 @@
 import { sluggify } from '../../../util/misc.js';
+import { stripTraitNumber } from './numbering.js';
 import { PTUItem } from '../index.js';
 import { hasKeyword } from '../../keywords/index.js';
 import { canUse, itemUsage, spendUse } from '../../usage/engine.js';
@@ -36,7 +37,8 @@ class PTUFeat extends PTUItem {
 
         // If the item has a class check if we have a class item for it
         if(this.system.class) {
-            const classItem = this.actor?.items.find((item) => item.isClass && item.slug === sluggify(this.system.class));
+            const classItem = this.actor?.items.find((item) => item.isClass
+                && (item.slug === sluggify(this.system.class) || sluggify(stripTraitNumber(item.name)) === sluggify(this.system.class)));
             if(classItem) {
                 this._source.flags.pe ??= {};
                 this._source.flags.pe.grantedBy = {id: classItem._id, onDelete: "detach"};
@@ -51,13 +53,13 @@ class PTUFeat extends PTUItem {
 
         // If the item has a class check if we have a class item for it
         if(changed.system?.class !== undefined) {
-            newClass.actor = this.actor?.items.find((item) => item.isClass && item.name === changed.system.class);
+            newClass.actor = this.actor?.items.find((item) => item.isClass && stripTraitNumber(item.name) === changed.system.class);
             if(newClass.actor) {
                 changed.flags = foundry.utils.expandObject({"pe.grantedBy": {id: newClass.actor._id, onDelete: "detach"}});
                 newClass.update = {"flags.pe.itemGrants": {[this._id]: {id: this._id, onDelete: "detach"}}};
             }
             if(this.system.class) {
-                oldClass.actor = this.actor?.items.find((item) => item.isClass && item.name === this.system.class);
+                oldClass.actor = this.actor?.items.find((item) => item.isClass && stripTraitNumber(item.name) === this.system.class);
                 if(oldClass.actor) {
                     if(!changed.flags?.pe?.grantedBy?.id && this.flags?.pe?.grantedBy?.id === oldClass.actor._id) {
                         delete changed.flags?.pe?.grantedBy;

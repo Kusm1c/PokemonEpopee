@@ -1,0 +1,182 @@
+[
+  {
+    "_key": "!items!0cpoDUWBYwTiDlnG",
+    "_id": "0cpoDUWBYwTiDlnG",
+    "name": "Sweet Kiss",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The target is Confused. On miss, the target suffers -2 MdS Précision (PRE) for one full round.",
+        "set": "The target is Confused. On miss, the target suffers -2 MdS Précision (PRÉ) for one full round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!26DAmIlAg7WbPpsM",
+    "_id": "26DAmIlAg7WbPpsM",
+    "name": "Ligotage",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "AREWORK L'utilisateur gagne un bonus de +1 à son jet de PRE fait pour initier la manoeuvre de Lutte, et +2 aux Jets fait pour initier une Manoeuvre de Lutte ou gagner Dominance. À chaque fois que l'utilisateur gagne Dominance dans une Lutte, la cible de la Lutte perds un Fragments de PV.",
+        "set": "AREWORK L'utilisateur gagne un bonus de +1 à son jet de PRÉ fait pour initier la manoeuvre de Lutte, et +2 aux Jets fait pour initier une Manoeuvre de Lutte ou gagner Dominance. À chaque fois que l'utilisateur gagne Dominance dans une Lutte, la cible de la Lutte perds un Fragments de PV."
+      }
+    ]
+  },
+  {
+    "_key": "!items!3cHpj05Y2uvksbQF",
+    "_id": "3cHpj05Y2uvksbQF",
+    "name": "Puissance Autoritaire",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>À la fin de votre tour, si vous n'avez pas utilisé votre Action de Commandement pour donner son tour à un Pokémon : gagnez +1 MdS dans 4 statistiques aléatoires. Tirage : [[/r 4d8]].</p><p>Correspondance du d8 :</p><ul><li>1 : PV</li><li>2 : Attaque</li><li>3 : Défense</li><li>4 : Attaque Spéciale</li><li>5 : Défense Spéciale</li><li>6 : Vitesse</li><li>7 : Précision (PRE)</li><li>8 : Évasion (ÉVA)</li></ul><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.vhD7zTRmETN8T8c3]{Puissance Autoritaire}.</em></p>",
+        "set": "<p>À la fin de votre tour, si vous n'avez pas utilisé votre Action de Commandement pour donner son tour à un Pokémon : gagnez +1 MdS dans 4 statistiques aléatoires. Tirage : [[/r 4d8]].</p><p>Correspondance du d8 :</p><ul><li>1 : PV</li><li>2 : Attaque</li><li>3 : Défense</li><li>4 : Attaque Spéciale</li><li>5 : Défense Spéciale</li><li>6 : Vitesse</li><li>7 : Précision (PRÉ)</li><li>8 : Évasion (ÉVA)</li></ul><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.vhD7zTRmETN8T8c3]{Puissance Autoritaire}.</em></p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!9hmezFkIqkSZCqd3",
+    "_id": "9hmezFkIqkSZCqd3",
+    "name": "Octazooka",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Octazooka lowers the target's Précision (PRE) by 1 MdS on an Even-Numbered Roll.",
+        "set": "Octazooka lowers the target's Précision (PRÉ) by 1 MdS on an Even-Numbered Roll."
+      }
+    ]
+  },
+  {
+    "_key": "!items!AZg8VGi4GmV7VuIl",
+    "_id": "AZg8VGi4GmV7VuIl",
+    "name": "Coup Parfait",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Après une Capacité ayant réussi un Coup Critique : ciblez un personnage allié, il gagne +1 MdS dans la statistique de votre choix (hors Évasion (ÉVA) et Précision (PRE)).</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.sYMMWi8DL98TscWL]{Coup Parfait}.</em></p>",
+        "set": "<p>Après une Capacité ayant réussi un Coup Critique : ciblez un personnage allié, il gagne +1 MdS dans la statistique de votre choix (hors Évasion (ÉVA) et Précision (PRÉ)).</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.sYMMWi8DL98TscWL]{Coup Parfait}.</em></p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!BAmSs75wp3OsvF8d",
+    "_id": "BAmSs75wp3OsvF8d",
+    "name": "Mud Bomb",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The target's Précision (PRE) is lowered by 1 MdS on 75+.",
+        "set": "The target's Précision (PRÉ) is lowered by 1 MdS on 75+."
+      }
+    ]
+  },
+  {
+    "_key": "!items!I8d7of2dA9eAP0OG",
+    "_id": "I8d7of2dA9eAP0OG",
+    "name": "Supersonic",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The target becomes Confused. On miss, the target suffers -2 MdS Précision (PRE) for one full round.\n\n@UUID[Compendium.pe.effects.Item.n3v7hO3picQOgFNY]",
+        "set": "The target becomes Confused. On miss, the target suffers -2 MdS Précision (PRÉ) for one full round.\n\n@UUID[Compendium.pe.effects.Item.n3v7hO3picQOgFNY]"
+      }
+    ]
+  },
+  {
+    "_key": "!items!WfesNtj171NVSa7T",
+    "_id": "WfesNtj171NVSa7T",
+    "name": "Take Aim",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Raise the user's Précision (PRE) by 1 MdS. If the user performs an Weapon Move on their next turn that deals damage, add its Damage Dice Roll an extra time to the damage.",
+        "set": "Raise the user's Précision (PRÉ) by 1 MdS. If the user performs an Weapon Move on their next turn that deals damage, add its Damage Dice Roll an extra time to the damage."
+      }
+    ]
+  },
+  {
+    "_key": "!items!jJtmV7xAHo1xz9b3",
+    "_id": "jJtmV7xAHo1xz9b3",
+    "name": "Arcane Empowerment [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Effect: The user gains +1 Special Attack, and increase the user's Précision (PRE) by +1 MdS.\nLimitation: None\n",
+        "set": "Effect: The user gains +1 Special Attack, and increase the user's Précision (PRÉ) by +1 MdS.\nLimitation: None\n"
+      }
+    ]
+  },
+  {
+    "_key": "!items!joekwsOGEcyJt9BB",
+    "_id": "joekwsOGEcyJt9BB",
+    "name": "Flash",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lower the Précision (PRE) of all legal targets by 1 MdS. *Grants Glow",
+        "set": "Lower the Précision (PRÉ) of all legal targets by 1 MdS. *Grants Glow"
+      }
+    ]
+  },
+  {
+    "_key": "!items!jzkJl5WWIowPQs2b",
+    "_id": "jzkJl5WWIowPQs2b",
+    "name": "Night Daze",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Night Daze lowers the target's Précision (PRE) by 1 MdS on 60+.",
+        "set": "Night Daze lowers the target's Précision (PRÉ) by 1 MdS on 60+."
+      }
+    ]
+  },
+  {
+    "_key": "!items!rDlHKWGG9k3AxIlP",
+    "_id": "rDlHKWGG9k3AxIlP",
+    "name": "Mud-Slap",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The target's Précision (PRE) is lowered by 1 MdS.",
+        "set": "The target's Précision (PRÉ) is lowered by 1 MdS."
+      }
+    ]
+  },
+  {
+    "_key": "!items!rtmTimpeb0k1Njsy",
+    "_id": "rtmTimpeb0k1Njsy",
+    "name": "Hone Claws",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Raise the user's Attack by 1 Combat Stage and Précision (PRE) by 1 MdS.",
+        "set": "Raise the user's Attack by 1 Combat Stage and Précision (PRÉ) by 1 MdS."
+      }
+    ]
+  },
+  {
+    "_key": "!items!updKSTwGuQaZfbTk",
+    "_id": "updKSTwGuQaZfbTk",
+    "name": "Muddy Water",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As a Shift Action, the user may Move to any open square in Muddy Water's area of effect without provoking any Attacks of Opportunity. On 75+, the Précision (PRE) of all targets is lowered by 1 MdS.",
+        "set": "As a Shift Action, the user may Move to any open square in Muddy Water's area of effect without provoking any Attacks of Opportunity. On 75+, the Précision (PRÉ) of all targets is lowered by 1 MdS."
+      }
+    ]
+  },
+  {
+    "_key": "!items!xhZNseKRJl3pPnTZ",
+    "_id": "xhZNseKRJl3pPnTZ",
+    "name": "Helping Hand",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Helping Hand grants the target +2 MdS Précision (PRE) for its next Accuracy Roll this round, and +10 to its next Damage Roll this round.",
+        "set": "Helping Hand grants the target +2 MdS Précision (PRÉ) for its next Accuracy Roll this round, and +10 to its next Damage Roll this round."
+      }
+    ]
+  }
+]

@@ -8,6 +8,23 @@ import { PTUDiceCheck, eventToRollParams } from "./check.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { localize } from "../../i18n.js";
 
+/** "ATQ — Fragment de 25 (Modéré)" or "ATQ 25 (Puissant)". */
+function attackStatLabel(stat, value, moderate) {
+    return localize(moderate ? "PTU.Epopee.Modifiers.AttackFragment" : "PTU.Epopee.Modifiers.AttackFull",
+        { stat: localize(`PTU.Epopee.StatShort.${stat}`), value });
+}
+
+/**
+ * Splice a dice term into a formula. Terms may already carry their own sign (a negative
+ * MdS yields "-2d6"), so "+" is only prepended when they don't - "3d8+-2d6" is not a
+ * valid roll formula.
+ */
+function appendDiceTerm(formula, term) {
+    const trimmed = String(term ?? "").trim();
+    if (!trimmed) return formula;
+    return formula + (trimmed.startsWith("+") || trimmed.startsWith("-") ? trimmed : `+${trimmed}`);
+}
+
 class PTUDamageCheck extends PTUDiceCheck {
 
     constructor({ source, targets, selectors, event, outcomes, accuracyRollResult }) {
@@ -129,14 +146,14 @@ class PTUDamageCheck extends PTUDiceCheck {
             if (this.selectors.includes("physical-damage")) {
                 modifiers.push(new PTUModifier({
                     slug: "physical-damage",
-                    label: epopeeModerate ? "Attack Fragment (Moderate)" : "Attack Stat (Powerful)",
+                    label: attackStatLabel("atk", statForFormula(this.actor, "atk"), epopeeModerate),
                     modifier: attackTerm(statForFormula(this.actor, "atk"), epopeeModerate),
                 }));
                 diceModifiers.push(stageDiceModifier(this.actor, "atk", epopeeLevel));
                 if (this.actor.system.modifiers.damageBonus.physical?.total != 0) {
                     modifiers.push(new PTUModifier({
                         slug: "physical-damage-bonus",
-                        label: localize("PTU.Epopee.Modifiers.AttackStat"),
+                        label: localize("PTU.Epopee.Modifiers.DamageBonus"),
                         modifier: this.actor.system.modifiers.damageBonus.physical.total,
                     }));
                 }
@@ -144,14 +161,14 @@ class PTUDamageCheck extends PTUDiceCheck {
             if (this.selectors.includes("special-damage")) {
                 modifiers.push(new PTUModifier({
                     slug: "special-damage",
-                    label: epopeeModerate ? "Special Attack Fragment (Moderate)" : "Special Attack Stat (Powerful)",
+                    label: attackStatLabel("spatk", statForFormula(this.actor, "spatk"), epopeeModerate),
                     modifier: attackTerm(statForFormula(this.actor, "spatk"), epopeeModerate),
                 }));
                 diceModifiers.push(stageDiceModifier(this.actor, "spatk", epopeeLevel));
                 if (this.actor.system.modifiers.damageBonus.special?.total != 0) {
                     modifiers.push(new PTUModifier({
                         slug: "special-damage-bonus",
-                        label: localize("PTU.Epopee.Modifiers.AttackStat"),
+                        label: localize("PTU.Epopee.Modifiers.DamageBonus"),
                         modifier: this.actor.system.modifiers.damageBonus.special.total,
                     }));
                 }
@@ -202,7 +219,9 @@ class PTUDamageCheck extends PTUDiceCheck {
         this.damageBase = Math.max(
             Object.values(this.damageBaseModifiers.reduce((a, b) => {
                 const key = b.stackKey ?? b.slug;
-                if (!b.ignored && !a[key]) a[key] = b.modifier;
+                // Same key (same explicit slug): the best one counts - the Damage Bases a
+                // player picks between (Poursuite, 4 or 8).
+                if (!b.ignored) a[key] = Math.max(a[key] ?? -Infinity, b.modifier);
                 return a;
             }, {})).reduce((a, b) => a + b, 0),
             1
@@ -210,6 +229,38 @@ class PTUDamageCheck extends PTUDiceCheck {
         this.targetOptions.add(`damage-base:${this.damageBase}`)
 
         return this;
+    }
+
+    /**
+     * The Damage Base of a Five Strike move that hits `multiplier` times: the printed one
+     * multiplied, plus the other Damage Base modifiers.
+     * @param {number} multiplier 1 to 5
+     * @returns {number}
+     */
+    fiveStrikeDamageBase(multiplier) {
+        return Object.values(
+            [
+                new PTUModifier({
+                    slug: "damage-base",
+                    label: localize("PTU.Epopee.Modifiers.DamageBase"),
+                    modifier: this.item.damageBase.preStab * multiplier,
+                }),
+                ...this.damageBaseModifiers.filter(m => m.slug != "damage-base")
+            ].reduce(
+                (a, b) => {
+                    if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
+                    return a;
+                }, {}
+            )
+        ).reduce((a, b) => a + b, 0);
+    }
+
+    /** The dice added to the Damage Base dice, one per slug: MdS, abilities... */
+    diceModifierParts() {
+        return this.diceModifiers.reduce((a, b) => {
+            if (!b.ignored && !a[b.slug]) a[b.slug] = b.value;
+            return a;
+        }, {});
     }
 
     /* -------------------------------------------- */
@@ -235,52 +286,9 @@ class PTUDamageCheck extends PTUDiceCheck {
                 const baseDamageBase = this.item.damageBase.preStab;
                 if (baseDamageBase == 0) return null;
 
-                const otherModifiers = this.damageBaseModifiers.filter(m => m.slug != "damage-base");
-
-                const newBaseDb = await (async () => {
-                    const fiveStrikeRoll = await new Roll("1d8").evaluate();
-                    switch (fiveStrikeRoll.total) {
-                        case 1: {
-                            this.fiveStrikeResult = 1;
-                            return baseDamageBase;
-                        }
-                        case 2:
-                        case 3: {
-                            this.fiveStrikeResult = 2;
-                            return baseDamageBase * 2;
-                        }
-                        case 4:
-                        case 5:
-                        case 6: {
-                            this.fiveStrikeResult = 3;
-                            return baseDamageBase * 3;
-                        }
-                        case 7: {
-                            this.fiveStrikeResult = 4;
-                            return baseDamageBase * 4;
-                        }
-                        case 8: {
-                            this.fiveStrikeResult = 5;
-                            return baseDamageBase * 5;
-                        }
-                    }
-                })();
-
-                this.damageBase = Object.values(
-                    [
-                        new PTUModifier({
-                            slug: "damage-base",
-                            label: localize("PTU.Epopee.Modifiers.DamageBase"),
-                            modifier: newBaseDb,
-                        }),
-                        ...otherModifiers
-                    ].reduce(
-                        (a, b) => {
-                            if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
-                            return a;
-                        }, {}
-                    )
-                ).reduce((a, b) => a + b, 0);
+                const fiveStrikeRoll = await new Roll("1d8").evaluate();
+                this.fiveStrikeResult = [1, 2, 2, 3, 3, 3, 4, 5][fiveStrikeRoll.total - 1];
+                this.damageBase = this.fiveStrikeDamageBase(this.fiveStrikeResult);
             }
 
             const db = CONFIG.PTU.data.dbData[this.damageBase];
@@ -368,20 +376,9 @@ class PTUDamageCheck extends PTUDiceCheck {
         options.modifierPart = totalModifiersPart;
 
         // Add the dice modifier to the total modifier
-        const diceModifierParts = this.diceModifiers.reduce((a, b) => {
-            if (!b.ignored && !a[b.slug]) a[b.slug] = b.value;
-            return a;
-        }, {});
+        const diceModifierParts = this.diceModifierParts();
 
         // Build dice string with all dice modifiers properly concatenated.
-        // Terms may already carry their own sign (a negative MdS yields "-2d6"), so
-        // only prepend "+" when they don't - "3d8+-2d6" is not a valid roll formula.
-        const appendDiceTerm = (formula, term) => {
-            const trimmed = String(term ?? "").trim();
-            if (!trimmed) return formula;
-            return formula + (trimmed.startsWith("+") || trimmed.startsWith("-") ? trimmed : `+${trimmed}`);
-        };
-
         let fullDiceString = diceString;
         for (const diceValue of Object.values(diceModifierParts)) {
             fullDiceString = appendDiceTerm(fullDiceString, diceValue);
@@ -512,4 +509,4 @@ class PTUDamageCheck extends PTUDiceCheck {
     }
 }
 
-export { PTUDamageCheck }
+export { PTUDamageCheck, appendDiceTerm }

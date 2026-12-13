@@ -4,6 +4,40 @@ import { ResolvableValueField } from "../../system/schema-data-fields.js";
 import { RuleElementPTU } from "./base.js";
 import { localize } from "../../i18n.js";
 
+/**
+ * The Effect Range a roll gains on its way to a "on 70+" threshold: the sheet's, plus what
+ * the rules give this move, its category, its type or its frequency.
+ */
+function effectRangeBonus(actor, item, test) {
+    const modifiers = [
+        new PTUModifier({
+            slug: "effect-range",
+            label: localize("PTU.Epopee.Modifiers.EffectRange"),
+            modifier: actor?.system?.modifiers?.effectRange?.total ?? 0,
+        })
+    ]
+    if (actor?.synthetics) {
+        modifiers.push(
+            ...extractModifiers(actor.synthetics, [
+                "effect-range",
+                item?.id ? `${item.id}-effect-range` : [],
+                item?.slug ? `${item.slug}-effect-range` : [],
+                item?.system?.category ? `${sluggify(item.system.category)}-effect-range` : [],
+                item?.system?.type ? `${sluggify(item.system.type)}-effect-range` : [],
+                item?.system?.frequency ? `${sluggify(item.system.frequency)}-effect-range` : [],
+            ].flat(), { test: test ?? actor.getRollOptions() })
+        )
+    }
+
+    return Number(Object.values(
+        modifiers.reduce((acc, mod) => {
+            const key = mod.stackKey ?? mod.slug;
+            if (!mod.ignored && !(acc[key] >= mod.modifier)) acc[key] = mod.modifier;
+            return acc;
+        }, {})
+    ).reduce((acc, mod) => acc + mod, 0)) || 0;
+}
+
 class ApplyEffectRuleElement extends RuleElementPTU {
     constructor(source, item, options) {
         super(source, item, options);
@@ -57,35 +91,7 @@ class ApplyEffectRuleElement extends RuleElementPTU {
                     return null;
                 }
 
-                const effectRange = (() => {
-                    const modifiers = [
-                        new PTUModifier({
-                            slug: "effect-range",
-                            label: localize("PTU.Epopee.Modifiers.EffectRange"),
-                            modifier: this.actor?.system?.modifiers?.effectRange?.total ?? 0,
-                        })
-                    ]
-                    if (this.actor?.synthetics) {
-                        modifiers.push(
-                            ...extractModifiers(this.actor?.synthetics, [
-                                "effect-range",
-                                this.item?.id ? `${this.item.id}-effect-range` : [],
-                                this.item?.slug ? `${this.item.slug}-effect-range` : [],
-                                this.item?.system?.category ? `${sluggify(this.item.system.category)}-effect-range` : [],
-                                this.item?.system?.type ? `${sluggify(this.item.system.type)}-effect-range` : [],
-                                this.item?.system?.frequency ? `${sluggify(this.item.system.frequency)}-effect-range` : [],
-                            ].flat(), { test: options.test ?? this.actor.getRollOptions() })
-                        )
-                    }
-
-                    return Number(Object.values(
-                        modifiers.reduce((acc, mod) => {
-                            const key = mod.stackKey ?? mod.slug;
-                            if (!mod.ignored && !(acc[key] >= mod.modifier)) acc[key] = mod.modifier;
-                            return acc;
-                        }, {})
-                    ).reduce((acc, mod) => acc + mod, 0)) || 0;
-                })();
+                const effectRange = effectRangeBonus(this.actor, this.item, options.test);
 
                 if (this.range && (Number(options.roll) + effectRange) < Number(this.range)) {
                     return null;
@@ -104,4 +110,4 @@ class ApplyEffectRuleElement extends RuleElementPTU {
     }
 }
 
-export { ApplyEffectRuleElement }
+export { ApplyEffectRuleElement, effectRangeBonus }

@@ -30,7 +30,7 @@
                         <div class="actions-actions">
                             {{#each attacks as |attack|}}
                                 <div class="action {{#if attack.rollable}}rollable{{/if}}" data-id="{{attack.id}}"
-                                    title="<div class='effect-popup'><div class='d-flex justify-content-center'><div class='effect-range'>{{attack.range}}</div>{{#each attack.keywords}}<div class='effect-range'>{{this}}</div>{{/each}}</div><div class='effect-effect'>{{attack.effect}}</div></div>">
+                                    title="<div class='effect-popup'><div class='d-flex justify-content-center'><div class='effect-range'>{{tagLabel attack.range}}</div>{{#each attack.keywords}}<div class='effect-range'>{{tagLabel this}}</div>{{/each}}</div><div class='effect-effect'>{{attack.effect}}</div></div>">
                                     <div class="icon {{#if attack.category}}with-category{{/if}}">
                                         <img class="icon" src="{{attack.img}}" alt="{{attack.name}}">
                                         <img class="dice" src="/icons/svg/d20.svg" title="{{peLocalize "PTU.Epopee.ItemList.Roll" name=attack.name}}">
@@ -43,8 +43,8 @@
                                     </div>
                                     <div class="tags">
                                         {{#if attack.frequency}}
-                                            <div class="tag frequency" title="{{attack.frequency}}">
-                                                {{attack.frequency}}
+                                            <div class="tag frequency" title="{{frequencyLabel attack.frequency}}">
+                                                {{frequencyLabel attack.frequency}}
                                             </div>
                                         {{/if}}
                                         {{#if attack.db}}
@@ -57,7 +57,7 @@
                                         {{/if}}
                                         {{#if attack.ac}}
                                             <div class="tag ac" title="{{attack.ac}}">
-                                                {{peLocalize "PTU.Epopee.ItemList.Ac" ac=attack.ac}}
+                                                PRÉ : {{attack.ac}}
                                             </div>
                                         {{else}}
                                             <div class="tag ac" style="visibility: hidden;">
@@ -90,12 +90,12 @@
                                     {{/if}}
                                     {{#if struggle.ac}}
                                     <div class="tag ac" title="{{struggle.ac}}">
-                                        {{peLocalize "PTU.Epopee.ItemList.Ac" ac=struggle.ac}}
+                                        PRÉ : {{struggle.ac}}
                                     </div>
                                     {{/if}}
                                     {{#if struggle.frequency}}
-                                    <div class="tag frequency" title="{{struggle.frequency}}">
-                                        {{struggle.frequency}}
+                                    <div class="tag frequency" title="{{frequencyLabel struggle.frequency}}">
+                                        {{frequencyLabel struggle.frequency}}
                                     </div>
                                     {{/if}}
                                 </div>

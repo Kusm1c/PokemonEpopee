@@ -1,4 +1,7 @@
 import { localize } from "../i18n.js";
+import { combatComparator, entryOf, nextIndex, orderForRound } from "./turn-order.js";
+// Registers the socket through which the GM runs a player's turn order actions.
+import "./turn-actions.js";
 class PTUCombat extends Combat {
     get expBudget() {
         let budget = 0;
@@ -15,65 +18,42 @@ class PTUCombat extends Combat {
         return budget;
     }
 
-    /** @override */
+    /**
+     * @override
+     * One order for everyone: the initiative (Speed, +1000 for a Trainer), then what moves a
+     * combatant in it - Capacités, Talents, Distorsion (turn-order.js). PTR's "League
+     * Battle" split is gone, whatever the world setting says.
+     *
+     * Foundry passes this method to `Array#sort` unbound: the combat is read on `a`.
+     */
     _sortCombatants(a, b) {
-        // Epopee: one initiative order for everyone. PTR's "League Battle" mode put every
-        // Trainer before every Pokemon, slowest Trainer first; Epopee's flat initiative
-        // (+1000 for a Trainer) already orders them, so the split is switched off whatever
-        // the world setting says.
-        const leagueBattle = false;
-        
-        const resolveTie = () => {
-            const [priorityA, priorityB] = [a, b].map(
-                (combatant) => ({
-                    one: combatant.actor.system.stats.spd.total,
-                    two: combatant.actor.system.stats.spd.levelUp,
-                    three: combatant.actor.system.stats.spd.value,
-                    four: combatant.actor.system.level.current
-                }));
-
-            return priorityA.one === priorityB.one
-                ? priorityA.two === priorityB.two
-                    ? priorityA.three === priorityB.three
-                        ? priorityA.four === priorityB.four
-                            ? a.id.localeCompare(b.id)
-                            : priorityB.four - priorityA.four
-                        : priorityB.three - priorityA.three
-                    : priorityB.two - priorityA.two
-                : priorityB.one - priorityA.one;
-        }
-
-        if (leagueBattle) {
-            const [isTrainerA, isTrainerB] = [a, b].map((combatant) => combatant.actor instanceof CONFIG.PTU.Actor.documentClasses.character);
-            return isTrainerA && isTrainerB && isTrainerA === isTrainerB
-                ? typeof a.initiative === "number" && typeof b.initiative === "number" && a.initiative === b.initiative
-                    ? resolveTie() * -1
-                    : super._sortCombatants(a, b) * -1
-                : isTrainerA && !isTrainerB
-                    ? -1
-                    : !isTrainerA && isTrainerB
-                        ? 1
-                        : typeof a.initiative === "number" && typeof b.initiative === "number" && a.initiative === b.initiative
-                            ? resolveTie()
-                            : super._sortCombatants(a, b);
-        }
-        else {
-            return typeof a.initiative === "number" && typeof b.initiative === "number" && a.initiative === b.initiative
-                ? resolveTie()
-                : super._sortCombatants(a, b);
-        }
+        return combatComparator(a.parent ?? b.parent)(a, b);
     }
 
     /** @override */
     getCombatantWithHigherInit(a, b) {
-        const sortResult = this._sortCombatants();
+        const sortResult = this._sortCombatants(a, b);
         return sortResult > 0 ? b : sortResult < 0 ? a : null;
+    }
+
+    /** @override */
+    async _preUpdate(changes, options, user) {
+        // A new round may reorder everyone (a marker ends, Distorsion begins), while Foundry
+        // picks its first turn from the order of the round that ends.
+        if (typeof changes.round === "number" && changes.round > this.round && typeof changes.turn === "number") {
+            const order = orderForRound(this, changes.round);
+            const first = this.settings.skipDefeated ? order.findIndex((c) => !c.isDefeated) : 0;
+            changes.turn = Math.max(first, 0);
+        }
+        return super._preUpdate(changes, options, user);
     }
 
     /** @override */
     async createEmbeddedDocuments(embeddedName = "Combatant", data, context = {}) {
         const createData = data.filter((datum) => {
-            const token = canvas.tokens.placeables.find((canvasToken) => canvasToken.id === datum.tokenId);
+            // Looked up in the datum's own scene, which need not be the one being viewed.
+            const scene = game.scenes.get(datum.sceneId) ?? this.scene ?? canvas.scene;
+            const token = scene?.tokens.get(datum.tokenId);
             if (!token) return false;
 
             const { actor } = token;
@@ -100,7 +80,13 @@ class PTUCombat extends Combat {
         const rollResults = await Promise.all(
             fightyCombatants.map(async (combatant) => {
                 return (
-                    combatant.actor.initiative?.roll({ ...options, updateTracker: false }) ?? null
+                    combatant.actor.initiative?.roll({
+                        ...options,
+                        // This very combatant: two tokens of a linked actor are two combatants.
+                        // A boss's extra turns all follow its main one.
+                        combatant: (combatant.isBoss && combatant.bossTurns.mainTurn) || combatant,
+                        updateTracker: false
+                    }) ?? null
                 );
             })
         );
@@ -168,7 +154,7 @@ class PTUCombat extends Combat {
         }));
         await this.updateEmbeddedDocuments("Combatant", updates);
         // Ensure the current turn is preserved
-        if (currentId) await this.update({ turn: this.turns.findIndex((c) => c.id === currentId) });
+        if (currentId) await this.update({ turn: this.turns.findIndex((c) => c.id === currentId) }, { peReorder: true });
     }
 
     async resetActors() {
@@ -179,15 +165,15 @@ class PTUCombat extends Combat {
     async nextTurn() {
         const turn = this.turn ?? -1;
 
-        // Determine the next turn number
-        let next = null;
-        for (let [i, t] of this.turns.entries()) {
-            if (i == turn) continue;
-            if (t.hasActed) continue;
-            if (this.settings.skipDefeated && t.isDefeated) continue;
-            next = i;
-            break;
-        }
+        // Determine the next turn number: whoever was placed right after the combatant
+        // playing (Après Vous), else the first in the order who has not played.
+        const found = nextIndex(this.turns.map(entryOf), {
+            currentId: this.combatant?.id ?? null,
+            round: this.round,
+            hasActed: (e) => e.combatant.hasActed,
+            skip: (e) => this.settings.skipDefeated && e.combatant.isDefeated
+        });
+        const next = found < 0 || found === turn ? null : found;
 
         // Maybe advance to the next round
         let round = this.round;
@@ -206,6 +192,12 @@ class PTUCombat extends Combat {
     _onUpdate(changed, options, userId) {
         super._onUpdate(changed, options, userId);
 
+        // The order depends on the round and on Distorsion.
+        if ("round" in changed || changed.flags?.pe?.trickRoom !== undefined) {
+            this.setupTurns();
+            ui.combat?.render();
+        }
+
         if (!this.started) return;
 
         const { combatant, previous } = this;
@@ -219,8 +211,15 @@ class PTUCombat extends Combat {
         // End early if no change
         if (!(isRoundChange || isTurnChange)) return;
 
+        // Someone joining, or an initiative changing, moves the current turn's index
+        // without passing the turn: the same combatant is still playing.
+        const isReorder = !!options.peReorder
+            || (!isRoundChange && !!previous.combatantId && previous.combatantId === combatant?.id);
+
         Promise.resolve().then(async () => {
-            if (isNextRound || isNextTurn) {
+            // `peTakeTurn`: someone moved to play now; the one who was playing has not
+            // finished, and the new one is started by the GM (turn-actions.js).
+            if (!isReorder && !options.peTakeTurn && (isNextRound || isNextTurn)) {
                 const previousCombatant = this.combatants.get(previous.combatantId ?? "");
                 // Only the primary updater of the previous actor can end their turn
                 if (game.user === previousCombatant?.actor?.primaryUpdater) {

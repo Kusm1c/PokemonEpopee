@@ -1,0 +1,31 @@
+[
+  {
+    "_id": "B9MPZ7Xns8D0AtR3",
+    "_key": "!items!B9MPZ7Xns8D0AtR3",
+    "name": "Effect: Rollout Combo",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Delete this effect when Rollout Misses!\n\n@Embed[Compendium.pe.moves.Item.nzhedIfXpsZWaEx9]",
+        "set": "Removed automatically when Rollout misses (delete it by hand if the user does not use Rollout during its turn).\n\n@Embed[Compendium.pe.moves.Item.nzhedIfXpsZWaEx9]"
+      }
+    ]
+  },
+  {
+    "_id": "TLumhP0tLbp1YgsE",
+    "_key": "!items!TLumhP0tLbp1YgsE",
+    "name": "Effect: Ice Ball Combo",
+    "_ops": [
+      {
+        "path": "system.slug",
+        "expect": "effect-rollout-combo",
+        "set": "effect-ice-ball-combo"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Delete this effect when Ice Ball Misses!\n\n@Embed[Compendium.pe.moves.Item.ex74EBhS1mJeFGhG]",
+        "set": "Removed automatically when Ice Ball misses (delete it by hand if the user does not use Ice Ball during its turn).\n\n@Embed[Compendium.pe.moves.Item.ex74EBhS1mJeFGhG]"
+      }
+    ]
+  }
+]

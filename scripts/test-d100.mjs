@@ -17,6 +17,9 @@ const { Migration119Rules } = await import("../src/module/migration/migrations/1
 const { RULES_119 } = await import("../src/module/migration/data/rules-119.js");
 const { Migration120Rules } = await import("../src/module/migration/migrations/120-rules.js");
 const { RULES_120 } = await import("../src/module/migration/data/rules-120.js");
+const { Migration121Rules } = await import("../src/module/migration/migrations/121-rules.js");
+const { RULES_121 } = await import("../src/module/migration/data/rules-121.js");
+const { extractRemoveEffects } = await import("../src/module/rules/helpers.js");
 const { PTUPredicate } = await import("../src/module/system/predication.js");
 
 let failures = 0;
@@ -291,6 +294,81 @@ await test("Atout: a Compteur d'Atout on the user once the attack is resolved", 
     assert.equal(apply.affects, "origin");
     assert.deepEqual(apply.selectors, ["{item|id}-resolved"]);
     assert.match(apply.uuid, /^Compendium\.pe\.effects\.Item\.[A-Za-z0-9]{16}$/);
+});
+
+await test("121: unedited copies of the moves with Damage Base choices / counters get their rules; an edited or newer one is left", async () => {
+    const migration = new Migration121Rules();
+    const entries = Object.entries(RULES_121);
+    assert.ok(entries.length >= 30, "all the moves of the lot");
+    for (const [id, entry] of entries) {
+        assert.ok(!sameRules(entry.from, entry.to), entry.name);
+        const copy = { flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system: { schema: { version: 0.120 }, rules: structuredClone(entry.from) } };
+        await migration.updateItem(copy);
+        assert.ok(sameRules(copy.system.rules, entry.to), entry.name);
+        const edited = { flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system: { rules: [{ key: "FlatModifier", selectors: "x", value: 1 }] } };
+        await migration.updateItem(edited);
+        assert.equal(edited.system.rules.length, 1, entry.name);
+        const newer = { flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system: { schema: { version: 0.121 }, rules: structuredClone(entry.from) } };
+        await migration.updateItem(newer);
+        assert.ok(sameRules(newer.system.rules, entry.from), entry.name);
+    }
+});
+
+await test("Damage Base choices: each toggle in the attack dialog has its modifier, annotated with the Damage Bases", () => {
+    const choices = Object.values(RULES_121).filter((e) => e.to.some((r) => r.key === "RollOption"));
+    assert.ok(choices.length >= 25);
+    for (const entry of choices) {
+        const added = entry.to.slice(entry.from.length);
+        const toggles = added.filter((r) => r.key === "RollOption");
+        const modifiers = added.filter((r) => r.key === "FlatModifier");
+        assert.equal(toggles.length, modifiers.length, entry.name);
+        for (const toggle of toggles) {
+            assert.equal(toggle.domain, "{item|id}-attack", entry.name);
+            assert.ok(toggle.toggleable, entry.name);
+            assert.match(toggle.label, /^BDD \d+ \(au lieu de \d+\) — \S/, entry.name);
+            const modifier = modifiers.find((m) => m.predicate.includes(toggle.option));
+            assert.ok(modifier, `${entry.name}: ${toggle.option}`);
+            assert.deepEqual(modifier.selectors, ["{item|id}-damage-base"], entry.name);
+            assert.ok(!JSON.stringify(modifier.predicate).includes("manual"), "the toggle is the choice");
+            // "BDD 8 (au lieu de 4)" : the modifier is the difference.
+            const [, shown, base] = toggle.label.match(/^BDD (\d+) \(au lieu de (\d+)\)/);
+            assert.equal(modifier.value, Number(shown) - Number(base), `${entry.name}: ${toggle.label}`);
+            assert.ok(modifier.value > 0, entry.name);
+            assert.ok(modifier.slug, "one slug: the best choice counts, they do not add up");
+        }
+        assert.equal(new Set(modifiers.map((m) => m.slug)).size, 1, entry.name);
+    }
+});
+
+await test("Counters of Damage Base: an Effect on a hit, the counter read by the Damage Base, a reset when the move misses", () => {
+    for (const name of ["Taillade", "Strafing"]) {
+        const [, entry] = Object.entries(RULES_121).find(([, e]) => e.name === name);
+        const [apply, modifier, remove] = entry.to;
+        assert.equal(apply.key, "ApplyEffect");
+        assert.deepEqual(apply.selectors, ["{item|id}-damage-dealt"]);
+        assert.equal(apply.affects, "origin");
+        assert.equal(modifier.key, "FlatModifier");
+        assert.deepEqual(modifier.selectors, ["{item|id}-damage-base"]);
+        assert.match(modifier.value, /^min\(max\(@actor\.flags\.pe\.\w+,0\), 3\) \* 4$/);
+        assert.equal(remove.key, "RemoveEffect");
+        assert.deepEqual(remove.selectors, ["{item|id}-missed"]);
+        assert.match(remove.effect, /^effet-compteur-de-/);
+    }
+    for (const name of ["Rollout", "Ice Ball"]) {
+        const [, entry] = Object.entries(RULES_121).find(([, e]) => e.name === name);
+        assert.equal(entry.to.at(-1).key, "RemoveEffect", name);
+    }
+});
+
+await test("RemoveEffect: the slugs of the rules of the domains that apply", () => {
+    const rule = (domain, slug, ok = true) => (opts) => ok && opts.test.includes("attack") ? slug : null;
+    const actor = {
+        synthetics: { removeEffects: { "m-missed": [rule("m-missed", "a"), rule("m-missed", "b", false)], "m-resolved": [rule("m-resolved", "a")] } },
+        getSelfRollOptions: () => ["origin:x"]
+    };
+    assert.deepEqual(extractRemoveEffects({ actor, domains: ["m-resolved", "m-missed", "other"], options: ["attack"] }), ["a"]);
+    assert.deepEqual(extractRemoveEffects({ actor, domains: ["m-missed"], options: [] }), []);
+    assert.deepEqual(extractRemoveEffects({ actor: { synthetics: {} }, domains: ["m-missed"], options: [] }), []);
 });
 
 if (failures > 0) {

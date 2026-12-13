@@ -15,7 +15,10 @@ import { clampStages } from "../../combat-math/formula.js";
 import { SheetLayoutConfig, applySheetLayout } from "../sheet/sheet-layout.js";
 import { DROP_CATEGORY, getCategoryLinks, ownerActor, prepareLinkedSections, promptConfigureSection } from "../sheet/inventory-sections.js";
 import { giveItem, transferItem } from "../sheet/inventory-transfer.js";
+import { splitClassMoves } from "../class-moves.js";
+import { stripTraitNumber } from "../../item/feat/numbering.js";
 import { createItemsOn, updateItemsOn } from "../../system/gm-relay.js";
+import { activateMoveTooltips } from "../../item/move/tooltips.js";
 
 export class PTUCharacterSheet extends PTUActorSheet {
 
@@ -310,8 +313,13 @@ export class PTUCharacterSheet extends PTUActorSheet {
 				//effects[statistic.item.id] = await TextEditor.enrichHTML(effect, {async: true});
 			}
 
+			const sorted = moves.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+			// Capacities from Class Traits get their own "Capacités de <Classe>" lists.
+			// `moves` keeps them all, for the Contest Mode table.
+			const { ordinary, groups } = splitClassMoves(sorted, (id) => this.actor.items.get(id));
+
 			return {
-				moves: moves.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)), struggles, effects,
+				moves: sorted, ordinaryMoves: ordinary, classGroups: groups, struggles, effects,
 				commons: prepareCommonMoves(this.actor)
 			}
 		})();
@@ -423,6 +431,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 			theme: `tooltipster-shadow ball-themes ${this.ballStyle}`,
 			position: 'top'
 		});
+		activateMoveTooltips(html, `tooltipster-shadow ball-themes ${this.ballStyle}`);
 
 		for (const element of $(html).find(".mod-input")) {
 			const $html = $(element)
@@ -628,8 +637,10 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		if (item.category === "feat" && dropTarget) {
 			const target = this.actor.items.get(dropTarget.dataset.itemId);
 			const source = this.actor.items.get(itemData._id);
-			if (!source?.isGranted && target?.isClass && itemData.system.class != target.name) {
-				await source?.update({ "system.class": target.name })
+			// The Class is named without the number of its Class item ("00 - Intello").
+			const className = stripTraitNumber(target?.name);
+			if (!source?.isGranted && target?.isClass && itemData.system.class != className) {
+				await source?.update({ "system.class": className })
 			}
 			else if (!source?.isGranted && !target?.isClass && itemData.system.class) {
 				await source?.update({ "system.class": null })

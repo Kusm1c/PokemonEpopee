@@ -86,7 +86,8 @@ class FlatModifierRuleElement extends RuleElementPTU {
                     hideIfDisabled,
                     stackKey,
                     manual,
-                    variable: this.variable
+                    variable: this.variable,
+                    selector
                 })
                 if (options.test) modifier.test(options.test);
                 return modifier;

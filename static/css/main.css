@@ -9279,3 +9279,95 @@ a.content-link img {
   background: #788898cc;
   text-shadow: unset;
 }
+
+/* Epopee: the tags of a move whose Damage Base or PRÉ is raised - green for a bonus on
+   every move, blue for one on this kind of move - and the roll preview they open. */
+.pe .move-tags .tag.pe-raised-all {
+  background: #1e7b34 !important;
+  color: white;
+}
+.pe .move-tags .tag.pe-raised-kind {
+  background: #1559b7 !important;
+  color: white;
+}
+.pe .move-tags .tag.pe-preview {
+  cursor: help;
+}
+.pe-move-tooltip .pe-move-tip {
+  max-width: 360px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.pe-move-tip .pe-tip-title {
+  font-weight: bold;
+  border-bottom: 2px solid #222224;
+}
+.pe-move-tip .pe-tip-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.pe-move-tip .pe-tip-formula {
+  font-size: 14px;
+  padding: 1px 0;
+}
+.pe-move-tip .pe-tip-alt {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+.pe-move-tip .pe-tip-details {
+  display: none;
+  margin-top: 4px;
+}
+body.pe-alt-details .pe-move-tip .pe-tip-details {
+  display: block;
+}
+body.pe-alt-details .pe-move-tooltip .pe-move-tip {
+  min-width: 260px;
+}
+.pe-move-tip .pe-tip-note {
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.75;
+}
+.pe-move-tip .pe-tip-section {
+  margin-top: 4px;
+}
+.pe-move-tip .pe-tip-heading,
+.pe-move-tip .pe-tip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pe-move-tip .pe-tip-heading {
+  font-weight: bold;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+.pe-move-tip .pe-tip-row > b,
+.pe-move-tip .pe-tip-row > span + span,
+.pe-move-tip .pe-tip-heading > span + span {
+  white-space: nowrap;
+}
+.pe-move-tip .pe-tip-sub {
+  padding-left: 10px;
+  font-size: 11px;
+  opacity: 0.85;
+}
+.pe-move-tip .pe-tone-all {
+  color: #1e7b34;
+}
+.pe-move-tip .pe-tone-kind {
+  color: #1559b7;
+}
+.pe-move-tip .pe-tip-estimate {
+  margin-top: 5px;
+  border-top: 2px solid #222224;
+  padding-top: 3px;
+}

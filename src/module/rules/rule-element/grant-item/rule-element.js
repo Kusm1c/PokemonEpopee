@@ -3,6 +3,7 @@ import { MigrationList } from "../../../migration/index.js";
 import { MigrationRunner } from "../../../migration/runner/index.js";
 import { RuleElementPTU } from "../base.js";
 import { localize } from "../../../i18n.js";
+import { stripTraitNumber } from "../../../item/feat/numbering.js";
 
 class GrantItemRuleElement extends RuleElementPTU {
     constructor(source, item, options = {}) {
@@ -108,10 +109,12 @@ class GrantItemRuleElement extends RuleElementPTU {
         // Fléchettes]". The slug is pinned first, so the rules and roll options keyed on it
         // ("move:acupressure") do not follow the new name.
         // Not when it already bears that name: "En avant ! [En avant !]" says nothing more.
+        // The number of a class Trait ("01a - ") is neither compared nor repeated.
         const sameName = (a, b) => String(a ?? "").normalize("NFC").trim().toLocaleLowerCase() === String(b ?? "").normalize("NFC").trim().toLocaleLowerCase();
-        if (!this.replaceSelf && itemSource.name && !sameName(grantedSource.name, itemSource.name)) {
+        const granterName = stripTraitNumber(itemSource.name);
+        if (!this.replaceSelf && granterName && !sameName(stripTraitNumber(grantedSource.name), granterName)) {
             grantedSource.system.slug ||= grantedItem.slug;
-            grantedSource.name = `${grantedSource.name} [${itemSource.name}]`;
+            grantedSource.name = `${grantedSource.name} [${granterName}]`;
         }
 
         // Guarantee future alreadyGranted checks pass in all cases by re-assigning sourceId

@@ -1,0 +1,1384 @@
+[
+  {
+    "_id": "4zyVHZ1t6PJsYzGX",
+    "_key": "!items!4zyVHZ1t6PJsYzGX",
+    "name": "Poursuite",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:reaction",
+            "toggleable": true,
+            "label": "BDD 8 (au lieu de 4) — Réaction : un adversaire adjacent s'est éloigné de la mêlée avec vous avant que vous ayez joué ; vous vous êtes déplacé à portée de mêlée et lancez Poursuite"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-poursuite",
+            "label": "BDD 8",
+            "predicate": [
+              "move:bdd:reaction"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 4
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "eQqKpKRD5wG1Hg7d",
+    "_key": "!items!eQqKpKRD5wG1Hg7d",
+    "name": "Assurance",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-deja-blessee",
+            "toggleable": true,
+            "label": "BDD 12 (au lieu de 6) — la cible a déjà subi des dégâts d'une Capacité durant cette manche (une fois par Scène et par cible)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-assurance",
+            "label": "BDD 12",
+            "predicate": [
+              "move:bdd:cible-deja-blessee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "CVRqOpSE59rAnGfA",
+    "_key": "!items!CVRqOpSE59rAnGfA",
+    "name": "Karma Beam",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:degats-super-efficaces",
+            "toggleable": true,
+            "label": "BDD 14 (au lieu de 7) — le lanceur a subi des dégâts d'une Capacité super efficace depuis la fin de son dernier tour"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-karma-beam",
+            "label": "BDD 14",
+            "predicate": [
+              "move:bdd:degats-super-efficaces"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "rwXswCVSP0XtQtHh",
+    "_key": "!items!rwXswCVSP0XtQtHh",
+    "name": "Lash Out",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:niveaux-perdus",
+            "toggleable": true,
+            "label": "BDD 15 (au lieu de 8) — le lanceur a perdu des Niveaux de Combat à cause d'une autre source que lui-même depuis la fin de son dernier tour (une fois par Scène et par adversaire)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-lash-out",
+            "label": "BDD 15",
+            "predicate": [
+              "move:bdd:niveaux-perdus"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "UcNQuMWgO1s8OxcP",
+    "_key": "!items!UcNQuMWgO1s8OxcP",
+    "name": "Avalanche",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-a-frappe",
+            "toggleable": true,
+            "label": "BDD 12 (au lieu de 6) — la cible a infligé des dégâts au lanceur durant cette manche"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-avalanche",
+            "label": "BDD 12",
+            "predicate": [
+              "move:bdd:cible-a-frappe"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "eWzbtm5EjwcP1GoO",
+    "_key": "!items!eWzbtm5EjwcP1GoO",
+    "name": "Revenge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-a-frappe",
+            "toggleable": true,
+            "label": "BDD 12 (au lieu de 6) — la cible a infligé des dégâts au lanceur durant cette manche"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-revenge",
+            "label": "BDD 12",
+            "predicate": [
+              "move:bdd:cible-a-frappe"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "e2FzQAiHpLJio4Dm",
+    "_key": "!items!e2FzQAiHpLJio4Dm",
+    "name": "Barreling Charge [CR]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:deplace",
+            "toggleable": true,
+            "label": "BDD 11 (au lieu de 6) — le lanceur s'est déplacé (Shift) avant d'utiliser cette Capacité"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-barreling-charge--cr",
+            "label": "BDD 11",
+            "predicate": [
+              "move:bdd:deplace"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "5ORKWU9EYYyzJOaH",
+    "_key": "!items!5ORKWU9EYYyzJOaH",
+    "name": "Brine",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:pv-sous-50",
+            "toggleable": true,
+            "label": "BDD 13 (au lieu de 7) — les Points de Vie de la cible sont sous 50 %"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-brine",
+            "label": "BDD 13",
+            "predicate": [
+              "move:bdd:pv-sous-50"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "QhQ2vUo3KMKo4Xou",
+    "_key": "!items!QhQ2vUo3KMKo4Xou",
+    "name": "Facade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:affliction-persistante",
+            "toggleable": true,
+            "label": "BDD 14 (au lieu de 7) — le lanceur est affecté par une Affliction de Statut persistante"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-facade",
+            "label": "BDD 14",
+            "predicate": [
+              "move:bdd:affliction-persistante"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "wXrNC5y4FKgjFtaB",
+    "_key": "!items!wXrNC5y4FKgjFtaB",
+    "name": "Façade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:affliction-persistante",
+            "toggleable": true,
+            "label": "BDD 14 (au lieu de 7) — le lanceur est affecté par une Affliction de Statut persistante"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-façade",
+            "label": "BDD 14",
+            "predicate": [
+              "move:bdd:affliction-persistante"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "ZcQjAMnTIghXQQhs",
+    "_key": "!items!ZcQjAMnTIghXQQhs",
+    "name": "Fickle Beam",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:d10-8-plus",
+            "toggleable": true,
+            "label": "BDD 16 (au lieu de 8) — le d10 lancé avant l'attaque donne 8 ou plus"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-fickle-beam",
+            "label": "BDD 16",
+            "predicate": [
+              "move:bdd:d10-8-plus"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 8
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "XbAfCHhH425Ldmj4",
+    "_key": "!items!XbAfCHhH425Ldmj4",
+    "name": "Hex",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-affligee",
+            "toggleable": true,
+            "label": "BDD 13 (au lieu de 7) — la cible a une Affliction de Statut (une fois par Scène)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-hex",
+            "label": "BDD 13",
+            "predicate": [
+              "move:bdd:cible-affligee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "kVi9L3pHt4UQIo1F",
+    "_key": "!items!kVi9L3pHt4UQIo1F",
+    "name": "Infernal Parade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:fire"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+            "range": "80",
+            "value": "",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:fire"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+            "range": "80",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-statut",
+            "toggleable": true,
+            "label": "BDD 12 (au lieu de 6) — au moins une cible a une Condition de Statut (une fois par Scène)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-infernal-parade",
+            "label": "BDD 12",
+            "predicate": [
+              "move:bdd:cible-statut"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "8frJ1rnKqBmGvKC0",
+    "_key": "!items!8frJ1rnKqBmGvKC0",
+    "name": "Payback",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-a-frappe",
+            "toggleable": true,
+            "label": "BDD 10 (au lieu de 5) — la cible a touché le lanceur avec une Capacité de dégâts au tour précédent"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-payback",
+            "label": "BDD 10",
+            "predicate": [
+              "move:bdd:cible-a-frappe"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "gj6as9GvkRfrEoWI",
+    "_key": "!items!gj6as9GvkRfrEoWI",
+    "name": "Perplex",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-confuse",
+            "toggleable": true,
+            "label": "BDD 13 (au lieu de 7) — la cible est Confuse"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-perplex",
+            "label": "BDD 13",
+            "predicate": [
+              "move:bdd:cible-confuse"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "dfossE0l2c5ncR5O",
+    "_key": "!items!dfossE0l2c5ncR5O",
+    "name": "Psyblade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:terrain-electrique",
+            "toggleable": true,
+            "label": "BDD 12 (au lieu de 8) — le lanceur se trouve sur un Terrain Électrique"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-psyblade",
+            "label": "BDD 12",
+            "predicate": [
+              "move:bdd:terrain-electrique"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 4
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "P0VBbEO76A1KyQIM",
+    "_key": "!items!P0VBbEO76A1KyQIM",
+    "name": "Retaliate",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:allie-ko",
+            "toggleable": true,
+            "label": "BDD 14 (au lieu de 7) — un allié a été mis K.O. par une Capacité de dégâts de la cible durant les 2 dernières manches"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-retaliate",
+            "label": "BDD 14",
+            "predicate": [
+              "move:bdd:allie-ko"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "PAuP48f24pXrdEft",
+    "_key": "!items!PAuP48f24pXrdEft",
+    "name": "Smelling Salts",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-paralysee",
+            "toggleable": true,
+            "label": "BDD 14 (au lieu de 7) — la cible est Paralysée (la Paralysie est guérie)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-smelling-salts",
+            "label": "BDD 14",
+            "predicate": [
+              "move:bdd:cible-paralysee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "njDhrwdkaxptmo9D",
+    "_key": "!items!njDhrwdkaxptmo9D",
+    "name": "Temper Flare",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:derniere-ratee",
+            "toggleable": true,
+            "label": "BDD 15 (au lieu de 8) — la dernière Capacité du lanceur au tour précédent a raté, n'a affecté aucune de ses cibles ou n'a pas pu être utilisée"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-temper-flare",
+            "label": "BDD 15",
+            "predicate": [
+              "move:bdd:derniere-ratee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "2sgLgahHycXD5OuT",
+    "_key": "!items!2sgLgahHycXD5OuT",
+    "name": "Trépignement",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:derniere-ratee",
+            "toggleable": true,
+            "label": "BDD 15 (au lieu de 8) — la dernière attaque du lanceur a échoué ou raté"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-trépignement",
+            "label": "BDD 15",
+            "predicate": [
+              "move:bdd:derniere-ratee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "XFAP16yE2fKZRExS",
+    "_key": "!items!XFAP16yE2fKZRExS",
+    "name": "Tornade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-en-l-air",
+            "toggleable": true,
+            "label": "BDD 8 (au lieu de 4) — la cible est dans les airs suite à Rebond, Vol ou Chute Libre (la Portée est ignorée)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-tornade",
+            "label": "BDD 8",
+            "predicate": [
+              "move:bdd:cible-en-l-air"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 4
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "CCtm8sYMR7X45ZwK",
+    "_key": "!items!CCtm8sYMR7X45ZwK",
+    "name": "Twister",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.xE6uIFWZoYXAZQxA",
+            "range": "85",
+            "value": "",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.xE6uIFWZoYXAZQxA",
+            "range": "85",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-en-l-air",
+            "toggleable": true,
+            "label": "BDD 8 (au lieu de 4) — la cible est en l'air suite à Bounce, Fly ou Sky Drop au-dessus de l'explosion (la Portée est ignorée)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-twister",
+            "label": "BDD 8",
+            "predicate": [
+              "move:bdd:cible-en-l-air"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 4
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "DKcoWwUTCJWg58nw",
+    "_key": "!items!DKcoWwUTCJWg58nw",
+    "name": "Venoshock",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-empoisonnee",
+            "toggleable": true,
+            "label": "BDD 13 (au lieu de 7) — la cible est Empoisonnée"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-venoshock",
+            "label": "BDD 13",
+            "predicate": [
+              "move:bdd:cible-empoisonnee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "i8Tk10Ud6ybLXxzE",
+    "_key": "!items!i8Tk10Ud6ybLXxzE",
+    "name": "Wake-Up Slap",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-endormie",
+            "toggleable": true,
+            "label": "BDD 10 (au lieu de 5) — la cible est Endormie (le Sommeil est guéri)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-wake-up-slap",
+            "label": "BDD 10",
+            "predicate": [
+              "move:bdd:cible-endormie"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "K0FacvVgLhcFubUs",
+    "_key": "!items!K0FacvVgLhcFubUs",
+    "name": "Wind Shear",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-pas-agi",
+            "toggleable": true,
+            "label": "BDD 10 (au lieu de 5) — la cible n'a pas encore agi durant cette manche"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-wind-shear",
+            "label": "BDD 10",
+            "predicate": [
+              "move:bdd:cible-pas-agi"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "VsFJounIwoSOu8g4",
+    "_key": "!items!VsFJounIwoSOu8g4",
+    "name": "Acrobatics",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:sans-objet",
+            "toggleable": true,
+            "label": "BDD 11 (au lieu de 6) — le lanceur ne tient aucun objet"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-acrobatics",
+            "label": "BDD 11",
+            "predicate": [
+              "move:bdd:sans-objet"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "gOhBiJMpOl84MLaX",
+    "_key": "!items!gOhBiJMpOl84MLaX",
+    "name": "Echo",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:manche-precedente",
+            "toggleable": true,
+            "label": "BDD 8 (au lieu de 4) — Écho a été utilisé par un autre Pokémon ou Dresseur de la Rencontre à une manche précédente (+4)"
+          },
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:deux-manches",
+            "toggleable": true,
+            "label": "BDD 12 (au lieu de 4) — Écho a été utilisé par un autre Pokémon ou Dresseur de la Rencontre durant les deux manches précédentes (+8)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-echo",
+            "label": "BDD 8",
+            "predicate": [
+              "move:bdd:manche-precedente"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 4
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-echo",
+            "label": "BDD 12",
+            "predicate": [
+              "move:bdd:deux-manches"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 8
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "SCpGuDX62ib2szJ4",
+    "_key": "!items!SCpGuDX62ib2szJ4",
+    "name": "Éclair Croix",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:flamme-croix",
+            "toggleable": true,
+            "label": "BDD 13 (au lieu de 10) — Flamme Croix a été utilisée ce tour ou le précédent par un participant de la Rencontre (+3)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-éclair-croix",
+            "label": "BDD 13",
+            "predicate": [
+              "move:bdd:flamme-croix"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "4W8tzNRKdmn0WRYd",
+    "_key": "!items!4W8tzNRKdmn0WRYd",
+    "name": "Taillade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": [
+              "{item|id}-damage-dealt"
+            ],
+            "uuid": "Compendium.pe.effects.Item.fBdpmf2NPsVqcjYs",
+            "affects": "origin"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": "min(max(@actor.flags.pe.taillade,0), 3) * 4",
+            "label": "Compteurs de Taillade"
+          },
+          {
+            "key": "RemoveEffect",
+            "predicate": [],
+            "selectors": [
+              "{item|id}-missed"
+            ],
+            "effect": "effet-compteur-de-taillade"
+          }
+        ]
+      },
+      {
+        "path": "system.effect",
+        "expect": "Si Taillade est utilisé avec succès et plusieurs fois d'affilé sur la même cible, la Base de Dégâts est augmentée de +4;<br><br>- La première fois que Taillade touche, la Base de Dégât est de 4<br><br>- La seconde fois, la Base de Dégât est de 8<br><br>- La troisième fois, la Base de Dégât est de 12<br><br>- La quatrième fois et tout coup suivant aura une Base de Dégât de 16. <br><br>Si Taillade rate ou échoue à faire des dégâts à la cible, sa Base de Dégât revient à 4.",
+        "set": "Si Taillade est utilisé avec succès et plusieurs fois d'affilé sur la même cible, la Base de Dégâts est augmentée de +4;<br><br>- La première fois que Taillade touche, la Base de Dégât est de 4<br><br>- La seconde fois, la Base de Dégât est de 8<br><br>- La troisième fois, la Base de Dégât est de 12<br><br>- La quatrième fois et tout coup suivant aura une Base de Dégât de 16. <br><br>Si Taillade rate ou échoue à faire des dégâts à la cible, sa Base de Dégât revient à 4.<br><br>Le compteur est tenu par l'Effet « Compteur de Taillade » : posé quand Taillade touche, retiré quand elle rate. Retirez-le à la main si vous changez de cible."
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "He1H4l9py8OcGKHs",
+    "_key": "!items!He1H4l9py8OcGKHs",
+    "name": "Strafing",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": [
+              "{item|id}-damage-dealt"
+            ],
+            "uuid": "Compendium.pe.effects.Item.tDgCqLndEkceffLw",
+            "affects": "origin"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": "min(max(@actor.flags.pe.strafing,0), 3) * 4",
+            "label": "Compteurs de Strafing"
+          },
+          {
+            "key": "RemoveEffect",
+            "predicate": [],
+            "selectors": [
+              "{item|id}-missed"
+            ],
+            "effect": "effet-compteur-de-strafing"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "nzhedIfXpsZWaEx9",
+    "_key": "!items!nzhedIfXpsZWaEx9",
+    "name": "Rollout",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "and": [
+                "effect:defense-curl"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "rollout-damage-roll",
+            "value": 10,
+            "label": "Defense Curl"
+          },
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-dealt",
+            "uuid": "Compendium.pe.effects.Item.B9MPZ7Xns8D0AtR3",
+            "range": "1",
+            "value": "",
+            "affects": "origin"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "rollout-damage-base",
+            "value": "min(max(@actor.flags.pe.rollout,0), 3) * 4"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "and": [
+                "effect:defense-curl"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "rollout-damage-roll",
+            "value": 10,
+            "label": "Defense Curl"
+          },
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-dealt",
+            "uuid": "Compendium.pe.effects.Item.B9MPZ7Xns8D0AtR3",
+            "range": "1",
+            "value": "",
+            "affects": "origin"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "rollout-damage-base",
+            "value": "min(max(@actor.flags.pe.rollout,0), 3) * 4"
+          },
+          {
+            "key": "RemoveEffect",
+            "predicate": [],
+            "selectors": [
+              "{item|id}-missed"
+            ],
+            "effect": "effect-rollout-combo"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "ex74EBhS1mJeFGhG",
+    "_key": "!items!ex74EBhS1mJeFGhG",
+    "name": "Ice Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "and": [
+                "effect:defense-curl"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "ice-ball-damage-roll",
+            "value": 10,
+            "label": "Defense Curl"
+          },
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-dealt",
+            "uuid": "Compendium.pe.effects.Item.TLumhP0tLbp1YgsE",
+            "range": "1",
+            "value": "",
+            "affects": "origin"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "ice-ball-damage-base",
+            "value": "min(max(@actor.flags.pe.iceBall,0), 4) * 3"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "and": [
+                "effect:defense-curl"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "ice-ball-damage-roll",
+            "value": 10,
+            "label": "Defense Curl"
+          },
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-dealt",
+            "uuid": "Compendium.pe.effects.Item.TLumhP0tLbp1YgsE",
+            "range": "1",
+            "value": "",
+            "affects": "origin"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "ice-ball-damage-base",
+            "value": "min(max(@actor.flags.pe.iceBall,0), 4) * 3"
+          },
+          {
+            "key": "RemoveEffect",
+            "predicate": [],
+            "selectors": [
+              "{item|id}-missed"
+            ],
+            "effect": "effect-ice-ball-combo"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  },
+  {
+    "_id": "D6nEygRIeiUOgUDJ",
+    "_key": "!items!D6nEygRIeiUOgUDJ",
+    "name": "Shadow Reprisal",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "label": "Blessures du lanceur",
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": "{actor|system.health.injuries}"
+          }
+        ]
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.121
+      }
+    ]
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "_id": "3cHpj05Y2uvksbQF",
+    "_key": "!items!3cHpj05Y2uvksbQF",
+    "name": "Puissance Autoritaire",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Combattant"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "tv71wOmIjYSsNWth",
+    "_key": "!items!tv71wOmIjYSsNWth",
+    "name": "Réaction Imprévisible",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Combattant"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "YifD0yykQGFkNnd1",
+    "_key": "!items!YifD0yykQGFkNnd1",
+    "name": "Réaction Imprévisible (autre cible)",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Combattant"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "YZGGwqfKyRQnoNcJ",
+    "_key": "!items!YZGGwqfKyRQnoNcJ",
+    "name": "Joie Exubérante",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Coordinateur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "9GiBgLpKpwkvSkmg",
+    "_key": "!items!9GiBgLpKpwkvSkmg",
+    "name": "Sous les feux des projecteurs",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Coordinateur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "KlatGOHvcLttY7zp",
+    "_key": "!items!KlatGOHvcLttY7zp",
+    "name": "Conseils Critiques",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Intello"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "AZg8VGi4GmV7VuIl",
+    "_key": "!items!AZg8VGi4GmV7VuIl",
+    "name": "Coup Parfait",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Intello"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "BPKOwV47J5fKGeS4",
+    "_key": "!items!BPKOwV47J5fKGeS4",
+    "name": "Lecture de combat",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Intello"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "JD9UxijVqtHd9J9z",
+    "_key": "!items!JD9UxijVqtHd9J9z",
+    "name": "Calmant",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Ranger"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "l4p05yXG18mVdd3E",
+    "_key": "!items!l4p05yXG18mVdd3E",
+    "name": "In Extremis",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Ranger"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "pKdqqo94MGnwEnQk",
+    "_key": "!items!pKdqqo94MGnwEnQk",
+    "name": "Paré à tout",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Ranger"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "gnByE6b5SghvfB4U",
+    "_key": "!items!gnByE6b5SghvfB4U",
+    "name": "Ralliement",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Ranger"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "oUSTSfnfKBXLFAeN",
+    "_key": "!items!oUSTSfnfKBXLFAeN",
+    "name": "En avant !",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Topdresseur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "GVWpGt2ZCfRysbhx",
+    "_key": "!items!GVWpGt2ZCfRysbhx",
+    "name": "Tiens-toi prêt !",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Topdresseur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "xX6yyz0tVN64PBdc",
+    "_key": "!items!xX6yyz0tVN64PBdc",
+    "name": "À toi de jouer !",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Topdresseur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "IYcquVhhIcUqd2Fh",
+    "_key": "!items!IYcquVhhIcUqd2Fh",
+    "name": "Coordination Psychique",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Télépathe"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "NRJvt1V8CXTzEBER",
+    "_key": "!items!NRJvt1V8CXTzEBER",
+    "name": "Suggestion",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Télépathe"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "qxHWkyXLDPYHsEtp",
+    "_key": "!items!qxHWkyXLDPYHsEtp",
+    "name": "Toucher Mental",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Télépathe"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "nc8hnS95DMCkfo9z",
+    "_key": "!items!nc8hnS95DMCkfo9z",
+    "name": "Téléguidage",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Télépathe"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  },
+  {
+    "_id": "w3zWfakjy3tNn9dg",
+    "_key": "!items!w3zWfakjy3tNn9dg",
+    "name": "Exercice Fougueux",
+    "_ops": [
+      {
+        "path": "system.type",
+        "expect": "Normal",
+        "set": "Untyped"
+      },
+      {
+        "path": "flags.pe.traitClass",
+        "set": "Éleveur"
+      },
+      {
+        "path": "system.schema.version",
+        "set": 0.122
+      }
+    ]
+  }
+]

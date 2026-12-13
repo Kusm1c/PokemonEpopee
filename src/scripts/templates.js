@@ -7,6 +7,7 @@ export function registerTemplates() {
         "systems/pe/static/templates/partials/item-display-partial.hbs",
         "systems/pe/static/templates/partials/common-moves.hbs",
         "systems/pe/static/templates/partials/move-tags.hbs",
+        "systems/pe/static/templates/partials/move-tip.hbs",
 
         // Item Sheet Partials
         "systems/pe/static/templates/partials/rules/rule-partial.hbs",
