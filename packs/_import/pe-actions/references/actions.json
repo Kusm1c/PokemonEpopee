@@ -1,0 +1,734 @@
+[
+  {
+    "_key": "!items!39uTqNnHJeWfFI69",
+    "_id": "39uTqNnHJeWfFI69",
+    "name": "Major Gift - Corrupt Existence",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Detect Heretic X AP - Standard Action Target: Trainer or Pokémon within 6 meters Effect: For each AP spent on Corrupt Existence up to  a maximum of 3, roll 1d20. The Target becomes one  step weaker against a Type for each roll as follows: Bug  on a result of 1; Dark on 2; Dragon on 3; Electric on 4;  Fighting on 5; Fire on 6; Flying on 7; Ghost on 8; Grass  on 9; Ground on 10; Ice on 11; Normal on 12; Poison  on 13; Psychic on 14; Rock on 15; Steel on 16; Water on  17; and on a result of 18-20, reroll the 1d20. This effect  lasts until the end of the encounter, even if the target is  recalled.",
+        "set": "Prerequisites: Minor Gift - Detect Heretic X AP - Trainer or Pokémon Action Target: Trainer or Pokémon within 6 meters Effect: For each AP spent on Corrupt Existence up to  a maximum of 3, roll 1d20. The Target becomes one  step weaker against a Type for each roll as follows: Bug  on a result of 1; Dark on 2; Dragon on 3; Electric on 4;  Fighting on 5; Fire on 6; Flying on 7; Ghost on 8; Grass  on 9; Ground on 10; Ice on 11; Normal on 12; Poison  on 13; Psychic on 14; Rock on 15; Steel on 16; Water on  17; and on a result of 18-20, reroll the 1d20. This effect  lasts until the end of the encounter, even if the target is  recalled."
+      }
+    ]
+  },
+  {
+    "_key": "!items!4NJ7VF3M7l20hauk",
+    "_id": "4NJ7VF3M7l20hauk",
+    "name": "Major Gift - Mirage",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Motherly Compassion Daily/25 - Standard Action Target: Area Effect: You create a small Illusion, covering a cubic  area two meters on each side. The Illusion can emulate  visual and auditory senses only. Seeing through the  Illusion is a DC 15 Perception Check, with a +5 bonus  to the check if the Illusion is emulating something very  familiar to the observer. The Illusion may be sustained  for up to ten minutes as a Rapid Action each round.",
+        "set": "Prerequisites: Minor Gift - Motherly Compassion Daily/25 - Trainer or Pokémon Action Target: Area Effect: You create a small Illusion, covering a cubic  area two meters on each side. The Illusion can emulate  visual and auditory senses only. Seeing through the  Illusion is a DC 15 Perception Check, with a +5 bonus  to the check if the Illusion is emulating something very  familiar to the observer. The Illusion may be sustained  for up to ten minutes as a Trainer or Pokémon Action each round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!58StsWrZZaFogxWj",
+    "_id": "58StsWrZZaFogxWj",
+    "name": "Pact Gift - Origin Tutor",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: All Mew Major Gifts Activate Once/10 - Extended Action Target: Your Pokémon with at least 3 Tutor Points Effect: Your Pokémon loses 3 Tutor Points and may  make use of any TM or Tutoring effect to learn a  single Move regardless of what it is normally capable  of learning. It must still pay any Tutor Point costs for  this effect. You may only target a Pokémon once with  Origin Tutor.",
+        "set": "Prerequisites: All Mew Major Gifts Activate Once/10 - Trainer or Pokémon Action Target: Your Pokémon with at least 3 Tutor Points Effect: Your Pokémon loses 3 Tutor Points and may  make use of any TM or Tutoring effect to learn a  single Move regardless of what it is normally capable  of learning. It must still pay any Tutor Point costs for  this effect. You may only target a Pokémon once with  Origin Tutor."
+      }
+    ]
+  },
+  {
+    "_key": "!items!5pwIdUM1B6m55V7s",
+    "_id": "5pwIdUM1B6m55V7s",
+    "name": "Lugia's Major Gift - Storm of the Century",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Tower’s Rejuvenation Daily - Standard Action Target: Self Effect: At the beginning of your next three turns, push  all foes within 5 meters of you 1 meter away, and they  lose 1/10th of their maximum HP",
+        "set": "Prerequisites: Minor Gift - Tower’s Rejuvenation Daily - Trainer or Pokémon Action Target: Self Effect: At the beginning of your next three turns, push  all foes within 5 meters of you 1 meter away, and they  lose 1/10th of their maximum HP"
+      }
+    ]
+  },
+  {
+    "_key": "!items!7bkEEvSMDmf1DgBM",
+    "_id": "7bkEEvSMDmf1DgBM",
+    "name": "Major Gift - Realm Portal",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: One Creation Trio Major Gift Daily - Extended Action Target: Area Effect: You open a small portal through your patron’s  realm to any location you have visited within 20 miles.  The portal lasts for two minutes, during which any  living thing which voluntarily wishes to enter the portal  may do so; any conscious trainers or Pokémon forced  through the portal involuntarily will not be affected by  the portal. After the two minutes are up or when you  step through the portal, it collapses.",
+        "set": "Prerequisites: One Creation Trio Major Gift Daily - Trainer or Pokémon Action Target: Area Effect: You open a small portal through your patron’s  realm to any location you have visited within 20 miles.  The portal lasts for two minutes, during which any  living thing which voluntarily wishes to enter the portal  may do so; any conscious trainers or Pokémon forced  through the portal involuntarily will not be affected by  the portal. After the two minutes are up or when you  step through the portal, it collapses."
+      }
+    ]
+  },
+  {
+    "_key": "!items!932Iq7blbnwvyKKt",
+    "_id": "932Iq7blbnwvyKKt",
+    "name": "Major Gift - Mental Suggestion",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Major Gift – Expanded Horizons Daily – Extended Action Effect: Mental Suggestion requires both you and the  Mewtwo you are bound to be in the same vicinity.  Make a Focus check as if you were using Telepath.  On a success, you instill a thought or action into the  Target’s mind as if it were one of their own. They may  not immediately act on it, and will question it if it is  too alien from how they would normally act, but the  thought will persist as long as they are unaware of its  origin.",
+        "set": "Prerequisites: Major Gift – Expanded Horizons Daily – Trainer or Pokémon Action Effect: Mental Suggestion requires both you and the  Mewtwo you are bound to be in the same vicinity.  Make a Focus check as if you were using Telepath.  On a success, you instill a thought or action into the  Target’s mind as if it were one of their own. They may  not immediately act on it, and will question it if it is  too alien from how they would normally act, but the  thought will persist as long as they are unaware of its  origin."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ANxnNCMeQeg4VeVs",
+    "_id": "ANxnNCMeQeg4VeVs",
+    "name": "Athlete - Physical Dedication",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "### Physical Dedications\n#### Fieldsman\n**Prerequisite**: Athletic Initiative\n**Effect**: You gain +4 to Initiative, and add Rock Climb as an Athlete Move to your list of Moves. You receive the Empower Ability.\n\n#### \"Cyclist\"\n**Prerequisite**: Mounted Prowess\n**Effect**: When you Shift using a Bicycle, your Overland Speed is increased by +2 your Long Jump and High Jump by +1, and you add Barreling Charge to your list of Moves. You gain a +10 Bonus to Damage with Athlete Moves while on a Bicycle or another Mount.\n\nMove: Barreling Charge\nType: Normal\nFrequency: Scene\nAC: 2\nDamage Base: 6\nClass: Physical\nRange: Line 4, Dash, Recoil 1/4\nEffect: As a Rapid Action, the user may relocate itself to any open square in Barreling Charge’s area of effect (not provoking any Attacks of Opportunity). If the user Shifted before using this Move, its DB increases to 11.\n\n#### Powerhouse\n**Prerequisite**: Power Boost\n**Effect**: Increase your Power Capability by +1 and add Wring Out as an Athlete Move to your list of Moves. You gain a +2 bonus to checks related to Grappling. If you have Dominance while Grappling and choose to end the Grapple, you may Push the other person as a Rapid Action (this maneuver is considered related to Grappling). If you succeed in Pushing the target, they are Pushed 1 additional meter and are Tripped.\n\n#### Marathonman\n**Prerequisite**: Stamina\n**Effect**: You gain +2 to Save Checks and add Refresh as an Athlete Move to your list of Moves. Whenever you regain Hit Points, you receive Temporary Hit Points equal to your Athletics Rank, and whenever you gain Temporary Hit Points, that amount is increased by an amount equal to your Athletics Rank.\n\n#### Tidemaster\n**Prerequisite**: Swimmer\n**Effect**: Increase your Swim Speed by +1 and add Dive as an Athlete Move to your list of Moves. While Swimming, you gain +2 Evasion, +3 to Opposed Combat Maneuver Checks, and, against Water Type attacks, 5 Damage Reduction.",
+        "set": "### Physical Dedications\n#### Fieldsman\n**Prerequisite**: Athletic Initiative\n**Effect**: You gain +4 to Initiative, and add Rock Climb as an Athlete Move to your list of Moves. You receive the Empower Ability.\n\n#### \"Cyclist\"\n**Prerequisite**: Mounted Prowess\n**Effect**: When you Shift using a Bicycle, your Overland Speed is increased by +2 your Long Jump and High Jump by +1, and you add Barreling Charge to your list of Moves. You gain a +10 Bonus to Damage with Athlete Moves while on a Bicycle or another Mount.\n\nMove: Barreling Charge\nType: Normal\nFrequency: Scene\nAC: 2\nDamage Base: 6\nClass: Physical\nRange: Line 4, Dash, Recoil 1/4\nEffect: As a Trainer or Pokémon Action, the user may relocate itself to any open square in Barreling Charge’s area of effect (not provoking any Attacks of Opportunity). If the user Shifted before using this Move, its DB increases to 11.\n\n#### Powerhouse\n**Prerequisite**: Power Boost\n**Effect**: Increase your Power Capability by +1 and add Wring Out as an Athlete Move to your list of Moves. You gain a +2 bonus to checks related to Grappling. If you have Dominance while Grappling and choose to end the Grapple, you may Push the other person as a Trainer or Pokémon Action (this maneuver is considered related to Grappling). If you succeed in Pushing the target, they are Pushed 1 additional meter and are Tripped.\n\n#### Marathonman\n**Prerequisite**: Stamina\n**Effect**: You gain +2 to Save Checks and add Refresh as an Athlete Move to your list of Moves. Whenever you regain Hit Points, you receive Temporary Hit Points equal to your Athletics Rank, and whenever you gain Temporary Hit Points, that amount is increased by an amount equal to your Athletics Rank.\n\n#### Tidemaster\n**Prerequisite**: Swimmer\n**Effect**: Increase your Swim Speed by +1 and add Dive as an Athlete Move to your list of Moves. While Swimming, you gain +2 Evasion, +3 to Opposed Combat Maneuver Checks, and, against Water Type attacks, 5 Damage Reduction."
+      }
+    ]
+  },
+  {
+    "_key": "!items!BE9DjlHP8EPXIqpI",
+    "_id": "BE9DjlHP8EPXIqpI",
+    "name": "Uxie's Major Gift - Shatter Memory",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift – Fount of Knowledge 3 AP - Standard Action Target: Pokémon or Trainer within 8 meters Effect: Choose an effect: The Target has one Ability disabled at random or two Moves disabled at random for the remainder of the Encounter. Additionally, the Target must make a Focus Check with DC 10 to recall complex thoughts and memories for the next fifteen minutes. The target becomes immune to further uses of Shatter Memory for 24 hours.",
+        "set": "Prerequisites: Minor Gift – Fount of Knowledge 3 AP - Trainer or Pokémon Action Target: Pokémon or Trainer within 8 meters Effect: Choose an effect: The Target has one Ability disabled at random or two Moves disabled at random for the remainder of the Encounter. Additionally, the Target must make a Focus Check with DC 10 to recall complex thoughts and memories for the next fifteen minutes. The target becomes immune to further uses of Shatter Memory for 24 hours."
+      }
+    ]
+  },
+  {
+    "_key": "!items!BwwvbeWZVO6QrUYc",
+    "_id": "BwwvbeWZVO6QrUYc",
+    "name": "Groudon's Major Gift - Magma Spirit",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Landmaster Daily - Standard Action Target: Self Effect: For the next three rounds, foes within 6 meters  of you do not gain the benefits of Sunny Day. Their  Fire Type Moves do not deal extra damage, Solar Beam  retains the default charge time, Abilities based on Sunny  Weather do not activate, and Moves such as Synthesis  do not gain added benefit. All detrimental effects of  Sunny Day still apply.",
+        "set": "Prerequisites: Minor Gift - Landmaster Daily - Trainer or Pokémon Action Target: Self Effect: For the next three rounds, foes within 6 meters  of you do not gain the benefits of Sunny Day. Their  Fire Type Moves do not deal extra damage, Solar Beam  retains the default charge time, Abilities based on Sunny  Weather do not activate, and Moves such as Synthesis  do not gain added benefit. All detrimental effects of  Sunny Day still apply."
+      }
+    ]
+  },
+  {
+    "_key": "!items!CV3xcO2tJ4Z15zOO",
+    "_id": "CV3xcO2tJ4Z15zOO",
+    "name": "Dialga's Major Gift - Time Stop",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Major Gift - Realm Portal Daily - Rapid Action, Interrupt Effect: Take an additional Shift Action and Standard  Action. ",
+        "set": "Prerequisites: Major Gift - Realm Portal Daily - Trainer or Pokémon Action, Interrupt Effect: Take an additional Movement Action and Trainer or Pokémon Action. "
+      }
+    ]
+  },
+  {
+    "_key": "!items!Ca12l8J5X2kFNBu9",
+    "_id": "Ca12l8J5X2kFNBu9",
+    "name": "Pokébots and Upgrade Parts [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Basic Combat Parts\nCost: +1 Complexity and $300\nEffect: The Pokébot learns any two of the following Moves - Scratch, Tackle, Take Down, and Defense Curl. A Pokébot may have this Part installed multiple times, choosing different Moves each time.\n\nBasic Utility Parts\nCost: +1 Complexity and $300\nEffect: Choose one of the following effects. A Pokébot may have this Part installed multiple times, choosing a different effect each time.\n\n    The Pokébot gains +4 to all Movement Speeds\n    The Pokébot gains the Levitate Ability and a Sky Speed of 2.\n    The Pokébot gains a Swim speed equal to half its Overland speed.\n    The Pokébot gains the Stealth and Dead Silent capabilities.\n\nAdvanced Combat Parts\nCost: +2 Complexity and $500\nEffect: The Pokébot learns any two of the following\nMoves - Body Slam, Slash, Lock-On, and Screech. A Pokébot may have this Part installed multiple times, choosing different Moves each time.\n\nAdvanced Utility Parts\nCost: +2 Complexity and $500\nEffect: Choose one of the following effects. A Pokébot may have this part installed multiple times,choosing a different effect each time.\n\n    The Pokébot gains 3 Skill Ranks to distribute as you choose. You may select this option twice.\n    The Pokébot gains a +4 bonus to its Power Capability\n    The Pokébot gains the Magnetic Capability and is immune to Scramble and EMP.\n\nSympathetic Drives\nCost: +2 Complexity\nEffect: When creating a Sympathetic Drive, you must use a Magmarizer, Electrizer, Metal Coat, Up-Grade, or Dubious Disc. A Pokébot may have multiple Sympathetic Drives installed, but no two that bestow the same effect. When installed, the Sympathetic Drive has an effect based on the item used to make it:\n\n    Magmarizer - the Pokébot learns Fire Punch, Flamethrower, and Fire Spin OR the Pokébot gains Heatproof and is immune to being Frozen.\n    Electrizer - the Pokébot learns Thunder Punch, Discharge, and Magnet Rise OR the Pokébot gains Motor Drive and is immune to Paralysis.\n    Metal Coat - the Pokébot learns Iron Head, Flash Cannon, and Iron Defense OR the Pokébot is now Steel Type and ignores its base Pokébot type relations.\n    Up-Grade - the Pokébot learns Tri-Attack, Conversion and Thunder Wave OR the Pokébot gains Download and Analytic.\n    Dubious Disc - the Pokébot learns Metronome, Acupressure, and Disable OR the Pokébot gains Moody and may be healed by Restoratives, Re- freshments, and Moves.\n\nRepair Nanites\nCost: +2 Complexity and $1000\nEffect: The Pokébot gains the Regenerator Ability. Additionally, once per day, as an Extended Action it may gain a Digestion Buff as if using Leftovers.\n\nWired Compatibility Core\nCost: +3 Complexity and $2000\nEffect: When installed, choose up to two of the Pokébot’s Moves and one of its Abilities. Whenever a Pokemon with Wired is controlling this Pokébot, it adds the chosen Moves to its Movelist and gains the chosen Ability. While being controlled, a Pokébot loses access to its other Moves. Rotom inhabiting this Pokébot are treated as if in Appliance Form.",
+        "set": "Basic Combat Parts\nCost: +1 Complexity and $300\nEffect: The Pokébot learns any two of the following Moves - Scratch, Tackle, Take Down, and Defense Curl. A Pokébot may have this Part installed multiple times, choosing different Moves each time.\n\nBasic Utility Parts\nCost: +1 Complexity and $300\nEffect: Choose one of the following effects. A Pokébot may have this Part installed multiple times, choosing a different effect each time.\n\n    The Pokébot gains +4 to all Movement Speeds\n    The Pokébot gains the Levitate Ability and a Sky Speed of 2.\n    The Pokébot gains a Swim speed equal to half its Overland speed.\n    The Pokébot gains the Stealth and Dead Silent capabilities.\n\nAdvanced Combat Parts\nCost: +2 Complexity and $500\nEffect: The Pokébot learns any two of the following\nMoves - Body Slam, Slash, Lock-On, and Screech. A Pokébot may have this Part installed multiple times, choosing different Moves each time.\n\nAdvanced Utility Parts\nCost: +2 Complexity and $500\nEffect: Choose one of the following effects. A Pokébot may have this part installed multiple times,choosing a different effect each time.\n\n    The Pokébot gains 3 Skill Ranks to distribute as you choose. You may select this option twice.\n    The Pokébot gains a +4 bonus to its Power Capability\n    The Pokébot gains the Magnetic Capability and is immune to Scramble and EMP.\n\nSympathetic Drives\nCost: +2 Complexity\nEffect: When creating a Sympathetic Drive, you must use a Magmarizer, Electrizer, Metal Coat, Up-Grade, or Dubious Disc. A Pokébot may have multiple Sympathetic Drives installed, but no two that bestow the same effect. When installed, the Sympathetic Drive has an effect based on the item used to make it:\n\n    Magmarizer - the Pokébot learns Fire Punch, Flamethrower, and Fire Spin OR the Pokébot gains Heatproof and is immune to being Frozen.\n    Electrizer - the Pokébot learns Thunder Punch, Discharge, and Magnet Rise OR the Pokébot gains Motor Drive and is immune to Paralysis.\n    Metal Coat - the Pokébot learns Iron Head, Flash Cannon, and Iron Defense OR the Pokébot is now Steel Type and ignores its base Pokébot type relations.\n    Up-Grade - the Pokébot learns Tri-Attack, Conversion and Thunder Wave OR the Pokébot gains Download and Analytic.\n    Dubious Disc - the Pokébot learns Metronome, Acupressure, and Disable OR the Pokébot gains Moody and may be healed by Restoratives, Re- freshments, and Moves.\n\nRepair Nanites\nCost: +2 Complexity and $1000\nEffect: The Pokébot gains the Regenerator Ability. Additionally, once per day, as a Trainer or Pokémon Action it may gain a Digestion Buff as if using Leftovers.\n\nWired Compatibility Core\nCost: +3 Complexity and $2000\nEffect: When installed, choose up to two of the Pokébot’s Moves and one of its Abilities. Whenever a Pokemon with Wired is controlling this Pokébot, it adds the chosen Moves to its Movelist and gains the chosen Ability. While being controlled, a Pokébot loses access to its other Moves. Rotom inhabiting this Pokébot are treated as if in Appliance Form."
+      }
+    ]
+  },
+  {
+    "_key": "!items!DDTb61chXebgXGZx",
+    "_id": "DDTb61chXebgXGZx",
+    "name": "Major Gift - See the Wired",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Intuitive Sabotage Daily - Standard Action Target: Self Effect: For the next 5 minutes you can see networks as a  visual overlay when you look at people communicating  electronically. You view this in the form of lines of  light arcing from devices to the other devices they are  communicating with.",
+        "set": "Prerequisites: Minor Gift - Intuitive Sabotage Daily - Trainer or Pokémon Action Target: Self Effect: For the next 5 minutes you can see networks as a  visual overlay when you look at people communicating  electronically. You view this in the form of lines of  light arcing from devices to the other devices they are  communicating with."
+      }
+    ]
+  },
+  {
+    "_key": "!items!EfxmNFWRAWQ8aHQM",
+    "_id": "EfxmNFWRAWQ8aHQM",
+    "name": "Spirit Mending",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Messiah: Daily x3 – Standard Action Signer: Standard Action Target: A Pokémon or Trainer Messiah Effect: When using Spirit Mending, choose one of the following: The Target is Heals 30 HP, or the Target recovers two Injuries. Signer Effect: The target recovers 50 HP and one Injury.",
+        "set": "Messiah: Daily x3 – Trainer or Pokémon Action Signer: Trainer or Pokémon Action Target: A Pokémon or Trainer Messiah Effect: When using Spirit Mending, choose one of the following: The Target is Heals 30 HP, or the Target recovers two Injuries. Signer Effect: The target recovers 50 HP and one Injury."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ElvRH3Y0xyENwb2G",
+    "_id": "ElvRH3Y0xyENwb2G",
+    "name": "Major Gift - Dream Augury",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Dream Mastery 2 AP - Extended Action Target: Self Effect: You fall into a deep sleep and dream a dream  that portends of things to come. If this Major Gift is  gained through Cresselia, you learn hints of a favorable  situation that will arise soon. If this Major Gift is gained  through Darkrai, you learn hints of a dangerous or  mournful situation that will arise soon. ",
+        "set": "Prerequisites: Minor Gift - Dream Mastery 2 AP - Trainer or Pokémon Action Target: Self Effect: You fall into a deep sleep and dream a dream  that portends of things to come. If this Major Gift is  gained through Cresselia, you learn hints of a favorable  situation that will arise soon. If this Major Gift is gained  through Darkrai, you learn hints of a dangerous or  mournful situation that will arise soon. "
+      }
+    ]
+  },
+  {
+    "_key": "!items!EzXC7KqeTh77E5ef",
+    "_id": "EzXC7KqeTh77E5ef",
+    "name": "Gadgeteer Recipes [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Cap Cannon\n\nAt-Will – Extended Action\nEffect: You create a Cap Cannon for $2000.\nCap Ammo\n\nAt-Will – Extended Action\nEffect: You create a Bean Cap for $25, a Glue Cap for $50, or a Net Cap for $100.\nWonder Launcher\n\nAt-Will – Extended Action\nEffect: You create a Wonder Launcher for $5000.",
+        "set": "Cap Cannon\n\nAt-Will – Trainer or Pokémon Action\nEffect: You create a Cap Cannon for $2000.\nCap Ammo\n\nAt-Will – Trainer or Pokémon Action\nEffect: You create a Bean Cap for $25, a Glue Cap for $50, or a Net Cap for $100.\nWonder Launcher\n\nAt-Will – Trainer or Pokémon Action\nEffect: You create a Wonder Launcher for $5000."
+      }
+    ]
+  },
+  {
+    "_key": "!items!F7UZkUBE4OI65VPC",
+    "_id": "F7UZkUBE4OI65VPC",
+    "name": "Artificer Recipes [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Type Booster\n\nPrerequisites: Crystal Artificer\nIngredients: x4 Shards of the same Color\nEffects: You create a Type Booster. The Type chosen must be one of the Types associated with the color of the shards used.\nType Brace\n\nPrerequisites: Crystal Artificer\nIngredients: x4 Shards of the same Color\nEffects: You create a Type Brace. The Type chosen must be one of the Types associated with the color of the shards used.\nFocus Gem\n\nPrerequisites: Crystal Resonance\nIngredients: Any Six Shards.\nEffect: You create a Focus that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item.\nChakra Crystal\n\nPrerequisites: Crystal Resonance\nIngredients: Any Six Shards\nEffect: You create a Stat Booster.\nRainbow Gem\n\nPrerequisites: Rainbow Light, Expert Occult Education\nIngredients: Two Shards of each Color.\nEffect:You create a Rainbow Gem that may be crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item. This item has the same effect as a Focus, except that as a Standard Action, any Trainer with Expert Occult Education Rank or higher may change which Stat the Rainbow Amulet is attuned to.\nPlate Crafter\n\nPrerequisites: Rainbow Light, Expert Occult Education\nIngredients: A Type Booster and a Type Brace of the same Type.\nEffects: You create a Type Plate matching the Type Booster and Brace used.",
+        "set": "Type Booster\n\nPrerequisites: Crystal Artificer\nIngredients: x4 Shards of the same Color\nEffects: You create a Type Booster. The Type chosen must be one of the Types associated with the color of the shards used.\nType Brace\n\nPrerequisites: Crystal Artificer\nIngredients: x4 Shards of the same Color\nEffects: You create a Type Brace. The Type chosen must be one of the Types associated with the color of the shards used.\nFocus Gem\n\nPrerequisites: Crystal Resonance\nIngredients: Any Six Shards.\nEffect: You create a Focus that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item.\nChakra Crystal\n\nPrerequisites: Crystal Resonance\nIngredients: Any Six Shards\nEffect: You create a Stat Booster.\nRainbow Gem\n\nPrerequisites: Rainbow Light, Expert Occult Education\nIngredients: Two Shards of each Color.\nEffect:You create a Rainbow Gem that may be crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item. This item has the same effect as a Focus, except that as a Trainer or Pokémon Action, any Trainer with Expert Occult Education Rank or higher may change which Stat the Rainbow Amulet is attuned to.\nPlate Crafter\n\nPrerequisites: Rainbow Light, Expert Occult Education\nIngredients: A Type Booster and a Type Brace of the same Type.\nEffects: You create a Type Plate matching the Type Booster and Brace used."
+      }
+    ]
+  },
+  {
+    "_key": "!items!GNdI0Lk6XwOvClYw",
+    "_id": "GNdI0Lk6XwOvClYw",
+    "name": "Wonder Launcher",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "At-Will - Extended Action. Effect: You create a Wonder Launcher for ₽5000.",
+        "set": "At-Will - Trainer or Pokémon Action. Effect: You create a Wonder Launcher for ₽5000."
+      }
+    ]
+  },
+  {
+    "_key": "!items!HO51xFZDZKJGksKx",
+    "_id": "HO51xFZDZKJGksKx",
+    "name": "Palkia's Major Gift - Space Distortion",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Major Gift - Realm Portal Daily - Standard Action Target: Pokémon or Trainers Effect: Exchange the positions of up to three target  Pokémon or Trainers within 10 meters.",
+        "set": "Prerequisites: Major Gift - Realm Portal Daily - Trainer or Pokémon Action Target: Pokémon or Trainers Effect: Exchange the positions of up to three target  Pokémon or Trainers within 10 meters."
+      }
+    ]
+  },
+  {
+    "_key": "!items!IC8lXKRZpSGO7hFy",
+    "_id": "IC8lXKRZpSGO7hFy",
+    "name": "Major Gift - Animate",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Major Gift - Primal Craftsmanship Daily - Extended Action Target: Materials Effect: Create a small golem out of the inanimate  material of your choice. The material used will  determine the Type of the golem. Scrap metal may  create a steel type, lava a fire type, and granite a rock  type for example. Distribute a number of Stat Points  to the golem equal to your Trainer Level. The golem  is small size, weight class 1, and has Overland 4, Jump  0/0, Power 2, and Sinker. It can make Struggle Attacks  of its Type. The golem must be verbally commanded by  you to act. It cannot regain HP and is destroyed upon  Fainting. At the end of the day or if you Faint, the golem  crumbles and is destroyed. ",
+        "set": "Prerequisites: Major Gift - Primal Craftsmanship Daily - Trainer or Pokémon Action Target: Materials Effect: Create a small golem out of the inanimate  material of your choice. The material used will  determine the Type of the golem. Scrap metal may  create a steel type, lava a fire type, and granite a rock  type for example. Distribute a number of Stat Points  to the golem equal to your Trainer Level. The golem  is small size, weight class 1, and has Overland 4, Jump  0/0, Power 2, and Sinker. It can make Struggle Attacks  of its Type. The golem must be verbally commanded by  you to act. It cannot regain HP and is destroyed upon  Fainting. At the end of the day or if you Faint, the golem  crumbles and is destroyed. "
+      }
+    ]
+  },
+  {
+    "_key": "!items!KLukPDAfZmpqZYo4",
+    "_id": "KLukPDAfZmpqZYo4",
+    "name": "Cap Cannon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "At-Will - Extended Action. Effect: You create a Cap Cannon for ₽2000.",
+        "set": "At-Will - Trainer or Pokémon Action. Effect: You create a Cap Cannon for ₽2000."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Kg08CfmKZ5IIhFYd",
+    "_id": "Kg08CfmKZ5IIhFYd",
+    "name": "Major Gift - March of the Colossus",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Hands of the Creator 2 AP - Standard Action Target: Trainer or Pokémon Effect: For the next three rounds, the target has their  Attack and Speed halved. At the end of the third round,  increase the target’s Attack and Speed by two Combat  Stages each.",
+        "set": "Prerequisites: Minor Gift - Hands of the Creator 2 AP - Trainer or Pokémon Action Target: Trainer or Pokémon Effect: For the next three rounds, the target has their  Attack and Speed halved. At the end of the third round,  increase the target’s Attack and Speed by two Combat  Stages each."
+      }
+    ]
+  },
+  {
+    "_key": "!items!LPP5JiIn6JvG2w7v",
+    "_id": "LPP5JiIn6JvG2w7v",
+    "name": "Shell Game",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Scene x2 – Special Target: Allied Hazards Effect: Your Pokémon may activate Shell Game when placing Hazards as as Free Action or otherwise as a Standard Action. Choose one type of Hazard and move all allied instances of that Hazard up to X meters, where X is equal to half your Guile Rank; they do not have to remain contiguous. You may use Shell Game to place Hazards of different types on the same square or create layers of Toxic Spikes.",
+        "set": "Scene x2 – Special Target: Allied Hazards Effect: Your Pokémon may activate Shell Game when placing Hazards as as Free Action or otherwise as a Trainer or Pokémon Action. Choose one type of Hazard and move all allied instances of that Hazard up to X meters, where X is equal to half your Guile Rank; they do not have to remain contiguous. You may use Shell Game to place Hazards of different types on the same square or create layers of Toxic Spikes."
+      }
+    ]
+  },
+  {
+    "_key": "!items!MFJzVmEBzI9vudGf",
+    "_id": "MFJzVmEBzI9vudGf",
+    "name": "Wrestlemania",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Guts Ability 1 AP – Rapid Action Trigger: You begin your turn with Dominance in a Grapple Effect: This turn, you may perform two different Grappling Effects as a Full Action instead of just one",
+        "set": "Prerequisites: Guts Ability 1 AP – Trainer or Pokémon Action Trigger: You begin your turn with Dominance in a Grapple Effect: This turn, you may perform two different Grappling Effects as both a Trainer or Pokémon Action and a Movement Action instead of just one"
+      }
+    ]
+  },
+  {
+    "_key": "!items!O6BYap68R4OMCHbk",
+    "_id": "O6BYap68R4OMCHbk",
+    "name": "Paragon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Messiah: Static Signer: Rapid Action Messiah Effect: When you take Paragon, choose either Body, Mind or Spirit. You gain +2 to all Skill Checks made with Skills under that group. Signer Effect: You instead choose one of these Skill Groups, and gain a +1 bonus to this all Skill Checks under this category. This lasts until the end of the Scene. You may choose a different Skill Group each time you activate Paragon.",
+        "set": "Messiah: Static Signer: Trainer or Pokémon Action Messiah Effect: When you take Paragon, choose either Body, Mind or Spirit. You gain +2 to all Skill Checks made with Skills under that group. Signer Effect: You instead choose one of these Skill Groups, and gain a +1 bonus to this all Skill Checks under this category. This lasts until the end of the Scene. You may choose a different Skill Group each time you activate Paragon."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Qtp2UOCWXPfNN5MX",
+    "_id": "Qtp2UOCWXPfNN5MX",
+    "name": "Hearty Meal",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Hits the Spot Ingredients: x2 Tiny Mushrooms; or x1 Big Mushroom; or x1 Balm Mushroom, or x2 Power Herbs, White Herbs, or Mental Herbs Effect: You create up to five Hearty Meals, which may be consumed by Trainers as an Extended Action. When consumed, that Trainer gains +2 to their Max AP until the end of their next extended rest. A Trainer may only be under the effect of one Hearty Meal at a time. Hearty Meals not consumed within 20 minutes of being created lose all flavor and all effect.",
+        "set": "Prerequisites: Hits the Spot Ingredients: x2 Tiny Mushrooms; or x1 Big Mushroom; or x1 Balm Mushroom, or x2 Power Herbs, White Herbs, or Mental Herbs Effect: You create up to five Hearty Meals, which may be consumed by Trainers as a Trainer or Pokémon Action. When consumed, that Trainer gains +2 to their Max AP until the end of their next extended rest. A Trainer may only be under the effect of one Hearty Meal at a time. Hearty Meals not consumed within 20 minutes of being created lose all flavor and all effect."
+      }
+    ]
+  },
+  {
+    "_key": "!items!SBL4kraYS2U6AlQW",
+    "_id": "SBL4kraYS2U6AlQW",
+    "name": "Major Gift - Glitch Message",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Intuitive Sabotage 2 AP - Standard Action Target: Electronic Communication Effect: You must use Glitch Message targeting  one instance of electronic communication you are  currently aware of in your vicinity, such as an email  being typed at the computer next to you or a text  message someone is sending. You may view and edit  the contents of the message before it gets electronically  transmitted without the sender being aware of an  issue. On extended communications such as a phone  call or video conference, Glitch Message works on one  minute’s worth of communication per activation.",
+        "set": "Prerequisites: Minor Gift - Intuitive Sabotage 2 AP - Trainer or Pokémon Action Target: Electronic Communication Effect: You must use Glitch Message targeting  one instance of electronic communication you are  currently aware of in your vicinity, such as an email  being typed at the computer next to you or a text  message someone is sending. You may view and edit  the contents of the message before it gets electronically  transmitted without the sender being aware of an  issue. On extended communications such as a phone  call or video conference, Glitch Message works on one  minute’s worth of communication per activation."
+      }
+    ]
+  },
+  {
+    "_key": "!items!SE49PSSWiQvnb9Mi",
+    "_id": "SE49PSSWiQvnb9Mi",
+    "name": "Minor Gift - World Serpent's Embrace",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: GM Permission Scene – Extended Action Effect: You enter a trance and discern if any Legendary  Pokémon are in the vicinity of the Scene, and gain a  general idea of their location. For example, if one is in  a cave way underneath you, you learn it is under you,  but not exactly how to reach it.",
+        "set": "Prerequisites: GM Permission Scene – Trainer or Pokémon Action Effect: You enter a trance and discern if any Legendary  Pokémon are in the vicinity of the Scene, and gain a  general idea of their location. For example, if one is in  a cave way underneath you, you learn it is under you,  but not exactly how to reach it."
+      }
+    ]
+  },
+  {
+    "_key": "!items!SLZxScF7wlDSmAKs",
+    "_id": "SLZxScF7wlDSmAKs",
+    "name": "Major Gift - Dead Zone",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Intuitive Sabotage Daily/15 - Standard Action Target: Area Effect: For the next ten minutes, all wireless  communication within ten meters of you fails to work.  Radios stop receiving, WiFi shuts down, and cell signals  fail to reach phones.",
+        "set": "Prerequisites: Minor Gift - Intuitive Sabotage Daily/15 - Trainer or Pokémon Action Target: Area Effect: For the next ten minutes, all wireless  communication within ten meters of you fails to work.  Radios stop receiving, WiFi shuts down, and cell signals  fail to reach phones."
+      }
+    ]
+  },
+  {
+    "_key": "!items!SteSF2pXH4m6JJeD",
+    "_id": "SteSF2pXH4m6JJeD",
+    "name": "Ho-oh's Major Gift - Ashes of the Phoenix",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Tower’s Rejuvenation Daily - Standard Action Target: Adjacent Pokémon or Trainer Effect: Treat the target as if you had used a Revive on it.  The target regains 25% of its maximum HP.",
+        "set": "Prerequisites: Minor Gift - Tower’s Rejuvenation Daily - Trainer or Pokémon Action Target: Adjacent Pokémon or Trainer Effect: Treat the target as if you had used a Revive on it.  The target regains 25% of its maximum HP."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Tg399r4Ole9IvrbJ",
+    "_id": "Tg399r4Ole9IvrbJ",
+    "name": "Soul Mending",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Spirit Mending Messiah: One Time Use/10 - Extended Action Signer: Interrupt Messiah Trigger: A Trainer or Pokémon dies. Signer Trigger: A Trainer or Pokémon is reduced below 0 HP. Messiah Effect: Your divine powers allow you to intervene, saving the Target’s life. They are set to 5 Injuries that will heal at half the normal rate, and 1 HP. Signer Effect: The Target receives no further injuries after being reduced below 0 HP. If being Knocked Out alone would set them to 10 injuries, they instead are set to 9 Injuries.",
+        "set": "Prerequisites: Spirit Mending Messiah: One Time Use/10 - Trainer or Pokémon Action Signer: Interrupt Messiah Trigger: A Trainer or Pokémon dies. Signer Trigger: A Trainer or Pokémon is reduced below 0 HP. Messiah Effect: Your divine powers allow you to intervene, saving the Target’s life. They are set to 5 Injuries that will heal at half the normal rate, and 1 HP. Signer Effect: The Target receives no further injuries after being reduced below 0 HP. If being Knocked Out alone would set them to 10 injuries, they instead are set to 9 Injuries."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Uk2cfeJO0ATH2tR2",
+    "_id": "Uk2cfeJO0ATH2tR2",
+    "name": "Blessed Power",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Blessed Strike Messiah: Static Signer: Rapid Action Messiah Effect: Choose a Damaging Move on your Patron’s Level Up List that has a Damage Base of 8 or lower and matches one of their Types. You learn this Move. Signer Effect: You instead gain this chosen Move until of combat. You may choose a different Move each time you activate this Sign.",
+        "set": "Prerequisites: Blessed Strike Messiah: Static Signer: Trainer or Pokémon Action Messiah Effect: Choose a Damaging Move on your Patron’s Level Up List that has a Damage Base of 8 or lower and matches one of their Types. You learn this Move. Signer Effect: You instead gain this chosen Move until of combat. You may choose a different Move each time you activate this Sign."
+      }
+    ]
+  },
+  {
+    "_key": "!items!WZjWYlssRx8bpI6N",
+    "_id": "WZjWYlssRx8bpI6N",
+    "name": "Major Gift - Shared Mortality",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: One Mortality Duo Major Gift Daily x3 – Standard Action Target: An Allied Pokémon or Trainer. Effect: Add your remaining Hit Points with those of  your Target. You may split these Hit Points as you wish  between you and your Target.",
+        "set": "Prerequisites: One Mortality Duo Major Gift Daily x3 – Trainer or Pokémon Action Target: An Allied Pokémon or Trainer. Effect: Add your remaining Hit Points with those of  your Target. You may split these Hit Points as you wish  between you and your Target."
+      }
+    ]
+  },
+  {
+    "_key": "!items!X9qlsbeHMiKrhZ8V",
+    "_id": "X9qlsbeHMiKrhZ8V",
+    "name": "Paralysis",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A paralyzed target’s Initiative is halved. Make a Save Check that succeeds on 11+ at start of the target’s turn. On a successful check the target may act normally, but on a failed check the following effects occur:  - The target can only take a Standard OR Shift Action that round, but not both.  - The target is Vulnerable for 1 full round. - The target cannot take attacks of opportunity for 1 full round.",
+        "set": "A paralyzed target’s Initiative is halved. Make a Save Check that succeeds on 11+ at start of the target’s turn. On a successful check the target may act normally, but on a failed check the following effects occur:  - The target can only take a Trainer or Pokémon Action OR Movement Action that round, but not both.  - The target is Vulnerable for 1 full round. - The target cannot take attacks of opportunity for 1 full round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Z0sGUWoQHDuC4BLf",
+    "_id": "Z0sGUWoQHDuC4BLf",
+    "name": "Songs",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Mechanic – Songs   Musician Songs can be triggered one of four ways. Regardless of the Area of Effect, Songs always affect the user. » When using a Move with the Sonic keyword, Songs may be triggered as a Rapid Action, and the Song’s Area of Effect is the same as the triggering Move’s. » When using a Dance Move, Songs may be triggered as a Shift Action with an Area of Effect of Burst 2. » As a Standard Action, you may trigger one Song, with an Area of Effect of Burst 4. » As a Full Action, you may trigger two Songs, each with an Area of Effect of Burst 4.",
+        "set": "Mechanic – Songs   Musician Songs can be triggered one of four ways. Regardless of the Area of Effect, Songs always affect the user. » When using a Move with the Sonic keyword, Songs may be triggered as a Trainer or Pokémon Action, and the Song’s Area of Effect is the same as the triggering Move’s. » When using a Dance Move, Songs may be triggered as a Movement Action with an Area of Effect of Burst 2. » As a Trainer or Pokémon Action, you may trigger one Song, with an Area of Effect of Burst 4. » As both a Trainer or Pokémon Action and a Movement Action, you may trigger two Songs, each with an Area of Effect of Burst 4."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZEGoryrIFmi2lrtR",
+    "_id": "ZEGoryrIFmi2lrtR",
+    "name": "Kyurem's Major Gift - The Empty Tao",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Hero of Balance Daily - Standard Action Target: Self Effect: For the next three rounds, all Pokémon and  Trainers within 5 meters of you have all Combat Stages  locked to zero.",
+        "set": "Prerequisites: Minor Gift - Hero of Balance Daily - Trainer or Pokémon Action Target: Self Effect: For the next three rounds, all Pokémon and  Trainers within 5 meters of you have all Combat Stages  locked to zero."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZF71mNCnts5vWOJe",
+    "_id": "ZF71mNCnts5vWOJe",
+    "name": "Terastal Phenomenon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Terastalization is a type of enhancement and transformation that affects a Pokémon, blinging it out in a massive jewel. Two prerequisites must be met before a Pokémon can Terastalize: the Trainer must be wearing an Accessory Slot Item called a Tera Orb, and the Tera Orb must have accumulated enough energy to initiate and sustain the phenomenon.\n\nWhen a Pokémon Terastalizes, its Typing is completely overridden to its Tera Type. A Pokémon’s Tera Type is defined through a Capability denoting which Tera Type it has. The Tera Type for a Pokémon is usually its default Type (or one of its default Types) but through special means a Pokémon can have a different Tera Type or be given a new one. When generated or caught, a Pokémon has an 80% chance for its Tera Type to be one of its default Type(s), and 20% to be any other base Type, including the Stellar-Type. GMs including Types beyond the original 18 and Stellar (like Nuclear and Shadow) can choose to allow Pokémon to have Tera Types beyond the basic 19.\n\nTrainers with Type Sync can change a Pokémon’s Tera Type to match the Type(s) they have access to through Type Sync. Otherwise, GMs are recommended to make “Type Shifters” available to change their players’ Pokémon’s Tera Types, akin to NPC Move Tutors. Consider having this service cost 5000₽.\n\nWhile Terastilized, a Pokémon cannot have its Typing changed from its Tera Type. A Terastalized Pokémon still receives STAB for its original Types, and receives an extra STAB for its Tera Type (apply the in-system Type STAB Boost effects to the Pokémon). If the Tera Type is the same as one of the original Types, this STAB doubles up (so a move gets +4 DB). When a Pokémon Terastalizes into the Stellar-Type, it still receives STAB for its original Types. The Pokémon then gains a extra STAB bonus for every Type. Once the Pokémon uses a Move of a given Type, it loses that extra STAB for that Type for the remainder of their Terastilization.\n\nNote: the Stellar-Type confers no resistances, but has no weaknesses and no Moves may be Tera Type. Logistically, a Stellar-Type Pokémon has no Type-based weaknesses, though certain Moves and Abilities may allow separate increases in effectiveness.\n\nTerastalization can be triggered on either the Pokémon or the Trainer’s turn as a Standard Action. Once triggered, Terastalization lasts for the rest of the Scene, even if the Pokémon is knocked out. A Tera Orb can only fuel one Terastalization at a time, meaning once a Trainer Terastalizes a Pokémon, they can’t Terastalize until the Tera Orb is recharged.\nNote: If a Trainer is incapacitated before the Terastalization activation completely resolves, the Tera Orb’s charge is not expended and the target isn’t Terastalized, but the Trainer still uses their Standard Action.\n\nNote: The Terastal phenomenon is most unexplained in the video games, but is primarily tied to phenomena surrounding the Paldea Region’s Area Zero. Like with Dynamax, it is recommended for GMs to be particularly scrutinizing with how they manage the availability of Tera Orbs and their methods to allow Pokémon to alter their Tera Typing, as Terastalization has the potential for significant mechanical and narrative consequences.",
+        "set": "Terastalization is a type of enhancement and transformation that affects a Pokémon, blinging it out in a massive jewel. Two prerequisites must be met before a Pokémon can Terastalize: the Trainer must be wearing an Accessory Slot Item called a Tera Orb, and the Tera Orb must have accumulated enough energy to initiate and sustain the phenomenon.\n\nWhen a Pokémon Terastalizes, its Typing is completely overridden to its Tera Type. A Pokémon’s Tera Type is defined through a Capability denoting which Tera Type it has. The Tera Type for a Pokémon is usually its default Type (or one of its default Types) but through special means a Pokémon can have a different Tera Type or be given a new one. When generated or caught, a Pokémon has an 80% chance for its Tera Type to be one of its default Type(s), and 20% to be any other base Type, including the Stellar-Type. GMs including Types beyond the original 18 and Stellar (like Nuclear and Shadow) can choose to allow Pokémon to have Tera Types beyond the basic 19.\n\nTrainers with Type Sync can change a Pokémon’s Tera Type to match the Type(s) they have access to through Type Sync. Otherwise, GMs are recommended to make “Type Shifters” available to change their players’ Pokémon’s Tera Types, akin to NPC Move Tutors. Consider having this service cost 5000₽.\n\nWhile Terastilized, a Pokémon cannot have its Typing changed from its Tera Type. A Terastalized Pokémon still receives STAB for its original Types, and receives an extra STAB for its Tera Type (apply the in-system Type STAB Boost effects to the Pokémon). If the Tera Type is the same as one of the original Types, this STAB doubles up (so a move gets +4 DB). When a Pokémon Terastalizes into the Stellar-Type, it still receives STAB for its original Types. The Pokémon then gains a extra STAB bonus for every Type. Once the Pokémon uses a Move of a given Type, it loses that extra STAB for that Type for the remainder of their Terastilization.\n\nNote: the Stellar-Type confers no resistances, but has no weaknesses and no Moves may be Tera Type. Logistically, a Stellar-Type Pokémon has no Type-based weaknesses, though certain Moves and Abilities may allow separate increases in effectiveness.\n\nTerastalization can be triggered on either the Pokémon or the Trainer’s turn as a Trainer or Pokémon Action. Once triggered, Terastalization lasts for the rest of the Scene, even if the Pokémon is knocked out. A Tera Orb can only fuel one Terastalization at a time, meaning once a Trainer Terastalizes a Pokémon, they can’t Terastalize until the Tera Orb is recharged.\nNote: If a Trainer is incapacitated before the Terastalization activation completely resolves, the Tera Orb’s charge is not expended and the target isn’t Terastalized, but the Trainer still uses their Trainer or Pokémon Action.\n\nNote: The Terastal phenomenon is most unexplained in the video games, but is primarily tied to phenomena surrounding the Paldea Region’s Area Zero. Like with Dynamax, it is recommended for GMs to be particularly scrutinizing with how they manage the availability of Tera Orbs and their methods to allow Pokémon to alter their Tera Typing, as Terastalization has the potential for significant mechanical and narrative consequences."
+      }
+    ]
+  },
+  {
+    "_key": "!items!aOOu52tQdvU6fCaY",
+    "_id": "aOOu52tQdvU6fCaY",
+    "name": "Pact Gift - Slayer of the False Gods",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: All MissingNo Major Gifts Daily - Standard Action Target: Legendary Pokémon  Effect: Dispel one of the target’s Legendary Auras for  the rest of the encounter.",
+        "set": "Prerequisites: All MissingNo Major Gifts Daily - Trainer or Pokémon Action Target: Legendary Pokémon  Effect: Dispel one of the target’s Legendary Auras for  the rest of the encounter."
+      }
+    ]
+  },
+  {
+    "_key": "!items!bL7fkdXmofLXjoAn",
+    "_id": "bL7fkdXmofLXjoAn",
+    "name": "Rainbow Gem",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Rainbow Light, Expert Occult Education Ingredients: Two Shards of each Color. Effect: You create a Rainbow Gem that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item. This item has the same effect as a Focus, except that as an Extended Action, any Trainer with Expert Occult Education Rank or higher may change which Stat the Rainbow Amulet is attuned to.",
+        "set": "Prerequisites: Rainbow Light, Expert Occult Education Ingredients: Two Shards of each Color. Effect: You create a Rainbow Gem that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item. This item has the same effect as a Focus, except that as a Trainer or Pokémon Action, any Trainer with Expert Occult Education Rank or higher may change which Stat the Rainbow Amulet is attuned to."
+      }
+    ]
+  },
+  {
+    "_key": "!items!bXVPBPJm8s9Hu68o",
+    "_id": "bXVPBPJm8s9Hu68o",
+    "name": "Insight of the Great Ones",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Ancient Wisdom Messiah: Scene - Rapid Action Signer: Rapid Action Signer Target: A Pokémon or Trainer. Messiah Effect: You become aware of any Pacts, Patrons, or Allegiances the Target may have to a Legendary being or any organizations. If this Target has a particular weakness (Both Narrative and mechanical), you become aware of it. You also become aware of any goals or motives the Target might possess at the moment. Signer Effect: You learn one of the Target’s weaknesses (Narrative or mechanical). If this target aligned to a Legendary or an organization, you become of aware of this fact, but not of who or what in particular. You also learn if this Targets motives or goals would harm your Patron or their followers.",
+        "set": "Prerequisites: Ancient Wisdom Messiah: Scene - Trainer or Pokémon Action Signer: Trainer or Pokémon Action Signer Target: A Pokémon or Trainer. Messiah Effect: You become aware of any Pacts, Patrons, or Allegiances the Target may have to a Legendary being or any organizations. If this Target has a particular weakness (Both Narrative and mechanical), you become aware of it. You also become aware of any goals or motives the Target might possess at the moment. Signer Effect: You learn one of the Target’s weaknesses (Narrative or mechanical). If this target aligned to a Legendary or an organization, you become of aware of this fact, but not of who or what in particular. You also learn if this Targets motives or goals would harm your Patron or their followers."
+      }
+    ]
+  },
+  {
+    "_key": "!items!dhL6lPSNB78lNr3c",
+    "_id": "dhL6lPSNB78lNr3c",
+    "name": "Z-Moves",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Zenith Move (shortened to Z-Move) is a special type of Move, in which a Trainer and their Pokémon's wishes combine to unleash an attack comprising the full power of both. The Trainer focuses their will into a stone known as a Zenith Core, which magnifies and transmits that innate power between a pair of Z-Crystals that both the Trainer and Pokémon hold, allowing the Pokemon to transform one of its Moves into a powerful Z-Move.\n\nWhen a Pokémon attempts to use a Damaging Move with a Type corresponding to a Z-Crystal held by the Pokémon and the Trainer, the Trainer can transform that Move into a Z-Move as a Full Action Reaction. These Z-Moves are very powerful, but a Zenith Core can only fuel a single Z-Move per Scene. If an Interrupt is used so that the target is instead not hit by the move, the target instead takes damage as if 2 steps more resistant to the attack (just as Smite causes 1 more step of resistance for misses, these don’t stack, so using Protect against a miss is still only 2 steps more resistant on top of type matchups)\n\nNote: If a Trainer is incapacitated before the Z-Move activation completely resolves, the Zenith Core’s charge is not expended and the Z-Move isn’t used, but the Trainer still uses their Full Action.\n\nThere are 18 different Z-Crystals that correspond to each of the 18 types, with several others that correspond to specific Pokémon. When a Trainer obtains a Z-Crystal that they can hold, they may then craft Z-Crystals that their Pokemon may hold. By default, a Trainer may only have the Zenith Core and one variety of Z-Crystal equipped at one time.\n\nIt is recommended for GMs to give a few Z-Crystals out to their players as valuable rewards for quests, prizes for winning tournaments, that sort of thing!\nA Z-Ring or Z-Power Ring is also required in order to perform Z-Moves. A Pokémon can only use a Z-Move if its Trainer is wearing a Z-Ring or Z-Power Ring and has the same Z-Crystal the Pokémon is holding. Mega Evolved and Primal Pokémon cannot use Z-Moves, even when holding an appropriate Z-Crystal (such as after Transform).",
+        "set": "A Zenith Move (shortened to Z-Move) is a special type of Move, in which a Trainer and their Pokémon's wishes combine to unleash an attack comprising the full power of both. The Trainer focuses their will into a stone known as a Zenith Core, which magnifies and transmits that innate power between a pair of Z-Crystals that both the Trainer and Pokémon hold, allowing the Pokemon to transform one of its Moves into a powerful Z-Move.\n\nWhen a Pokémon attempts to use a Damaging Move with a Type corresponding to a Z-Crystal held by the Pokémon and the Trainer, the Trainer can transform that Move into a Z-Move as both a Trainer or Pokémon Action and a Movement Action Reaction. These Z-Moves are very powerful, but a Zenith Core can only fuel a single Z-Move per Scene. If an Interrupt is used so that the target is instead not hit by the move, the target instead takes damage as if 2 steps more resistant to the attack (just as Smite causes 1 more step of resistance for misses, these don’t stack, so using Protect against a miss is still only 2 steps more resistant on top of type matchups)\n\nNote: If a Trainer is incapacitated before the Z-Move activation completely resolves, the Zenith Core’s charge is not expended and the Z-Move isn’t used, but the Trainer still uses their Trainer or Pokémon Action and Movement Action.\n\nThere are 18 different Z-Crystals that correspond to each of the 18 types, with several others that correspond to specific Pokémon. When a Trainer obtains a Z-Crystal that they can hold, they may then craft Z-Crystals that their Pokemon may hold. By default, a Trainer may only have the Zenith Core and one variety of Z-Crystal equipped at one time.\n\nIt is recommended for GMs to give a few Z-Crystals out to their players as valuable rewards for quests, prizes for winning tournaments, that sort of thing!\nA Z-Ring or Z-Power Ring is also required in order to perform Z-Moves. A Pokémon can only use a Z-Move if its Trainer is wearing a Z-Ring or Z-Power Ring and has the same Z-Crystal the Pokémon is holding. Mega Evolved and Primal Pokémon cannot use Z-Moves, even when holding an appropriate Z-Crystal (such as after Transform)."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ebrJeZiugZ9St5Kg",
+    "_id": "ebrJeZiugZ9St5Kg",
+    "name": "Major Gift - Storm of the Fallen World",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Detect Heretic Scene - Standard Action Target: Area Effect: For 5 rounds, the area becomes Bugged. While  Bugged, all combatants are treated as if they have had  the Move Heal Block applied to them, all combatants  become Typeless and all effects deal only Typeless  damage. At the beginning of each round, all combatants  lose 1/16th of their maximum Hit Points.",
+        "set": "Prerequisites: Minor Gift - Detect Heretic Scene - Trainer or Pokémon Action Target: Area Effect: For 5 rounds, the area becomes Bugged. While  Bugged, all combatants are treated as if they have had  the Move Heal Block applied to them, all combatants  become Typeless and all effects deal only Typeless  damage. At the beginning of each round, all combatants  lose 1/16th of their maximum Hit Points."
+      }
+    ]
+  },
+  {
+    "_key": "!items!fA0hWV1NeufjEHmd",
+    "_id": "fA0hWV1NeufjEHmd",
+    "name": "Giratina's Major Gift - Banish",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Major Gift - Realm Portal Daily - Standard Action Target: Pokémon or Trainers Effect: Remove a single Target within 8 meters from the  encounter for 1d2+1 rounds. The Target experiences no  loss of time. They reappear in the same spot that they  disappeared from, or in the nearest unoccupied space.",
+        "set": "Prerequisites: Major Gift - Realm Portal Daily - Trainer or Pokémon Action Target: Pokémon or Trainers Effect: Remove a single Target within 8 meters from the  encounter for 1d2+1 rounds. The Target experiences no  loss of time. They reappear in the same spot that they  disappeared from, or in the nearest unoccupied space."
+      }
+    ]
+  },
+  {
+    "_key": "!items!gNrukO5IsH99832y",
+    "_id": "gNrukO5IsH99832y",
+    "name": "Azelf's Major Gift - Drain Will",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Force of Will 3 AP - Standard Action Target: Pokémon or Trainer within 8 meters Effect: You and the Target make a Contested Focus Check. If you win the Check, the Target is unable to take Shift or Standard Actions for their next 1d2 turns. Regardless of whether or not you won the Check, the Target suffers a -3 penalty to all rolls for the rest of the encounter, or for fifteen minutes outside of combat. The target becomes immune to further uses of Drain Will for 24 hours.",
+        "set": "Prerequisites: Minor Gift - Force of Will 3 AP - Trainer or Pokémon Action Target: Pokémon or Trainer within 8 meters Effect: You and the Target make a Contested Focus Check. If you win the Check, the Target is unable to take Movement Actions or Trainer or Pokémon Actions for their next 1d2 turns. Regardless of whether or not you won the Check, the Target suffers a -3 penalty to all rolls for the rest of the encounter, or for fifteen minutes outside of combat. The target becomes immune to further uses of Drain Will for 24 hours."
+      }
+    ]
+  },
+  {
+    "_key": "!items!gS0LzGf5jGGCAhVo",
+    "_id": "gS0LzGf5jGGCAhVo",
+    "name": "Whirlwind Strikes",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Technician\n1 AP – Full Action\nEffect: You may use Rock Smash, targeting against any number of adjacent foes. You do not count as Flanked for one full round.",
+        "set": "Prerequisites: Technician\n1 AP – Trainer or Pokémon Action and Movement Action\nEffect: You may use Rock Smash, targeting against any number of adjacent foes. You do not count as Flanked for one full round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!hb2VBERHKbPHh1HD",
+    "_id": "hb2VBERHKbPHh1HD",
+    "name": "Xerneas' Major Gift - Bounty of Life",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift – Rejuvenating Aura Daily – Standard Action Target: A Pokémon or Trainer. Effect: The Target is cured of all Injuries and Status  Effects.",
+        "set": "Prerequisites: Minor Gift – Rejuvenating Aura Daily – Trainer or Pokémon Action Target: A Pokémon or Trainer. Effect: The Target is cured of all Injuries and Status  Effects."
+      }
+    ]
+  },
+  {
+    "_key": "!items!hgeMNpc17XOFPvCv",
+    "_id": "hgeMNpc17XOFPvCv",
+    "name": "Major Gift - Invert Balance",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: One Tao Trio Major Gift Daily - Standard Action Target: Area Effect: The area becomes Inverted for the next 5  rounds. While Inverted, all Pokémon and Trainers have  their weaknesses and resistances exchanged. Double  resistance and steps of resistance or immunity beyond  that become double weaknesses, normal resistances  become normal weaknesses, normal weaknesses  become normal resistances, and double weaknesses  become double resistance.",
+        "set": "Prerequisites: One Tao Trio Major Gift Daily - Trainer or Pokémon Action Target: Area Effect: The area becomes Inverted for the next 5  rounds. While Inverted, all Pokémon and Trainers have  their weaknesses and resistances exchanged. Double  resistance and steps of resistance or immunity beyond  that become double weaknesses, normal resistances  become normal weaknesses, normal weaknesses  become normal resistances, and double weaknesses  become double resistance."
+      }
+    ]
+  },
+  {
+    "_key": "!items!jSN6wAIauThvSDcg",
+    "_id": "jSN6wAIauThvSDcg",
+    "name": "Blessed Resilience",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Blessed Power Messiah: Static Signer: Standard Action Messiah Effect: Choose two Types your Patron has Resistance or Immunity to. You gain Resistance to these types. Signer Effect: Choose a single Type your Patron has Resistance or Immunity to. You gain this Resistance to this Type until the end of the Scene. You may choose a different Type each time you use Blessed Resilience.",
+        "set": "Prerequisites: Blessed Power Messiah: Static Signer: Trainer or Pokémon Action Messiah Effect: Choose two Types your Patron has Resistance or Immunity to. You gain Resistance to these types. Signer Effect: Choose a single Type your Patron has Resistance or Immunity to. You gain this Resistance to this Type until the end of the Scene. You may choose a different Type each time you use Blessed Resilience."
+      }
+    ]
+  },
+  {
+    "_key": "!items!jn6nfKxXCLvrDbrW",
+    "_id": "jn6nfKxXCLvrDbrW",
+    "name": "Major Gift - Therian Form",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Cloud Reading Daily - Free Action Target: Self Effect: Create an extra stat block for yourself, redistributing any Stat Points you gained from level ups or [+Any Stat] tags as you wish. You may activate this Major Gift during an encounter to swap your stats to the extra stat block for the rest of the encounter. Therian Form may be ended early at any time as a Standard Action. Therian Form automatically deactivates if you Faint. While Therian Form is active, you take on slight Avian, Bestial, or Draconic characteristics depending on your patron Legendary.",
+        "set": "Prerequisites: Minor Gift - Cloud Reading Daily - Free Action Target: Self Effect: Create an extra stat block for yourself, redistributing any Stat Points you gained from level ups or [+Any Stat] tags as you wish. You may activate this Major Gift during an encounter to swap your stats to the extra stat block for the rest of the encounter. Therian Form may be ended early at any time as a Trainer or Pokémon Action. Therian Form automatically deactivates if you Faint. While Therian Form is active, you take on slight Avian, Bestial, or Draconic characteristics depending on your patron Legendary."
+      }
+    ]
+  },
+  {
+    "_key": "!items!kXk71c22c1v9bpYK",
+    "_id": "kXk71c22c1v9bpYK",
+    "name": "Dynamax/Gigantimax",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Dynamax is a type of special physical transformation Pokémon can undergo, warping the space around them to change their size and affect the world around them, using the incredible power stored within a Wishing Star. Two prerequisites must be met before Dynamax can be applied, however. First, the Trainer must be wearing an Accessory Slot item containing a Wishing Star. Second, the Wishing Star must have accumulated enough energy to engage in the process.\n\nDynamax can be initiated on the Trainer’s turn as a Standard Action. Once triggered, Dyanmax lasts for 3 rounds while the Pokémon is on the field. A Dynamax Band can only power one Dynamax until it recharges, meaning once a Trainer Dynamaxes a Pokémon, they can’t Dynamax any others until the Dynamax Band is recharged.\n\nNote: If a Trainer is incapacitated before the Dynamax activation completely resolves, the Wishing Star’s charge is not expended and the target isn’t Dynamaxed, but the Trainer still uses their Standard Action.\n\nWhen a Pokémon Dynamaxes, place Blast 6 with the user in one of the center 4 squares. Any other creatures within the Blast are then pushed to the nearest unoccupied space outside\nof the Blast. The user then increases its space to fill the Blast that was placed, growing to D-Max Size, and gains Temporary Hit Points equal to its current Hit Point maximum. \n\nIf the user would not be able to fit in the space around it at the end of this transformation, the user either shapes the area around it so it can occupy the space (often destroying objects and terrain), or is forcefully moved to a space it can safely occupy. This is done at the discretion of the GM.\n\nDynamaxed Pokémon receive +3 to each of their Movement Capabilities and receive the Mountable 4 Capability. Those Pokémon that already had Mountable have their Mountable Rating increase by +4. Dynamaxed Pokémon cannot be forcefully recalled by anything other than their own Moves, Abilities, Capabilities, held items, actions, or those of their Trainer.\n\nSome Pokemon have access to a special type of Dynamax, called Gigantamax. While they do have vastly different appearances compared to their original Forme, they function identically to standard Dynamax, with the only difference being in their possible access to different Moves.\n\nNote: In the Galar Region, Dynamax may only be initiated while at a Power Spot, which are areas that contain vast quantities of ambient energy that, when catalyzed by a Wishing Star, allow for the Pokémon to Dynamax. GMs are strongly advised to have restrictions in place for their settings for allowing/disallowing Dynamaxing and managing the recharges as the raw capabilities and kaiju-like proportions of Dynamaxed Pokémon can be an issue both in terms of gameplay and narrative.",
+        "set": "Dynamax is a type of special physical transformation Pokémon can undergo, warping the space around them to change their size and affect the world around them, using the incredible power stored within a Wishing Star. Two prerequisites must be met before Dynamax can be applied, however. First, the Trainer must be wearing an Accessory Slot item containing a Wishing Star. Second, the Wishing Star must have accumulated enough energy to engage in the process.\n\nDynamax can be initiated on the Trainer’s turn as a Trainer or Pokémon Action. Once triggered, Dyanmax lasts for 3 rounds while the Pokémon is on the field. A Dynamax Band can only power one Dynamax until it recharges, meaning once a Trainer Dynamaxes a Pokémon, they can’t Dynamax any others until the Dynamax Band is recharged.\n\nNote: If a Trainer is incapacitated before the Dynamax activation completely resolves, the Wishing Star’s charge is not expended and the target isn’t Dynamaxed, but the Trainer still uses their Trainer or Pokémon Action.\n\nWhen a Pokémon Dynamaxes, place Blast 6 with the user in one of the center 4 squares. Any other creatures within the Blast are then pushed to the nearest unoccupied space outside\nof the Blast. The user then increases its space to fill the Blast that was placed, growing to D-Max Size, and gains Temporary Hit Points equal to its current Hit Point maximum. \n\nIf the user would not be able to fit in the space around it at the end of this transformation, the user either shapes the area around it so it can occupy the space (often destroying objects and terrain), or is forcefully moved to a space it can safely occupy. This is done at the discretion of the GM.\n\nDynamaxed Pokémon receive +3 to each of their Movement Capabilities and receive the Mountable 4 Capability. Those Pokémon that already had Mountable have their Mountable Rating increase by +4. Dynamaxed Pokémon cannot be forcefully recalled by anything other than their own Moves, Abilities, Capabilities, held items, actions, or those of their Trainer.\n\nSome Pokemon have access to a special type of Dynamax, called Gigantamax. While they do have vastly different appearances compared to their original Forme, they function identically to standard Dynamax, with the only difference being in their possible access to different Moves.\n\nNote: In the Galar Region, Dynamax may only be initiated while at a Power Spot, which are areas that contain vast quantities of ambient energy that, when catalyzed by a Wishing Star, allow for the Pokémon to Dynamax. GMs are strongly advised to have restrictions in place for their settings for allowing/disallowing Dynamaxing and managing the recharges as the raw capabilities and kaiju-like proportions of Dynamaxed Pokémon can be an issue both in terms of gameplay and narrative."
+      }
+    ]
+  },
+  {
+    "_key": "!items!kZaLwooF8RksrUnO",
+    "_id": "kZaLwooF8RksrUnO",
+    "name": "Zekrom's Major Gift - Black Yin",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Hero of Ideals Daily - Standard Action Target: Self Effect: All allies within 5 meters may choose to decrease  their movement speeds by 1 and raise their evasion by 2  for the next three rounds.",
+        "set": "Prerequisites: Minor Gift - Hero of Ideals Daily - Trainer or Pokémon Action Target: Self Effect: All allies within 5 meters may choose to decrease  their movement speeds by 1 and raise their evasion by 2  for the next three rounds."
+      }
+    ]
+  },
+  {
+    "_key": "!items!lBXnwUXQFvNkPmbw",
+    "_id": "lBXnwUXQFvNkPmbw",
+    "name": "Heightened Intensity",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Inner Focus Ability 2 AP – Shift Action Effect: You may use Focus Energy as a Free Action",
+        "set": "Prerequisites: Inner Focus Ability 2 AP – Movement Action Effect: You may use Focus Energy as a Free Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!p5jKDbfz4h9Hwdnn",
+    "_id": "p5jKDbfz4h9Hwdnn",
+    "name": "Kyogre's Major Gift - Aqua Spirit",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Seamaster Daily - Standard Action Target: Self Effect: For the next three rounds, foes within 6 meters of  you do not gain the benefits of Rain Dance. Their Water  Type Moves do not deal extra damage, Hurricane and  Thunder retain their usual Accuracy Check, Abilities  based on Rainy Weather do not activate, and Moves  such as Weather Ball do not gain added benefit. All  detrimental effects of Rain Dance still apply.",
+        "set": "Prerequisites: Minor Gift - Seamaster Daily - Trainer or Pokémon Action Target: Self Effect: For the next three rounds, foes within 6 meters of  you do not gain the benefits of Rain Dance. Their Water  Type Moves do not deal extra damage, Hurricane and  Thunder retain their usual Accuracy Check, Abilities  based on Rainy Weather do not activate, and Moves  such as Weather Ball do not gain added benefit. All  detrimental effects of Rain Dance still apply."
+      }
+    ]
+  },
+  {
+    "_key": "!items!pJLz9aGZzPMhMMZd",
+    "_id": "pJLz9aGZzPMhMMZd",
+    "name": "Fast Pitch",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "1 AP – Standard Action, Priority (Advanced) Effect: You immediately throw a Poké Ball.",
+        "set": "1 AP – Trainer or Pokémon Action, Priority (Advanced) Effect: You immediately throw a Poké Ball."
+      }
+    ]
+  },
+  {
+    "_key": "!items!qdVwv0sd3S5yuB9m",
+    "_id": "qdVwv0sd3S5yuB9m",
+    "name": "Call To Adventure",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Static. Effect: You gain the Instinctive Aptitude edge, even if you do not meet its prerequisites. you already have this Edge, gain another Edge for which you add +1d6 instead of +2. qualify. During Combat or tense situations (never Extended Actions), if you spend AP to add a bonus to a Skill Check, you may ",
+        "set": "Static. Effect: You gain the Instinctive Aptitude edge, even if you do not meet its prerequisites. you already have this Edge, gain another Edge for which you add +1d6 instead of +2. qualify. During Combat or tense situations (never Trainer or Pokémon Actions), if you spend AP to add a bonus to a Skill Check, you may "
+      }
+    ]
+  },
+  {
+    "_key": "!items!r8efxgDT5q0CZLXz",
+    "_id": "r8efxgDT5q0CZLXz",
+    "name": "Mesprit's Major Gift - Negate Emotion",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Emotion’s Heart 3 AP - Standard Action Target: Pokémon or Trainer within 8 meters Effect: The Target becomes immune to Enraged, Confused, and Infatuation Status for the remainder of the encounter and are cured of the Status Afflictions if they currently have them. However, the Target is treated as if their Intimidate, Charm, Intuition and Guile Skills were at Pathetic Rank for the next fifteen minutes. The target becomes immune to further uses of Negate Emotion for 24 hours.",
+        "set": "Prerequisites: Minor Gift - Emotion’s Heart 3 AP - Trainer or Pokémon Action Target: Pokémon or Trainer within 8 meters Effect: The Target becomes immune to Enraged, Confused, and Infatuation Status for the remainder of the encounter and are cured of the Status Afflictions if they currently have them. However, the Target is treated as if their Intimidate, Charm, Intuition and Guile Skills were at Pathetic Rank for the next fifteen minutes. The target becomes immune to further uses of Negate Emotion for 24 hours."
+      }
+    ]
+  },
+  {
+    "_key": "!items!sD6L6Jg4iUWGUSjx",
+    "_id": "sD6L6Jg4iUWGUSjx",
+    "name": "Reshiram's Major Gift - White Yang",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Hero of Truth Daily - Standard Action Target: Self Effect: All allies within 5 meters may choose to increase  all movement speeds by 2, raise their Attack and Special  Attack Stats by 1 Combat Stage, and decrease their  Accuracy by 2 for the next three rounds. ",
+        "set": "Prerequisites: Minor Gift - Hero of Truth Daily - Trainer or Pokémon Action Target: Self Effect: All allies within 5 meters may choose to increase  all movement speeds by 2, raise their Attack and Special  Attack Stats by 1 Combat Stage, and decrease their  Accuracy by 2 for the next three rounds. "
+      }
+    ]
+  },
+  {
+    "_key": "!items!sRBBQxOkIJXfOmFy",
+    "_id": "sRBBQxOkIJXfOmFy",
+    "name": "Rayquaza's Major Gift - Sky Spirit",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Clear Skies Daily - Standard Action Target: Self Effect: To use Sky Spirit, the current Weather must be  Clear as a result of Defog or Air Lock. For the next five  rounds, foes within 10 meters of you have their Sky and  Levitate Capabilities halved. Allies within 10 meters of  you add 10 to their Initiative.",
+        "set": "Prerequisites: Minor Gift - Clear Skies Daily - Trainer or Pokémon Action Target: Self Effect: To use Sky Spirit, the current Weather must be  Clear as a result of Defog or Air Lock. For the next five  rounds, foes within 10 meters of you have their Sky and  Levitate Capabilities halved. Allies within 10 meters of  you add 10 to their Initiative."
+      }
+    ]
+  },
+  {
+    "_key": "!items!tFzKx65JSmLERPOe",
+    "_id": "tFzKx65JSmLERPOe",
+    "name": "Pact Gift - Hypergeometry",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: All MissingNo Major Gifts Static | Scene - Standard Action, Interrupt Static Effect: You may always treat the distance between  you and any other Trainer or Pokémon as one meter  greater or one meter less as you choose for the purpose  of calculating range or distance of travel. You may not  use this to avoid melee attacks by switching between  making their distance greater or less - a value is chosen  when an action is announced and cannot be changed  afterwards. Scene Effect: You may activate this Pact Gift once per  Scene when hit by a single target attack. The attack  instead hits a target of your choice in an adjacent square  to you.",
+        "set": "Prerequisites: All MissingNo Major Gifts Static | Scene - Trainer or Pokémon Action, Interrupt Static Effect: You may always treat the distance between  you and any other Trainer or Pokémon as one meter  greater or one meter less as you choose for the purpose  of calculating range or distance of travel. You may not  use this to avoid melee attacks by switching between  making their distance greater or less - a value is chosen  when an action is announced and cannot be changed  afterwards. Scene Effect: You may activate this Pact Gift once per  Scene when hit by a single target attack. The attack  instead hits a target of your choice in an adjacent square  to you."
+      }
+    ]
+  },
+  {
+    "_key": "!items!uiCdtBpTenpQXxNJ",
+    "_id": "uiCdtBpTenpQXxNJ",
+    "name": "Ace Trainer - Signature Technique Modifications",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "## Signature Technique Modifications\n### Cone, Line, Burst, and Blast Moves\n#### Scattershot\nInstead of the Move’s normal range, it has a range of \"6m, 2 Targets\".\n#### Shock and Awe\nFoes targeted by the Move take a -3 penalty to Save Checks and a -1 Penalty to Accuracy and Evasion until the end of the user’s next turn. This effect applies whether the attack hits or misses.\n#### Vicious Storm\nThe Move gains the Smite keyword. Applicable to Damaging Moves only.\n\n### Single Target Moves\n#### Guarding Strike\nIf this Move hits, the user resists the attacks of target of this Move one step further until the end of their next turn.\n#### Unbalancing Blow\nWhether the Move hits or misses, the target becomes Vulnerable until  one full round has passed.\n#### Reliable Attack\nIf the Move misses its target, its Frequency is not spent and the user may immediately make a Struggle Attack as a Free Action. Cannot be applied to Moves with the Smite keyword.\n\n### Damaging Moves\n#### Alternative Energy\nYou may *either* 1) switch the Class of the Move from Physical to Special or vice-versa, or 2) have the Move target the other Defense stat of its target (akin to how Psyshock functions).\n#### Bloodied Speed\nThis Move may be used as Priority (Advanced) if the user has less than half of their maximum Hit Points.\n#### Double Down\nThis Move deals Bonus Damage equal to double its Damage Base, but also receives +2 AC.\n\n### Status Moves\n#### Burst of Motivation\nAfter this Move is Resolved, the user may reset one of its Stats with negative Combat Stages to its default.\n#### Supreme Concentration\nOnce per scene, you may use this move as a Rapid Action, this still follows the move's regular Frequency\n#### Double Effect\nThe user may target an additional target with this Attack. This may be applied only to \"1-Target\" Moves. Double Curse may not be used on any move that could allow you to use a non-Status move (such as Copycat, Sketch, or Transform).",
+        "set": "## Signature Technique Modifications\n### Cone, Line, Burst, and Blast Moves\n#### Scattershot\nInstead of the Move’s normal range, it has a range of \"6m, 2 Targets\".\n#### Shock and Awe\nFoes targeted by the Move take a -3 penalty to Save Checks and a -1 Penalty to Accuracy and Evasion until the end of the user’s next turn. This effect applies whether the attack hits or misses.\n#### Vicious Storm\nThe Move gains the Smite keyword. Applicable to Damaging Moves only.\n\n### Single Target Moves\n#### Guarding Strike\nIf this Move hits, the user resists the attacks of target of this Move one step further until the end of their next turn.\n#### Unbalancing Blow\nWhether the Move hits or misses, the target becomes Vulnerable until  one full round has passed.\n#### Reliable Attack\nIf the Move misses its target, its Frequency is not spent and the user may immediately make a Struggle Attack as a Free Action. Cannot be applied to Moves with the Smite keyword.\n\n### Damaging Moves\n#### Alternative Energy\nYou may *either* 1) switch the Class of the Move from Physical to Special or vice-versa, or 2) have the Move target the other Defense stat of its target (akin to how Psyshock functions).\n#### Bloodied Speed\nThis Move may be used as Priority (Advanced) if the user has less than half of their maximum Hit Points.\n#### Double Down\nThis Move deals Bonus Damage equal to double its Damage Base, but also receives +2 AC.\n\n### Status Moves\n#### Burst of Motivation\nAfter this Move is Resolved, the user may reset one of its Stats with negative Combat Stages to its default.\n#### Supreme Concentration\nOnce per scene, you may use this move as a Trainer or Pokémon Action, this still follows the move's regular Frequency\n#### Double Effect\nThe user may target an additional target with this Attack. This may be applied only to \"1-Target\" Moves. Double Curse may not be used on any move that could allow you to use a non-Status move (such as Copycat, Sketch, or Transform)."
+      }
+    ]
+  },
+  {
+    "_key": "!items!vTluGGX2UcIVjpV8",
+    "_id": "vTluGGX2UcIVjpV8",
+    "name": "Major Gift - Eye of Truth",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Prerequisites: Minor Gift - Watchful Sleep 1 AP - Standard Action Target: Trainer of Pokémon Effect: You can determine whether or not a professed desire by the Target is being sought for altruistic reasons for not.",
+        "set": "Prerequisites: Minor Gift - Watchful Sleep 1 AP - Trainer or Pokémon Action Target: Trainer of Pokémon Effect: You can determine whether or not a professed desire by the Target is being sought for altruistic reasons for not."
+      }
+    ]
+  },
+  {
+    "_key": "!items!vyK4Gl2wIgNCNl3E",
+    "_id": "vyK4Gl2wIgNCNl3E",
+    "name": "Cap Ammo",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "At-Will - Extended Action. Effect: You create a Bean Cap for ₽25, a Glue Cap for ₽50, or a Net Cap for ₽100.",
+        "set": "At-Will - Trainer or Pokémon Action. Effect: You create a Bean Cap for ₽25, a Glue Cap for ₽50, or a Net Cap for ₽100."
+      }
+    ]
+  }
+]

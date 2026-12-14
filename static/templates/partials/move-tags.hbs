@@ -1,46 +1,47 @@
-{{!-- The tags of a move: frequency, type, category, DB, PRÉ, range, keywords. --}}
+{{!-- The tags of a move: frequency, type, category, DB, PRÉ, range, keywords.
+    Each one explains itself on hover (item/move/tooltips.js). --}}
 {{#with (moveView item) as |move|}}
 {{!-- Epopee: uses remaining + recharge moment. Unlimited renders dimmer. --}}
 {{#with move.frequency as |frequency|}}
-    <div class="tag gradient{{#if frequency.exhausted}} exhausted{{/if}}"
+    <div class="tag gradient pe-help{{#if frequency.exhausted}} exhausted{{/if}}"
         style="{{#if frequency.unlimited}}opacity:.45;{{/if}}"
-        title="{{frequency.title}}">
+        title="{{frequency.help}}">
         <span>{{frequency.label}}</span>
     </div>
 {{/with}}
 {{#with move.type as |type|}}
-    <div class="tag gradient">
-        <img src="{{loadTypeImageIcon type.img}}" title="{{type.label}}"/>
+    <div class="tag gradient{{#if type.help}} pe-help{{/if}}" title="{{type.help}}">
+        <img src="{{loadTypeImageIcon type.img}}" alt="{{type.label}}"/>
         <span>{{type.label}}</span>
     </div>
 {{/with}}
 {{#with move.category as |category|}}
-    <div class="tag gradient">
-        <img src="/systems/pe/static/css/images/types2/{{category.img}}IC_Icon.png" title="{{category.label}}"/>
+    <div class="tag gradient{{#if category.help}} pe-help{{/if}}" title="{{category.help}}">
+        <img src="/systems/pe/static/css/images/types2/{{category.img}}IC_Icon.png" alt="{{category.label}}"/>
         <span>{{category.label}}</span>
     </div>
 {{/with}}
 {{!-- Raised values are coloured: green for a bonus on every move, blue for one on this kind of move. --}}
 {{#with move.damage as |damage|}}
-    <div class="tag gradient{{#if damage.tip}} pe-preview{{/if}}{{#if damage.tone}} pe-raised pe-raised-{{damage.tone}}{{/if}}">
+    <div class="tag gradient{{#if damage.tip}} pe-preview{{/if}}{{#if damage.help}} pe-help{{/if}}{{#if damage.tone}} pe-raised pe-raised-{{damage.tone}}{{/if}}"{{#if damage.help}} title="{{damage.help}}"{{/if}}>
         <span>{{peLocalize "PTU.Epopee.ItemList.Db" db=damage.db}}</span>
         {{#if damage.tip}}<template>{{> "systems/pe/static/templates/partials/move-tip.hbs" damage.tip}}</template>{{/if}}
     </div>
 {{/with}}
 {{#with move.accuracy as |accuracy|}}
-    <div class="tag gradient{{#if accuracy.tip}} pe-preview{{/if}}{{#if accuracy.tone}} pe-raised pe-raised-{{accuracy.tone}}{{/if}}">
+    <div class="tag gradient{{#if accuracy.tip}} pe-preview{{/if}}{{#if accuracy.help}} pe-help{{/if}}{{#if accuracy.tone}} pe-raised pe-raised-{{accuracy.tone}}{{/if}}"{{#if accuracy.help}} title="{{accuracy.help}}"{{/if}}>
         <span>{{accuracy.abbr}} : {{accuracy.ac}}</span>
         {{#if accuracy.tip}}<template>{{> "systems/pe/static/templates/partials/move-tip.hbs" accuracy.tip}}</template>{{/if}}
     </div>
 {{/with}}
 {{#each move.ranges}}
-    <div class="tag gradient{{#if help}} tooltip{{/if}}"{{#if help}} title="{{help}}"{{/if}}>
+    <div class="tag gradient{{#if help}} pe-help{{/if}}"{{#if help}} title="{{help}}"{{/if}}>
         <span>{{label}}</span>
     </div>
 {{/each}}
 {{#each move.keywords}}
-    <div class="tag gradient">
-        <span>{{this}}</span>
+    <div class="tag gradient{{#if help}} pe-help{{/if}}"{{#if help}} title="{{help}}"{{/if}}>
+        <span>{{label}}</span>
     </div>
 {{/each}}
 {{/with}}

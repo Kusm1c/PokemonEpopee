@@ -27,11 +27,20 @@ function appendDiceTerm(formula, term) {
 
 class PTUDamageCheck extends PTUDiceCheck {
 
-    constructor({ source, targets, selectors, event, outcomes, accuracyRollResult }) {
+    /**
+     * @param {object} params
+     * @param {{actors: Set<string>, outcomes: object, rollResult: number}[]} [params.hits]
+     *        the hits of a multi-strike move: one damage roll and card each
+     * @param {{index: number, max: number}} [params.hit] a single hit of such a move,
+     *        rolled from its own attack card
+     */
+    constructor({ source, targets, selectors, event, outcomes, accuracyRollResult, hits, hit }) {
         super({ source, targets, selectors, event });
 
         this.outcomes = outcomes;
         this.accuracyRollResult = accuracyRollResult;
+        this.hits = hits ?? null;
+        this.hit = hit ?? null;
     }
 
     get isSelfAttack() {
@@ -39,10 +48,6 @@ class PTUDamageCheck extends PTUDiceCheck {
     }
     get isRangedAttack() {
         return this._isRangedAttack ??= this.selectors.includes("ranged-damage");
-    }
-
-    get isFiveStrike() {
-        return this.item?.isFiveStrike ?? false;
     }
 
     /**
@@ -231,30 +236,6 @@ class PTUDamageCheck extends PTUDiceCheck {
         return this;
     }
 
-    /**
-     * The Damage Base of a Five Strike move that hits `multiplier` times: the printed one
-     * multiplied, plus the other Damage Base modifiers.
-     * @param {number} multiplier 1 to 5
-     * @returns {number}
-     */
-    fiveStrikeDamageBase(multiplier) {
-        return Object.values(
-            [
-                new PTUModifier({
-                    slug: "damage-base",
-                    label: localize("PTU.Epopee.Modifiers.DamageBase"),
-                    modifier: this.item.damageBase.preStab * multiplier,
-                }),
-                ...this.damageBaseModifiers.filter(m => m.slug != "damage-base")
-            ].reduce(
-                (a, b) => {
-                    if (!b.ignored && !a[b.slug]) a[b.slug] = b.modifier;
-                    return a;
-                }, {}
-            )
-        ).reduce((a, b) => a + b, 0);
-    }
-
     /** The dice added to the Damage Base dice, one per slug: MdS, abilities... */
     diceModifierParts() {
         return this.diceModifiers.reduce((a, b) => {
@@ -276,25 +257,10 @@ class PTUDamageCheck extends PTUDiceCheck {
      */
     async execute(context = { isReroll: false, title, type: "damage" }, callback) {
         const { isReroll, title, type } = context;
-        const dice = await (async () => {
-            // Epopee Lutte/Struggle: "Inflige STAB + 1d20 de degats" - a flat die, not a
-            // Damage Base. The STAB half is the epopee-stab modifier added in
-            // prepareModifiers; the attack stat and MdS dice are skipped there too.
-            if (this.item.system.isStruggle) return "1d20";
-
-            if (this.isFiveStrike) {
-                const baseDamageBase = this.item.damageBase.preStab;
-                if (baseDamageBase == 0) return null;
-
-                const fiveStrikeRoll = await new Roll("1d8").evaluate();
-                this.fiveStrikeResult = [1, 2, 2, 3, 3, 3, 4, 5][fiveStrikeRoll.total - 1];
-                this.damageBase = this.fiveStrikeDamageBase(this.fiveStrikeResult);
-            }
-
-            const db = CONFIG.PTU.data.dbData[this.damageBase];
-            if (!db) return null;
-            return db;
-        })();
+        // Epopee Lutte/Struggle: "Inflige STAB + 1d20 de degats" - a flat die, not a
+        // Damage Base. The STAB half is the epopee-stab modifier added in
+        // prepareModifiers; the attack stat and MdS dice are skipped there too.
+        const dice = this.item.system.isStruggle ? "1d20" : CONFIG.PTU.data.dbData[this.damageBase] ?? null;
         if (!dice) {
             ui.notifications.error(localize("PTU.Epopee.Notify.InvalidDamageBase"));
             return null;
@@ -351,125 +317,137 @@ class PTUDamageCheck extends PTUDiceCheck {
             }
         })();
 
-        const options = {
-            origin: {
-                actor: this.actor.uuid,
-                item: this.item?.uuid,
-                uuid: this.item?.uuid,
-                type: 'move'
-            },
-            rollerId: game.userId,
-            isReroll,
-            totalModifiers: this.statistic.totalModifier,
-            domains: this.selectors,
-            targets: this.contexts.map(context => ({
-                actor: context.actor.uuid,
-                token: context.token.uuid,
-                outcome: this.outcomes[context.actor.uuid] ?? null,
-            })),
-            outcomes: this.outcomes ?? {}
-        }
-        if (attack) options.attack = attack;
-        if (this.fiveStrikeResult) options.fiveStrikeAmount = this.fiveStrikeResult;
+        const rolls = [];
+        let targets = [];
+        const hits = this.hits ?? [null];
+        for (const [position, hit] of hits.entries()) {
+            const contexts = hit ? this.contexts.filter(c => hit.actors.has(c.actor.uuid)) : this.contexts;
+            const outcomes = (hit ? hit.outcomes : this.outcomes) ?? {};
+            const accuracyRollResult = hit ? hit.rollResult : this.accuracyRollResult;
+            const number = hit ? { index: position + 1, max: hits.length } : this.hit;
 
-        const totalModifiersPart = this.statistic.totalModifier?.signedString() ?? "";
-        options.modifierPart = totalModifiersPart;
-
-        // Add the dice modifier to the total modifier
-        const diceModifierParts = this.diceModifierParts();
-
-        // Build dice string with all dice modifiers properly concatenated.
-        let fullDiceString = diceString;
-        for (const diceValue of Object.values(diceModifierParts)) {
-            fullDiceString = appendDiceTerm(fullDiceString, diceValue);
-        }
-
-        // Fix for +0 modifier concatenation issue
-        let rollFormula;
-        const totalModifier = this.statistic.totalModifier ?? 0;
-        if (totalModifier === 0) {
-            rollFormula = fullDiceString;
-        } else {
-            const signedModifier = totalModifier > 0 ? `+${totalModifier}` : `${totalModifier}`;
-            rollFormula = `${fullDiceString}${signedModifier}`;
-        }
-        const roll = await new DamageRoll(rollFormula, {}, options).evaluate();
-
-        // For critical hits, double the base dice but not the ability dice modifiers
-        const critDice = `${diceString}+${diceString}`;
-        
-        // Add dice modifiers once (not doubled) to crit formula
-        let critFullDiceString = critDice;
-        for (const diceValue of Object.values(diceModifierParts)) {
-            critFullDiceString = appendDiceTerm(critFullDiceString, diceValue);
-        }
-        
-        // Use the original damageBaseModifier value for critical hit calculation
-        // This represents the damage base modifier that should be doubled
-        const otherModifiersTotal = (this.statistic.totalModifier ?? 0) - diceModifier;
-        
-        // For critical hits, double the damage base modifier
-        const totalModifiersPartCrit = (otherModifiersTotal + (diceModifier * 2))?.signedString() ?? "";
-        
-        // Fix for +0 modifier concatenation issue in crit roll
-        let critRollFormula;
-        if (totalModifiersPartCrit === "+0" || totalModifiersPartCrit === "0") {
-            critRollFormula = critFullDiceString;
-        } else {
-            critRollFormula = `${critFullDiceString}${totalModifiersPartCrit}`;
-        }
-
-        const diceResult = roll.terms.find(t => t instanceof foundry.dice.terms.DiceTerm);
-        const fudges = {
-            [`${diceResult.number}d${diceResult.faces}`]: diceResult.results,
-        }
-
-        const hasCrit = Object.values(this.outcomes).some(o => o == "crit-hit")
-        const critRoll = await new DamageRoll(critRollFormula, {}, { ...options, crit: { hit: true, show: hasCrit, nonCritValue: roll.total }, fudges }).evaluate();
-
-        const flags = {
-            core: {
-                canPopout: true
-            },
-            pe: {
-                context: {
-                    actor: this.actor?.id ?? null,
-                    token: this.token?.id ?? null,
-                    domains: this.selectors ?? [],
-                    targets: options.targets,
-                    options: Array.from(this.options).sort(),
-                    rollMode: dialogContext.rollMode,
-                    rollTwice: !!dialogContext.fortuneType ?? false,
-                    title,
-                    type,
-                    skipDialog,
-                    isReroll,
-                    outcomes: this.outcomes,
-                    accuracyRollResult: this.accuracyRollResult
+            const options = {
+                origin: {
+                    actor: this.actor.uuid,
+                    item: this.item?.uuid,
+                    uuid: this.item?.uuid,
+                    type: 'move'
                 },
-                modifierName: this.statistic.slug,
-                modifiers: this.statistic.modifiers.map(m => m.toObject()),
-                origin: options.origin,
-                attack
+                rollerId: game.userId,
+                isReroll,
+                totalModifiers: this.statistic.totalModifier,
+                domains: this.selectors,
+                targets: contexts.map(context => ({
+                    actor: context.actor.uuid,
+                    token: context.token.uuid,
+                    outcome: outcomes[context.actor.uuid] ?? null,
+                })),
+                outcomes
             }
+            if (attack) options.attack = attack;
+
+            const totalModifiersPart = this.statistic.totalModifier?.signedString() ?? "";
+            options.modifierPart = totalModifiersPart;
+
+            // Add the dice modifier to the total modifier
+            const diceModifierParts = this.diceModifierParts();
+
+            // Build dice string with all dice modifiers properly concatenated.
+            let fullDiceString = diceString;
+            for (const diceValue of Object.values(diceModifierParts)) {
+                fullDiceString = appendDiceTerm(fullDiceString, diceValue);
+            }
+
+            // Fix for +0 modifier concatenation issue
+            let rollFormula;
+            const totalModifier = this.statistic.totalModifier ?? 0;
+            if (totalModifier === 0) {
+                rollFormula = fullDiceString;
+            } else {
+                const signedModifier = totalModifier > 0 ? `+${totalModifier}` : `${totalModifier}`;
+                rollFormula = `${fullDiceString}${signedModifier}`;
+            }
+            const roll = await new DamageRoll(rollFormula, {}, options).evaluate();
+
+            // For critical hits, double the base dice but not the ability dice modifiers
+            const critDice = `${diceString}+${diceString}`;
+        
+            // Add dice modifiers once (not doubled) to crit formula
+            let critFullDiceString = critDice;
+            for (const diceValue of Object.values(diceModifierParts)) {
+                critFullDiceString = appendDiceTerm(critFullDiceString, diceValue);
+            }
+        
+            // Use the original damageBaseModifier value for critical hit calculation
+            // This represents the damage base modifier that should be doubled
+            const otherModifiersTotal = (this.statistic.totalModifier ?? 0) - diceModifier;
+        
+            // For critical hits, double the damage base modifier
+            const totalModifiersPartCrit = (otherModifiersTotal + (diceModifier * 2))?.signedString() ?? "";
+        
+            // Fix for +0 modifier concatenation issue in crit roll
+            let critRollFormula;
+            if (totalModifiersPartCrit === "+0" || totalModifiersPartCrit === "0") {
+                critRollFormula = critFullDiceString;
+            } else {
+                critRollFormula = `${critFullDiceString}${totalModifiersPartCrit}`;
+            }
+
+            const diceResult = roll.terms.find(t => t instanceof foundry.dice.terms.DiceTerm);
+            const fudges = {
+                [`${diceResult.number}d${diceResult.faces}`]: diceResult.results,
+            }
+
+            const hasCrit = Object.values(outcomes).some(o => o == "crit-hit")
+            const critRoll = await new DamageRoll(critRollFormula, {}, { ...options, crit: { hit: true, show: hasCrit, nonCritValue: roll.total }, fudges }).evaluate();
+
+            const flags = {
+                core: {
+                    canPopout: true
+                },
+                pe: {
+                    context: {
+                        actor: this.actor?.id ?? null,
+                        token: this.token?.id ?? null,
+                        domains: this.selectors ?? [],
+                        targets: options.targets,
+                        options: Array.from(this.options).sort(),
+                        rollMode: dialogContext.rollMode,
+                        rollTwice: !!dialogContext.fortuneType ?? false,
+                        title,
+                        type,
+                        skipDialog,
+                        isReroll,
+                        outcomes,
+                        accuracyRollResult
+                    },
+                    modifierName: this.statistic.slug,
+                    modifiers: this.statistic.modifiers.map(m => m.toObject()),
+                    origin: options.origin,
+                    attack
+                }
+            }
+
+            const extraTags = number ? [localize("PTU.Epopee.MultiStrike.Hit", number)] : [];
+            extraTags.push(...Object.entries(diceModifierParts).flatMap(([slug, mod]) => `${Handlebars.helpers.formatSlug(slug)} +${mod}`))
+
+            const message = await this.createMessage({ roll, rollMode, flags, inverse: false, critRoll, type, extraTags });
+
+            if (callback) {
+                const msg = message instanceof ChatMessage ? message : new ChatMessage(message);
+                const evt = !!this.event && this.event instanceof Event ? this.event : this.event?.originalEvent ?? null;
+                await callback([roll, critRoll].filter(r => r), options.targets, msg, evt);
+            }
+
+            rolls.push(roll);
+            targets = options.targets;
         }
 
-        const extraTags = this.fiveStrikeResult > 0 ? [`Five Strike x${this.fiveStrikeResult}`] : [];
-        extraTags.push(...Object.entries(diceModifierParts).flatMap(([slug, mod]) => `${Handlebars.helpers.formatSlug(slug)} +${mod}`))
-
-        const message = await this.createMessage({ roll, rollMode, flags, inverse: false, critRoll, type, extraTags });
-
-        if (callback) {
-            const msg = message instanceof ChatMessage ? message : new ChatMessage(message);
-            const evt = !!this.event && this.event instanceof Event ? this.event : this.event?.originalEvent ?? null;
-            await callback([roll, critRoll].filter(r => r), options.targets, msg, evt);
-        }
-
-        this.rolls = [roll];
+        this.rolls = rolls;
 
         return {
             rolls: this.rolls,
-            targets: options.targets,
+            targets,
         }
     }
 
@@ -479,6 +457,8 @@ class PTUDamageCheck extends PTUDiceCheck {
      */
     async afterRoll() {
         await super.afterRoll();
+        // A multi-strike move is resolved once, whatever the number of its hits.
+        if ((this.hit?.index ?? 1) > 1) return;
         if (this.rolls?.length && typeof this.item?.resolveUse === "function") await this.item.resolveUse();
     }
 

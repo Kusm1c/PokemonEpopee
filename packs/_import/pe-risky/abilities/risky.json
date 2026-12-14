@@ -1,0 +1,14 @@
+[
+ {
+  "_key": "!items!rCJBNK2adHEKBYfG",
+  "_id": "rCJBNK2adHEKBYfG",
+  "name": "Reckless",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Increase the Damage Base of Moves with the Exhaust, Recoil, or Reckless Keywords by +3",
+    "set": "Increase the Damage Base of Moves with the Exhaust, Recoil, or Risky Keywords by +3"
+   }
+  ]
+ }
+]

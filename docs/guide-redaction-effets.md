@@ -87,7 +87,7 @@ sans lui (`item/feat/numbering.js`, `stripTraitNumber`).
 - Pourcentages : `10 %`.
 - `Pokémon` est invariable (« vos Pokémon »). `Poké Ball` en deux mots. `K.O.` avec deux points.
 - Une majuscule aux termes de jeu de la section 3 (Capacité, Talent, Aptitude, Trait, Action de
-  Dresseur, Modification de Statistique…), pas aux mots courants.
+  Dresseur, Action de Pokémon, Modification de Statistique…), pas aux mots courants.
 
 ---
 
@@ -101,12 +101,20 @@ sans lui (`item/feat/numbering.js`, `stripTraitNumber`).
 | Trait | feature, talent de classe | objet `feat` |
 | Atout | edge | objet `edge` |
 | Poké-Atout | Atout Pokémon, Poké Edge | objet `pokeedge` (1 au maximum tous les 10 niveaux) |
-| Action de Dresseur | action de dresseur, action | (non suivi par le code) |
-| Action de Commandement | action de commandement | (non suivi) |
-| Action de Déplacement | Action de Mouvement | (non suivi) |
-| Action de Capacité / de Protection / de Réaction | — | (non suivi) |
-| jet de précision | jet d'attaque, jet de PRE | domaine `attack-roll` |
-| Précision (PRE) | PRE seule en début de phrase | `system.secondaryStats.precision` |
+| Action de Commandement | action de commandement | voir 4.1 (non suivi par le code) |
+| Action de Mouvement | Action de Déplacement, action de repositionnement, Shift Action | `Movement Action` (4.1) |
+| Action de Dresseur | action de dresseur, action, action standard | `Trainer Action` (4.1) |
+| Action de Pokémon | action standard d'un Pokémon | `Pokémon Action` (4.1) |
+| Action de Dresseur ou de Pokémon | action prolongée, action rapide, Standard / Swift / Rapid / Extended Action | `Trainer or Pokémon Action` (4.1) |
+| Action Gratuite | action libre, Free Action en français | `Free Action` (4.1) |
+| Action de Protection / de Réaction | — | (non suivi) |
+| Détonation, Détonation proche (portée) | Zone, Zone proche, Ranged Blast | `Blast`, `Close Blast` (4.2) |
+| Onde (portée) | — | `Burst` (4.2) |
+| Aire (mot-clé) | Serment | `Pledge` |
+| Tranchant (mot-clé) | Acéré, Sharp | `Slice` |
+| Risky (mot-clé) | Contrecoup, Téméraire (le Talent, lui, reste Reckless) | `Reckless` |
+| jet de précision | jet d'attaque, jet de PRÉ | domaine `attack-roll` |
+| Précision (PRÉ) | PRÉ seule en début de phrase | `system.secondaryStats.precision` |
 | Évasion (ÉVA) | Esquive, ESQ | `system.secondaryStats.esquive` (clé interne inchangée) |
 | Modification de Statistique (MdS) | Combat Stage, Modificateur de Statistique, Modification de Stat | `system.stats.<stat>.stage` |
 | taux de critique | plage de critique, crit range | `critRange`, en points de d100 (voir 6.6) |
@@ -158,23 +166,65 @@ Connaissance : Culture Générale, Médecine, Occulte, Culture Pokémon, Technol
 
 | Texte | `system.frequency` | Suivi par le code |
 |---|---|---|
-| À volonté | `At-Will - Standard Action` | non (illimité) |
-| 1/scène, 2/scène | `Scene - Standard Action`, `Scene x2 - Standard Action` | oui, recharge en fin de scène |
-| 1/jour, 3/jour | `Daily - Standard Action`, `Daily x3 - Standard Action` | oui, recharge au repos |
-| Un tour sur deux | `EOT - Standard Action` | oui |
+| À volonté | `At-Will` | non (illimité) |
+| 1/scène, 2/scène | `Scene`, `Scene x2` | oui, recharge en fin de scène |
+| 1/jour, 3/jour | `Daily`, `Daily x3` | oui, recharge au repos |
+| Un tour sur deux | `EOT` | oui |
 | 1/tour | `1/tour` | oui : recharge au début du tour de l'acteur, en fin de combat et de scène |
 | Passif | `Static` | — |
 
 Le code lit ce qui précède le premier ` - ` (`usage/frequency.js`). Il comprend les jetons
 anglais (`At-Will`, `Scene x2`, `Daily x3`, `EOT`) et français (`À volonté`, `Statique`,
 `Scène x2`, `Journalier x3`, `3/jour`, `1/scène`, `1/tour`, `Un tour sur deux`). Les Capacités du
-compendium gardent les jetons anglais ; le suffixe ` - Standard Action` est informatif (aucune
-économie d'actions n'est suivie).
+compendium gardent les jetons anglais ; le suffixe d'action (` - Trainer Action`…) est informatif
+(aucune économie d'actions n'est suivie). Dans les données on écrit le nom anglais de l'action, que
+l'interface traduit ; les textes français écrivent le nom français. Les anciens termes de PTR
+(Standard, Swift, Rapid, Extended, Shift, Action libre…) sont encore lus et affichés avec les noms
+d'Épopée (`keywords/tags.js`).
 
 Les Traits ont un compteur (type `feat` suivi) : un Trait limité **sans** Capacité porte sa
 fréquence, et l'icône de dé de la fiche décompte un usage puis l'envoie dans la discussion.
 Un Trait qui donne une Capacité est `Static` : seule la Capacité décompte (« Capacité-compteur »
 quand l'effet n'est pas automatisable).
+
+### 4.1 Les types d'Actions
+
+| Action | Ce qu'elle permet |
+|---|---|
+| Action de Commandement | donne 1 Action de Mouvement et 1 Action de Pokémon à un Pokémon du Dresseur |
+| Action de Mouvement | se déplacer |
+| Action de Dresseur | utiliser un objet ; lancer une Capacité ; réaliser un jet de Capacité ; rappeler jusqu'à 2 Pokémon ; sortir jusqu'à 2 Pokémon ; rappeler 1 Pokémon et en sortir 1 autre ; devenir une Action de Mouvement |
+| Action de Pokémon | comme l'Action de Dresseur, mais pour un Pokémon : pas de Pokémon à sortir, et certains objets sont interdits |
+| Action Gratuite | à volonté tant que c'est le tour d'Initiative du personnage |
+
+Quand un effet convient au Dresseur comme au Pokémon : « Action de Dresseur ou de Pokémon ». L'ancienne
+« Full Action » s'écrit « Action de Dresseur (ou de Pokémon) + Action de Mouvement ». Dans les
+compendiums : `Trainer Action` sur les Traits et les Atouts, `Pokémon Action` sur les Talents et
+les Poké-Atouts, `Trainer or Pokémon Action` ailleurs.
+
+### 4.2 Portées
+
+| Portée | Forme |
+|---|---|
+| Détonation N (`Blast N`) | cercle de N m de rayon autour de la cible |
+| Détonation proche N (`Close Blast N`) | même forme, collée au lanceur |
+| Onde N (`Burst N`) | cercle de N m de rayon autour du lanceur |
+| Ligne N | 1 m de large |
+| Ligne large N | 3 m de large |
+
+`Ranged Blast` n'existe plus : écrire la portée puis la Détonation (`Range 6, Blast 3`).
+
+### 4.3 Multi-coups
+
+`Double Strike` (2 coups), `Five Strike` (5), `Ten Strike` (10) : le code lance les jets de
+précision un à un jusqu'au premier raté ou au maximum, puis les dégâts de chaque coup réussi. Sans
+cible désignée, un seul jet. Les effets qui fixent le nombre de coups (Multi-Coups / Skill Link,
+Entandem) restent à la main.
+
+### 4.4 Capacités sonores et sociales
+
+Elles ignorent le Clonage (mot-clé `Sonore` / `Son` / `Sonic` / `Sound`, ou `Social`) ; le code le
+signale dans la discussion à l'application des dégâts.
 
 ## 5. Identifiants
 
@@ -226,7 +276,7 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | « +X à vos jets de compétence » (sans condition) | `FlatModifier` `skill-check` (**jamais `all`**, voir 6.5) |
 | « +X aux jets … liés à <situation> » | `FlatModifier` facultatif (6.3) |
 | « +X au jet de précision » (bonus durable : Talent passif, objet, posture) | `FlatModifier` `attack-roll` (ou `melee-attack`, `ranged-attack`, `self-attack`), ou `ActiveEffectLike` `system.secondaryStats.precision.mod.mod` ; X en points de d100 |
-| « +N MdS en Précision (PRE) / Évasion (ÉVA) » (Capacité, gain ponctuel d'un Talent, condition) | `ActiveEffectLike` `system.secondaryStats.precision.stage.mod` (ou `esquive.stage.mod`) = N : chaque MdS est un dé (6.6) |
+| « +N MdS en Précision (PRÉ) / Évasion (ÉVA) » (Capacité, gain ponctuel d'un Talent, condition) | `ActiveEffectLike` `system.secondaryStats.precision.stage.mod` (ou `esquive.stage.mod`) = N : chaque MdS est un dé (6.6) |
 | « +X à vos jets de dégâts » | `FlatModifier` `damage-roll` |
 | « <Stat> divisée par 2 » | `ActiveEffectLike` `system.stats.<stat>.halved`, mode `add`, valeur 1 (chaque règle divise encore par 2) : la stat entière d'une attaque Puissante, le Fragment d'une Modérée et le Fragment de Vitesse se lisent sur la stat divisée |
 | Effet d'un statut qui dépend du résultat de son jet (« subit -20 à tous ses jets de compétence » sur Aucune à Moyenne) | `FlatModifier` sur la fiche du statut, prédicat `status:<slug>:<bande>` (clés des bandes dans `statuses/definitions.js`, ex. `status:paralysis:stuck`) : actif du jet qui donne ce résultat jusqu'au suivant |
@@ -295,7 +345,7 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | `system.type` / `category` | `Untyped` / `Status` (toute Capacité issue d'un Trait, c'est-à-dire créée pour lui) |
 | `flags.pe.traitClass` | nom de la Classe, sans numéro : la range sous « Capacités de <Classe> » même glissée à la main sur une fiche |
 | `system.ac` / `damageBase` | `0` / `--` ; `--` / `--` si la Capacité ne doit pas pouvoir rater (pas de jet de précision : bouton « Utiliser », ex. Calmant) |
-| `system.frequency` | Section 4 (`Daily x3 - Standard Action`…) |
+| `system.frequency` | Section 4 (`Daily x3 - Trainer or Pokémon Action`…) |
 | `system.range` | `Self` si l'effet est sur soi ; sinon `Range 15` (portée standard d'une Capacité de Trait ou d'un ordre du Dresseur à un Pokémon ou un personnage), ou la portée du texte en mètres entiers |
 | `system.keywords` | `Soutien` si la cible est alliée : un personnage qui n'est pas ennemi du lanceur n'oppose pas son Évasion (ÉVA), un `ac 0` ne rate pas |
 | `system.rules` | `ApplyEffect` : `affects: "target"` + selector `{item\|id}-damage-received`, ou `affects: "origin"` + `{item\|id}-damage-dealt` pour soi |
@@ -351,11 +401,11 @@ ne s'écrivent plus : le jet de précision ne lit que l'Évasion (ÉVA). « +1 E
 haute de ses valeurs (Migration117, `convertItemEvasionToEsquive`). Le vérificateur signale tout
 chemin `system.modifiers.evasion.*`.
 
-Les MdS de Précision (PRE) et d'Évasion (ÉVA) ne s'ajoutent pas à la statistique : chacune est un
+Les MdS de Précision (PRÉ) et d'Évasion (ÉVA) ne s'ajoutent pas à la statistique : chacune est un
 dé, comme les MdS des autres statistiques (1d4 jusqu'au niveau 20, 1d6 jusqu'au 40, 1d8 jusqu'au
 60, 1d10 jusqu'au 80, 1d12 au-delà), selon le niveau de celui qui les porte. Celles de Précision
 s'ajoutent au jet de précision (« 1d100 + 2d4 + 15 »), celles d'Évasion à sa difficulté. Le lancer
-de Poké Ball se résout de même : Précision (PRE) et ses dés contre CA 15 + Évasion (ÉVA) de la cible.
+de Poké Ball se résout de même : Précision (PRÉ) et ses dés contre CA 15 + Évasion (ÉVA) de la cible.
 Le « +1 Accuracy » de PTR est une MdS de Précision quand une Capacité ou un gain ponctuel le
 donne ; un bonus durable s'écrit ×5 sur la statistique (Migration118 pour les copies des acteurs).
 `system.modifiers.acBonus` ne s'écrit plus.

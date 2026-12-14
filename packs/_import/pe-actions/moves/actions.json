@@ -1,0 +1,1775 @@
+[
+  {
+    "_key": "!items!0yM7ifPQjjRaRdp8",
+    "_id": "0yM7ifPQjjRaRdp8",
+    "name": "G-Max Malodor",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!1OeCu4MotfnHbck4",
+    "_id": "1OeCu4MotfnHbck4",
+    "name": "Splash",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Shift Action - The user may make a single Jump, adding +1 to their Long Jump and High Jump values, and gains a +10 Bonus to Évasion (ÉVA) until the end of their next turn. *Grants +1 Long Jump",
+        "set": "Movement Action - The user may make a single Jump, adding +1 to their Long Jump and High Jump values, and gains a +10 Bonus to Évasion (ÉVA) until the end of their next turn. *Grants +1 Long Jump"
+      },
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Shift Action"
+        ],
+        "set": [
+          "Movement Action"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!1SJZml5MCrjmus1h",
+    "_id": "1SJZml5MCrjmus1h",
+    "name": "Max Wyrmwind",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!26DAmIlAg7WbPpsM",
+    "_id": "26DAmIlAg7WbPpsM",
+    "name": "Ligotage",
+    "_ops": [
+      {
+        "path": "system.category",
+        "expect": "Static",
+        "set": "Status"
+      }
+    ]
+  },
+  {
+    "_key": "!items!2uQV2AXsAUnaxbDO",
+    "_id": "2uQV2AXsAUnaxbDO",
+    "name": "G-Max Finale",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!3cHpj05Y2uvksbQF",
+    "_id": "3cHpj05Y2uvksbQF",
+    "name": "Puissance Autoritaire",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!3ihCEnOGHoXbo2KL",
+    "_id": "3ihCEnOGHoXbo2KL",
+    "name": "Expunge",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 4, Ranged Blast 2",
+        "set": "Range 4, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!3vdmhkXenPgplUwb",
+    "_id": "3vdmhkXenPgplUwb",
+    "name": "Patience",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Le lanceur peut utiliser Patience en tant que Capacité de Réaction lorsqu'il est Touché par une Capacité Offensive, en consommant normalement sa prochaine Action Standard. Lors du prochain tour où il dispose d'une Action Standard disponible, le lanceur peut Se Déplacer puis utiliser Patience, faisant perdre X PV à tous les ennemis Adjacents, où X est le montant de Dégâts subis depuis l'annonce de l'utilisation de Patience (la perte de vie due à des effets tels que le Poison n'est pas considérée comme des « Dégâts »). Tant que Patience n'est pas relâchée, le lanceur ne peut déclencher volontairement aucun autre effet qui utiliserait une Action Standard ou empêcherait l'utilisation d'une Action Standard.",
+        "set": "Le lanceur peut utiliser Patience en tant que Capacité de Réaction lorsqu'il est Touché par une Capacité Offensive, en consommant normalement sa prochaine Action de Dresseur ou de Pokémon. Lors du prochain tour où il dispose d'une Action de Dresseur ou de Pokémon disponible, le lanceur peut Se Déplacer puis utiliser Patience, faisant perdre X PV à tous les ennemis Adjacents, où X est le montant de Dégâts subis depuis l'annonce de l'utilisation de Patience (la perte de vie due à des effets tels que le Poison n'est pas considérée comme des « Dégâts »). Tant que Patience n'est pas relâchée, le lanceur ne peut déclencher volontairement aucun autre effet qui utiliserait une Action de Dresseur ou de Pokémon ou empêcherait l'utilisation d'une Action de Dresseur ou de Pokémon."
+      }
+    ]
+  },
+  {
+    "_key": "!items!4mewzSlEJPzBUX9b",
+    "_id": "4mewzSlEJPzBUX9b",
+    "name": "G-Max Snooze",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!5U5f7Ub6vnUdCfM0",
+    "_id": "5U5f7Ub6vnUdCfM0",
+    "name": "G-Max Tartness",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!5gupaxiaNLdan8R5",
+    "_id": "5gupaxiaNLdan8R5",
+    "name": "Fulmigraine",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!9GiBgLpKpwkvSkmg",
+    "_id": "9GiBgLpKpwkvSkmg",
+    "name": "Sous les feux des projecteurs",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!AZg8VGi4GmV7VuIl",
+    "_id": "AZg8VGi4GmV7VuIl",
+    "name": "Coup Parfait",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!AvGyaqir7qFsEzxk",
+    "_id": "AvGyaqir7qFsEzxk",
+    "name": "Rock Slide",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!B6mHk3zIO3QaXnIQ",
+    "_id": "B6mHk3zIO3QaXnIQ",
+    "name": "Slam",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Slam may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Slam gains the Smite keyword.",
+        "set": "Slam may be used as a Free Action at the end of a Sprint Maneuver taken as a Trainer or Pokémon Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Slam gains the Smite keyword."
+      }
+    ]
+  },
+  {
+    "_key": "!items!BFGQXQGO2EeO8mpK",
+    "_id": "BFGQXQGO2EeO8mpK",
+    "name": "Draco Meteor",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!BPKOwV47J5fKGeS4",
+    "_id": "BPKOwV47J5fKGeS4",
+    "name": "Lecture de combat",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!CCtm8sYMR7X45ZwK",
+    "_id": "CCtm8sYMR7X45ZwK",
+    "name": "Twister",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!D0tXkhLcNUFsZOmU",
+    "_id": "D0tXkhLcNUFsZOmU",
+    "name": "Shadow Crash",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Shadow Crash may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Shadow Crash gains the Smite keyword.",
+        "set": "Shadow Crash may be used as a Free Action at the end of a Sprint Maneuver taken as a Trainer or Pokémon Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Shadow Crash gains the Smite keyword."
+      }
+    ]
+  },
+  {
+    "_key": "!items!FBj8VAFE3YZoI8C1",
+    "_id": "FBj8VAFE3YZoI8C1",
+    "name": "Tempête Verte",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!FVlzfGTSiEYxEXY9",
+    "_id": "FVlzfGTSiEYxEXY9",
+    "name": "Tectonic Rage",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This may be used Physical or Special, user's choice. As a Shift Action, the user may Move to any open square in this Move’s area of effect without provoking any Attacks of Opportunity.",
+        "set": "This may be used Physical or Special, user's choice. As a Movement Action, the user may Move to any open square in this Move’s area of effect without provoking any Attacks of Opportunity."
+      }
+    ]
+  },
+  {
+    "_key": "!items!GVWpGt2ZCfRysbhx",
+    "_id": "GVWpGt2ZCfRysbhx",
+    "name": "Tiens-toi prêt !",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!GVdOLqamIf4d7wJU",
+    "_id": "GVdOLqamIf4d7wJU",
+    "name": "Lunge",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lunge may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Lunge's target receives a -5 penalty to damage rolls for 1 round.",
+        "set": "Lunge may be used as a Free Action at the end of a Sprint Maneuver taken as a Trainer or Pokémon Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Lunge's target receives a -5 penalty to damage rolls for 1 round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Hh2NMG3rG9cpzb9H",
+    "_id": "Hh2NMG3rG9cpzb9H",
+    "name": "G-Max Smite",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!IYcquVhhIcUqd2Fh",
+    "_id": "IYcquVhhIcUqd2Fh",
+    "name": "Coordination Psychique",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>3/jour, par votre Action de Commandement : l'un de vos alliés se déplace gratuitement comme s'il utilisait son Action de Déplacement.</p><p>Les usages du Trait se décomptent sur cette Capacité.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.fUfP9o5ojcdB6qbC]{Coordination Psychique}.</em></p>",
+        "set": "<p>3/jour, par votre Action de Commandement : l'un de vos alliés se déplace gratuitement comme s'il utilisait son Action de Mouvement.</p><p>Les usages du Trait se décomptent sur cette Capacité.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.fUfP9o5ojcdB6qbC]{Coordination Psychique}.</em></p>"
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!IbKyDUryL5UWLcnw",
+    "_id": "IbKyDUryL5UWLcnw",
+    "name": "G-Max Fireball",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!J0itKLIHQ7eQS3Sq",
+    "_id": "J0itKLIHQ7eQS3Sq",
+    "name": "G-Max Hydrosnipe",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 16, Ranged Blast 4",
+        "set": "Range 16, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!JD9UxijVqtHd9J9z",
+    "_id": "JD9UxijVqtHd9J9z",
+    "name": "Calmant",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!JrbJIPPdAPE52yp2",
+    "_id": "JrbJIPPdAPE52yp2",
+    "name": "Dust Devil",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 2",
+        "set": "Range 6, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!K2kcehSVAIbGZVIA",
+    "_id": "K2kcehSVAIbGZVIA",
+    "name": "Tera Starstorm",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "If the user is in its Stellar Forme, Tera Starstorm's range becomes \"12, Ranged Blast 4, Smite\", and becomes super-effective against Terastillized Pokemon.",
+        "set": "If the user is in its Stellar Forme, Tera Starstorm's range becomes \"12, Blast 4, Smite\", and becomes super-effective against Terastillized Pokemon."
+      },
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!KKp8I0lAvcducPAc",
+    "_id": "KKp8I0lAvcducPAc",
+    "name": "G-Max Cannonade",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!KQPkuhqygFNFZAZg",
+    "_id": "KQPkuhqygFNFZAZg",
+    "name": "Gigavolt Havoc",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!KlatGOHvcLttY7zp",
+    "_id": "KlatGOHvcLttY7zp",
+    "name": "Conseils Critiques",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!KpVwW9htBLemeOUW",
+    "_id": "KpVwW9htBLemeOUW",
+    "name": "Max Flare",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!L0bIqzozC7ec4O3T",
+    "_id": "L0bIqzozC7ec4O3T",
+    "name": "Light of Ruin",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!LaxMwhFm3DWDndFz",
+    "_id": "LaxMwhFm3DWDndFz",
+    "name": "Miracle Eye",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Miracle Eye may be activated as a Rapid Action on the user's turn. For the rest of the turn, the user's Psychic-Type Moves can hit and affect Dark-Type targets, and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those.",
+        "set": "Miracle Eye may be activated as a Trainer or Pokémon Action on the user's turn. For the rest of the turn, the user's Psychic-Type Moves can hit and affect Dark-Type targets, and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those."
+      },
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Rapid Action"
+        ],
+        "set": [
+          "Trainer or Pokémon Action"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!M9ta8DsMH0IAjxRk",
+    "_id": "M9ta8DsMH0IAjxRk",
+    "name": "Continental Crush",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 4, Ranged Blast 4",
+        "set": "Range 4, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!MHFAubnAook0gcH3",
+    "_id": "MHFAubnAook0gcH3",
+    "name": "Bleakwind Storm",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!MLCGs5okqB4BLJKc",
+    "_id": "MLCGs5okqB4BLJKc",
+    "name": "Météores",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!MQBFwd6gyr0JtnVf",
+    "_id": "MQBFwd6gyr0JtnVf",
+    "name": "Springtide Storm",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!N0EkteKIFV2WtAJ6",
+    "_id": "N0EkteKIFV2WtAJ6",
+    "name": "Vol Magnétik",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Le lanceur gagne le Talent Lévitation pendant 5 tours. Vol Magnétik peut être activée en tant qu'Action Rapide si le lanceur reçoit par ailleurs une action qui consomme un Ordre.",
+        "set": "Le lanceur gagne le Talent Lévitation pendant 5 tours. Vol Magnétik peut être activée en tant qu'Action de Dresseur ou de Pokémon si le lanceur reçoit par ailleurs une action qui consomme un Ordre."
+      },
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Rapid Action"
+        ],
+        "set": [
+          "Trainer or Pokémon Action"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!NDaELrAqYhhYIDtR",
+    "_id": "NDaELrAqYhhYIDtR",
+    "name": "G-Max Befuddle",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!NRJvt1V8CXTzEBER",
+    "_id": "NRJvt1V8CXTzEBER",
+    "name": "Suggestion",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ODezCmXA3509k122",
+    "_id": "ODezCmXA3509k122",
+    "name": "Odor Sleuth",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Odor Sleuth may be activated as a Rapid Action on the user's turn. For the rest of the turn, the user's Normal-Type and Fighting-Type Moves can hit and affect Ghost-Type targets, and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those.",
+        "set": "Odor Sleuth may be activated as a Trainer or Pokémon Action on the user's turn. For the rest of the turn, the user's Normal-Type and Fighting-Type Moves can hit and affect Ghost-Type targets, and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those."
+      },
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Rapid Action"
+        ],
+        "set": [
+          "Trainer or Pokémon Action"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!OQ5JZ41HeWLpNoqZ",
+    "_id": "OQ5JZ41HeWLpNoqZ",
+    "name": "G-Max Terror",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!OaCO337ux9X8zQ2s",
+    "_id": "OaCO337ux9X8zQ2s",
+    "name": "Blizzard",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 4, Ranged Blast 2",
+        "set": "Range 4, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Oh3NlhcWgDibILBW",
+    "_id": "Oh3NlhcWgDibILBW",
+    "name": "Thunder Cage",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!P99tI6s2dNCFL4Wt",
+    "_id": "P99tI6s2dNCFL4Wt",
+    "name": "Max Desolation",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!PCE42hdFSB3on0bl",
+    "_id": "PCE42hdFSB3on0bl",
+    "name": "Terrorize",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 4, Ranged Blast 2",
+        "set": "Range 4, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!PLwhQcxjLHm9O0YV",
+    "_id": "PLwhQcxjLHm9O0YV",
+    "name": "Subzero Slammer",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!PbgJk2qb0fzY4qKE",
+    "_id": "PbgJk2qb0fzY4qKE",
+    "name": "G-Max Steelsurge",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Set 6 square meters of Sharp Spike hazards within a 6 meter radius of the Center of the Ranged Blast, which Function as Steel-Type Stealth Rocks.\nRequirement: Copperajah is Gigantamaxed and has a Steel Type Move.",
+        "set": "Set 6 square meters of Sharp Spike hazards within a 6 meter radius of the Center of the Blast, which Function as Steel-Type Stealth Rocks.\nRequirement: Copperajah is Gigantamaxed and has a Steel Type Move."
+      },
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!QFCfi7J86ldekgUT",
+    "_id": "QFCfi7J86ldekgUT",
+    "name": "Devastating Drake",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!QRfN4gwmIkwNbBvY",
+    "_id": "QRfN4gwmIkwNbBvY",
+    "name": "Garde",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Avant ou après qu&#39;un Pokémon à portée de Déplacement ne soit touché par une Capacité, il est possible d&#39;utiliser une Action de Déplacement  (s'il ne l'a pas déjà utilisé cette manche) pour déplacer d&#39;1 mètre la cible ou l&#39;attaquant, puis se positionner à sa place.</p><p>Suite au déplacement, ce Pokémon devient la cible du jet de précision et de tous les effets que la cible protégée aurait dû subir lorsque l&#39;attaque touche finalement. Le Pokémon doit jeter <b>1d100 + (3 * Loyauté du Lanceur)</b>. Sur un <b>75+</b>, il utilise alors 100 % de ses défenses pour réduire les dégâts de l&#39;attaque. (Sur un effet de zone où la cible de l&#39;attaque et le protecteur seraient à la fois affectés, le protecteur subit donc 2 fois les effets.)</p><p>Après avoir résolu le jet définissant l&#39;intensité des Défenses, vous pouvez déclarer une Réaction pour augmenter votre esquive puis prendre votre tour suite à l'adversaire.</p><p>Un Pokémon maximum peut faire une Garde lors du tour du Pokémon Attaquant initial.</p><p>Un Dresseur peut faire une Garde librement, sans conditon de Loyauté.</p>",
+        "set": "<p>Avant ou après qu&#39;un Pokémon à portée de Déplacement ne soit touché par une Capacité, il est possible d&#39;utiliser une Action de Mouvement  (s'il ne l'a pas déjà utilisé cette manche) pour déplacer d&#39;1 mètre la cible ou l&#39;attaquant, puis se positionner à sa place.</p><p>Suite au déplacement, ce Pokémon devient la cible du jet de précision et de tous les effets que la cible protégée aurait dû subir lorsque l&#39;attaque touche finalement. Le Pokémon doit jeter <b>1d100 + (3 * Loyauté du Lanceur)</b>. Sur un <b>75+</b>, il utilise alors 100 % de ses défenses pour réduire les dégâts de l&#39;attaque. (Sur un effet de zone où la cible de l&#39;attaque et le protecteur seraient à la fois affectés, le protecteur subit donc 2 fois les effets.)</p><p>Après avoir résolu le jet définissant l&#39;intensité des Défenses, vous pouvez déclarer une Réaction pour augmenter votre esquive puis prendre votre tour suite à l'adversaire.</p><p>Un Pokémon maximum peut faire une Garde lors du tour du Pokémon Attaquant initial.</p><p>Un Dresseur peut faire une Garde librement, sans conditon de Loyauté.</p>"
+      }
+    ]
+  },
+  {
+    "_key": "!items!QtvLr7C9RiIVz5o7",
+    "_id": "QtvLr7C9RiIVz5o7",
+    "name": "Max Phantasm",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RSFAIi0CEhp3E1Gd",
+    "_id": "RSFAIi0CEhp3E1Gd",
+    "name": "Shadow Surge",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As a Shift Action, the user may Move to any open square in Shadow Surge’s area of effect without provoking any Attacks of Opportunity.",
+        "set": "As a Movement Action, the user may Move to any open square in Shadow Surge’s area of effect without provoking any Attacks of Opportunity."
+      }
+    ]
+  },
+  {
+    "_key": "!items!RcBZ1aZTOfSP0JrD",
+    "_id": "RcBZ1aZTOfSP0JrD",
+    "name": "G-Max Stun Shock",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RgdTyKyjjMdmsTMx",
+    "_id": "RgdTyKyjjMdmsTMx",
+    "name": "Max Overgrowth",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RsodOe0rHPu1aOd3",
+    "_id": "RsodOe0rHPu1aOd3",
+    "name": "Black Hole Eclipse",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RyKdS3yRZjvCBXPz",
+    "_id": "RyKdS3yRZjvCBXPz",
+    "name": "Sandsear Storm",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!SFmZhpOIMDavCi6D",
+    "_id": "SFmZhpOIMDavCi6D",
+    "name": "G-Max Depletion",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!SSbH74xRRLbvnzVT",
+    "_id": "SSbH74xRRLbvnzVT",
+    "name": "Ruée d’Or",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 4, Ranged Blast 2",
+        "set": "Range 4, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!SY3j4DR2EGyRkvRr",
+    "_id": "SY3j4DR2EGyRkvRr",
+    "name": "Maneuver: Disengage",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Shift",
+        "set": "Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!TPm4Ml8gUM4sjXL6",
+    "_id": "TPm4Ml8gUM4sjXL6",
+    "name": "Surchauffe",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Taiu7gMLWELeO6sN",
+    "_id": "Taiu7gMLWELeO6sN",
+    "name": "Typhon Fulgurant",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!VDw86Z9maYLw2a59",
+    "_id": "VDw86Z9maYLw2a59",
+    "name": "Clamp",
+    "_ops": [
+      {
+        "path": "system.category",
+        "expect": "Static",
+        "set": "Status"
+      }
+    ]
+  },
+  {
+    "_key": "!items!VZKr97dAK3WrtSlz",
+    "_id": "VZKr97dAK3WrtSlz",
+    "name": "Comeuppance",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may use Comeuppance as a Reaction Move upon being Hit by a Damaging Move, using up their next Standard Action as Normal. During the next turn where they have an available Standard Action, the user may Shift and then use Comeuppance, causing all Adjacent foes to lose X HP, where X is the amount of Damage taken since declaring use of Comeuppance (Loss of life through effects such as Poison is not 'Damage'). Until Bide is released, the user may not voluntarily trigger any other effects that would use a Standard Action or prevent a Standard Action from being used.",
+        "set": "The user may use Comeuppance as a Reaction Move upon being Hit by a Damaging Move, using up their next Trainer or Pokémon Action as Normal. During the next turn where they have an available Trainer or Pokémon Action, the user may Shift and then use Comeuppance, causing all Adjacent foes to lose X HP, where X is the amount of Damage taken since declaring use of Comeuppance (Loss of life through effects such as Poison is not 'Damage'). Until Bide is released, the user may not voluntarily trigger any other effects that would use a Trainer or Pokémon Action or prevent a Trainer or Pokémon Action from being used."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Vx1ITZlcgoJD2IUM",
+    "_id": "Vx1ITZlcgoJD2IUM",
+    "name": "G-Max Volt Crash",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!WEKEWAjdv0y0Rk50",
+    "_id": "WEKEWAjdv0y0Rk50",
+    "name": "Maneuver: Intercept Melee",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger: An Ally within Movement Range is hit by an adjacent for.\nEffect: You move to the Ally and Push the triggering Ally 1 Meter away from you, and Shift to occupy their space, and are hit by the triggering attack.\n\nNote: If the target that was Intercepted was hit by an Area of Effect Move, and the 1 meter push does not remove them from the Area of Effect, the Intercept has no effect since they are still in the area of the attack – it would cause the Interceptor to be hit by the Move however.\n\nAdditional Rules:\n» Pokémon and Trainers may only Intercept against Priority and Interrupt Moves if they are faster than the user of those Moves.\n» Moves that cannot miss (such as Aura Sphere or Swift) cannot be Intercepted.\n» Pokémon and Trainers cannot attempt Intercepts if they are Asleep, Confused, Enraged, Frozen, Stuck, Paralyzed, or otherwise unable to move.\n» Intercepts may not be used to move the Intercepting Pokémon or Trainer OUT of the way of an attack. They will always be hit, regardless.\n» Pokémon may spend Spirit down to -1 to Intercept.\n» Trainers by default may only Intercept using a Full Action, Interrupt.\n» Pokémon by default may only Intercept by spending their Shift & Rapid Action + 1 Spirit, as an Interrupt.",
+        "set": "Trigger: An Ally within Movement Range is hit by an adjacent for.\nEffect: You move to the Ally and Push the triggering Ally 1 Meter away from you, and Shift to occupy their space, and are hit by the triggering attack.\n\nNote: If the target that was Intercepted was hit by an Area of Effect Move, and the 1 meter push does not remove them from the Area of Effect, the Intercept has no effect since they are still in the area of the attack – it would cause the Interceptor to be hit by the Move however.\n\nAdditional Rules:\n» Pokémon and Trainers may only Intercept against Priority and Interrupt Moves if they are faster than the user of those Moves.\n» Moves that cannot miss (such as Aura Sphere or Swift) cannot be Intercepted.\n» Pokémon and Trainers cannot attempt Intercepts if they are Asleep, Confused, Enraged, Frozen, Stuck, Paralyzed, or otherwise unable to move.\n» Intercepts may not be used to move the Intercepting Pokémon or Trainer OUT of the way of an attack. They will always be hit, regardless.\n» Pokémon may spend Spirit down to -1 to Intercept.\n» Trainers by default may only Intercept using both a Trainer Action and a Movement Action, Interrupt.\n» Pokémon by default may only Intercept by spending their Shift & Trainer or Pokémon Action + 1 Spirit, as an Interrupt."
+      }
+    ]
+  },
+  {
+    "_key": "!items!XKnzCG5ZGzGWMl5n",
+    "_id": "XKnzCG5ZGzGWMl5n",
+    "name": "Phytomixeur",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!XteYd5rxLc3PYt9N",
+    "_id": "XteYd5rxLc3PYt9N",
+    "name": "High Horsepower",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "High Horsepower may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, High Horsepower gains Smite.",
+        "set": "High Horsepower may be used as a Free Action at the end of a Sprint Maneuver taken as a Trainer or Pokémon Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, High Horsepower gains Smite."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Y4a0mYc5kRDAzG1Y",
+    "_id": "Y4a0mYc5kRDAzG1Y",
+    "name": "Poltergeist",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Y5R5mbVcGq6fwoFj",
+    "_id": "Y5R5mbVcGq6fwoFj",
+    "name": "Defense Curl",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user becomes Curled Up. While Curled Up, the user becomes immune to Critical Hits, and gains 10 Damage Reduction and +1 Defense Combat Stage. However, while Curled Up, the user is Slowed and their Accuracy is lowered by 4. The user may stop being Curled Up as a Rapid Action, or if they are Recalled or Take a Breather. If the user has Rollout or Ice Ball in their Move List, they do not become Slowed while Curled Up, and the user gains a +10 bonus to the damage rolls of those Moves and does not suffer Accuracy Penalties from being Curled Up when using those moves.",
+        "set": "The user becomes Curled Up. While Curled Up, the user becomes immune to Critical Hits, and gains 10 Damage Reduction and +1 Defense Combat Stage. However, while Curled Up, the user is Slowed and their Accuracy is lowered by 4. The user may stop being Curled Up as a Trainer or Pokémon Action, or if they are Recalled or Take a Breather. If the user has Rollout or Ice Ball in their Move List, they do not become Slowed while Curled Up, and the user gains a +10 bonus to the damage rolls of those Moves and does not suffer Accuracy Penalties from being Curled Up when using those moves."
+      }
+    ]
+  },
+  {
+    "_key": "!items!YZGGwqfKyRQnoNcJ",
+    "_id": "YZGGwqfKyRQnoNcJ",
+    "name": "Joie Exubérante",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!YifD0yykQGFkNnd1",
+    "_id": "YifD0yykQGFkNnd1",
+    "name": "Réaction Imprévisible (autre cible)",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Zd5zIiSeQFZidPBO",
+    "_id": "Zd5zIiSeQFZidPBO",
+    "name": "Constriction",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Réduit la MdS en Vitesse de la cible de -1. Constriction peut être utilisée en tant qu'Action Rapide contre les cibles que le lanceur a Saisies et touche automatiquement lorsqu'elle est exécutée de cette manière.",
+        "set": "Réduit la MdS en Vitesse de la cible de -1. Constriction peut être utilisée en tant qu'Action de Dresseur ou de Pokémon contre les cibles que le lanceur a Saisies et touche automatiquement lorsqu'elle est exécutée de cette manière."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Zi3FxQffHkS00SRL",
+    "_id": "Zi3FxQffHkS00SRL",
+    "name": "Jugement",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZoXpw5toedUO5wDe",
+    "_id": "ZoXpw5toedUO5wDe",
+    "name": "Psycho Boost",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!aNbWAqeHuGh8H7fN",
+    "_id": "aNbWAqeHuGh8H7fN",
+    "name": "Relic Song",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "All legal targets fall Asleep on 75+. As long as Meloetta knows Relic Song, it may change between Aria Form and Step Form as a Rapid Action when using Relic Song or as a Standard Action otherwise. Both Aria and Step Form must be statted with the same HP Stat.",
+        "set": "All legal targets fall Asleep on 75+. As long as Meloetta knows Relic Song, it may change between Aria Form and Step Form as a Trainer or Pokémon Action when using Relic Song or as a Trainer or Pokémon Action otherwise. Both Aria and Step Form must be statted with the same HP Stat."
+      }
+    ]
+  },
+  {
+    "_key": "!items!afht6yqPDHp1VwS7",
+    "_id": "afht6yqPDHp1VwS7",
+    "name": "Astral Barrage",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!aqU3vvqPB8t4NZzu",
+    "_id": "aqU3vvqPB8t4NZzu",
+    "name": "G-Max Sweetness",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!atMYeO9JzM3FPlJl",
+    "_id": "atMYeO9JzM3FPlJl",
+    "name": "Max Starfall",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!c68ct6JUUpPfIe1J",
+    "_id": "c68ct6JUUpPfIe1J",
+    "name": "Headlong Rush",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user's Defense and Special Defense are each lowered by 1 Combat Stage.\\nHeadlong Rush may be used as a Free Action at the end of a Sprit Maneuver taken as a Standard Action, as long as the user Shifted as least 3 meters in a straight line towards the target. When used this way, Headlong Rush Trips the target on a hit",
+        "set": "The user's Defense and Special Defense are each lowered by 1 Combat Stage.\\nHeadlong Rush may be used as a Free Action at the end of a Sprit Maneuver taken as a Trainer or Pokémon Action, as long as the user Shifted as least 3 meters in a straight line towards the target. When used this way, Headlong Rush Trips the target on a hit"
+      }
+    ]
+  },
+  {
+    "_key": "!items!cNPdpBY2B66rSxoU",
+    "_id": "cNPdpBY2B66rSxoU",
+    "name": "Passe-Cadeau",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Rapid Action",
+          "Target 1"
+        ],
+        "set": [
+          "Trainer or Pokémon Action",
+          "Target 1"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!cQjFQ21hgYxXU7Zy",
+    "_id": "cQjFQ21hgYxXU7Zy",
+    "name": "Shadow Storm",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!dM7JNhVHOmnTxRhy",
+    "_id": "dM7JNhVHOmnTxRhy",
+    "name": "Toile Élek",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 4, Ranged Blast 2",
+        "set": "Range 4, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!e2FzQAiHpLJio4Dm",
+    "_id": "e2FzQAiHpLJio4Dm",
+    "name": "Barreling Charge [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As a Rapid Action, the user may relocate itself to any open square in Barreling Charge’s area of effect (not provoking any Attacks of Opportunity). If the user Shifted before using this Move, its DB increases to 11.\n",
+        "set": "As a Trainer or Pokémon Action, the user may relocate itself to any open square in Barreling Charge’s area of effect (not provoking any Attacks of Opportunity). If the user Shifted before using this Move, its DB increases to 11.\n"
+      }
+    ]
+  },
+  {
+    "_key": "!items!gBjnwPNmaFiIeqIs",
+    "_id": "gBjnwPNmaFiIeqIs",
+    "name": "Maneuver: Grapple",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You and the target each make opposed Combat or Athletics Checks. If you win, you and the target each become Grappled, and you gain Dominance in the Grapple.\n\nPokémon and Trainers that are Grappled\n» Are Vulnerable\n» Cannot take Shift Actions, or any actions that would cause them to Shift.\n» Gain a -6 penalty to Accuracy Rolls if targeting anyone outside the Grapple.\n» Additionally, Grapple has other effects on whether the target has or doesn't have Dominance.\n\nIf a target begins their turn as a part of a Grapple but with no Dominance, they may choose to contest the Grapple as a Full Action. If they do, all participants make opposed Combat or Athletics Checks. Whoever wins then may choose to either continue the Grapple and gain Dominance, or to end the Grapple.\n\nIf a target has the Phasing or Teleporter Capability, they may also use those to escape from a Grapple on their turn with no check required.\n\nIf a target begins their turn as part of a Grapple and has Dominance, they may take one of the following actions as a Full Action.\n» End the Grapple.\n» Secure: They gain a +3 Bonus to the next opposed check they make in the Grapple.\n» Attack: They may automatically hit with an Unarmed Struggle Attack.\n» Move: They Shift, dragging the other person in the grapple with them. The user's Movement Capability is lowered by the other grappler's Weight Class.",
+        "set": "You and the target each make opposed Combat or Athletics Checks. If you win, you and the target each become Grappled, and you gain Dominance in the Grapple.\n\nPokémon and Trainers that are Grappled\n» Are Vulnerable\n» Cannot take Movement Actions, or any actions that would cause them to Shift.\n» Gain a -6 penalty to Accuracy Rolls if targeting anyone outside the Grapple.\n» Additionally, Grapple has other effects on whether the target has or doesn't have Dominance.\n\nIf a target begins their turn as a part of a Grapple but with no Dominance, they may choose to contest the Grapple as both a Trainer or Pokémon Action and a Movement Action. If they do, all participants make opposed Combat or Athletics Checks. Whoever wins then may choose to either continue the Grapple and gain Dominance, or to end the Grapple.\n\nIf a target has the Phasing or Teleporter Capability, they may also use those to escape from a Grapple on their turn with no check required.\n\nIf a target begins their turn as part of a Grapple and has Dominance, they may take one of the following actions as both a Trainer or Pokémon Action and a Movement Action.\n» End the Grapple.\n» Secure: They gain a +3 Bonus to the next opposed check they make in the Grapple.\n» Attack: They may automatically hit with an Unarmed Struggle Attack.\n» Move: They Shift, dragging the other person in the grapple with them. The user's Movement Capability is lowered by the other grappler's Weight Class."
+      }
+    ]
+  },
+  {
+    "_key": "!items!gU1Qn1NIwnV04RGs",
+    "_id": "gU1Qn1NIwnV04RGs",
+    "name": "G-Max Vine Lash",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!gjJCmUqOke3rU4WR",
+    "_id": "gjJCmUqOke3rU4WR",
+    "name": "Storm of Gold",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!gnByE6b5SghvfB4U",
+    "_id": "gnByE6b5SghvfB4U",
+    "name": "Ralliement",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>1/scène : indiquez un point de ralliement à 9 m ou moins de vous. Les Dresseurs et Pokémon alliés peuvent s'y rendre sans utiliser leur Action de Déplacement ; à 4 m ou moins de ce point, ils continuent de se déplacer librement tant qu'ils restent à cette portée.</p><p>Les usages du Trait se décomptent sur cette Capacité.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.clTXwE9MhcXb4Lom]{Ralliement}.</em></p>",
+        "set": "<p>1/scène : indiquez un point de ralliement à 9 m ou moins de vous. Les Dresseurs et Pokémon alliés peuvent s'y rendre sans utiliser leur Action de Mouvement ; à 4 m ou moins de ce point, ils continuent de se déplacer librement tant qu'ils restent à cette portée.</p><p>Les usages du Trait se décomptent sur cette Capacité.</p><p><em>Capacité du Trait @UUID[Compendium.pe.feats.Item.clTXwE9MhcXb4Lom]{Ralliement}.</em></p>"
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!gveuFziR9VC8Q87S",
+    "_id": "gveuFziR9VC8Q87S",
+    "name": "Max Darkness",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!hhrt3v2JFeROi3w8",
+    "_id": "hhrt3v2JFeROi3w8",
+    "name": "Miroir-Tir",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 2",
+        "set": "Range 6, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!hwvJGhwdnp1n7VAE",
+    "_id": "hwvJGhwdnp1n7VAE",
+    "name": "Light That Burns The Sky",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 5",
+        "set": "Range 12, Blast 5"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ix0PLvXFW4kkaQAw",
+    "_id": "ix0PLvXFW4kkaQAw",
+    "name": "G-Max Wildfire",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!jam3Tqd8arclLpHn",
+    "_id": "jam3Tqd8arclLpHn",
+    "name": "Destiny Bond",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Friendly",
+          "Rapid Action"
+        ],
+        "set": [
+          "Friendly",
+          "Trainer or Pokémon Action"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!joCaLnLmgcLh36ym",
+    "_id": "joCaLnLmgcLh36ym",
+    "name": "Acid Armor",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Set-Up Effect: The user becomes Liquefied. While Liquefied, the user is Slowed and cannot take Standard Actions except to Resolve the effect of Acid Armor, the user's Movement is never obstructed by rough or slow terrain, and the user can shift even through the smallest openings. Furthermore, while Liquefied, the user is completely immune to all Physical damage and becomes completely invisible if fully submerged in any liquid. Resolution Effect: The user gains 1 Defense Combat Stage, then stops being liquified.",
+        "set": "Set-Up Effect: The user becomes Liquefied. While Liquefied, the user is Slowed and cannot take Trainer or Pokémon Actions except to Resolve the effect of Acid Armor, the user's Movement is never obstructed by rough or slow terrain, and the user can shift even through the smallest openings. Furthermore, while Liquefied, the user is completely immune to all Physical damage and becomes completely invisible if fully submerged in any liquid. Resolution Effect: The user gains 1 Defense Combat Stage, then stops being liquified."
+      }
+    ]
+  },
+  {
+    "_key": "!items!jr7FHDZDVD4H4N5c",
+    "_id": "jr7FHDZDVD4H4N5c",
+    "name": "Max Flutterby",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!kVi9L3pHt4UQIo1F",
+    "_id": "kVi9L3pHt4UQIo1F",
+    "name": "Infernal Parade",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!kvvdzOdMFvhMbQga",
+    "_id": "kvvdzOdMFvhMbQga",
+    "name": "Brouillard",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 5, Ranged Blast 3",
+        "set": "Range 5, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!l4p05yXG18mVdd3E",
+    "_id": "l4p05yXG18mVdd3E",
+    "name": "In Extremis",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Standard Action",
+        "set": "Daily - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!lIwYU1hqCPrX5zoL",
+    "_id": "lIwYU1hqCPrX5zoL",
+    "name": "Max Lightning",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "12, Ranged Blast 4, Max",
+        "set": "At-Will"
+      },
+      {
+        "path": "system.range",
+        "expect": "Field",
+        "set": "Range 12, Blast 4"
+      },
+      {
+        "path": "system.keywords",
+        "expect": [],
+        "set": [
+          "Max"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!lhaZXnE2PfttWp41",
+    "_id": "lhaZXnE2PfttWp41",
+    "name": "Maneuver: Attack of Opportunity",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You may make a Struggle Attack against the triggering foe as an Interrupt. You may use Attack of Opportunity only once per round. Attacks of Opportunity cannot be made by Sleeping, Flinched, or Paralyzed targets.\n\nAttacks of Opportunity can be triggered in multiple ways:\n» An adjacent foe uses a Push, Grapple, Disarm, Trip, or Dirty Trick Maneuver that does not target you.\n» An adjacent foe stands up.\n» An adjacent foe uses a Ranged Attack that does not target someone adjacent to it.\n» An adjacent foe uses a Standard Action to pick up or retrieve an item.\n» An adjacent foe Shifts out of a Square adjacent to you.",
+        "set": "You may make a Struggle Attack against the triggering foe as an Interrupt. You may use Attack of Opportunity only once per round. Attacks of Opportunity cannot be made by Sleeping, Flinched, or Paralyzed targets.\n\nAttacks of Opportunity can be triggered in multiple ways:\n» An adjacent foe uses a Push, Grapple, Disarm, Trip, or Dirty Trick Maneuver that does not target you.\n» An adjacent foe stands up.\n» An adjacent foe uses a Ranged Attack that does not target someone adjacent to it.\n» An adjacent foe uses a Trainer or Pokémon Action to pick up or retrieve an item.\n» An adjacent foe Shifts out of a Square adjacent to you."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Free, 1/Round, Interrupt",
+        "set": "Free Action, 1/Round, Interrupt"
+      }
+    ]
+  },
+  {
+    "_key": "!items!nU18EwUPSjDox8uj",
+    "_id": "nU18EwUPSjDox8uj",
+    "name": "G-Max Resonance",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!nc8hnS95DMCkfo9z",
+    "_id": "nc8hnS95DMCkfo9z",
+    "name": "Téléguidage",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!nzd3auiq1JwJFmCb",
+    "_id": "nzd3auiq1JwJFmCb",
+    "name": "Étreinte",
+    "_ops": [
+      {
+        "path": "system.category",
+        "expect": "Static",
+        "set": "Status"
+      }
+    ]
+  },
+  {
+    "_key": "!items!o6wife5VrFBFZDkn",
+    "_id": "o6wife5VrFBFZDkn",
+    "name": "Genesis Supernova",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!oKd3bholSLtezIEv",
+    "_id": "oKd3bholSLtezIEv",
+    "name": "Syrup Bomb",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 4, Ranged Blast 2",
+        "set": "Range 4, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!oUSTSfnfKBXLFAeN",
+    "_id": "oUSTSfnfKBXLFAeN",
+    "name": "En avant !",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!pKdqqo94MGnwEnQk",
+    "_id": "pKdqqo94MGnwEnQk",
+    "name": "Paré à tout",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!pRxBTVSGS7ScdK5s",
+    "_id": "pRxBTVSGS7ScdK5s",
+    "name": "Surf",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As a Shift Action, the user may Move to any open square in Surf 's area of effect without provoking any Attacks of Opportunity.",
+        "set": "As a Movement Action, the user may Move to any open square in Surf 's area of effect without provoking any Attacks of Opportunity."
+      }
+    ]
+  },
+  {
+    "_key": "!items!pWHQNlyG1FYQmAJP",
+    "_id": "pWHQNlyG1FYQmAJP",
+    "name": "Crushing Flames",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 2",
+        "set": "Range 6, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!qNmmSuKBaM0usZkQ",
+    "_id": "qNmmSuKBaM0usZkQ",
+    "name": "Breackneck Blitz",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "May be physical or special, user's choice. This Move may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target.",
+        "set": "May be physical or special, user's choice. This Move may be used as a Free Action at the end of a Sprint Maneuver taken as a Trainer or Pokémon Action, as long as the user Shifted at least 3 meters in a straight line towards the target."
+      }
+    ]
+  },
+  {
+    "_key": "!items!qWhz5Z5CCjZ1I4ma",
+    "_id": "qWhz5Z5CCjZ1I4ma",
+    "name": "Fume Bomb [CR]",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 5, Ranged Blast 3",
+        "set": "Range 5, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!qdo0BjH3z24bbnKM",
+    "_id": "qdo0BjH3z24bbnKM",
+    "name": "Neverending Nightmare",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!qr4KlUjcvrFdScPt",
+    "_id": "qr4KlUjcvrFdScPt",
+    "name": "Max Hailstorm",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!qxHWkyXLDPYHsEtp",
+    "_id": "qxHWkyXLDPYHsEtp",
+    "name": "Toucher Mental",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!rZUDHS6ffbvoI6CR",
+    "_id": "rZUDHS6ffbvoI6CR",
+    "name": "Max Steelspike",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!riD6q0hp8eSn1vpn",
+    "_id": "riD6q0hp8eSn1vpn",
+    "name": "Egg Bomb",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 5, Ranged Blast 2",
+        "set": "Range 5, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!slDLn3tC9ILVyk3r",
+    "_id": "slDLn3tC9ILVyk3r",
+    "name": "Techno Blast",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 2",
+        "set": "Range 6, Blast 2"
+      }
+    ]
+  },
+  {
+    "_key": "!items!t7KycxYS3jTTFMZI",
+    "_id": "t7KycxYS3jTTFMZI",
+    "name": "Maneuver: Intercept Ranged",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger: A Ranged X-Target Attack passes within your Movement Range.\nEffect: Select a Square within your Movement Range that lies directly between the source of the Attack and the target of the Attack. You take the Attack instead of its intended target.\n\nAdditional Rules:\n» Pokémon and Trainers may only Intercept against Priority and Interrupt Moves if they are faster than the user of those Moves.\n» Moves that cannot miss (such as Aura Sphere or Swift) cannot be Intercepted.\n» Pokémon and Trainers cannot attempt Intercepts if they are Asleep, Confused, Enraged, Frozen, Stuck, Paralyzed, or otherwise unable to move.\n» Intercepts may not be used to move the Intercepting Pokémon or Trainer OUT of the way of an attack. They will always be hit, regardless.\n» Pokémon may spend Spirit down to -1 to Intercept.\n» Trainers by default may only Intercept using a Full Action, Interrupt.\n» Pokémon by default may only Intercept by spending their Shift & Rapid Action + 1 Spirit, as an Interrupt.",
+        "set": "Trigger: A Ranged X-Target Attack passes within your Movement Range.\nEffect: Select a Square within your Movement Range that lies directly between the source of the Attack and the target of the Attack. You take the Attack instead of its intended target.\n\nAdditional Rules:\n» Pokémon and Trainers may only Intercept against Priority and Interrupt Moves if they are faster than the user of those Moves.\n» Moves that cannot miss (such as Aura Sphere or Swift) cannot be Intercepted.\n» Pokémon and Trainers cannot attempt Intercepts if they are Asleep, Confused, Enraged, Frozen, Stuck, Paralyzed, or otherwise unable to move.\n» Intercepts may not be used to move the Intercepting Pokémon or Trainer OUT of the way of an attack. They will always be hit, regardless.\n» Pokémon may spend Spirit down to -1 to Intercept.\n» Trainers by default may only Intercept using both a Trainer or Pokémon Action and a Movement Action, Interrupt.\n» Pokémon by default may only Intercept by spending their Shift & Trainer or Pokémon Action + 1 Spirit, as an Interrupt."
+      }
+    ]
+  },
+  {
+    "_key": "!items!tNexDVIwrtPBsV0u",
+    "_id": "tNexDVIwrtPBsV0u",
+    "name": "Telekinesis",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The target becomes Lifted. While Lifted, they gain the Levitate Ability, are Slowed, and lose all Movement Capabilities except for the Levitate 4 granted by Levitate (reduced to 2 by the Slow condition). While Lifted, the user may not apply any Evasion bonuses to determine whether they are hit by Moves or not. The Lifted target may use a Shift Action to roll 1d20; on a result of 16+, they stop being Lifted. *Grants Telekinetic",
+        "set": "The target becomes Lifted. While Lifted, they gain the Levitate Ability, are Slowed, and lose all Movement Capabilities except for the Levitate 4 granted by Levitate (reduced to 2 by the Slow condition). While Lifted, the user may not apply any Evasion bonuses to determine whether they are hit by Moves or not. The Lifted target may use a Movement Action to roll 1d20; on a result of 16+, they stop being Lifted. *Grants Telekinetic"
+      }
+    ]
+  },
+  {
+    "_key": "!items!tv71wOmIjYSsNWth",
+    "_id": "tv71wOmIjYSsNWth",
+    "name": "Réaction Imprévisible",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!uCkpzq8pkcnUVBeh",
+    "_id": "uCkpzq8pkcnUVBeh",
+    "name": "Shadow Devastation",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 3",
+        "set": "Range 8, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!updKSTwGuQaZfbTk",
+    "_id": "updKSTwGuQaZfbTk",
+    "name": "Muddy Water",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As a Shift Action, the user may Move to any open square in Muddy Water's area of effect without provoking any Attacks of Opportunity. On 75+, the Précision (PRÉ) of all targets is lowered by 1 MdS.",
+        "set": "As a Movement Action, the user may Move to any open square in Muddy Water's area of effect without provoking any Attacks of Opportunity. On 75+, the Précision (PRÉ) of all targets is lowered by 1 MdS."
+      }
+    ]
+  },
+  {
+    "_key": "!items!v4bHO8kViuXeDQOu",
+    "_id": "v4bHO8kViuXeDQOu",
+    "name": "Core Enforcer",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!vjdd7pZpSg65GWJA",
+    "_id": "vjdd7pZpSg65GWJA",
+    "name": "Shadow Lift",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The target becomes Lifted. While Lifted, they gain the Levitate Ability, are Slowed, and lose all Movement Capabilities except for the Levitate 4 granted by Levitate (reduced to 2 by the Slow condition). While Lifted, the user is considered Vulnerable. The Lifted target may use a Shift Action to roll 1d20; on a result of 16+, they stop being Lifted.",
+        "set": "The target becomes Lifted. While Lifted, they gain the Levitate Ability, are Slowed, and lose all Movement Capabilities except for the Levitate 4 granted by Levitate (reduced to 2 by the Slow condition). While Lifted, the user is considered Vulnerable. The Lifted target may use a Movement Action to roll 1d20; on a result of 16+, they stop being Lifted."
+      }
+    ]
+  },
+  {
+    "_key": "!items!w3zWfakjy3tNn9dg",
+    "_id": "w3zWfakjy3tNn9dg",
+    "name": "Exercice Fougueux",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x3 - Standard Action",
+        "set": "Daily x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!wH58mC5l9DR8W3hF",
+    "_id": "wH58mC5l9DR8W3hF",
+    "name": "Ion Deluge",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 5, Ranged Blast 3",
+        "set": "Range 5, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!wOCEsETMOUitqMNf",
+    "_id": "wOCEsETMOUitqMNf",
+    "name": "Caboche-Kaboum",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!wfPqkBCNoGkNVDeS",
+    "_id": "wfPqkBCNoGkNVDeS",
+    "name": "Maneuver: Hide",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "EOT - Shift Action",
+        "set": "EOT - Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!wwUrPk5W3ZGe7fYX",
+    "_id": "wwUrPk5W3ZGe7fYX",
+    "name": "G-Max Gold Rush",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 12, Ranged Blast 4",
+        "set": "Range 12, Blast 4"
+      }
+    ]
+  },
+  {
+    "_key": "!items!x8xJKEwM5Zp3jqGw",
+    "_id": "x8xJKEwM5Zp3jqGw",
+    "name": "Après Vous",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "<p>Action Rapide. La cible, qui doit être consentante, joue son tour de la manche immédiatement après la fin du vôtre, quelle que soit son Initiative. Si vous avez déjà joué durant cette manche, elle joue immédiatement après le combattant dont c'est le tour.</p><p>Ne peut viser qu'une cible qui n'a pas encore joué durant cette manche : sinon la Capacité est refusée et aucun usage n'est dépensé.</p>",
+        "set": "<p>Action de Dresseur ou de Pokémon. La cible, qui doit être consentante, joue son tour de la manche immédiatement après la fin du vôtre, quelle que soit son Initiative. Si vous avez déjà joué durant cette manche, elle joue immédiatement après le combattant dont c'est le tour.</p><p>Ne peut viser qu'une cible qui n'a pas encore joué durant cette manche : sinon la Capacité est refusée et aucun usage n'est dépensé.</p>"
+      },
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Rapid Action"
+        ],
+        "set": [
+          "Target 1",
+          "Trainer or Pokémon Action"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!xMOOlL7KzX5TSnTP",
+    "_id": "xMOOlL7KzX5TSnTP",
+    "name": "G-Max Centiferno",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xX6yyz0tVN64PBdc",
+    "_id": "xX6yyz0tVN64PBdc",
+    "name": "À toi de jouer !",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xe1I5wGhlScXmUBj",
+    "_id": "xe1I5wGhlScXmUBj",
+    "name": "Laser Pulse",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 6, Ranged Blast 3",
+        "set": "Range 6, Blast 3"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xxRjav6kNCLkivvr",
+    "_id": "xxRjav6kNCLkivvr",
+    "name": "Foresight",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Foresight may be activated as a Rapid Action on the user's turn. For the rest of the turn, the user's Normal-Type and Fighting-Type Moves can hit and affect Ghost-Type targets, and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those.",
+        "set": "Foresight may be activated as a Trainer or Pokémon Action on the user's turn. For the rest of the turn, the user's Normal-Type and Fighting-Type Moves can hit and affect Ghost-Type targets, and the user can see through the Illusion Ability, Moves with the Illusion keyword, and effect created by the Illusionist Capability, ignoring all effect from those."
+      },
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Rapid Action"
+        ],
+        "set": [
+          "Trainer or Pokémon Action"
+        ]
+      }
+    ]
+  },
+  {
+    "_key": "!items!yGs5kulOeY5C5uu3",
+    "_id": "yGs5kulOeY5C5uu3",
+    "name": "G-Max Gravitas",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ycYkRXu14KK2j9rZ",
+    "_id": "ycYkRXu14KK2j9rZ",
+    "name": "Max Mindstorm",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 9, Ranged Blast 6",
+        "set": "Range 9, Blast 6"
+      }
+    ]
+  },
+  {
+    "_key": "!items!zLwlE7U1UbssTSB6",
+    "_id": "zLwlE7U1UbssTSB6",
+    "name": "Oceanic Operetta",
+    "_ops": [
+      {
+        "path": "system.range",
+        "expect": "Range 8, Ranged Blast 2",
+        "set": "Range 8, Blast 2"
+      }
+    ]
+  }
+]

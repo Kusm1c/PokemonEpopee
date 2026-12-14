@@ -1,0 +1,26 @@
+[
+ {
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.CrZdaAJwy5UHjurj",
+  "_id": "CrZdaAJwy5UHjurj",
+  "name": "Cyclone (Tier 3)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the Wind Rider Ability <strong>gain +10 to their Initiative</strong>.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} <strong>gain +3 DB</strong>.</p></li><li><p>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability. <strong>Flying-Type creatures and creatures with the Wind Rider Ability gain an additional +2 bonus to their Fly and/or Levitate Capability, if able.</strong></p></li><li><p><strong>The Flying-Type now resists the Types it is normally weak against. Non-Flying Type creatures with the @UUID[Compendium.pe.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +10 Damage Reduction.</strong></p></li><li><p>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to <strong>6 minus their Weight Class</strong>. Additionally, all moves with the “Dash”, “Reckless”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</p></li></ul>",
+    "set": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the Wind Rider Ability <strong>gain +10 to their Initiative</strong>.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} <strong>gain +3 DB</strong>.</p></li><li><p>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability. <strong>Flying-Type creatures and creatures with the Wind Rider Ability gain an additional +2 bonus to their Fly and/or Levitate Capability, if able.</strong></p></li><li><p><strong>The Flying-Type now resists the Types it is normally weak against. Non-Flying Type creatures with the @UUID[Compendium.pe.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +10 Damage Reduction.</strong></p></li><li><p>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to <strong>6 minus their Weight Class</strong>. Additionally, all moves with the “Dash”, “Risky”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.HdTyaqw3uARLJjZf",
+  "_id": "HdTyaqw3uARLJjZf",
+  "name": "Gale (Tier 2)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the @UUID[Compendium.pe.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +5 to their Initiative.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} gain +2 DB.</p></li><li><p><strong>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability.</strong></p></li><li><p><strong>Flying-Type creatures and creatures with the @UUID[Compendium.pe.abilities.C6aRawvdZOrPx2xK]{Wind Rider} Ability treat their Flying-Type Moves as having the “Priority” Keyword.</strong></p></li><li><p><strong>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to 3 minus their Weight Class. Additionally, all moves with the “Dash”, “Reckless”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</strong></p></li></ul>",
+    "set": "<ul><li><p>Flying-Type creatures, creatures with the Fly and/or Levitate Movement Capabilities, and creatures with the @UUID[Compendium.pe.abilities.Item.C6aRawvdZOrPx2xK]{Wind Rider} Ability gain +5 to their Initiative.</p></li><li><p>Moves with the @CompSearch[moves keywords=Wind]{Wind Keyword} gain +2 DB.</p></li><li><p><strong>All creatures with the Fly Movement Capability receive a +1 bonus to that Capability.</strong></p></li><li><p><strong>Flying-Type creatures and creatures with the @UUID[Compendium.pe.abilities.C6aRawvdZOrPx2xK]{Wind Rider} Ability treat their Flying-Type Moves as having the “Priority” Keyword.</strong></p></li><li><p><strong>When Pushed, all creatures are Pushed an additional X meters (minimum of 0), where X is equal to 3 minus their Weight Class. Additionally, all moves with the “Dash”, “Risky”, and “Smite” Keywords without the “Push” Keyword gain the “Push” Keyword and receive the following effect: “Target(s) hit by this Move are Pushed 1 meter.”</strong></p></li></ul>"
+   }
+  ]
+ }
+]

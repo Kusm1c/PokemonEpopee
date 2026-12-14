@@ -1,4 +1,5 @@
 import { localizedTypeImage } from "../types/images.js";
+import { frequencyLabel } from "./move/labels.js";
 import { RuleElements } from "../rules/index.js";
 import { localize } from "../i18n.js";
 import { processGrantDeletions } from "../rules/rule-element/grant-item/helper.js";
@@ -410,7 +411,7 @@ class PTUItem extends Item {
     async sendToChat() {
         const tags = await (async () => {
             const tags = [];
-            if (this.system.frequency) tags.push({ slug: "frequency", label: game.i18n.localize("PTU.Tags.Frequency"), value: this.system.frequency });
+            if (this.system.frequency) tags.push({ slug: "frequency", label: game.i18n.localize("PTU.Tags.Frequency"), value: frequencyLabel(this.system.frequency, { hideDefault: false }) });
             if (this.system.range) tags.push({ slug: "range", label: game.i18n.localize("PTU.Tags.Range"), value: this.system.range });
             if (this.system.damageBase) tags.push({ slug: "db", label: game.i18n.localize("PTU.Tags.DB"), value: this.system.damageBase + " DB" });
             return tags;

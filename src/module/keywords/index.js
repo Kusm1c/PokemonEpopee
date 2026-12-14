@@ -16,8 +16,18 @@
 
 const KEYWORDS_PATH = "PTU.Epopee.Keywords";
 
+/**
+ * The tags of a move (its ranges, keywords, frequencies and contest words) are read the
+ * same way: every word of `PTU.Epopee.MoveTags`, in every language, stands for its key.
+ * "Onde" is "burst", "Ruée" is "dash", "À volonté" is "at-will". See ./tags.js.
+ */
+const TAGS_PATH = "PTU.Epopee.MoveTags";
+
 /** normalised text -> keyword key */
 const aliases = new Map();
+
+/** kind -> (normalised text -> key), for the words of TAGS_PATH */
+const tagAliases = { Tag: new Map(), Frequency: new Map(), Contest: new Map(), Appeal: new Map() };
 
 /** "À  Distance" -> "a-distance" */
 function normalizeKeyword(text) {
@@ -40,19 +50,41 @@ function addAliases(table) {
     }
 }
 
+/** @param {object} table the `PTU.Epopee.MoveTags` of one language */
+function addTagAliases(table) {
+    if (!table || typeof table !== "object") return;
+    for (const [group, words] of Object.entries(table)) {
+        // Ranges and keywords share their words: both are tags of the same list.
+        const map = tagAliases[group === "Range" || group === "Keyword" ? "Tag" : group];
+        if (!map || typeof words !== "object") continue;
+        for (const [key, text] of Object.entries(words)) {
+            map.set(normalizeKeyword(key), key);
+            const normalized = normalizeKeyword(text);
+            if (normalized) map.set(normalized, key);
+        }
+    }
+    // A keyword written in either language also counts for the code (roll options).
+    addAliases(table.Keyword);
+}
+
 /**
  * Build the table from every language file. The loaded translations go in at once, the
  * other languages as soon as they are fetched.
  */
 async function loadKeywordAliases() {
-    addAliases(foundry.utils.getProperty(game.i18n._fallback ?? {}, KEYWORDS_PATH));
-    addAliases(foundry.utils.getProperty(game.i18n.translations ?? {}, KEYWORDS_PATH));
+    // Tag words first: where a spelling is listed in both, the keyword table wins.
+    const load = (translations) => {
+        addTagAliases(foundry.utils.getProperty(translations, TAGS_PATH));
+        addAliases(foundry.utils.getProperty(translations, KEYWORDS_PATH));
+    };
+    load(game.i18n._fallback ?? {});
+    load(game.i18n.translations ?? {});
 
     for (const language of game.system.languages ?? []) {
         try {
             const response = await fetch(`systems/${game.system.id}/${language.path}`);
             if (!response.ok) continue;
-            addAliases(foundry.utils.getProperty(await response.json(), KEYWORDS_PATH));
+            load(await response.json());
         } catch (error) {
             console.warn(`PokemonEpopee | Could not read keywords from ${language.path}`, error);
         }
@@ -69,6 +101,16 @@ function keywordKey(text) {
 }
 
 /**
+ * The key a tag word stands for, in whatever language it is written.
+ * @param {"Tag"|"Frequency"|"Contest"|"Appeal"} kind
+ * @param {string} text
+ * @returns {string|null}
+ */
+function tagWordKey(kind, text) {
+    return tagAliases[kind]?.get(normalizeKeyword(text)) ?? null;
+}
+
+/**
  * Whether a keyword list contains `key`, in any of its spellings. The key itself always
  * matches, so this also works before the tables are loaded.
  * @param {string[]} keywords
@@ -80,4 +122,4 @@ function hasKeyword(keywords, key) {
     return keywords.some((k) => keywordKey(k) === key || normalizeKeyword(k) === wanted);
 }
 
-export { KEYWORDS_PATH, normalizeKeyword, addAliases, loadKeywordAliases, keywordKey, hasKeyword };
+export { KEYWORDS_PATH, TAGS_PATH, normalizeKeyword, addAliases, addTagAliases, loadKeywordAliases, keywordKey, tagWordKey, hasKeyword };

@@ -1,0 +1,590 @@
+[
+  {
+    "_key": "!items!1DxTrZruoXl3hp7u",
+    "_id": "1DxTrZruoXl3hp7u",
+    "name": "Flame Orb",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Induces burn on holder. Off-Hand Item for Trainers. Standard Action to drop.",
+        "set": "Induces burn on holder. Off-Hand Item for Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!1kazM6vclRTjOskB",
+    "_id": "1kazM6vclRTjOskB",
+    "name": "Fancy Cologne",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As an extended action, you can massage your Pokemon. Roll a d20, on a 12+, your Pokemons Friendship raises by 1 to a max of 3.",
+        "set": "As a Trainer or Pokémon Action, you can massage your Pokemon. Roll a d20, on a 12+, your Pokemons Friendship raises by 1 to a max of 3."
+      }
+    ]
+  },
+  {
+    "_key": "!items!44nvCrhNPICtPLb7",
+    "_id": "44nvCrhNPICtPLb7",
+    "name": "Puissance Pellet",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This painkiller and adrenaline injection lets the user temporarily ignore their debilitating injuries. A user with 5 or more injuries does not suffer Hit Point loss equal to their number of injuries when taking Standard Actions. If you are using the optional rule to decrease combat stages for each Injury, the user ignores these combat stage losses. This effect lasts for 5 turns, and at the end of the effect, the user automatically takes another injury.",
+        "set": "This painkiller and adrenaline injection lets the user temporarily ignore their debilitating injuries. A user with 5 or more injuries does not suffer Hit Point loss equal to their number of injuries when taking Trainer or Pokémon Actions. If you are using the optional rule to decrease combat stages for each Injury, the user ignores these combat stage losses. This effect lasts for 5 turns, and at the end of the effect, the user automatically takes another injury."
+      }
+    ]
+  },
+  {
+    "_key": "!items!5mOfjDeuPz0bw0rW",
+    "_id": "5mOfjDeuPz0bw0rW",
+    "name": "Super Bait",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Super Bait is a tasty, strong-smelling morsel of food designed to attract Pokémon. It may be used in two ways; to lure Pokémon, or to distract Pokémon.\n\nTo lure Pokémon, set the super bait on a route. Every 15 minutes thereafter, roll 1d20+Intuition Rank until you roll 15 or higher. If you roll 3 times without success, the super bait loses its potency and fails. If you succeed however, a random Pokémon will appear. Super bait is often used for Fishing in this way.\nTo distract Pokémon, throw it at a Wild Pokémon as a Standard Action. The target must then make a Focus Roll with a DC of 12. If they fail, the Pokémon gives up its next Standard Action to eat the food.",
+        "set": "Super Bait is a tasty, strong-smelling morsel of food designed to attract Pokémon. It may be used in two ways; to lure Pokémon, or to distract Pokémon.\n\nTo lure Pokémon, set the super bait on a route. Every 15 minutes thereafter, roll 1d20+Intuition Rank until you roll 15 or higher. If you roll 3 times without success, the super bait loses its potency and fails. If you succeed however, a random Pokémon will appear. Super bait is often used for Fishing in this way.\nTo distract Pokémon, throw it at a Wild Pokémon as a Trainer or Pokémon Action. The target must then make a Focus Roll with a DC of 12. If they fail, the Pokémon gives up its next Trainer or Pokémon Action to eat the food."
+      }
+    ]
+  },
+  {
+    "_key": "!items!6N5HBBtiM8Zk6CpG",
+    "_id": "6N5HBBtiM8Zk6CpG",
+    "name": "Sting Grenade",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Throwing a Sting Grenade is an AC 4 Ranged Blast 3 attack that can be made at a target within your Poké Ball throwing range. Upon connecting, the Sting Grenade releases dozens of hard rubber balls around it, causing pain to the targets but no damage. Those targets take a -3 penalty to all rolls and -15 to their Évasion (ÉVA) until the start of your next turn.",
+        "set": "Throwing a Sting Grenade is an AC 4 Blast 3 attack that can be made at a target within your Poké Ball throwing range. Upon connecting, the Sting Grenade releases dozens of hard rubber balls around it, causing pain to the targets but no damage. Those targets take a -3 penalty to all rolls and -15 to their Évasion (ÉVA) until the start of your next turn."
+      }
+    ]
+  },
+  {
+    "_key": "!items!6t8usCMvuu9IQpKS",
+    "_id": "6t8usCMvuu9IQpKS",
+    "name": "Poultices",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Poultices are applied as Extended Actions on Pokémon or Trainers. Poultices last for 6 hours; while applied, they double the Natural Healing Rate of Pokémon or Trainers, meaning a Pokémon or Trainer will heal 1/8th of their Hit Points per half hour. Poultices also immediately heal one Injury if they remain in place for their full duration.\n\nIf a Pokémon is damaged or loses Hit Points in any way, the Poulticess immediately stop working.  Poultices are itchy and irritating to the skin and may cause loyalty loss.",
+        "set": "Poultices are applied as Trainer or Pokémon Actions on Pokémon or Trainers. Poultices last for 6 hours; while applied, they double the Natural Healing Rate of Pokémon or Trainers, meaning a Pokémon or Trainer will heal 1/8th of their Hit Points per half hour. Poultices also immediately heal one Injury if they remain in place for their full duration.\n\nIf a Pokémon is damaged or loses Hit Points in any way, the Poulticess immediately stop working.  Poultices are itchy and irritating to the skin and may cause loyalty loss."
+      }
+    ]
+  },
+  {
+    "_key": "!items!7BXZMJOuJfLRxJkb",
+    "_id": "7BXZMJOuJfLRxJkb",
+    "name": "Snag Machine",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Snag Machines are extremely illegal machines that allow trainers to steal another Trainer’s Pokémon. The Snag Machine is an Accessory-Slot Item, generally worn on one arm. When a Trainer inserts a Poké Ball into the Snag Machine, they may spend a Rapid Action to turn the Poké Ball into a Snag Ball (as in, a Ball affected by a Snag Case) until it is thrown, or the Scene ends.\n\nSnag Machines cannot be bought in stores, but may be sold on the black market for prices of $30,000 or more.",
+        "set": "Snag Machines are extremely illegal machines that allow trainers to steal another Trainer’s Pokémon. The Snag Machine is an Accessory-Slot Item, generally worn on one arm. When a Trainer inserts a Poké Ball into the Snag Machine, they may spend a Trainer or Pokémon Action to turn the Poké Ball into a Snag Ball (as in, a Ball affected by a Snag Case) until it is thrown, or the Scene ends.\n\nSnag Machines cannot be bought in stores, but may be sold on the black market for prices of $30,000 or more."
+      }
+    ]
+  },
+  {
+    "_key": "!items!8BqJXMxnb0BXDlx4",
+    "_id": "8BqJXMxnb0BXDlx4",
+    "name": "Slipstream Armor",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A flexible and smooth light armor that can momentarily become nearly frictionless. Grants 5 Damage Reduction. Once a battle, the wearer may use a Rapid Action to escape from being Stuck.",
+        "set": "A flexible and smooth light armor that can momentarily become nearly frictionless. Grants 5 Damage Reduction. Once a battle, the wearer may use a Trainer or Pokémon Action to escape from being Stuck."
+      }
+    ]
+  },
+  {
+    "_key": "!items!8eTruKE1F5PaaRnC",
+    "_id": "8eTruKE1F5PaaRnC",
+    "name": "Lagging Item (Special Attack)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The holder's Special Attack Stat is set to -4 Combat Stages. Cannot be used by Trainers. Standard Action to drop.",
+        "set": "The holder's Special Attack Stat is set to -4 Combat Stages. Cannot be used by Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!996rHLCX0fcNlUit",
+    "_id": "996rHLCX0fcNlUit",
+    "name": "Gravity Modulation Suit",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You may treat the local gravity as if it were 1 lower or 1 higher. Changing the setting on the suit is an At-Will Extended Action requiring time for the suit to adjust to the new settings. Body equipment slot.",
+        "set": "You may treat the local gravity as if it were 1 lower or 1 higher. Changing the setting on the suit is an At-Will Trainer or Pokémon Action requiring time for the suit to adjust to the new settings. Body equipment slot."
+      }
+    ]
+  },
+  {
+    "_key": "!items!A5CGOHLscoHIwRUs",
+    "_id": "A5CGOHLscoHIwRUs",
+    "name": "Exploding Knife [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This item may be consumed in order to make a Ranged Physical Struggle Attack as a Weapon Move at a Range equal to your Throwing Range. If this attack hits, the attack also inflicts a Tick of Hit Points of Typeless or Fire-Type damage in a Ranged Blast 3, centered on the target. Exploding Knives are not usually sold in stores, but may be found from specialty shops for $1500.",
+        "set": "This item may be consumed in order to make a Ranged Physical Struggle Attack as a Weapon Move at a Range equal to your Throwing Range. If this attack hits, the attack also inflicts a Tick of Hit Points of Typeless or Fire-Type damage in a Blast 3, centered on the target. Exploding Knives are not usually sold in stores, but may be found from specialty shops for $1500."
+      }
+    ]
+  },
+  {
+    "_key": "!items!B7OUx9nLzd2EfmdJ",
+    "_id": "B7OUx9nLzd2EfmdJ",
+    "name": "Net Cap",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "AC: (10 minus Tech Edu Rank)\nRange: 6 Meters\nEffect: Targets hit by a Net Cap gain all the effects below while the net remains on them. Targets may attempt to remove the Net as a Standard Action; if they do, they make a Save Check with a DC of 15, adding their Power Capability as a bonus to their Roll. Targets may automatically remove the Net as an Extended Action.\n\n» If the target is a Wild Pokémon, Capture Rate is increased by +20\n» If the target is Large Size or smaller, they take a -3 penalty to Accuracy Rolls\n» If the target is Medium Size or smaller, they are Slowed and Vulnerable\n» Sky and Levitate Speeds cannot be used; the target is forced to lower themselves to the ground (without taking fall damage).",
+        "set": "AC: (10 minus Tech Edu Rank)\nRange: 6 Meters\nEffect: Targets hit by a Net Cap gain all the effects below while the net remains on them. Targets may attempt to remove the Net as a Trainer or Pokémon Action; if they do, they make a Save Check with a DC of 15, adding their Power Capability as a bonus to their Roll. Targets may automatically remove the Net as a Trainer or Pokémon Action.\n\n» If the target is a Wild Pokémon, Capture Rate is increased by +20\n» If the target is Large Size or smaller, they take a -3 penalty to Accuracy Rolls\n» If the target is Medium Size or smaller, they are Slowed and Vulnerable\n» Sky and Levitate Speeds cannot be used; the target is forced to lower themselves to the ground (without taking fall damage)."
+      }
+    ]
+  },
+  {
+    "_key": "!items!BCCL89jIQcRsdFqY",
+    "_id": "BCCL89jIQcRsdFqY",
+    "name": "A Field Guide to Fungi",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This book tells you which mushrooms are good to eat and which ones will give you a bad trip.\n\nRank 1 - Novice Survival: You automatically identify all Tiny Mushrooms, Big Mushrooms, and Balm Mushrooms you pick. Whenever you or your Pokémon consume one of those Mushrooms, they ignore the negative effect of the Mushroom (Hit Point loss, Poison, Combat Stage loss).\nRank 2 - Adept Survival: You can create the Hearty Meal Chef Recipe as an Extended Action but only by using Mushrooms as ingredients.",
+        "set": "This book tells you which mushrooms are good to eat and which ones will give you a bad trip.\n\nRank 1 - Novice Survival: You automatically identify all Tiny Mushrooms, Big Mushrooms, and Balm Mushrooms you pick. Whenever you or your Pokémon consume one of those Mushrooms, they ignore the negative effect of the Mushroom (Hit Point loss, Poison, Combat Stage loss).\nRank 2 - Adept Survival: You can create the Hearty Meal Chef Recipe as a Trainer or Pokémon Action but only by using Mushrooms as ingredients."
+      }
+    ]
+  },
+  {
+    "_key": "!items!CCeFV1vugoyDAu3c",
+    "_id": "CCeFV1vugoyDAu3c",
+    "name": "Snag Machine",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Snag Machines are extremely illegal machines that allow trainers to steal another Trainer’s Pokémon. They come in both large, immovable varieties and smaller portable varieties. The Portable Variety is an Accessory-Slot Item. Inserting a Poké Ball into a Large Snag Machine turns it into a Snag Ball permanently, but Large Snag Machines may only turn 5 Poké Balls into Snag Balls per day. Inserting a Poké Ball into a Portable Snag Machine, which is a Rapid Action, turns it into a Snag Ball after one round, but only for that round. Snag Balls have the same properties as the Poké Ball type they were before being inserted into the machine, but receive a -2 penalty on all Poké Ball attack rolls, and are capable of capturing owned Pokémon. Snag Machines cannot be bought in stores, but may sell on the black market for prices of $30,000 or more.",
+        "set": "Snag Machines are extremely illegal machines that allow trainers to steal another Trainer’s Pokémon. They come in both large, immovable varieties and smaller portable varieties. The Portable Variety is an Accessory-Slot Item. Inserting a Poké Ball into a Large Snag Machine turns it into a Snag Ball permanently, but Large Snag Machines may only turn 5 Poké Balls into Snag Balls per day. Inserting a Poké Ball into a Portable Snag Machine, which is a Trainer or Pokémon Action, turns it into a Snag Ball after one round, but only for that round. Snag Balls have the same properties as the Poké Ball type they were before being inserted into the machine, but receive a -2 penalty on all Poké Ball attack rolls, and are capable of capturing owned Pokémon. Snag Machines cannot be bought in stores, but may sell on the black market for prices of $30,000 or more."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ClzbqVv5wrS6omDC",
+    "_id": "ClzbqVv5wrS6omDC",
+    "name": "Lagging Item (Speed)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The holder's Speed Stat is set to -4 Combat Stages. Cannot be used by Trainers. Standard Action to drop.",
+        "set": "The holder's Speed Stat is set to -4 Combat Stages. Cannot be used by Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!FYdXqw4fI8g7x06Y",
+    "_id": "FYdXqw4fI8g7x06Y",
+    "name": "Blinding Ink [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Blinding Ink may be used as an AC 6 Cone 2 Status Attack, performed as a Standard Action. Blinding Ink inflicts Blindness on affected targets for 1 full round. Batches of Blinding Ink are not usually sold in stores, but may be found from specialty shops for $1000.",
+        "set": "Blinding Ink may be used as an AC 6 Cone 2 Status Attack, performed as a Trainer or Pokémon Action. Blinding Ink inflicts Blindness on affected targets for 1 full round. Batches of Blinding Ink are not usually sold in stores, but may be found from specialty shops for $1000."
+      }
+    ]
+  },
+  {
+    "_key": "!items!H3XYevTsg8ncK3uR",
+    "_id": "H3XYevTsg8ncK3uR",
+    "name": "Lagging Item (Defense)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The holder's Defense Stat is set to -4 Combat Stages. Cannot be used by Trainers. Standard Action to drop.",
+        "set": "The holder's Defense Stat is set to -4 Combat Stages. Cannot be used by Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!JjYWWEsb3aAOZ6wh",
+    "_id": "JjYWWEsb3aAOZ6wh",
+    "name": "Pokédex",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A hand-held computer with an advanced camera and image recognition software given to trainers at the start of their journey.  A trainer can use a Standard Action to identify a Pokémon within 10m using the Pokédex's scanner.  Doing so reveals the average height/weight of the species, height/weight of the target, moves that the Species learns through Level Up, and some brief facts about the species' behavior.\n\nPokédexes may also function as smartphones, and in most circumstances they should be made available for free to starting characters.",
+        "set": "A hand-held computer with an advanced camera and image recognition software given to trainers at the start of their journey.  A trainer can use a Trainer or Pokémon Action to identify a Pokémon within 10m using the Pokédex's scanner.  Doing so reveals the average height/weight of the species, height/weight of the target, moves that the Species learns through Level Up, and some brief facts about the species' behavior.\n\nPokédexes may also function as smartphones, and in most circumstances they should be made available for free to starting characters."
+      }
+    ]
+  },
+  {
+    "_key": "!items!JpfkXVU1CrkQP937",
+    "_id": "JpfkXVU1CrkQP937",
+    "name": "Medicine Case",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Medicine Case may be filled with an Antidote, Paralyze Heal, Burn Heal, Ice Heal, or Full Heal. This consumes the used item. When a Pokémon is recalled into a Poké Ball with a filled Medicine Case, the item is automatically used on the Pokémon. Filling a Medicine Case is an Standard Action. Medicine Cases may be refilled multiple times but may only have one sort of consumable in them at a time.",
+        "set": "A Medicine Case may be filled with an Antidote, Paralyze Heal, Burn Heal, Ice Heal, or Full Heal. This consumes the used item. When a Pokémon is recalled into a Poké Ball with a filled Medicine Case, the item is automatically used on the Pokémon. Filling a Medicine Case is a Trainer or Pokémon Action. Medicine Cases may be refilled multiple times but may only have one sort of consumable in them at a time."
+      }
+    ]
+  },
+  {
+    "_key": "!items!KNiP4bbbmN3uGibQ",
+    "_id": "KNiP4bbbmN3uGibQ",
+    "name": "Magic Flute",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Magic Flutes are rare artifacts made only by skilled crafters with occult knowledge. They are not usually found in stores. When a Flute is crafted, it is tied to a particular Status Condition. Once per day, the Flute may be played as a Standard Action. All Pokémon and Trainers within 20 meters of the Flute are cured of that Status. These rare artifacts cannot be found in most ordinary stores but may cost upwards of $4000 from an appropriate occult vendor.",
+        "set": "Magic Flutes are rare artifacts made only by skilled crafters with occult knowledge. They are not usually found in stores. When a Flute is crafted, it is tied to a particular Status Condition. Once per day, the Flute may be played as a Trainer or Pokémon Action. All Pokémon and Trainers within 20 meters of the Flute are cured of that Status. These rare artifacts cannot be found in most ordinary stores but may cost upwards of $4000 from an appropriate occult vendor."
+      }
+    ]
+  },
+  {
+    "_key": "!items!KZOnlEmq4l0Vpz9W",
+    "_id": "KZOnlEmq4l0Vpz9W",
+    "name": "Max Repel",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lasts 5 hours; causes Pokémon of level 35 or lower to flee.\n\nSpraying a wild Pokémon directly with Repel will cause that Pokémon, if the Repel can affect Pokémon of that level, to immediately shift away from the user as far as the Pokémon is able as an Interrupt, forfeiting their next Shift Action. Spraying a Pokémon with a Repel is an AC6 Status Attack.",
+        "set": "Lasts 5 hours; causes Pokémon of level 35 or lower to flee.\n\nSpraying a wild Pokémon directly with Repel will cause that Pokémon, if the Repel can affect Pokémon of that level, to immediately shift away from the user as far as the Pokémon is able as an Interrupt, forfeiting their next Movement Action. Spraying a Pokémon with a Repel is an AC6 Status Attack."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Lg2H85KsccKeve6F",
+    "_id": "Lg2H85KsccKeve6F",
+    "name": "Oil Slick [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This item allows the user to use the Move \"Slick\" as a Standard Action. The item is then consumed. Oil Slick vials are not usually sold in stores, but may be found from specialty shops for $500.",
+        "set": "This item allows the user to use the Move \"Slick\" as a Trainer or Pokémon Action. The item is then consumed. Oil Slick vials are not usually sold in stores, but may be found from specialty shops for $500."
+      }
+    ]
+  },
+  {
+    "_key": "!items!N2bJbPIcolivz0s6",
+    "_id": "N2bJbPIcolivz0s6",
+    "name": "Combat Medic's Primer",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "An invaluable guide to patient care, praised by rangers and others who need to administer first-aid on the job.\nRank 1 – Novice Medicine Education: After taking a Sprint Maneuver, you may apply a Restorative Item on an adjacent target as a Rapid Action.\nRank 2 – Expert Medicine Education: Once per Scene as a Standard Action, you may target an adjacent ally. The target may immediately Take a Breather as a Full-Action Interrupt if they wish. They do not Shift and do not become Tripped as part of this action. If the target is Confused or Enraged, you must make a Medicine Education Check with a DC of 12 for them to be able to Take a Breather.",
+        "set": "An invaluable guide to patient care, praised by rangers and others who need to administer first-aid on the job.\nRank 1 – Novice Medicine Education: After taking a Sprint Maneuver, you may apply a Restorative Item on an adjacent target as a Trainer or Pokémon Action.\nRank 2 – Expert Medicine Education: Once per Scene as a Trainer or Pokémon Action, you may target an adjacent ally. The target may immediately Take a Breather as both a Trainer or Pokémon Action and a Movement Action Interrupt if they wish. They do not Shift and do not become Tripped as part of this action. If the target is Confused or Enraged, you must make a Medicine Education Check with a DC of 12 for them to be able to Take a Breather."
+      }
+    ]
+  },
+  {
+    "_key": "!items!NJAgpzbxLuwzaRdx",
+    "_id": "NJAgpzbxLuwzaRdx",
+    "name": "First Aid Kit",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Required to use the First Aid Expertise Feature. By Draining 1 AP, any Trainer can make a Medicine Education Check on a target as an Extended Action. The target gains Hit Points equal to the result, and is cured of Burn, Poison, and Paralysis.",
+        "set": "Required to use the First Aid Expertise Feature. By Draining 1 AP, any Trainer can make a Medicine Education Check on a target as a Trainer or Pokémon Action. The target gains Hit Points equal to the result, and is cured of Burn, Poison, and Paralysis."
+      }
+    ]
+  },
+  {
+    "_key": "!items!P6jbo2bl2otGxJWC",
+    "_id": "P6jbo2bl2otGxJWC",
+    "name": "Pheromone Emitter",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Emits pheromones as a Rapid Action that give a +4 bonus to a Charm or Intimidate check against wild Pokémon. Requires a Pheromone Cartridge to use. Comes with 1 Cartridge. More can be bought for 250 apiece.",
+        "set": "Emits pheromones as a Trainer or Pokémon Action that give a +4 bonus to a Charm or Intimidate check against wild Pokémon. Requires a Pheromone Cartridge to use. Comes with 1 Cartridge. More can be bought for 250 apiece."
+      }
+    ]
+  },
+  {
+    "_key": "!items!PEYD11jzGQbpclRO",
+    "_id": "PEYD11jzGQbpclRO",
+    "name": "Toxic Caltrops",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lets the user use the move Toxic Spikes as a Standard Action.  The item is then consumed.",
+        "set": "Lets the user use the move Toxic Spikes as a Trainer or Pokémon Action.  The item is then consumed."
+      }
+    ]
+  },
+  {
+    "_key": "!items!T3E1zpGH4Rj5v5jW",
+    "_id": "T3E1zpGH4Rj5v5jW",
+    "name": "Extravagant Cologne",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As an extended action, you can massage your Pokemon. Roll a d20, on a 14+, your Pokemons Friendship raises by 1 to a max of 4.",
+        "set": "As a Trainer or Pokémon Action, you can massage your Pokemon. Roll a d20, on a 14+, your Pokemons Friendship raises by 1 to a max of 4."
+      }
+    ]
+  },
+  {
+    "_key": "!items!VMNoBXqSokNQCLow",
+    "_id": "VMNoBXqSokNQCLow",
+    "name": "Toxic Orb",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Induces Poison on holder. Off-Hand Item for Trainers. Standard Action to drop.",
+        "set": "Induces Poison on holder. Off-Hand Item for Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!W6oLFQAou0Jm5vo5",
+    "_id": "W6oLFQAou0Jm5vo5",
+    "name": "Lagging Item (Special Defense)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The holder's Special Defense Stat is set to -4 Combat Stages. Cannot be used by Trainers. Standard Action to drop.",
+        "set": "The holder's Special Defense Stat is set to -4 Combat Stages. Cannot be used by Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!amyGa2iDJk9KgbQM",
+    "_id": "amyGa2iDJk9KgbQM",
+    "name": "Shield",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Shield is an Off-Hand defensive item held in one hand or braced to an arm. Shields grant +5 Évasion (ÉVA). They may be readied as a Standard Action to instead grant +20 Évasion (ÉVA) and 10 Damage Reduction until the end of your next turn, but also cause you to become Slowed for that duration. If used Two-Handed, shields can also function as a Small Melee Weapon.",
+        "set": "A Shield is an Off-Hand defensive item held in one hand or braced to an arm. Shields grant +5 Évasion (ÉVA). They may be readied as a Trainer or Pokémon Action to instead grant +20 Évasion (ÉVA) and 10 Damage Reduction until the end of your next turn, but also cause you to become Slowed for that duration. If used Two-Handed, shields can also function as a Small Melee Weapon."
+      }
+    ]
+  },
+  {
+    "_key": "!items!cCWwpE0CXZnur5qT",
+    "_id": "cCWwpE0CXZnur5qT",
+    "name": "Caltrops",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lets the user use the move Spikes as a Standard Action. The item is then consumed.",
+        "set": "Lets the user use the move Spikes as a Trainer or Pokémon Action. The item is then consumed."
+      }
+    ]
+  },
+  {
+    "_key": "!items!d01M2Fn0y8aFRgmh",
+    "_id": "d01M2Fn0y8aFRgmh",
+    "name": "Lagging Item (Attack)",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The holder's Attack Stat is set to -4 Combat Stages. Cannot be used by Trainers. Standard Action to drop.",
+        "set": "The holder's Attack Stat is set to -4 Combat Stages. Cannot be used by Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ePhLjEogpsuahHoU",
+    "_id": "ePhLjEogpsuahHoU",
+    "name": "EMP Grenade",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Throwing an EMP Grenade is an AC 5 Ranged Blast 3 attack that can be made at a target within your Poké Ball throwing range. All legal targets with Augmentations immediately suffer the effects of Augmentation Shock. EMP Grenades flinch targets with Augmentations on a roll of 18+ on Accuracy Check. EMP Grenades disable Pokébots for 1d2 turns.",
+        "set": "Throwing an EMP Grenade is an AC 5 Blast 3 attack that can be made at a target within your Poké Ball throwing range. All legal targets with Augmentations immediately suffer the effects of Augmentation Shock. EMP Grenades flinch targets with Augmentations on a roll of 18+ on Accuracy Check. EMP Grenades disable Pokébots for 1d2 turns."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ecHLPd3g8bUNCMXL",
+    "_id": "ecHLPd3g8bUNCMXL",
+    "name": "Shadow Controller",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Similarly as rare and far more illegal than a Snag Machine, a Shadow Controller is the solution to the problem of wild and rampant Shadow Pokémon, especially the risks posed by Hyper Mode. Advanced versions have lifted certain restrictions for Shadow Pokémon under their influence. They are usually held by unskilled NPC Trainers, or by groups/organizations that possess multiple Shadow Pokémon. A Shadow Controller might:\n»» Allow a Trainer to ignore the need to roll Skills to interact with the Shadow Pokemon.\n»» Allow a Shadow Pokemon to undergo the miscellaneous transformations it is normally prevented from utilizing.\n»» Allow a Trainer to use a Rapid Action to have a Shadow Pokemon to enter Hyper Mode or cure it of the condition, regardless of any other factors.\n»» Remove the major drawbacks of Hyper Mode, possibly removing the [Orders] and [Stratagem] restrictions or item restrictions.\n\nThere are differently-sized Shadow Controllers, ranging between large, devices with decently-ranged transmitters and wearable Accessory Item or Equipment. The largest of these Controllers can maintain this fine control over Shadow Pokémon within a specific radius tied to GM-specified permissions or conditions, or localized to the wearer's party and nearby Shadow Pokémon. These devices are incredibly specialized, going for upwards of $70,000 on the black market.",
+        "set": "Similarly as rare and far more illegal than a Snag Machine, a Shadow Controller is the solution to the problem of wild and rampant Shadow Pokémon, especially the risks posed by Hyper Mode. Advanced versions have lifted certain restrictions for Shadow Pokémon under their influence. They are usually held by unskilled NPC Trainers, or by groups/organizations that possess multiple Shadow Pokémon. A Shadow Controller might:\n»» Allow a Trainer to ignore the need to roll Skills to interact with the Shadow Pokemon.\n»» Allow a Shadow Pokemon to undergo the miscellaneous transformations it is normally prevented from utilizing.\n»» Allow a Trainer to use a Trainer or Pokémon Action to have a Shadow Pokemon to enter Hyper Mode or cure it of the condition, regardless of any other factors.\n»» Remove the major drawbacks of Hyper Mode, possibly removing the [Orders] and [Stratagem] restrictions or item restrictions.\n\nThere are differently-sized Shadow Controllers, ranging between large, devices with decently-ranged transmitters and wearable Accessory Item or Equipment. The largest of these Controllers can maintain this fine control over Shadow Pokémon within a specific radius tied to GM-specified permissions or conditions, or localized to the wearer's party and nearby Shadow Pokémon. These devices are incredibly specialized, going for upwards of $70,000 on the black market."
+      }
+    ]
+  },
+  {
+    "_key": "!items!er8OngHyAM0VUO4K",
+    "_id": "er8OngHyAM0VUO4K",
+    "name": "Cap Cannon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Capsule Cannons - or Cap Cannons for short - are two-handed pieces of Equipment which can be loaded with different types of Capsules (Caps) and fired. They can be fired as a Standard Action, and the range and effect of the Cannon depends on the Cap used. A Cap Cannon may have up to five Caps loaded in it at once, and they do not have to be fired in any particular order. You may load up to two Caps into a Cannon as a Standard Action. There are three types of Caps: Bean Caps, Glue Caps, and Net Caps. In addition to Caps, Capsule Cannons can also be loaded with Smoke Bombs, Pester Balls, and Poke Balls. When fired this way, these items behave normally but have a Range of 10 meters.",
+        "set": "Capsule Cannons - or Cap Cannons for short - are two-handed pieces of Equipment which can be loaded with different types of Capsules (Caps) and fired. They can be fired as a Trainer or Pokémon Action, and the range and effect of the Cannon depends on the Cap used. A Cap Cannon may have up to five Caps loaded in it at once, and they do not have to be fired in any particular order. You may load up to two Caps into a Cannon as a Trainer or Pokémon Action. There are three types of Caps: Bean Caps, Glue Caps, and Net Caps. In addition to Caps, Capsule Cannons can also be loaded with Smoke Bombs, Pester Balls, and Poke Balls. When fired this way, these items behave normally but have a Range of 10 meters."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ewGvyFGcqKkMAOS3",
+    "_id": "ewGvyFGcqKkMAOS3",
+    "name": "Iron Ball",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The Holder’s Speed is halved, and any immunity to Ground Type is lost. Hand Item for Trainers. Standard Action to drop.",
+        "set": "The Holder’s Speed is halved, and any immunity to Ground Type is lost. Hand Item for Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!hTnlXJmwPgdbDWXL",
+    "_id": "hTnlXJmwPgdbDWXL",
+    "name": "Bait",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Bait is a tasty, strong-smelling morsel of food designed to attract Pokémon. It may be used in two ways; to lure Pokémon, or to distract Pokémon.\n\nTo lure Pokémon, set the bait on a route. Every 15 minutes thereafter, roll 1d20 until you roll 15 or higher. If you roll 3 times without success, the bait loses its potency and fails. If you succeed however, a random Pokémon will appear. Bait is often used for Fishing in this way.\nTo distract Pokémon, throw it at a Wild Pokémon as a Standard Action. The target must then make a Focus Roll with a DC of 12. If they fail, the Pokémon gives up its next Standard Action to eat the food.",
+        "set": "Bait is a tasty, strong-smelling morsel of food designed to attract Pokémon. It may be used in two ways; to lure Pokémon, or to distract Pokémon.\n\nTo lure Pokémon, set the bait on a route. Every 15 minutes thereafter, roll 1d20 until you roll 15 or higher. If you roll 3 times without success, the bait loses its potency and fails. If you succeed however, a random Pokémon will appear. Bait is often used for Fishing in this way.\nTo distract Pokémon, throw it at a Wild Pokémon as a Trainer or Pokémon Action. The target must then make a Focus Roll with a DC of 12. If they fail, the Pokémon gives up its next Trainer or Pokémon Action to eat the food."
+      }
+    ]
+  },
+  {
+    "_key": "!items!hnlgR0P46wIZeIuv",
+    "_id": "hnlgR0P46wIZeIuv",
+    "name": "Super Repel",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lasts 2 hours; causes Pokémon of level 25 or lower to flee.\n\nSpraying a wild Pokémon directly with Repel will cause that Pokémon, if the Repel can affect Pokémon of that level, to immediately shift away from the user as far as the Pokémon is able as an Interrupt, forfeiting their next Shift Action. Spraying a Pokémon with a Repel is an AC6 Status Attack.",
+        "set": "Lasts 2 hours; causes Pokémon of level 25 or lower to flee.\n\nSpraying a wild Pokémon directly with Repel will cause that Pokémon, if the Repel can affect Pokémon of that level, to immediately shift away from the user as far as the Pokémon is able as an Interrupt, forfeiting their next Movement Action. Spraying a Pokémon with a Repel is an AC6 Status Attack."
+      }
+    ]
+  },
+  {
+    "_key": "!items!hu4AY9fuVlsXysaa",
+    "_id": "hu4AY9fuVlsXysaa",
+    "name": "Lagging Item",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lagging Items are tied to a specific Stat. When held, they set that Stat to -4 Combat Stages. Cannot be used by Trainers. Standard Action to drop.",
+        "set": "Lagging Items are tied to a specific Stat. When held, they set that Stat to -4 Combat Stages. Cannot be used by Trainers. Trainer or Pokémon Action to drop."
+      }
+    ]
+  },
+  {
+    "_key": "!items!kM3RW6tPnSrXhQS1",
+    "_id": "kM3RW6tPnSrXhQS1",
+    "name": "Caretaker's Manual",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "An invaluable guide to patient care with wide appeal and praised by both nurses and rangers.\n\nRank 1 - Adept Medicine Education: Once per Scene, you may assist an adjacent ally in Taking a Breather as a Standard Action, and they do not Shift or become Tripped as part of this action. If the target is Confused or Enraged, you may roll Medicine Education instead of Command to assist them.\nRank 2 - Master Medicine Education: This effect can only be bound while taking an Extended Rest and Drains AP for the next day. During this Extended Rest, Pokémon and Trainers in your care heal twice as many Hit Points while resting, heal Injuries twice as quickly, and may heal an additional Injury per day. This stacks with use of Bandages.",
+        "set": "An invaluable guide to patient care with wide appeal and praised by both nurses and rangers.\n\nRank 1 - Adept Medicine Education: Once per Scene, you may assist an adjacent ally in Taking a Breather as a Trainer or Pokémon Action, and they do not Shift or become Tripped as part of this action. If the target is Confused or Enraged, you may roll Medicine Education instead of Command to assist them.\nRank 2 - Master Medicine Education: This effect can only be bound while taking an Extended Rest and Drains AP for the next day. During this Extended Rest, Pokémon and Trainers in your care heal twice as many Hit Points while resting, heal Injuries twice as quickly, and may heal an additional Injury per day. This stacks with use of Bandages."
+      }
+    ]
+  },
+  {
+    "_key": "!items!kTXHG6L2b6NzrWQY",
+    "_id": "kTXHG6L2b6NzrWQY",
+    "name": "Bandages",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Bandages are applied as Extended Actions on Pokémon or Trainers. Bandages last for 6 hours; while applied, they double the Natural Healing Rate of Pokémon or Trainers, meaning a Pokémon or Trainer will heal 1/8th of their Hit Points per half hour. Bandages also immediately heal one Injury if they remain in place for their full duration.\n\nIf a Pokémon is damaged or loses Hit Points in any way, the Bandages immediately stop working.",
+        "set": "Bandages are applied as Trainer or Pokémon Actions on Pokémon or Trainers. Bandages last for 6 hours; while applied, they double the Natural Healing Rate of Pokémon or Trainers, meaning a Pokémon or Trainer will heal 1/8th of their Hit Points per half hour. Bandages also immediately heal one Injury if they remain in place for their full duration.\n\nIf a Pokémon is damaged or loses Hit Points in any way, the Bandages immediately stop working."
+      }
+    ]
+  },
+  {
+    "_key": "!items!lKm0SfVXOeF6luYq",
+    "_id": "lKm0SfVXOeF6luYq",
+    "name": "Zygarde Cube",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Using a Zygarde Cube, as an Extended Action, 10 Cells may be formed into a 10% Zygarde, and 50 Cells may be formed into a 50% Zygarde. These may be disassembled into the number of Cells that they were created from as an Extended Action. 100 Cells may form either a 10% or 50% Zygarde with the Power Construct Ability as a Bonus Ability. The resulting Zygarde may not be disassembled, but may be changed between 10% and 50% Formes as an Extended Action using the Cube. The GM determines the Nature and Level of any Zygarde formed. As an Extended Action, a Cube may Tutor Zygarde available Cube moves for 1 TP each.",
+        "set": "Using a Zygarde Cube, as a Trainer or Pokémon Action, 10 Cells may be formed into a 10% Zygarde, and 50 Cells may be formed into a 50% Zygarde. These may be disassembled into the number of Cells that they were created from as a Trainer or Pokémon Action. 100 Cells may form either a 10% or 50% Zygarde with the Power Construct Ability as a Bonus Ability. The resulting Zygarde may not be disassembled, but may be changed between 10% and 50% Formes as a Trainer or Pokémon Action using the Cube. The GM determines the Nature and Level of any Zygarde formed. As a Trainer or Pokémon Action, a Cube may Tutor Zygarde available Cube moves for 1 TP each."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ubAYiPF4G7qPPfL8",
+    "_id": "ubAYiPF4G7qPPfL8",
+    "name": "Poké Ball Cannon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Increases Poké Ball and Pester Ball accuracy by +1 and range to 15 meters. Balls deal 2d6 unreducible damage upon hitting a target. Balls take a Shift Action to ready in the Poké Ball Cannon. Main and Off Hand equipment slots.",
+        "set": "Increases Poké Ball and Pester Ball accuracy by +1 and range to 15 meters. Balls deal 2d6 unreducible damage upon hitting a target. Balls take a Movement Action to ready in the Poké Ball Cannon. Main and Off Hand equipment slots."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ulg3HbHiQTtIxd0T",
+    "_id": "ulg3HbHiQTtIxd0T",
+    "name": "Vile Bait",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Vile Bait is a strong-smelling morsel of food designed to attract Pokémon. Pokémon that eat it are poisoned.\n\nTo lure Pokémon, set the vile bait on a route. Every 15 minutes thereafter, roll 1d20 until you roll 15 or higher. If you roll 3 times without success, the vile bait loses its potency and fails. If you succeed however, a random Pokémon will appear. Vile bait is often used for Fishing in this way.\nTo distract Pokémon, throw it at a Wild Pokémon as a Standard Action. The target must then make a Focus Roll with a DC of 12. If they fail, the Pokémon gives up its next Standard Action to eat the food.",
+        "set": "Vile Bait is a strong-smelling morsel of food designed to attract Pokémon. Pokémon that eat it are poisoned.\n\nTo lure Pokémon, set the vile bait on a route. Every 15 minutes thereafter, roll 1d20 until you roll 15 or higher. If you roll 3 times without success, the vile bait loses its potency and fails. If you succeed however, a random Pokémon will appear. Vile bait is often used for Fishing in this way.\nTo distract Pokémon, throw it at a Wild Pokémon as a Trainer or Pokémon Action. The target must then make a Focus Roll with a DC of 12. If they fail, the Pokémon gives up its next Trainer or Pokémon Action to eat the food."
+      }
+    ]
+  },
+  {
+    "_key": "!items!vo6LUh99xOWwgAZP",
+    "_id": "vo6LUh99xOWwgAZP",
+    "name": "Repel",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Lasts 1 hour; causes Pokémon of level 15 or lower to flee.\n\nSpraying a wild Pokémon directly with Repel will cause that Pokémon, if the Repel can affect Pokémon of that level, to immediately shift away from the user as far as the Pokémon is able as an Interrupt, forfeiting their next Shift Action. Spraying a Pokémon with a Repel is an AC6 Status Attack.",
+        "set": "Lasts 1 hour; causes Pokémon of level 15 or lower to flee.\n\nSpraying a wild Pokémon directly with Repel will cause that Pokémon, if the Repel can affect Pokémon of that level, to immediately shift away from the user as far as the Pokémon is able as an Interrupt, forfeiting their next Movement Action. Spraying a Pokémon with a Repel is an AC6 Status Attack."
+      }
+    ]
+  },
+  {
+    "_key": "!items!wrzb9IOaAJoFoU7R",
+    "_id": "wrzb9IOaAJoFoU7R",
+    "name": "Cleanse Tag",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Small strips of paper with a prayer/incantation written on them. When created, the creator makes an Occult Ed Roll; this is the Cleanse Tag’s Power Value. When glued, taped, or nailed to a surface, they stop Pokémon or Trainers within 30m of the tag from Phasing through that surface unless they make a Focus check with a result exceeding the Tag’s Power Value. On a success, the tag is destroyed; on failure, the tag holds, and the encroacher cannot try again for at least an hour.\n\nTags may be stuck onto a weapon or appendage to let a Normal or Fighting-Type Attack hit a Ghost-Type Pokémon for neutral Damage; Tag is destroyed once damage is dealt.\n\nNovice Occult Ed: Can burn tag as a Standard Action to remove Cursed, Suppressed, or Disabled condition from a single target within 5m.\nExpert Occult Ed: Can burn tag to cause all with Invisibility and Phasing capabilities to make a Focus check; if result does not exceed tag's power value, capabilities lost for 5 min",
+        "set": "Small strips of paper with a prayer/incantation written on them. When created, the creator makes an Occult Ed Roll; this is the Cleanse Tag’s Power Value. When glued, taped, or nailed to a surface, they stop Pokémon or Trainers within 30m of the tag from Phasing through that surface unless they make a Focus check with a result exceeding the Tag’s Power Value. On a success, the tag is destroyed; on failure, the tag holds, and the encroacher cannot try again for at least an hour.\n\nTags may be stuck onto a weapon or appendage to let a Normal or Fighting-Type Attack hit a Ghost-Type Pokémon for neutral Damage; Tag is destroyed once damage is dealt.\n\nNovice Occult Ed: Can burn tag as a Trainer or Pokémon Action to remove Cursed, Suppressed, or Disabled condition from a single target within 5m.\nExpert Occult Ed: Can burn tag to cause all with Invisibility and Phasing capabilities to make a Focus check; if result does not exceed tag's power value, capabilities lost for 5 min"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xQ0rqoDEsPAR4uP8",
+    "_id": "xQ0rqoDEsPAR4uP8",
+    "name": "Dream Mist",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Dream Mist may be used as an AC 6 Melee Status Attack, performed as a Standard Action. If it hits, the target falls Asleep. Dream Mist is collected from Pokémon with the eponymous Capability using a Collection Jar.",
+        "set": "Dream Mist may be used as an AC 6 Melee Status Attack, performed as a Trainer or Pokémon Action. If it hits, the target falls Asleep. Dream Mist is collected from Pokémon with the eponymous Capability using a Collection Jar."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ymNzCkifoMHwSveU",
+    "_id": "ymNzCkifoMHwSveU",
+    "name": "Poison Gas Bomb [CR]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This item allows the user to use the Move \"Fume Bomb\" as a Standard Action, changing its Range to be \"X, Ranged Blast 2\", where WR equal to your Throwing Range. The item is then consumed. Poison Gas Bombs are not usually sold in stores, but may be found from specialty shops for $1000.",
+        "set": "This item allows the user to use the Move \"Fume Bomb\" as a Trainer or Pokémon Action, changing its Range to be \"X, Blast 2\", where WR equal to your Throwing Range. The item is then consumed. Poison Gas Bombs are not usually sold in stores, but may be found from specialty shops for $1000."
+      }
+    ]
+  },
+  {
+    "_key": "!items!yxR3601P7dygMvXK",
+    "_id": "yxR3601P7dygMvXK",
+    "name": "Simple Cologne",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As an extended action, you can massage your Pokemon. Roll a d20, on a 10+, your Pokemons Friendship raises by 1 to a max of 2.",
+        "set": "As a Trainer or Pokémon Action, you can massage your Pokemon. Roll a d20, on a 10+, your Pokemons Friendship raises by 1 to a max of 2."
+      }
+    ]
+  }
+]

@@ -4,6 +4,8 @@ import { ALL_STATUS_DEFINITIONS } from '../../statuses/definitions.js';
 import { extractApplyEffects, extractRemoveEffects } from '../../rules/helpers.js';
 import { canUse, spendUse } from '../../usage/engine.js';
 import { keywordKey } from '../../keywords/index.js';
+import { canonicalRange } from '../../keywords/tags.js';
+import { frequencyKey } from './labels.js';
 import { createItemsOn } from '../../system/gm-relay.js';
 import { moveAc } from './accuracy.js';
 
@@ -22,6 +24,9 @@ function contestStyle(contestType) {
         .normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase().replace(/\s+/g, "-");
     return CONTEST_STYLES[head] ?? null;
 }
+
+/** Multi-strike keywords and the most hits each allows. */
+const MULTI_STRIKES = [["ten-strike", 10], ["five-strike", 5], ["double-strike", 2]];
 
 /** Accuracy outcomes that count as the move landing. */
 const HIT_OUTCOMES = ["hit", "crit-hit"];
@@ -48,7 +53,12 @@ class PTUMove extends PTUItem {
     get usable() {
         // Coup bas is an opposed check rolled at the table: its card applies it.
         if (this.flags?.pe?.turnAction === "low-blow") return true;
-        return !this.rollable && this.system.frequency !== "Static";
+        return !this.rollable && frequencyKey(this.system.frequency) !== "static";
+    }
+
+    /** @override The ranges in the words the code reads, whatever language they are written in. */
+    get range() {
+        return canonicalRange(this.system.range).split(",").map(r => r.trim()).filter(Boolean);
     }
 
     /** @override */
@@ -84,8 +94,15 @@ class PTUMove extends PTUItem {
         return moveAc(this.system.damageBase) !== null;
     }
 
-    get isFiveStrike() {
-        return (!!this.rollOptions.item["move:range:five-strike"]) || (!!this.rollOptions.item["move:five-strike"]);
+    /**
+     * Epopee: how many times a multi-strike move can hit (Double, Five, Ten Strike);
+     * 1 for any other move. Its hits are rolled one by one until one misses
+     * (PTUAttackCheck#executeHits).
+     */
+    get maxHits() {
+        const options = this.rollOptions.item;
+        const strike = MULTI_STRIKES.find(([key]) => options[`move:${key}`] || options[`move:range:${key}`]);
+        return strike?.[1] ?? 1;
     }
 
     get damageBase() {
@@ -114,7 +131,9 @@ class PTUMove extends PTUItem {
             },
         }
 
-        const ranges = this.system.range?.split(",").map(r => r.trim()) ?? [];
+        // As written, and in the code's words: "Onde 1" also sets "move:range:burst-1".
+        const written = this.system.range?.split(",").map(r => r.trim()) ?? [];
+        const ranges = [...new Set([...written, ...this.range])];
         for (const range of ranges) {
             rollOptions.all[`move:range:${sluggify(range)}`] = true;
         }
@@ -147,7 +166,7 @@ class PTUMove extends PTUItem {
      * @override
      */
     async use(options = {}) {
-        if (this.isDamaging || this.system.frequency === "Static") return;
+        if (this.isDamaging || frequencyKey(this.system.frequency) === "static") return;
 
         // Epopee: a move that changes the turn order (Après Vous, À la Queue...). Its use is
         // spent only if it can happen; one rolled for accuracy spent it on the roll.

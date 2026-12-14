@@ -1,4 +1,6 @@
 import { sluggify } from "../../util/misc.js";
+import { canonicalRange } from "../keywords/tags.js";
+import { hasKeyword } from "../keywords/index.js";
 import { Weather } from "../apps/weather.js";
 import { PTUCombatant } from "../combat/combatant.js";
 import { PTUCondition } from "../item/index.js";
@@ -632,14 +634,19 @@ class PTUActor extends Actor {
         // Epopee: Clonage. "Les dégâts subis par le porteur affectent d'abord cette 2nd barre
         // de points de vie. Si le clone meurt, les dégâts de trop ne sont pas transmis [...].
         // Les capacités Son ignorent le clone." The clone's HP are the condition's value.
+        // Sonic moves (and Social ones, as their tag says) are read in any language.
         // A status' own damage (flat) is not an attack and goes to the bearer.
         let damageToBearer = finalDamage;
         let cloneStatement = null;
         const clone = !flatDamage && finalDamage > 0
             ? this.conditions.active.find(c => c.slug === "substitute" && this.items.has(c.id))
             : null;
-        const isSound = (item?.system?.keywords ?? []).some(k => ["son", "sound"].includes(String(k).trim().toLowerCase()));
-        if (clone && !isSound) {
+        const ignoresClone = clone ? ["sonic", "social"].find(key => hasKeyword(item?.system?.keywords ?? [], key)) : null;
+        if (clone && ignoresClone) {
+            // Said on the card, so nobody wonders why the clone was not hit.
+            cloneStatement = localize("PTU.Epopee.Status.Chat.CloneIgnored", { actor: this.link, move: item.name, tag: localize(`PTU.Epopee.MoveTags.Keyword.${ignoresClone}`) });
+        }
+        else if (clone) {
             const cloneHp = Math.max(0, Number(clone.system.value?.value) || 0);
             const left = Math.max(0, cloneHp - finalDamage);
             damageToBearer = 0;
@@ -1167,7 +1174,8 @@ class PTUActor extends Actor {
         if (move.system.isStruggle) selectors.push("struggle-attack");
 
         const rangeType = (() => {
-            const range = move.system.range;
+            // Whatever language it is written in (keywords/tags.js).
+            const range = canonicalRange(move.system.range);
             if (range.includes("Melee")) return "melee";
             if (range.includes("Self")) return "self";
             return "ranged";
@@ -1233,7 +1241,15 @@ class PTUActor extends Actor {
                 event: params.event,
             })
 
-            const result = await check.executeAttack(params.callback, action);
+            // A multi-strike move rolls the damage of every hit itself, in one go.
+            const rollHits = async (hits) => {
+                if (!move.isDamaging) return;
+                const result = await action.damage({ event: params.event, token: params.token, options: hits[0].message.context?.options ?? [], hits });
+                // No damage rolled (dialog closed): each hit keeps its "Damage" button.
+                if (result === null) for (const hit of hits) await hit.message.update({ "flags.pe.resolved": false });
+            };
+
+            const result = await check.executeAttack(params.callback, action, rollHits);
             // Only a roll that happened costs a use: no target, out of range or a closed
             // dialog all come back empty. A common move is temporary: no uses to keep.
             if (result && move.isOwner && move.id) await spendUse(move);
@@ -1244,7 +1260,20 @@ class PTUActor extends Actor {
             const domains = selectors.map(s => s.replace("attack", "damage"));
             const accuracyRollResult = params.rollResult;
 
-            const preTargets = params.targets?.length > 0 ? params.targets : [...game.user.targets];
+            // Epopee: the hits of a multi-strike move, rolled together. Each one narrows
+            // the targets (and keeps its own crit and accuracy roll).
+            const hits = params.hits?.map((hit) => {
+                const landed = hit.message.targets.filter(t => t.outcome === "hit" || t.outcome === "crit-hit");
+                return {
+                    actors: new Set(landed.map(t => t.actor.uuid)),
+                    outcomes: Object.fromEntries(landed.map(t => [t.actor.id, t.outcome])),
+                    rollResult: hit.rollResult,
+                    targets: landed
+                };
+            });
+            const given = hits ? hits[0].targets : params.targets;
+
+            const preTargets = given?.length > 0 ? given : [...game.user.targets];
             const targets = [];
             let outcomes = {};
             if (preTargets.length > 0 && !(preTargets[0] instanceof PTUActor)) {
@@ -1270,7 +1299,9 @@ class PTUActor extends Actor {
                 outcomes,
                 selectors: domains,
                 event: params.event,
-                accuracyRollResult
+                accuracyRollResult,
+                hits,
+                hit: params.hit ?? null
             })
 
             return await check.executeDamage(params.callback, action);

@@ -4,7 +4,8 @@ import { capitalize, formatSlug } from "../util/misc.js";
 import { localize } from "../module/i18n.js";
 import { localizedTypeImage } from "../module/types/images.js";
 import { moveView } from "../module/item/move/preview.js";
-import { tagLabel, frequencyLabel } from "../module/item/move/labels.js";
+import { tagLabel, frequencyLabel, contestLabel } from "../module/item/move/labels.js";
+import { tagHelp, frequencyHelp, accuracyHelp, contestHelp, chatTagHelp } from "../module/item/move/tag-help.js";
 
 export function registerHandlebarsHelpers() {
     _registerBasicHelpers();
@@ -149,6 +150,15 @@ function _registerPTUHelpers() {
     Handlebars.registerHelper("moveView", (item) => moveView(item));
     Handlebars.registerHelper("tagLabel", (token) => tagLabel(token));
     Handlebars.registerHelper("frequencyLabel", (frequency) => frequencyLabel(frequency));
+    // Traits and Abilities: the action is said even when it is the usual one.
+    Handlebars.registerHelper("frequencyText", (frequency) => frequencyLabel(frequency, { hideDefault: false }));
+    // Epopee: what each tag means (tooltips).
+    Handlebars.registerHelper("tagHelp", (token) => tagHelp(token));
+    Handlebars.registerHelper("frequencyHelp", (frequency) => frequencyHelp(frequency));
+    Handlebars.registerHelper("accuracyHelp", (ac) => accuracyHelp(ac));
+    Handlebars.registerHelper("chatTagHelp", (slug, value) => chatTagHelp(slug, value));
+    Handlebars.registerHelper("contestLabel", (contest) => contestLabel(contest));
+    Handlebars.registerHelper("contestHelp", (contest) => contestHelp(contest));
 
     //     Handlebars.registerHelper("calcAc", function (move) {
     //         return -parseInt(move.ac) + parseInt(move.acBonus);
@@ -389,9 +399,9 @@ function _registerBasicHelpers() {
     // differente moins visible que la couleur standard."
     Handlebars.registerHelper("usageLabel", function (item) {
         const state = usageState(item?.system?.frequency ?? "", item?.system?.uses?.spent ?? 0);
-        if (state.unlimited) return item?.system?.frequency || "At-Will";
+        if (state.unlimited) return frequencyLabel(item?.system?.frequency || "At-Will", { hideDefault: false });
         // EOT is available or not, not a count: the greyed row says which.
-        if (state.period === "eot") return item?.system?.frequency || "EOT";
+        if (state.period === "eot") return frequencyLabel(item?.system?.frequency || "EOT", { hideDefault: false });
         return `${state.remaining} / ${state.max}`;
     });
     Handlebars.registerHelper("usageUnlimited", function (item) {

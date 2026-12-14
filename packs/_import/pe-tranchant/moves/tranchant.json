@@ -1,0 +1,21 @@
+[
+ {
+  "_key": "!items!JQFgidSPuxAaZ0vJ",
+  "_id": "JQFgidSPuxAaZ0vJ",
+  "name": "Tachyon Cutter",
+  "_ops": [
+   {
+    "path": "system.keywords",
+    "expect": [
+     "Sharp",
+     "Double Strike",
+     "Slice"
+    ],
+    "set": [
+     "Double Strike",
+     "Slice"
+    ]
+   }
+  ]
+ }
+]

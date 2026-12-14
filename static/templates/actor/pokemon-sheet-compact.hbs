@@ -516,7 +516,7 @@
                             {{#each actions.moves as |move|}}
                             <div class="d-flex flex-row align-items-center w-100 center-text" style="padding:2px 0;">
                                 <div class="fb-35">{{move.name}}</div>
-                                <div class="fb-20">{{#if move.system.contestType}}{{move.system.contestType}}{{else}}<span style="opacity:.4;">-</span>{{/if}}</div>
+                                <div class="fb-20">{{#if (contestLabel move.system.contestType)}}<span{{#if (contestHelp move.system.contestType)}} class="pe-help" title="{{contestHelp move.system.contestType}}"{{/if}}>{{contestLabel move.system.contestType}}</span>{{else}}<span style="opacity:.4;">-</span>{{/if}}</div>
                                 <div class="fb-15">{{move.system.contestAppeal}}</div>
                                 <div class="fb-30" style="font-size:11px;">
                                     {{#if move.system.contestTags.length}}{{#each move.system.contestTags}}{{this}} {{/each}}

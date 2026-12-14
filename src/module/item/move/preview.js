@@ -16,6 +16,7 @@ import { usageState } from "../../usage/frequency.js";
 import { localize } from "../../i18n.js";
 import { moveAc } from "./accuracy.js";
 import { PRECISION_ABBR, tagLabel, typeLabel, categoryLabel, frequencyLabel } from "./labels.js";
+import { tagHelp, frequencyHelp, typeHelp, categoryHelp, dbHelp, accuracyHelp } from "./tag-help.js";
 import { combineTones, diceRange, isSpecificSource, joinFormula, loggedChanges, needsTarget, signed } from "./breakdown.js";
 
 const t = (key, data) => localize(`PTU.Epopee.Preview.${key}`, data);
@@ -183,7 +184,7 @@ function damagePreview(action, actor, move) {
     const domains = action.domains.map((selector) => selector.replace("attack", "damage"));
     const check = newCheck(PTUDamageCheck, { actor, move, selectors: domains, options: action.rollOptions });
     const struggle = !!move.system.isStruggle;
-    const fiveStrike = !struggle && check.isFiveStrike;
+    const maxHits = struggle ? 1 : move.maxHits ?? 1;
 
     const attackCheck = newCheck(PTUAttackCheck, { actor, move, selectors: action.domains, options: action.rollOptions });
     const toggles = attackCheck.collectToggles().filter((toggle) => !toggle.checked);
@@ -212,19 +213,15 @@ function damagePreview(action, actor, move) {
 
     // The flat part, as PTUDamageCheck#execute adds it up: the Damage Base's own bonus
     // first, then everything else.
-    const variants = (fiveStrike ? [1, 5] : [null]).map((hits) => {
-        const value = hits ? check.fiveStrikeDamageBase(hits) : db;
-        const dice = struggle ? "1d20" : dbDice(value);
-        if (!dice) return null;
-        const [head, dbFlat] = splitDb(dice);
-        return { hits, value, head, dbFlat };
-    });
-    if (variants.some((variant) => !variant)) {
+    const dice = struggle ? "1d20" : dbDice(db);
+    if (!dice) {
         return { db, tone: null, tip: { title: t("DamageTitle", { move: move.name }), lines: [summary(localize("PTU.Epopee.Frequency.InvalidDb"))], sections, estimates: [], options: [], conditional: [] } };
     }
 
+    const [head, dbFlat] = splitDb(dice);
+
     const flatRows = [];
-    if (!struggle) flatRows.push(row(t("DbBonus", { db }), signed(variants[0].dbFlat)));
+    if (!struggle) flatRows.push(row(t("DbBonus", { db }), signed(dbFlat)));
     for (const modifier of check.statistic.modifiers) {
         if (!modifier.enabled) continue;
         let tone = null;
@@ -259,45 +256,39 @@ function damagePreview(action, actor, move) {
 
     // What is rolled, its bounds, and the same on a Critical Hit: the Damage Base's dice
     // and bonus doubled, everything else once.
-    const rolls = variants.map(({ hits, head, dbFlat }) => {
-        check.statistic.delete("damage-base-modifier");
-        check.statistic.push(new PTUModifier({
-            slug: "damage-base-modifier",
-            label: localize("PTU.Epopee.Modifiers.DamageBaseModifier"),
-            modifier: dbFlat
-        }));
-        const flat = check.statistic.totalModifier;
-        return {
-            hits,
-            formula: joinFormula(head, Object.values(parts), flat),
-            crit: joinFormula(`${head}+${head}`, Object.values(parts), flat + dbFlat)
-        };
-    });
-    const bounds = (key) => ({
-        min: Math.max(0, diceRange(rolls[0][key]).min),
-        max: Math.max(0, diceRange(rolls.at(-1)[key]).max)
-    });
+    check.statistic.delete("damage-base-modifier");
+    check.statistic.push(new PTUModifier({
+        slug: "damage-base-modifier",
+        label: localize("PTU.Epopee.Modifiers.DamageBaseModifier"),
+        modifier: dbFlat
+    }));
+    const flat = check.statistic.totalModifier;
+    const formula = joinFormula(head, Object.values(parts), flat);
+    const crit = joinFormula(`${head}+${head}`, Object.values(parts), flat + dbFlat);
+    const bounds = (dice) => {
+        const { min, max } = diceRange(dice);
+        return { min: Math.max(0, min), max: Math.max(0, max) };
+    };
 
-    // Five Strike has no single formula: its two ends, each with its own range.
-    const lines = fiveStrike
-        ? rolls.map((r) => {
-            const { min, max } = diceRange(r.formula);
-            return summary(r.formula, rangeText({ min: Math.max(0, min), max: Math.max(0, max) }), `×${r.hits}`);
-        })
-        : [summary(rolls[0].formula, rangeText(bounds("formula")))];
+    const estimates = [
+        row(t("Damage"), rangeText(bounds(formula))),
+        row(t("CritDamage"), rangeText(bounds(crit)))
+    ];
+    // A multi-strike move rolls this once per hit: from one hit to all of them.
+    if (maxHits > 1) {
+        const { min, max } = bounds(formula);
+        estimates.push(row(t("AllHits", { max: maxHits }), rangeText({ min, max: max * maxHits })));
+    }
 
     return {
         db,
         tone: db > printed ? combineTones(tones) : null,
         tip: {
             title: t("DamageTitle", { move: move.name }),
-            lines,
-            note: fiveStrike ? t("FiveStrike") : null,
+            lines: [summary(formula, rangeText(bounds(formula)))],
+            note: maxHits > 1 ? t("MultiStrike", { max: maxHits }) : null,
             sections,
-            estimates: [
-                row(t("Damage"), rangeText(bounds("formula"))),
-                row(t("CritDamage"), rangeText(bounds("crit")))
-            ],
+            estimates,
             foot: t("DamageFoot"),
             options: toggles.map((toggle) => row(toggle.label, "")),
             conditional: pending([...check.damageBaseModifiers, ...check.statistic.modifiers, ...check.diceModifiers.filter((m) => m instanceof PTUModifier)], toggled)
@@ -321,7 +312,9 @@ function frequencyTag(move) {
         const name = frequencyLabel(frequency.split(" - ")[0], { count: false });
         label = /^\d/.test(name) ? `${name} (${left})` : `${name} ${left}`;
     }
-    return { label, title: full, unlimited: state.unlimited, exhausted: state.exhausted };
+    // Uses are only counted on a move somebody owns.
+    const help = frequencyHelp(frequency, move.actor ? move.system.uses?.spent ?? 0 : null);
+    return { label, help: help ?? full, unlimited: state.unlimited, exhausted: state.exhausted };
 }
 
 function preview(kind, build) {
@@ -348,6 +341,8 @@ function moveView(move) {
         const printed = move.damageBase.preStab;
         damage = action && printed >= 1 ? preview("Damage", () => damagePreview(action, actor, move)) : null;
         damage = { db: damage?.db ?? printed, tone: damage?.tone ?? null, tip: damage?.tip ?? null };
+        // Without a roll preview (no owner), the tag still says what it is.
+        if (!damage.tip) damage.help = dbHelp(damage.db);
     }
 
     let accuracy = null;
@@ -355,17 +350,19 @@ function moveView(move) {
         const value = moveAc(ac);
         accuracy = action && value !== null ? preview("Accuracy", () => accuracyPreview(action, actor, move, value)) : null;
         accuracy = { abbr: PRECISION_ABBR, ac, tone: accuracy?.tone ?? null, tip: accuracy?.tip ?? null };
+        if (!accuracy.tip) accuracy.help = accuracyHelp(ac);
     }
 
     return {
         frequency: frequencyTag(move),
-        type: type ? { img: type, label: typeLabel(type) } : null,
-        category: category ? { img: category, label: categoryLabel(category) } : null,
+        type: type ? { img: type, label: typeLabel(type), help: typeHelp(type) } : null,
+        category: category ? { img: category, label: categoryLabel(category), help: categoryHelp(category) } : null,
         damage,
         accuracy,
         ranges: String(range ?? "").split(",").map((r) => r.trim()).filter(Boolean)
-            .map((r) => ({ label: tagLabel(r), help: Handlebars.helpers.helpText(r) ?? null })),
-        keywords: Array.from(keywords ?? []).map(tagLabel)
+            .map((r) => ({ label: tagLabel(r), help: tagHelp(r) })),
+        // By label: an old copy written "Sharp" and "Slice" shows one "Slice".
+        keywords: [...new Map(Array.from(keywords ?? []).map((k) => [tagLabel(k), { label: tagLabel(k), help: tagHelp(k) }])).values()]
     };
 }
 

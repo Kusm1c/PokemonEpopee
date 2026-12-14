@@ -1,0 +1,386 @@
+[
+  {
+    "_key": "!items!1RQbR6z2tls0Yy6r",
+    "_id": "1RQbR6z2tls0Yy6r",
+    "name": "Herb Growth",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon of at least Level 20 with this Capability may produce a Revival Herb once a day as an Extended Action. This Herb may be harvested by a Trainer.",
+        "set": "Pokémon of at least Level 20 with this Capability may produce a Revival Herb once a day as a Trainer or Pokémon Action. This Herb may be harvested by a Trainer."
+      }
+    ]
+  },
+  {
+    "_key": "!items!5hsha8xM8X5twsle",
+    "_id": "5hsha8xM8X5twsle",
+    "name": "Coin Collector",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon of at least Level 20 with this Capability can produce a coin item once a day as an Extended Action. Roll 1d20 when this Capability is used. On a roll of 7-12, a Relic Copper is produced. On a roll of 13-18, a Relic Silver is produced. On a roll of 19-20, a Relic Gold is produced.\\nRelic Bronze: $100\\nRelic Silver: $300\\nRelic Gold: $1,000\\nGimmighoul Only: Gimmighoul creates Gimmighoul coins instead of Relic Items at a rate of 1d20 x 5 coins per action.",
+        "set": "Pokémon of at least Level 20 with this Capability can produce a coin item once a day as a Trainer or Pokémon Action. Roll 1d20 when this Capability is used. On a roll of 7-12, a Relic Copper is produced. On a roll of 13-18, a Relic Silver is produced. On a roll of 19-20, a Relic Gold is produced.\\nRelic Bronze: $100\\nRelic Silver: $300\\nRelic Gold: $1,000\\nGimmighoul Only: Gimmighoul creates Gimmighoul coins instead of Relic Items at a rate of 1d20 x 5 coins per action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!5plnUE2uEsoznteA",
+    "_id": "5plnUE2uEsoznteA",
+    "name": "Nectar Dancer",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "When an Oricorio hatches, it takes the form of its mother, or father if the other parent was a Ditto. Oricorio may change forms by consuming Nectar as an Extended Action. This determines Oricorio's primary type. The standard Nectars are as follows:\\n Red Nectar: Baile (Fire)\\n Yellow Nectar: Pom Pom (Electric)\\n Pink Nectar: Pa’u (Psychic)\\n Purple Nectar: Sensu (Ghost)",
+        "set": "When an Oricorio hatches, it takes the form of its mother, or father if the other parent was a Ditto. Oricorio may change forms by consuming Nectar as a Trainer or Pokémon Action. This determines Oricorio's primary type. The standard Nectars are as follows:\\n Red Nectar: Baile (Fire)\\n Yellow Nectar: Pom Pom (Electric)\\n Pink Nectar: Pa’u (Psychic)\\n Purple Nectar: Sensu (Ghost)"
+      }
+    ]
+  },
+  {
+    "_key": "!items!6sANE4BU79H8FAUR",
+    "_id": "6sANE4BU79H8FAUR",
+    "name": "Invisibilité",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon who have the Invisibility Capability can turn invisible as a Shift Action. Pokémon may not perform Moves while invisible. While invisible, you must roll +4 during Accuracy Checks to hit the Pokémon. When a Pokémon turns invisible, they can only remain invisible for up to 4 minutes or can turn visible again as a Free Action. After becoming visible, they must wait two plus the number of minutes they spent invisible before turning invisible again.",
+        "set": "Pokémon who have the Invisibility Capability can turn invisible as a Movement Action. Pokémon may not perform Moves while invisible. While invisible, you must roll +4 during Accuracy Checks to hit the Pokémon. When a Pokémon turns invisible, they can only remain invisible for up to 4 minutes or can turn visible again as a Free Action. After becoming visible, they must wait two plus the number of minutes they spent invisible before turning invisible again."
+      }
+    ]
+  },
+  {
+    "_key": "!items!77fEVlIy87KrANwC",
+    "_id": "77fEVlIy87KrANwC",
+    "name": "Caméléon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon with Blender are capable of changing their color to match their surroundings. As a Shift Action, they may increase their Évasion (ÉVA) by +10 against Melee attacks and by +20 against Ranged attacks until the end of their next turn. This Capability may be performed At-Will.",
+        "set": "Pokémon with Blender are capable of changing their color to match their surroundings. As a Movement Action, they may increase their Évasion (ÉVA) by +10 against Melee attacks and by +20 against Ranged attacks until the end of their next turn. This Capability may be performed At-Will."
+      }
+    ]
+  },
+  {
+    "_key": "!items!8tWVH8LvVJ4nsevN",
+    "_id": "8tWVH8LvVJ4nsevN",
+    "name": "Weapon Bond",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As an Extended Action, Zacian and Zamazenta may use an Ancestral Sword (Zacian) or Ancestral Shield (Zamazenta) to become Crowned Sword or Crowned Shield Forme respectively.  \\nWhile in Crowned Forme, the Pokemon may use a Move as though it were on its Movelist; for Zacian this is Behemoth Blade, and for Zamazenta this is Behemoth Bash.  \\nThis form lasts until the Pokémon is Fainted or voluntarily relinquishes it as an Extended Action.",
+        "set": "As a Trainer or Pokémon Action, Zacian and Zamazenta may use an Ancestral Sword (Zacian) or Ancestral Shield (Zamazenta) to become Crowned Sword or Crowned Shield Forme respectively.  \\nWhile in Crowned Forme, the Pokemon may use a Move as though it were on its Movelist; for Zacian this is Behemoth Blade, and for Zamazenta this is Behemoth Bash.  \\nThis form lasts until the Pokémon is Fainted or voluntarily relinquishes it as a Trainer or Pokémon Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!AR3toDFVavTYzNgu",
+    "_id": "AR3toDFVavTYzNgu",
+    "name": "Jardinier",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Up to three times per day as an Extended Action, the user may apply Mulch to a yielding plant.",
+        "set": "Up to three times per day as a Trainer or Pokémon Action, the user may apply Mulch to a yielding plant."
+      }
+    ]
+  },
+  {
+    "_key": "!items!AuEP6rvUEPPBwEXX",
+    "_id": "AuEP6rvUEPPBwEXX",
+    "name": "Keystone Warp",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Spiritomb carries around with it an Odd Keystone. Trainers may collect additional Odd Keystones as they travel. They may then synchronize them with a Spiritomb for the cost of 2 Tutor Points. A Spiritomb may then freely teleport between any Odd Keystones within 10 meters as a Standard Action.",
+        "set": "Spiritomb carries around with it an Odd Keystone. Trainers may collect additional Odd Keystones as they travel. They may then synchronize them with a Spiritomb for the cost of 2 Tutor Points. A Spiritomb may then freely teleport between any Odd Keystones within 10 meters as a Trainer or Pokémon Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!CNEdVaUWdBrtu9Ew",
+    "_id": "CNEdVaUWdBrtu9Ew",
+    "name": "Viral Fusion",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Necrozma can assimilate other creatures, and bonding into a single Pokémon.\\nAs an Extended Action, Necrozma may bond with a willing or helpless Pokémon, removing them from play until they are released as another Extended Action. Necrozma’s Movement and Jumping capabilities become the bonded Pokémon’s, as does Power if the bond’s is higher. Necrozma’s Athletics, Acrobatics, Combat, Stealth, and Perception become\\nthe bonded Pokémon’s, though they are increased by one rank, to a maximum of 6d6. Necrozma takes the bond’s Primary Type (or Secondary Type if its Primary Type is Psychic) as its Secondary Type.\\nWhile bonded, the GM will designate one move as the bonded species’ Level-Up Movelist as its ‘signature move’. Necrozma may add this move to its learned movelist as long as it is bonded, following normal movelist restrictions, as long as it is of a level to learn it normally.\\nFor Solgaleo, this move is always Sunsteel Strike; for Lunala, this move is always Moongeist Beam. These Pokémon have specific forms used while bonded.",
+        "set": "Necrozma can assimilate other creatures, and bonding into a single Pokémon.\\nAs a Trainer or Pokémon Action, Necrozma may bond with a willing or helpless Pokémon, removing them from play until they are released as another Trainer or Pokémon Action. Necrozma’s Movement and Jumping capabilities become the bonded Pokémon’s, as does Power if the bond’s is higher. Necrozma’s Athletics, Acrobatics, Combat, Stealth, and Perception become\\nthe bonded Pokémon’s, though they are increased by one rank, to a maximum of 6d6. Necrozma takes the bond’s Primary Type (or Secondary Type if its Primary Type is Psychic) as its Secondary Type.\\nWhile bonded, the GM will designate one move as the bonded species’ Level-Up Movelist as its ‘signature move’. Necrozma may add this move to its learned movelist as long as it is bonded, following normal movelist restrictions, as long as it is of a level to learn it normally.\\nFor Solgaleo, this move is always Sunsteel Strike; for Lunala, this move is always Moongeist Beam. These Pokémon have specific forms used while bonded."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Ie2EJGV6sDVmznVA",
+    "_id": "Ie2EJGV6sDVmznVA",
+    "name": "Milk Collection",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may produce a MooMoo Milk Item once a day as an Extended Action as long as they are at least Level 20. MooMoo Milk may be collected with a Collection Jar.",
+        "set": "The user may produce a MooMoo Milk Item once a day as a Trainer or Pokémon Action as long as they are at least Level 20. MooMoo Milk may be collected with a Collection Jar."
+      }
+    ]
+  },
+  {
+    "_key": "!items!MasFIHroxR0Ll8Uv",
+    "_id": "MasFIHroxR0Ll8Uv",
+    "name": "Fusion du Tao",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Kyurem (Forme Normale) can merge with a willing Zekrom as an Extended Action to turn into Kyurem (Forme Noire), or with a willing Reshiram to turn into White Fusion Forme. The respective Zekrom or Reshiram are absorbed and disappear while Fused. The user may unmerge as an Extended Action, and its partner then reappears. All XP earned while Fused is split evenly between Kyurem and its partner. This Pokémon has a different set of Moves for each Forme.",
+        "set": "Kyurem (Forme Normale) can merge with a willing Zekrom as a Trainer or Pokémon Action to turn into Kyurem (Forme Noire), or with a willing Reshiram to turn into White Fusion Forme. The respective Zekrom or Reshiram are absorbed and disappear while Fused. The user may unmerge as a Trainer or Pokémon Action, and its partner then reappears. All XP earned while Fused is split evenly between Kyurem and its partner. This Pokémon has a different set of Moves for each Forme."
+      }
+    ]
+  },
+  {
+    "_key": "!items!NjndbLfABeTJlUw0",
+    "_id": "NjndbLfABeTJlUw0",
+    "name": "Leaf Crafter",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user knows how to make useful accessories from mere common leaves, seeds, and other mundane plant materials. Once per day as an extended action, the user may craft a Grass or Bug Type Booster or Brace. These Held Items last the rest of the day and then degrade.",
+        "set": "The user knows how to make useful accessories from mere common leaves, seeds, and other mundane plant materials. Once per day as a Trainer or Pokémon Action, the user may craft a Grass or Bug Type Booster or Brace. These Held Items last the rest of the day and then degrade."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Np6amXsZm294KLki",
+    "_id": "Np6amXsZm294KLki",
+    "name": "Multiforme",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This Pokémon may change into its different forms at-will as an Extended Action outside of battle. This Pokémon has a different set of Moves for each Forme.",
+        "set": "This Pokémon may change into its different forms at-will as a Trainer or Pokémon Action outside of battle. This Pokémon has a different set of Moves for each Forme."
+      }
+    ]
+  },
+  {
+    "_key": "!items!O0LORZV35ks8DNsR",
+    "_id": "O0LORZV35ks8DNsR",
+    "name": "Zygarde Cells",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Zygarde is composed of many cells, its strength determined by how many are gathered.\\nUsing a Zygarde Cube, as an Extended Action, 10 Cells may be formed into a 10% Zygarde, and 50 Cells may be formed into a 50% Zygarde. These may be disassembled into the number of Cells that they were created from as an Extended Action. 100 Cells may form either a 10% or 50% Zygarde with the Power Construct Ability instead of Aura Break. The resulting Zygarde may not be disassembled, but may be changed between 10% and 50% Formes as an Extended Action using the Cube. The GM determines the Nature and Level of any Zygarde formed. As an Extended Action, a Cube may Tutor Zygarde available Cube moves for 1 TP each.",
+        "set": "Zygarde is composed of many cells, its strength determined by how many are gathered.\\nUsing a Zygarde Cube, as a Trainer or Pokémon Action, 10 Cells may be formed into a 10% Zygarde, and 50 Cells may be formed into a 50% Zygarde. These may be disassembled into the number of Cells that they were created from as a Trainer or Pokémon Action. 100 Cells may form either a 10% or 50% Zygarde with the Power Construct Ability instead of Aura Break. The resulting Zygarde may not be disassembled, but may be changed between 10% and 50% Formes as a Trainer or Pokémon Action using the Cube. The GM determines the Nature and Level of any Zygarde formed. As a Trainer or Pokémon Action, a Cube may Tutor Zygarde available Cube moves for 1 TP each."
+      }
+    ]
+  },
+  {
+    "_key": "!items!QaSdSfiVl9s0Nov4",
+    "_id": "QaSdSfiVl9s0Nov4",
+    "name": "Mushroom Harvest",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon of at least Level 20 with this Capability can produce a mushroom item once a day as an Extended Action. Roll 1d20 when this Capability is used. On a roll of 1-12, a Tiny Mushroom is produced. On a roll of 13-18, a Big Mushroom is produced. On a roll of 19-20, a Balm Mushroom is produced.",
+        "set": "Pokémon of at least Level 20 with this Capability can produce a mushroom item once a day as a Trainer or Pokémon Action. Roll 1d20 when this Capability is used. On a roll of 1-12, a Tiny Mushroom is produced. On a roll of 13-18, a Big Mushroom is produced. On a roll of 19-20, a Balm Mushroom is produced."
+      }
+    ]
+  },
+  {
+    "_key": "!items!S2xvX07hfcncZGs4",
+    "_id": "S2xvX07hfcncZGs4",
+    "name": "Bidouille-Moteur",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As an extended Action, a Trainer can make a DC 18 Tech Education check to change the forme of this Pokemon to any of its other formes, once per day.",
+        "set": "As a Trainer or Pokémon Action, a Trainer can make a DC 18 Tech Education check to change the forme of this Pokemon to any of its other formes, once per day."
+      }
+    ]
+  },
+  {
+    "_key": "!items!TTkxpovrOmNcCQu1",
+    "_id": "TTkxpovrOmNcCQu1",
+    "name": "As One",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This Pokémon is an adept rider, and is capable of transferring some of the power of its mount to itself while also protecting those it rides.\nThis Pokémon may Mount any willing, Mountable Pokémon (or other Pokémon that the GM deems suitable) as an Extended Action. While Mounted, the other Pokémon is unable to be commanded, targeted separately, or use any Moves or Abilities. It is treated as part of this Pokémon in all respects, including able to fit inside the same Pokéball and Fainting at the same time, and the rider may not be knocked off. While Mounting, this Pokemon may not Mount any further Pokemon until it dismounts.\nWhile Mounting a Pokémon, the user’s Movement Capabilities and Naturewalk are replaced with the Mount’s, the user’s Secondary Type (second listed) is replaced by the Mount’s Primary Type (first listed). The user also gains the Size of the Mount, and counts as the Mount’s Weight Class if the mount’s is higher. In addition, the user gains one Basic Ability of the Mount. Wonder Guard may not be gained in this way. If Mounting Spectrier, this Pokémon may use Astral Barrage. If Mounting Glastrier, this Pokémon may use Glacial Lance.\nThis Pokémon may stop Mounting as an Extended Action.",
+        "set": "This Pokémon is an adept rider, and is capable of transferring some of the power of its mount to itself while also protecting those it rides.\nThis Pokémon may Mount any willing, Mountable Pokémon (or other Pokémon that the GM deems suitable) as a Trainer or Pokémon Action. While Mounted, the other Pokémon is unable to be commanded, targeted separately, or use any Moves or Abilities. It is treated as part of this Pokémon in all respects, including able to fit inside the same Pokéball and Fainting at the same time, and the rider may not be knocked off. While Mounting, this Pokemon may not Mount any further Pokemon until it dismounts.\nWhile Mounting a Pokémon, the user’s Movement Capabilities and Naturewalk are replaced with the Mount’s, the user’s Secondary Type (second listed) is replaced by the Mount’s Primary Type (first listed). The user also gains the Size of the Mount, and counts as the Mount’s Weight Class if the mount’s is higher. In addition, the user gains one Basic Ability of the Mount. Wonder Guard may not be gained in this way. If Mounting Spectrier, this Pokémon may use Astral Barrage. If Mounting Glastrier, this Pokémon may use Glacial Lance.\nThis Pokémon may stop Mounting as a Trainer or Pokémon Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!TWMWSGsosGFwe02z",
+    "_id": "TWMWSGsosGFwe02z",
+    "name": "Arme Vivante",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "En plus d'être un Pokémon, Monorpale et ses évolutions peuvent compter comme des équipement et être utilisé comme tel si le Pokémon est volontaire. \\n\\ Monorpale peut être utilisé comme une Arme Mêlée à 1 main Basique. Dimoclès peut être utilisé comme deux Arme Mêlée à 2 main de Qualité, l'utilisateur gagne +10 d'Esquive. Exagide peut être deux Armes de Mêlée à 1 main Complexe. Quand le Pokémon est K.O, il peut toujours être utilisé comme arme inanimée, mais les jets ont -10 pour tout les jets réalisés avec lui.\\n\\\\n\\Si l'Arme Vivante est utilisée comme un Pokémon actif son déplacement utilise l'aptitude de déplacement de son Porteur. Quand l'Arme Vivante se déplace en étant portée, elle se déplace forcément avec son Porteur. Le déplacement total réalisé avec des actions de Déplacement du Porteur et de l'Arme Vivante fait durant la manche ne peut pas dépasser le déplacement du Porteur.\\n\\\\n\\Quand l'Arme Vivante est Portée, le Porteur peut utiliser certaines Capacités apprises par l'Arme Vivante :\\n\\- À l'acquisition d'un Monorpale, il est nécessaire de définir une de ses Capacités naturelle comme étant la Capacité qui peut être utilisée, qui sera utilisée comme Capacité de Base en tant qu'Arme.\\n\\- Pour un Dimoclès, deux de ses Capacités naturelles deviennent sa Capacité de Base et sa Capacité de Qualité.\\n\\- Pour un Exagide, trois de ses Capacités naturelles deviennent sa Capacité de Base, sa Capacité de Qualité et sa Capacité Complexe.\\n\\Si le Pokémon perd l'accès à cette Capacité, il faut remplacer immédiatement par une autre.\\n\\\\n\\L'Arme Vivante ou le Porteur peuvent se séparer l'un de l'autre à tout moment durant leur tour. S'associer à nouveau demande une Action de Dresseur ou de Capacité. Quand elle est Portée, l'Arme Vivante ne peut pas bénéficier du Talent Annule Garde, et Exagide est automatiquement en forme Assaut.",
+        "set": "En plus d'être un Pokémon, Monorpale et ses évolutions peuvent compter comme des équipement et être utilisé comme tel si le Pokémon est volontaire. \\n\\ Monorpale peut être utilisé comme une Arme Mêlée à 1 main Basique. Dimoclès peut être utilisé comme deux Arme Mêlée à 2 main de Qualité, l'utilisateur gagne +10 d'Esquive. Exagide peut être deux Armes de Mêlée à 1 main Complexe. Quand le Pokémon est K.O, il peut toujours être utilisé comme arme inanimée, mais les jets ont -10 pour tout les jets réalisés avec lui.\\n\\\\n\\Si l'Arme Vivante est utilisée comme un Pokémon actif son déplacement utilise l'aptitude de déplacement de son Porteur. Quand l'Arme Vivante se déplace en étant portée, elle se déplace forcément avec son Porteur. Le déplacement total réalisé avec des Actions de Mouvement du Porteur et de l'Arme Vivante fait durant la manche ne peut pas dépasser le déplacement du Porteur.\\n\\\\n\\Quand l'Arme Vivante est Portée, le Porteur peut utiliser certaines Capacités apprises par l'Arme Vivante :\\n\\- À l'acquisition d'un Monorpale, il est nécessaire de définir une de ses Capacités naturelle comme étant la Capacité qui peut être utilisée, qui sera utilisée comme Capacité de Base en tant qu'Arme.\\n\\- Pour un Dimoclès, deux de ses Capacités naturelles deviennent sa Capacité de Base et sa Capacité de Qualité.\\n\\- Pour un Exagide, trois de ses Capacités naturelles deviennent sa Capacité de Base, sa Capacité de Qualité et sa Capacité Complexe.\\n\\Si le Pokémon perd l'accès à cette Capacité, il faut remplacer immédiatement par une autre.\\n\\\\n\\L'Arme Vivante ou le Porteur peuvent se séparer l'un de l'autre à tout moment durant leur tour. S'associer à nouveau demande une Action de Dresseur ou de Capacité. Quand elle est Portée, l'Arme Vivante ne peut pas bénéficier du Talent Annule Garde, et Exagide est automatiquement en forme Assaut."
+      }
+    ]
+  },
+  {
+    "_key": "!items!UQIGU7D570K0h1hH",
+    "_id": "UQIGU7D570K0h1hH",
+    "name": "Brume de Rêve",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Pokémon of at least Level 20 who has the Dream Mist Capability can produce Dream Mist once a day as an Extended Action. Dream Mist may be collected with a Collection Jar.",
+        "set": "A Pokémon of at least Level 20 who has the Dream Mist Capability can produce Dream Mist once a day as a Trainer or Pokémon Action. Dream Mist may be collected with a Collection Jar."
+      }
+    ]
+  },
+  {
+    "_key": "!items!Yw0jfhpjGW6wnHks",
+    "_id": "Yw0jfhpjGW6wnHks",
+    "name": "Heart Gift",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon of at least Level 30 with this Capability can produce a Heart Scale item once a week as an Extended Action.",
+        "set": "Pokémon of at least Level 30 with this Capability can produce a Heart Scale item once a week as a Trainer or Pokémon Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZRme14ZKXtdxknem",
+    "_id": "ZRme14ZKXtdxknem",
+    "name": "Inflatable",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Pokémon with the capability Inflatable can expand its size up to 125% of its normal size as a Standard Action. While Inflated, a Pokémon does not change its weight. When Inflated, Pokémon gain a -5 Penalty to Évasion (ÉVA), but become Blocking Terrain; you may not target through an Inflated Pokémon. Returning to normal size is a Shift Action. If a Pokémon learns the Move Growth or Stockpile and does not have the Inflatable Capability, they gain Inflatable. A Pokémon under the effects of Minimize may not become Inflated, and an Inflated Pokémon may not use the Move Minimize.",
+        "set": "A Pokémon with the capability Inflatable can expand its size up to 125% of its normal size as a Trainer or Pokémon Action. While Inflated, a Pokémon does not change its weight. When Inflated, Pokémon gain a -5 Penalty to Évasion (ÉVA), but become Blocking Terrain; you may not target through an Inflated Pokémon. Returning to normal size is a Movement Action. If a Pokémon learns the Move Growth or Stockpile and does not have the Inflatable Capability, they gain Inflatable. A Pokémon under the effects of Minimize may not become Inflated, and an Inflated Pokémon may not use the Move Minimize."
+      }
+    ]
+  },
+  {
+    "_key": "!items!dXGH5wmq6ZNADuye",
+    "_id": "dXGH5wmq6ZNADuye",
+    "name": "Germination",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Once per week, Pokémon with the Sprouter capability can rapidly influence the growth of plants and flora around them. As a Standard Action, they may cause a plant around them to bloom, and potentially grow up to 1 meter in any direction. Sprouter may cause planted Berries to instantly give yield.",
+        "set": "Once per week, Pokémon with the Sprouter capability can rapidly influence the growth of plants and flora around them. As a Trainer or Pokémon Action, they may cause a plant around them to bloom, and potentially grow up to 1 meter in any direction. Sprouter may cause planted Berries to instantly give yield."
+      }
+    ]
+  },
+  {
+    "_key": "!items!eNlTKVakIiBf5xXg",
+    "_id": "eNlTKVakIiBf5xXg",
+    "name": "Shadow Meld",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Gengar can melt into shadows to remain unseen as a Standard Action. While doing so, Gengar receives a +4 bonus to Stealth rolls, gains +5 to its Évasion (ÉVA), and can travel along a surface as if completely flat. Gengar may also “ride” along on a living creature’s shadow, moving along with it as the creature moves. Gengar may not use Standard Actions while melded into shadow. Reforming is a Shift Action.",
+        "set": "Gengar can melt into shadows to remain unseen as a Trainer or Pokémon Action. While doing so, Gengar receives a +4 bonus to Stealth rolls, gains +5 to its Évasion (ÉVA), and can travel along a surface as if completely flat. Gengar may also “ride” along on a living creature’s shadow, moving along with it as the creature moves. Gengar may not use Trainer or Pokémon Actions while melded into shadow. Reforming is a Movement Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!eSAtXF23EomKYrXx",
+    "_id": "eSAtXF23EomKYrXx",
+    "name": "Celestial Shifter",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This Pokémon may change into its different forms at-will as an Extended Action outside of battle. It is also able to change its form if it knows specific moves, detailed in the Moves themselves. This Pokémon has a different set of Moves for each Forme.",
+        "set": "This Pokémon may change into its different forms at-will as a Trainer or Pokémon Action outside of battle. It is also able to change its form if it knows specific moves, detailed in the Moves themselves. This Pokémon has a different set of Moves for each Forme."
+      }
+    ]
+  },
+  {
+    "_key": "!items!fMjX7EV6NN5Iu5a5",
+    "_id": "fMjX7EV6NN5Iu5a5",
+    "name": "Shrinkable",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Pokémon with the capability Shrinkable can shrink its size up to 25% of its normal size as a Standard Action, but this does not change its weight. While Shrunken, a Pokémon may not perform Standard Actions except to return to normal size, and gains a +20 bonus to Évasion (ÉVA). Using Shrinkable is not the same as using the Move Minimize, but if a Pokémon learns the Move Minimize and does not have the Shrinkable Capability, they gain Shrinkable.",
+        "set": "A Pokémon with the capability Shrinkable can shrink its size up to 25% of its normal size as a Trainer or Pokémon Action, but this does not change its weight. While Shrunken, a Pokémon may not perform Trainer or Pokémon Actions except to return to normal size, and gains a +20 bonus to Évasion (ÉVA). Using Shrinkable is not the same as using the Move Minimize, but if a Pokémon learns the Move Minimize and does not have the Shrinkable Capability, they gain Shrinkable."
+      }
+    ]
+  },
+  {
+    "_key": "!items!fzzVyOiDHNP0Aiuf",
+    "_id": "fzzVyOiDHNP0Aiuf",
+    "name": "Illusioniste",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon with the Illusionist Capability can create minor visual Illusions as a Standard Action. These may be no more than half a meter in any dimension and produce no sensory sensations outside of sight. Any physical contact noticeably disrupts an Illusion, and all other effects that see through Illusions can do so. Otherwise, the Illusion appears life-like and can be made to move, though it cannot move further than the user’s Focus Rank in meters away from the user.\n Actively manipulating the Illusion requires constant attention from the user. For minor effects such as making an illusionary flame dance, this requires the user to constantly spend its Rapid Actions. For more major effects such as animating an illusionary skeleton, the user must constantly spend Standard Actions. If a Pokémon gains the Illusion Ability and does not have the Illusionist Capability, they gain Illusionist.",
+        "set": "Pokémon with the Illusionist Capability can create minor visual Illusions as a Trainer or Pokémon Action. These may be no more than half a meter in any dimension and produce no sensory sensations outside of sight. Any physical contact noticeably disrupts an Illusion, and all other effects that see through Illusions can do so. Otherwise, the Illusion appears life-like and can be made to move, though it cannot move further than the user’s Focus Rank in meters away from the user.\n Actively manipulating the Illusion requires constant attention from the user. For minor effects such as making an illusionary flame dance, this requires the user to constantly spend its Trainer or Pokémon Actions. For more major effects such as animating an illusionary skeleton, the user must constantly spend Trainer or Pokémon Actions. If a Pokémon gains the Illusion Ability and does not have the Illusionist Capability, they gain Illusionist."
+      }
+    ]
+  },
+  {
+    "_key": "!items!gR2QhdTSR916Vcax",
+    "_id": "gR2QhdTSR916Vcax",
+    "name": "Fission Instable ",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Urayne requires radiation to feed off of, its strength determined by how much it is able to consume.\n\nUsing a Uranium Core, as an Extended Action once per day, Urayne may be fed either a Small Amount or Large Amount of radiation (it is up to the GM whether any individual core is able to provide Large Amounts of radiation).\n\nBeing fed a Small Amount transforms Urayne into its Beta Forme, while being fed a Large Amount transforms Urayne into its Gamma Fome. All forms must have the same HP base stat as in its Alpha Forme, even if that forces BSR to be broken.\n\nAfter a Scene in which it has been outside of its Pokéball, if in Beta Forme, it reverts to Alpha Forme. If in Gamma Forme, it instead reverts to Beta Forme. Upon reverting to a different Forme, Urayne takes an injury.",
+        "set": "Urayne requires radiation to feed off of, its strength determined by how much it is able to consume.\n\nUsing a Uranium Core, as a Trainer or Pokémon Action once per day, Urayne may be fed either a Small Amount or Large Amount of radiation (it is up to the GM whether any individual core is able to provide Large Amounts of radiation).\n\nBeing fed a Small Amount transforms Urayne into its Beta Forme, while being fed a Large Amount transforms Urayne into its Gamma Fome. All forms must have the same HP base stat as in its Alpha Forme, even if that forces BSR to be broken.\n\nAfter a Scene in which it has been outside of its Pokéball, if in Beta Forme, it reverts to Alpha Forme. If in Gamma Forme, it instead reverts to Beta Forme. Upon reverting to a different Forme, Urayne takes an injury."
+      }
+    ]
+  },
+  {
+    "_key": "!items!gneJRPErFFv5Kz3g",
+    "_id": "gneJRPErFFv5Kz3g",
+    "name": "Maîtrise de la Terre",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Pokémon with the Groundshaper Capability can transform the terrain around them to create Rough Terrain or Slow Terrain or Terrain that is both, or flatten out Rough Terrain to create Basic Terrain. Using this Capability is an At-Will Standard Action that affects all cardinally adjacent squares. All squares need not be affected in the same way, and the user may choose not to affect certain squares at all if they wish.",
+        "set": "A Pokémon with the Groundshaper Capability can transform the terrain around them to create Rough Terrain or Slow Terrain or Terrain that is both, or flatten out Rough Terrain to create Basic Terrain. Using this Capability is an At-Will Trainer or Pokémon Action that affects all cardinally adjacent squares. All squares need not be affected in the same way, and the user may choose not to affect certain squares at all if they wish."
+      }
+    ]
+  },
+  {
+    "_key": "!items!hGur8js8vWsnHvDI",
+    "_id": "hGur8js8vWsnHvDI",
+    "name": "Shapeshifter",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Pokémon with this Capability can change their shape at will, taking on different forms as a Standard Action. When using this Capability, the user cannot increase or decrease its total mass by more than 50%, and they cannot replicate complex machines such as computers or phones. They may take on the appearance of these devices, but they will appear simplified in comparison. They can, however, transform into other moving forms such as acting as someone’s prosthetic limb, a living lever or pulley system, or a Pokémon comparable in size. Note in this last case that the Shapeshifter doesn’t gain any qualities of that Pokémon without actually using the Move Transform! Anyone closely examining a Shapeshifter Pokémon may determine its true nature with a Perception Check opposed by the Pokémon’s Stealth. If a Pokémon learns the Move Transform and does not have the Shapeshifter Capability, they gain Shapeshifter.",
+        "set": "Pokémon with this Capability can change their shape at will, taking on different forms as a Trainer or Pokémon Action. When using this Capability, the user cannot increase or decrease its total mass by more than 50%, and they cannot replicate complex machines such as computers or phones. They may take on the appearance of these devices, but they will appear simplified in comparison. They can, however, transform into other moving forms such as acting as someone’s prosthetic limb, a living lever or pulley system, or a Pokémon comparable in size. Note in this last case that the Shapeshifter doesn’t gain any qualities of that Pokémon without actually using the Move Transform! Anyone closely examining a Shapeshifter Pokémon may determine its true nature with a Perception Check opposed by the Pokémon’s Stealth. If a Pokémon learns the Move Transform and does not have the Shapeshifter Capability, they gain Shapeshifter."
+      }
+    ]
+  },
+  {
+    "_key": "!items!mTnhVNSiCK8f5nij",
+    "_id": "mTnhVNSiCK8f5nij",
+    "name": "Honey Gather",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Once a day, Pokémon with this Capability can find a Honey item as an Extended Action if they are allowed time in an environment with abundant plant life. Honey may be collected with a Collection Jar.",
+        "set": "Once a day, Pokémon with this Capability can find a Honey item as a Trainer or Pokémon Action if they are allowed time in an environment with abundant plant life. Honey may be collected with a Collection Jar."
+      }
+    ]
+  },
+  {
+    "_key": "!items!rJqBxh0Nwwqwu6ev",
+    "_id": "rJqBxh0Nwwqwu6ev",
+    "name": "Phasing",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "A Pokémon with Phasing may Shift through Slow Terrain without their Speed Capabilities being affected. As a Standard action, they may turn completely Intangible. While Intangible, they cannot be targeted by Moves or attacks, cannot perform Standard Actions, and lose a Tick of Hit Points at the end of each round. While Intangible, they may pass through solid walls and all other blocking terrain during their Shift Action. Becoming Tangible again is a Shift Action.",
+        "set": "A Pokémon with Phasing may Shift through Slow Terrain without their Speed Capabilities being affected. As a Trainer or Pokémon Action, they may turn completely Intangible. While Intangible, they cannot be targeted by Moves or attacks, cannot perform Trainer or Pokémon Actions, and lose a Tick of Hit Points at the end of each round. While Intangible, they may pass through solid walls and all other blocking terrain during their Movement Action. Becoming Tangible again is a Movement Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!tSqFsYh2JxRyjvk7",
+    "_id": "tSqFsYh2JxRyjvk7",
+    "name": "Forme Céleste",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This Pokémon can transform into its Sky Forme as a Full Action in sunlight when it has Gracidea, a rare type of flower, nearby. It will be forced to revert into its normal form if it is hit by an Ice Type Move, if it touches ice, or if the sun is no longer shining. This Pokémon may have a different set of Moves for each Forme.",
+        "set": "This Pokémon can transform into its Sky Forme as both a Trainer or Pokémon Action and a Movement Action in sunlight when it has Gracidea, a rare type of flower, nearby. It will be forced to revert into its normal form if it is hit by an Ice Type Move, if it touches ice, or if the sun is no longer shining. This Pokémon may have a different set of Moves for each Forme."
+      }
+    ]
+  }
+]

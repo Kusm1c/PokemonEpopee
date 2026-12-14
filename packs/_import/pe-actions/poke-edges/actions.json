@@ -1,0 +1,14 @@
+[
+  {
+    "_key": "!items!HTsjsc9xsx1OFZ8h",
+    "_id": "HTsjsc9xsx1OFZ8h",
+    "name": "Vehicle Training",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The Pokémon may drive vehicles that are appropriately outfitted to the species as a Standard Action.",
+        "set": "The Pokémon may drive vehicles that are appropriately outfitted to the species as a Pokémon Action."
+      }
+    ]
+  }
+]

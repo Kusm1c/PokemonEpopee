@@ -1,0 +1,1787 @@
+[
+  {
+    "_key": "!items!0TPJJRk1g6pa08Ey",
+    "_id": "0TPJJRk1g6pa08Ey",
+    "name": "Sunglow",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may activate Sunglow while exposed to sunlight to become Radiant until expended. As a Rapid Action, the user may expend the Radiant condition to gain +2 Special Attack CS and +2 Accuracy for the rest of the Scene. You may not expend the Radiant condition more than once in a single day.",
+        "set": "The user may activate Sunglow while exposed to sunlight to become Radiant until expended. As a Trainer or Pokémon Action, the user may expend the Radiant condition to gain +2 Special Attack CS and +2 Accuracy for the rest of the Scene. You may not expend the Radiant condition more than once in a single day."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Extended Action",
+        "set": "Daily - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!0ZCwJWZGK0ke7MMg",
+    "_id": "0ZCwJWZGK0ke7MMg",
+    "name": "Hopeful",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!0ne8yCsUMkESjtEw",
+    "_id": "0ne8yCsUMkESjtEw",
+    "name": "Transistor",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!11dDuaezjpl8hwNG",
+    "_id": "11dDuaezjpl8hwNG",
+    "name": "Heliovolt",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!1AWGFtOjBBFvF0te",
+    "_id": "1AWGFtOjBBFvF0te",
+    "name": "Propeller Tail",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!1V9ahlPaCoyAC1zQ",
+    "_id": "1V9ahlPaCoyAC1zQ",
+    "name": "Absolution",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Static x2 - Rapid Action",
+        "set": "Static x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!1XxCmfuerxn6eMFl",
+    "_id": "1XxCmfuerxn6eMFl",
+    "name": "Blessed Touch",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x2 - Standard Action",
+        "set": "Daily x2 - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!1eCDCGuUQhZiQfSE",
+    "_id": "1eCDCGuUQhZiQfSE",
+    "name": "Supercell",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene – Rapid Action",
+        "set": "Scene – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!1swztixracQ8neiG",
+    "_id": "1swztixracQ8neiG",
+    "name": "Missile Launch",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Dragon Darts. The user places two Dreepy Tokens within 6m. The user may move all Dreepy Tokens it controls 4m as a Rapid Action. A Dreepy Token can freely enter other creatures’ squares as part of this movement, which destroys the token, and causes the creature to suffer an AC2 DB 5 Physical Dragon-Type attack as if from the user of Missile Launch.\\nDreepy Tokens may be targeted. They have the same evasions as the user, and any damage destroys them (including from Smite damage).",
+        "set": "Connection - Dragon Darts. The user places two Dreepy Tokens within 6m. The user may move all Dreepy Tokens it controls 4m as a Trainer or Pokémon Action. A Dreepy Token can freely enter other creatures’ squares as part of this movement, which destroys the token, and causes the creature to suffer an AC2 DB 5 Physical Dragon-Type attack as if from the user of Missile Launch.\\nDreepy Tokens may be targeted. They have the same evasions as the user, and any damage destroys them (including from Smite damage)."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Standard Action",
+        "set": "Scene x2 - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!29JKdb7ntSWyQ85V",
+    "_id": "29JKdb7ntSWyQ85V",
+    "name": "Polycephaly",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may make Struggle Attacks as a Rapid Action. Struggle Attacks made this way are resisted one step further than they normally would be.",
+        "set": "The user may make Struggle Attacks as a Trainer or Pokémon Action. Struggle Attacks made this way are resisted one step further than they normally would be."
+      }
+    ]
+  },
+  {
+    "_key": "!items!2QcBRFuNlyFtyeI8",
+    "_id": "2QcBRFuNlyFtyeI8",
+    "name": "Download",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!2XQJ9ZKyx9faBLuy",
+    "_id": "2XQJ9ZKyx9faBLuy",
+    "name": "Starlight",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may activate Starlight while exposed to moonlight or starlight to become Luminous. As a Rapid Action, the user may expend the Luminous condition to gain +2 Special Defense CS and +10 Évasion (ÉVA) for the rest of the Scene.",
+        "set": "The user may activate Starlight while exposed to moonlight or starlight to become Luminous. As a Trainer or Pokémon Action, the user may expend the Luminous condition to gain +2 Special Defense CS and +10 Évasion (ÉVA) for the rest of the Scene."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Rapid Action",
+        "set": "Daily - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!33Xc89Pegh5GCrNt",
+    "_id": "33Xc89Pegh5GCrNt",
+    "name": "Clay Cannons",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!3BNX1wQgel7hcIX4",
+    "_id": "3BNX1wQgel7hcIX4",
+    "name": "Chernobyl",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 – Rapid Action",
+        "set": "Scene x2 – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!4cIJr5LMQXpPUMah",
+    "_id": "4cIJr5LMQXpPUMah",
+    "name": "Electrodash",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may make a Sprint Action as a Free Action. The user may free itself from the Stuck condition as a Shift Action. The user does not provoke Attacks of Opportunity when Sprinting.",
+        "set": "The user may make a Sprint Action as a Free Action. The user may free itself from the Stuck condition as a Movement Action. The user does not provoke Attacks of Opportunity when Sprinting."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!5Ggs5ri8KolxSCmx",
+    "_id": "5Ggs5ri8KolxSCmx",
+    "name": "Sound Lance",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!68yTutrp7opvT6q5",
+    "_id": "68yTutrp7opvT6q5",
+    "name": "Cloud Nine",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!6XpwCLUT2uMAN0aM",
+    "_id": "6XpwCLUT2uMAN0aM",
+    "name": "Cruelty",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!6cZLya14HHjNSame",
+    "_id": "6cZLya14HHjNSame",
+    "name": "Toison Herbue",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!74sIRYCg4JdBkxVx",
+    "_id": "74sIRYCg4JdBkxVx",
+    "name": "Magnet Pull",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!7Sy8ILiF2LMFWBQk",
+    "_id": "7Sy8ILiF2LMFWBQk",
+    "name": "Quick Curl",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Defense Curl. \nThe user may activate this Ability to use Defense Curl as an Standard Action Interrupt and gain +10 Damage Reduction for 1 full round.",
+        "set": "Connection - Defense Curl. \nThe user may activate this Ability to use Defense Curl as a Pokémon Action Interrupt and gain +10 Damage Reduction for 1 full round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!83eqtrEv4q3MGyRS",
+    "_id": "83eqtrEv4q3MGyRS",
+    "name": "Sprint",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!8JXFmqyzML54vQ1M",
+    "_id": "8JXFmqyzML54vQ1M",
+    "name": "Fox Fire",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!8Whv8rYfLVqZu8m9",
+    "_id": "8Whv8rYfLVqZu8m9",
+    "name": "Quick Cloak",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!8ir445iJCuUzYicQ",
+    "_id": "8ir445iJCuUzYicQ",
+    "name": "Snow Warning [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!91x5a2EES67f8P8A",
+    "_id": "91x5a2EES67f8P8A",
+    "name": "Targeting System",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Lock On. By activating this Ability the target may use Lock-On as a Rapid Action.",
+        "set": "Connection - Lock On. By activating this Ability the target may use Lock-On as a Trainer or Pokémon Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!9zjck4oaiJmWAYV8",
+    "_id": "9zjck4oaiJmWAYV8",
+    "name": "Stance Change",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Aegislash has two Stances: Shield Stance and Sword Stance. Its default Stance is Shield Stance. Whenever Aegislash uses a damaging attack, it switches to Sword Stance and swaps its Attack Stat with its Defense and its Special Attack Stat with its Special Defense, without changing Combat Stages. Whenever Aegislash uses King’s Shield, Protect, a Status Move that raises Defense Combat Stages, or a Blessing, it switches to Shield Stance and swaps its offensive and defensive Stats back to their original arrangement. Aegislash may also change its Stance as a Full Action. Innate.",
+        "set": "Aegislash has two Stances: Shield Stance and Sword Stance. Its default Stance is Shield Stance. Whenever Aegislash uses a damaging attack, it switches to Sword Stance and swaps its Attack Stat with its Defense and its Special Attack Stat with its Special Defense, without changing Combat Stages. Whenever Aegislash uses King’s Shield, Protect, a Status Move that raises Defense Combat Stages, or a Blessing, it switches to Shield Stance and swaps its offensive and defensive Stats back to their original arrangement. Aegislash may also change its Stance as both a Pokémon Action and a Movement Action. Innate."
+      }
+    ]
+  },
+  {
+    "_key": "!items!A2Rp5tMyPkBezOVh",
+    "_id": "A2Rp5tMyPkBezOVh",
+    "name": "Petrify",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will – Rapid Action",
+        "set": "At-Will – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!AApZ9c2WtzAimQPo",
+    "_id": "AApZ9c2WtzAimQPo",
+    "name": "Battery",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ASRszdP5JDY0kW4W",
+    "_id": "ASRszdP5JDY0kW4W",
+    "name": "Anchored",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Dhelmise has an Anchor token on the field, which occupies one square as if it is Medium sized but is otherwise ignored for cover and targeting. Dhelmise cannot move or be moved more than 3 meters away from its Anchor, willingly or otherwise. The Anchor token itself cannot be pushed, pulled, or moved against Dhelmise's will in any way. Dhelmise may shift their Anchor Token as a Rapid Action, moving it to any open space within 3 meters of itself. When the user Shifts the Anchor, it may immediately afterwards originate a damaging attack from its\\nAnchor if it has the appropriate action available, giving that attack the following properties: the attack's range changes to \"Melee, 1 Target\", the attack deals +2d6 damage, and the attack's Class changes to Physical if it wasn't already.",
+        "set": "Dhelmise has an Anchor token on the field, which occupies one square as if it is Medium sized but is otherwise ignored for cover and targeting. Dhelmise cannot move or be moved more than 3 meters away from its Anchor, willingly or otherwise. The Anchor token itself cannot be pushed, pulled, or moved against Dhelmise's will in any way. Dhelmise may shift their Anchor Token as a Trainer or Pokémon Action, moving it to any open space within 3 meters of itself. When the user Shifts the Anchor, it may immediately afterwards originate a damaging attack from its\\nAnchor if it has the appropriate action available, giving that attack the following properties: the attack's range changes to \"Melee, 1 Target\", the attack deals +2d6 damage, and the attack's Class changes to Physical if it wasn't already."
+      }
+    ]
+  },
+  {
+    "_key": "!items!B0SBftnSfi7AlcaY",
+    "_id": "B0SBftnSfi7AlcaY",
+    "name": "Comatose",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Shift Action",
+        "set": "At-Will - Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!BRUgqjGF8THEEA7W",
+    "_id": "BRUgqjGF8THEEA7W",
+    "name": "Drought",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!BXe68ieVvTpDCrTX",
+    "_id": "BXe68ieVvTpDCrTX",
+    "name": "Power Construct",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Rapid Action",
+        "set": "Daily - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!CeUqr8ahRKATBmTe",
+    "_id": "CeUqr8ahRKATBmTe",
+    "name": "Unleafed",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Rapid Action",
+        "set": "Daily - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!EMSqC8etbkOv6GDO",
+    "_id": "EMSqC8etbkOv6GDO",
+    "name": "Mud Shield",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Ej6QXSx8mj5o5gBd",
+    "_id": "Ej6QXSx8mj5o5gBd",
+    "name": "Cherry Power",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Rapid Action",
+        "set": "Daily - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Fde8lr6rqzojSY7D",
+    "_id": "Fde8lr6rqzojSY7D",
+    "name": "Dazzling",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!FewIBItOCVGoP8Ly",
+    "_id": "FewIBItOCVGoP8Ly",
+    "name": "Air Lock",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The weather is set to Normal as long as the Pokémon with Air Lock wants it to remain that way. The user may continue to sustain this effect as a Rapid Action each round.",
+        "set": "The weather is set to Normal as long as the Pokémon with Air Lock wants it to remain that way. The user may continue to sustain this effect as a Trainer or Pokémon Action each round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!GyEo7TjIdteGHK8W",
+    "_id": "GyEo7TjIdteGHK8W",
+    "name": "Sand Stream [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!HADPeqsWLxPU2CTJ",
+    "_id": "HADPeqsWLxPU2CTJ",
+    "name": "Symbiosis",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!HAW2fVGthFfP6pUl",
+    "_id": "HAW2fVGthFfP6pUl",
+    "name": "Weeble",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Standard Action",
+        "set": "At-Will - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Hwq5IeV9dyHQsNMJ",
+    "_id": "Hwq5IeV9dyHQsNMJ",
+    "name": "Noctem",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 – Rapid Action",
+        "set": "Scene x3 – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!IBPqaFxBY1vSEx2M",
+    "_id": "IBPqaFxBY1vSEx2M",
+    "name": "Beautiful",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!JD3cQ9cK4ocPpB2P",
+    "_id": "JD3cQ9cK4ocPpB2P",
+    "name": "Snuggle",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Jx0IZv4Pu8n85pl4",
+    "_id": "Jx0IZv4Pu8n85pl4",
+    "name": "Parental Bond",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This Pokemon gains an extra Standard Action each turn, which must be used on an Attack or Struggle Attack. The Attack made with this Standard Action is resisted one step further and remains subject to the Frequency restrictions of the user’s Moves.",
+        "set": "This Pokemon gains an extra Pokémon Action each turn, which must be used on an Attack or Struggle Attack. The Attack made with this Pokémon Action is resisted one step further and remains subject to the Frequency restrictions of the user’s Moves."
+      }
+    ]
+  },
+  {
+    "_key": "!items!KEtW3qDX84bcerQO",
+    "_id": "KEtW3qDX84bcerQO",
+    "name": "Pumpkingrab",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!KOmu3MJv252mgDnd",
+    "_id": "KOmu3MJv252mgDnd",
+    "name": "Truant",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "At the beginning of each of its turns, the user must roll 1d20. On a roll of 7 or lower, the target refuses to act; they heal a Tick of Hit Points, and do not get a Standard Action that turn. Turns in which the user refuses to act count towards turns used up by Interrupts or the Exhausted Condition, and the user may make Rolls to cure themselves from Status Effects with a +3 Bonus that turn.",
+        "set": "At the beginning of each of its turns, the user must roll 1d20. On a roll of 7 or lower, the target refuses to act; they heal a Tick of Hit Points, and do not get a Pokémon Action that turn. Turns in which the user refuses to act count towards turns used up by Interrupts or the Exhausted Condition, and the user may make Rolls to cure themselves from Status Effects with a +3 Bonus that turn."
+      }
+    ]
+  },
+  {
+    "_key": "!items!LSbtYcQVafSb2KgD",
+    "_id": "LSbtYcQVafSb2KgD",
+    "name": "Revelation",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger - Someone within 10 meters uses a damaging Dance Move\\nThe user may immediately use the triggering Move as a Standard Action interrupt. Whenever the user uses a Dance Move, they gain +2 to Accuracy Rolls until the end of their next turn.",
+        "set": "Trigger - Someone within 10 meters uses a damaging Dance Move\\nThe user may immediately use the triggering Move as a Pokémon Action interrupt. Whenever the user uses a Dance Move, they gain +2 to Accuracy Rolls until the end of their next turn."
+      }
+    ]
+  },
+  {
+    "_key": "!items!LUFr9s74PE0jFtUe",
+    "_id": "LUFr9s74PE0jFtUe",
+    "name": "Root Down",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Shift Action",
+        "set": "At-Will - Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!LpHNuODReZXbp1Md",
+    "_id": "LpHNuODReZXbp1Md",
+    "name": "Flare Boost",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!LvWEZmjIhrO9KvXw",
+    "_id": "LvWEZmjIhrO9KvXw",
+    "name": "Full Guard",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!NGesozzcq6yYzALH",
+    "_id": "NGesozzcq6yYzALH",
+    "name": "Interference",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!NKs02Mmn6UHRm2vJ",
+    "_id": "NKs02Mmn6UHRm2vJ",
+    "name": "Sway",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action, Interrupt",
+        "set": "Scene - Pokémon Action, Interrupt"
+      }
+    ]
+  },
+  {
+    "_key": "!items!NPu2GzghOUmik64d",
+    "_id": "NPu2GzghOUmik64d",
+    "name": "Flutter",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At Will - Shift Action",
+        "set": "At Will - Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!NnYU42v8Ge5lmPQF",
+    "_id": "NnYU42v8Ge5lmPQF",
+    "name": "Intimidation",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!OMWSHGFoI6gWCBRu",
+    "_id": "OMWSHGFoI6gWCBRu",
+    "name": "Memory Wipe",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Target - A foe within 10 meters\\nIf used as a Rapid Action, the last Move used by the target becomes Disabled. If used as a Standard Action, the target is Flinched and Paralyzed. If used as an Extended Action that takes about 1 minute, it can erase up to 10 minutes that have occurred within the last 30 minutes from the target’s memory.",
+        "set": "Target - A foe within 10 meters\\nIf used as a Trainer or Pokémon Action, the last Move used by the target becomes Disabled. If used as a Pokémon Action, the target is Flinched and Paralyzed. If used as a Trainer or Pokémon Action that takes about 1 minute, it can erase up to 10 minutes that have occurred within the last 30 minutes from the target’s memory."
+      }
+    ]
+  },
+  {
+    "_key": "!items!OlBGYt6tR01lqFiM",
+    "_id": "OlBGYt6tR01lqFiM",
+    "name": "Zen Mode",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!PDJZoKEvnPTluF01",
+    "_id": "PDJZoKEvnPTluF01",
+    "name": "Screen Cleaner",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Standard Action",
+        "set": "Daily - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!PdpYQuMW4BlVlrTq",
+    "_id": "PdpYQuMW4BlVlrTq",
+    "name": "Solar Power",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!QcBnCXTD9BZnWysQ",
+    "_id": "QcBnCXTD9BZnWysQ",
+    "name": "Adorable",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RIG647wfq4EsjpTb",
+    "_id": "RIG647wfq4EsjpTb",
+    "name": "Eventide",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "This Pokémon has two modes, Night and Day. In Night mode, the user’s default Special Attack CS is +1, and it gains a +2 bonus to Athletics and Acrobatics. In Day mode, the user’s default Defense CS is +1, and it gains a +3 bonus to Stealth. Switching modes is a Standard Action. Upon a change in modes, the old increased stat immediately loses 2 CS, and the new increased stat immediately gains 2 CS, representing a change in defaults. This ability may not be copied or swapped.",
+        "set": "This Pokémon has two modes, Night and Day. In Night mode, the user’s default Special Attack CS is +1, and it gains a +2 bonus to Athletics and Acrobatics. In Day mode, the user’s default Defense CS is +1, and it gains a +3 bonus to Stealth. Switching modes is a Pokémon Action. Upon a change in modes, the old increased stat immediately loses 2 CS, and the new increased stat immediately gains 2 CS, representing a change in defaults. This ability may not be copied or swapped."
+      }
+    ]
+  },
+  {
+    "_key": "!items!RLJQhr4xA1lE0ZfM",
+    "_id": "RLJQhr4xA1lE0ZfM",
+    "name": "Fabulous Trim",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Furfrou’s Ability depends on its current hairstyle. A Furfrou’s hairstyle can be changed as an Extended Action at an appropriate hair parlor.\\n\\nStar Trim: Celebrate\\nDiamond Trim: Defiant\\nHeart Trim: Cute Tears\\nPharaoh Trim: Sand Veil\\nKabuki Trim: Inner Focus\\nLa Reine Trim: Intimidate\\nMatron Trim: Friend Guard\\nDandy Trim: Moxie\\nDebutante Trim: Confidence",
+        "set": "Furfrou’s Ability depends on its current hairstyle. A Furfrou’s hairstyle can be changed as a Trainer or Pokémon Action at an appropriate hair parlor.\\n\\nStar Trim: Celebrate\\nDiamond Trim: Defiant\\nHeart Trim: Cute Tears\\nPharaoh Trim: Sand Veil\\nKabuki Trim: Inner Focus\\nLa Reine Trim: Intimidate\\nMatron Trim: Friend Guard\\nDandy Trim: Moxie\\nDebutante Trim: Confidence"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RgllwkMAWBzr40sF",
+    "_id": "RgllwkMAWBzr40sF",
+    "name": "Psych Out",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!S7vYzCkkvKMNRlJC",
+    "_id": "S7vYzCkkvKMNRlJC",
+    "name": "Zen Snowed",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!SAXDCOWxO9V5Q9kk",
+    "_id": "SAXDCOWxO9V5Q9kk",
+    "name": "Gorilla Tactics",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!SRJ62OMgoKi2xUII",
+    "_id": "SRJ62OMgoKi2xUII",
+    "name": "Regal Challenge",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Target - A foe within 5 Meters\\nAsk the target if they will show deference or defiance. If they choose Deference, the target loses their next Shift action and loses 3 CS in the Stat of the user’s choice. If they choose Defiance, the user gains a +10 Bonus to all Damage Rolls for the rest of the Scene.",
+        "set": "Target - A foe within 5 Meters\\nAsk the target if they will show deference or defiance. If they choose Deference, the target loses their next Movement Action and loses 3 CS in the Stat of the user’s choice. If they choose Defiance, the user gains a +10 Bonus to all Damage Rolls for the rest of the Scene."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Snr6DXwf2rBfkLvz",
+    "_id": "Snr6DXwf2rBfkLvz",
+    "name": "Windvane [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Szk69cpXPgpRcLIa",
+    "_id": "Szk69cpXPgpRcLIa",
+    "name": "Orichalcum Pulse",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Sunny Day. The user uses Sunny Day as a Rapid Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While in Sunny weather, this Pokemon gains +1 Attack Combat Stages. While in Hail, this Pokemon loses -1 CS Attack Combat Stages.",
+        "set": "Connection - Sunny Day. The user uses Sunny Day as a Trainer or Pokémon Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While in Sunny weather, this Pokemon gains +1 Attack Combat Stages. While in Hail, this Pokemon loses -1 CS Attack Combat Stages."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!U1njFt3YcwCL0dNr",
+    "_id": "U1njFt3YcwCL0dNr",
+    "name": "Lightning Kicks",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!VpG5HkNkA92qA5Jd",
+    "_id": "VpG5HkNkA92qA5Jd",
+    "name": "Toxic Boost",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!WZ1VHsaaL31r0EC4",
+    "_id": "WZ1VHsaaL31r0EC4",
+    "name": "Giver",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Wff9sR4h13SzbCC1",
+    "_id": "Wff9sR4h13SzbCC1",
+    "name": "Chernobyl [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!XdA1TtDGCYlWIZw9",
+    "_id": "XdA1TtDGCYlWIZw9",
+    "name": "Grassy Surge",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!XrKKGLdW4T7Jna4F",
+    "_id": "XrKKGLdW4T7Jna4F",
+    "name": "Sumo Stance",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Shift Action",
+        "set": "At-Will - Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Y88ioePHYUXO8UB5",
+    "_id": "Y88ioePHYUXO8UB5",
+    "name": "Allure",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will – Rapid Action",
+        "set": "At-Will – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!YVneyZuvSHsIo0bu",
+    "_id": "YVneyZuvSHsIo0bu",
+    "name": "Drought [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZDaSMjsXxLZNAOsy",
+    "_id": "ZDaSMjsXxLZNAOsy",
+    "name": "Leafy Cloak",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Extended Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZdEuIwaLMkKEl7Xt",
+    "_id": "ZdEuIwaLMkKEl7Xt",
+    "name": "Protean",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZxdRdQDrdFAbSkLz",
+    "_id": "ZxdRdQDrdFAbSkLz",
+    "name": "War Machine",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!a1zxQOsfN2PjKUQ7",
+    "_id": "a1zxQOsfN2PjKUQ7",
+    "name": "Hydration",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!aAZUoLYxGu9SpoLZ",
+    "_id": "aAZUoLYxGu9SpoLZ",
+    "name": "Prankster",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user may use Status Moves taken as a Standard Action as Priority (Advanced).",
+        "set": "The user may use Status Moves taken as a Pokémon Action as Priority (Advanced)."
+      }
+    ]
+  },
+  {
+    "_key": "!items!aOBGGKUF5d2oGykz",
+    "_id": "aOBGGKUF5d2oGykz",
+    "name": "Prime Fury",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!aYkcWJw4LdxHdUkB",
+    "_id": "aYkcWJw4LdxHdUkB",
+    "name": "Fade Away",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action, Interrupt",
+        "set": "Scene - Pokémon Action, Interrupt"
+      }
+    ]
+  },
+  {
+    "_key": "!items!bGuvT8siRHgGCiWg",
+    "_id": "bGuvT8siRHgGCiWg",
+    "name": "Unnerve",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!bHGslXOU8zSwyNAB",
+    "_id": "bHGslXOU8zSwyNAB",
+    "name": "Designer",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Wiil - Extended Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!bpJo5CYeJzQw5MUN",
+    "_id": "bpJo5CYeJzQw5MUN",
+    "name": "Strange Tempo",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "While Confused, the user may choose either to 1) As a Free Action, not to roll for Confusion, instead acting Normally or 2) As a Standard Action, cure themselves of Confusion and gain +2 Combat Stages to the Stat of their choIce.",
+        "set": "While Confused, the user may choose either to 1) As a Free Action, not to roll for Confusion, instead acting Normally or 2) As a Pokémon Action, cure themselves of Confusion and gain +2 Combat Stages to the Stat of their choIce."
+      }
+    ]
+  },
+  {
+    "_key": "!items!bpK8mB9HhdS1vybW",
+    "_id": "bpK8mB9HhdS1vybW",
+    "name": "Life Force",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x5 - Rapid Action",
+        "set": "Daily x5 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!cnykxARG87kK2zlC",
+    "_id": "cnykxARG87kK2zlC",
+    "name": "Air Lock [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The weather is set to @UUID[Compendium.pe.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.7znCkHSW9AWIyFIA]{Clear} as long as the Pokémon with Air Lock wants it to remain that way. The user may continue to sustain this effect as a Rapid Action each round.\n\nNote: If the effect fails to partially activate, you can only sustain the part of the effect that successfully activated. If the effect failed, you can't sustain it.",
+        "set": "The weather is set to @UUID[Compendium.pe.journals.XaqlAbknAD3Tpx5E.JournalEntryPage.7znCkHSW9AWIyFIA]{Clear} as long as the Pokémon with Air Lock wants it to remain that way. The user may continue to sustain this effect as a Trainer or Pokémon Action each round.\n\nNote: If the effect fails to partially activate, you can only sustain the part of the effect that successfully activated. If the effect failed, you can't sustain it."
+      }
+    ]
+  },
+  {
+    "_key": "!items!ctI7qqtDj7Txye6x",
+    "_id": "ctI7qqtDj7Txye6x",
+    "name": "Quick Draw",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger - A foe uses a Move, and the user has not acted this round\nThe user immediately uses a Move on the triggering foe as a Standard Action Interrupt (this Move must still obey Frequency and Range). If this Move hits, the foe also gains a -2 penalty to their attack roll for the triggering attack, unless the foe cannot Flinch. The user cannot be Flinched. Defensive.",
+        "set": "Trigger - A foe uses a Move, and the user has not acted this round\nThe user immediately uses a Move on the triggering foe as a Pokémon Action Interrupt (this Move must still obey Frequency and Range). If this Move hits, the foe also gains a -2 penalty to their attack roll for the triggering attack, unless the foe cannot Flinch. The user cannot be Flinched. Defensive."
+      }
+    ]
+  },
+  {
+    "_key": "!items!dNI65Cb2U5AKUhmu",
+    "_id": "dNI65Cb2U5AKUhmu",
+    "name": "Sand Stream",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!dnokBxCkJAn5nqHN",
+    "_id": "dnokBxCkJAn5nqHN",
+    "name": "Confidence",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!dxYIaMNxoXRM61cj",
+    "_id": "dxYIaMNxoXRM61cj",
+    "name": "Pollution [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!eGc2EqV466HWVYor",
+    "_id": "eGc2EqV466HWVYor",
+    "name": "Dreamspinner",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!eKg9pZRDbRf40GME",
+    "_id": "eKg9pZRDbRf40GME",
+    "name": "Frighten",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!eP3OKyhDUnSUO36h",
+    "_id": "eP3OKyhDUnSUO36h",
+    "name": "Aura Break",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!eTkQeoN7SVI90WNV",
+    "_id": "eTkQeoN7SVI90WNV",
+    "name": "Phototroph",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x5 – Rapid Action",
+        "set": "Daily x5 – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ecHI9zYQZG8UWvuz",
+    "_id": "ecHI9zYQZG8UWvuz",
+    "name": "Anticipation",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!fGumofA8vHHA0efp",
+    "_id": "fGumofA8vHHA0efp",
+    "name": "Shell Shield",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Withdraw. \nThe user may activate this Ability to use Withdraw as an Standard Action Interrupt and gain +10 Damage Reduction for 1 full round.",
+        "set": "Connection - Withdraw. \nThe user may activate this Ability to use Withdraw as a Pokémon Action Interrupt and gain +10 Damage Reduction for 1 full round."
+      }
+    ]
+  },
+  {
+    "_key": "!items!frxDUj1Z8z3I7HHm",
+    "_id": "frxDUj1Z8z3I7HHm",
+    "name": "Ice Body",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x5 - Rapid Action",
+        "set": "Daily x5 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!fxNhRKgNCENc7sB9",
+    "_id": "fxNhRKgNCENc7sB9",
+    "name": "Forest Lord",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Shift Action",
+        "set": "Scene x2 - Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!g57zV6QaJdzHO2Le",
+    "_id": "g57zV6QaJdzHO2Le",
+    "name": "Gentle Vibe",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action",
+        "set": "Scene - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!hXoN4BHLIDNXjC4Z",
+    "_id": "hXoN4BHLIDNXjC4Z",
+    "name": "Misty Surge",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!hccoP35m1qpEJxeW",
+    "_id": "hccoP35m1qpEJxeW",
+    "name": "Defy Death",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!hm6xNix5GQLmHa2r",
+    "_id": "hm6xNix5GQLmHa2r",
+    "name": "Illusion",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "As a Standard Action, the user may mark an object, Pokémon, or Trainer. The user may have a number of targets marked equal to their Focus Rank; to mark a new target, an old mark must be forfeited. Once per round as a Free Action, the user may use illusory powers to make itself look exactly like a marked target. This may be done as the user is being released from a Poké Ball. This change is aesthetic and does not affect typing or Moves. The illusion allows the user to vaguely mimic sounds made by its marked target, but it is not capable of intelligible speech. Whenever the user is hit by a damaging Move, the Illusion is destroyed. The user may also dismiss the Illusion as a Free Action.",
+        "set": "As a Pokémon Action, the user may mark an object, Pokémon, or Trainer. The user may have a number of targets marked equal to their Focus Rank; to mark a new target, an old mark must be forfeited. Once per round as a Free Action, the user may use illusory powers to make itself look exactly like a marked target. This may be done as the user is being released from a Poké Ball. This change is aesthetic and does not affect typing or Moves. The illusion allows the user to vaguely mimic sounds made by its marked target, but it is not capable of intelligible speech. Whenever the user is hit by a damaging Move, the Illusion is destroyed. The user may also dismiss the Illusion as a Free Action."
+      }
+    ]
+  },
+  {
+    "_key": "!items!jXSrmKtEcJx4Mx0E",
+    "_id": "jXSrmKtEcJx4Mx0E",
+    "name": "Gore",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!jcSbKPK6sXljvB4l",
+    "_id": "jcSbKPK6sXljvB4l",
+    "name": "Vicious",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Trigger - The user uses Hone Claws\nConnection - Hone Claws. When this Ability is activated, choose one effect; the user gains another Standard Action this round; or the user increase their Critical Hit Range on all attacks by +10 for the remainder of the encounter.",
+        "set": "Trigger - The user uses Hone Claws\nConnection - Hone Claws. When this Ability is activated, choose one effect; the user gains another Pokémon Action this round; or the user increase their Critical Hit Range on all attacks by +10 for the remainder of the encounter."
+      }
+    ]
+  },
+  {
+    "_key": "!items!l2ndtx1ONzj0kohL",
+    "_id": "l2ndtx1ONzj0kohL",
+    "name": "Electric Surge",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!lGAUnDeneM1g7BeD",
+    "_id": "lGAUnDeneM1g7BeD",
+    "name": "Sun Blanket",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x5 - Rapid Action",
+        "set": "Daily x5 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!lIFAbVVR3soUZdup",
+    "_id": "lIFAbVVR3soUZdup",
+    "name": "Morning Fog [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!laew8qsCh1MC89KG",
+    "_id": "laew8qsCh1MC89KG",
+    "name": "Shadowbringer [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!mBCeDJE7pvlt0rYU",
+    "_id": "mBCeDJE7pvlt0rYU",
+    "name": "Curious Medicine",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!mPHOvZFG51lOB2Tf",
+    "_id": "mPHOvZFG51lOB2Tf",
+    "name": "Pickup",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You may use Pickup as an Extended Action that requires at least 5 minutes. Roll 1d20: 1-5 is Nothing, 6-7 is an X-Item, 8-10 is a Berry, 11-13 is a Pokéball, 14-16 is a Status/Healing Item, 17 is an Evoluntionary Stone, 18 is a Performance Enhancer, 19 is a Held Item, and 20 is a TM.",
+        "set": "You may use Pickup as a Trainer or Pokémon Action that requires at least 5 minutes. Roll 1d20: 1-5 is Nothing, 6-7 is an X-Item, 8-10 is a Berry, 11-13 is a Pokéball, 14-16 is a Status/Healing Item, 17 is an Evoluntionary Stone, 18 is a Performance Enhancer, 19 is a Held Item, and 20 is a TM."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Extended Action",
+        "set": "Daily - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!meLoW2lriB0Pz6fo",
+    "_id": "meLoW2lriB0Pz6fo",
+    "name": "Hadron Engine",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Electric Terrain. The user uses Electric Terrain as Rapid Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While this Pokemon is in Electric Terrain, the user gains +2 Special Attack Combat Stages.",
+        "set": "Connection - Electric Terrain. The user uses Electric Terrain as Trainer or Pokémon Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While this Pokemon is in Electric Terrain, the user gains +2 Special Attack Combat Stages."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!n1wS5ipltmoX9F6a",
+    "_id": "n1wS5ipltmoX9F6a",
+    "name": "Drizzle [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!nTKSaZlSiZZD842D",
+    "_id": "nTKSaZlSiZZD842D",
+    "name": "Hay Fever",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!nnlxoy9Zf6ZMskJL",
+    "_id": "nnlxoy9Zf6ZMskJL",
+    "name": "Creeping Doom",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You create 4 swarms of centipedes up to 8-meters away from you, which need not be adjacent to one another. A centipede swarm is a hazard that causes anyone beginning their turn in them to lose a Tick of HP and is considered Bug type damage. Apply Weakness/Resistances. Do not apply stats. Pokemon or Trainers in a centipede swarm are Slowed but can move through them, though these are considered Hazards. You may create centipede swarms so that they share the area of other creatures. The swarms remain stationary unless you command them to move (a standard action to command any number of the swarms to move 3-meters). You cannot command a swarm to move more than 12-meters away from you and if you move more than 12-meters from any swarm, that swarm remains stationary.",
+        "set": "You create 4 swarms of centipedes up to 8-meters away from you, which need not be adjacent to one another. A centipede swarm is a hazard that causes anyone beginning their turn in them to lose a Tick of HP and is considered Bug type damage. Apply Weakness/Resistances. Do not apply stats. Pokemon or Trainers in a centipede swarm are Slowed but can move through them, though these are considered Hazards. You may create centipede swarms so that they share the area of other creatures. The swarms remain stationary unless you command them to move (a Pokémon Action to command any number of the swarms to move 3-meters). You cannot command a swarm to move more than 12-meters away from you and if you move more than 12-meters from any swarm, that swarm remains stationary."
+      }
+    ]
+  },
+  {
+    "_key": "!items!nodKAkLraePEpPt1",
+    "_id": "nodKAkLraePEpPt1",
+    "name": "Rain Dish",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x5 - Rapid Action",
+        "set": "Daily x5 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!nrE7GWATNXEX2kvS",
+    "_id": "nrE7GWATNXEX2kvS",
+    "name": "Splendorous Rider",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action",
+        "set": "Scene x2 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!oGcEkXrVvT2UuXms",
+    "_id": "oGcEkXrVvT2UuXms",
+    "name": "Steam Engine",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 - Rapid Action, Reaction",
+        "set": "Scene x2 - Trainer or Pokémon Action, Reaction"
+      }
+    ]
+  },
+  {
+    "_key": "!items!oR8CFw84rjr0vz5u",
+    "_id": "oR8CFw84rjr0vz5u",
+    "name": "Shackle",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!p4h5Pe6Ig2zyl63U",
+    "_id": "p4h5Pe6Ig2zyl63U",
+    "name": "Stormbringer",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 – Rapid Action",
+        "set": "Scene x3 – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!p515eAkGL5a2sPRA",
+    "_id": "p515eAkGL5a2sPRA",
+    "name": "Perish Body",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Standard Action, Reaction",
+        "set": "Daily - Pokémon Action, Reaction"
+      }
+    ]
+  },
+  {
+    "_key": "!items!pMSDhQp6Tx0Cojng",
+    "_id": "pMSDhQp6Tx0Cojng",
+    "name": "Omen",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!pMmuDPGNNg6E1equ",
+    "_id": "pMmuDPGNNg6E1equ",
+    "name": "Snow Warning",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!pWARd2idBLFnfGi5",
+    "_id": "pWARd2idBLFnfGi5",
+    "name": "Mue",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!pzbiOGlzO8WdWthh",
+    "_id": "pzbiOGlzO8WdWthh",
+    "name": "Regurgitation",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will – Extended Action",
+        "set": "At-Will – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!qLsGWyGaBuWfJMYk",
+    "_id": "qLsGWyGaBuWfJMYk",
+    "name": "Ice Shield",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Standard Action, Interrupt",
+        "set": "Scene - Pokémon Action, Interrupt"
+      }
+    ]
+  },
+  {
+    "_key": "!items!r3aLXr4Va7uu9B3M",
+    "_id": "r3aLXr4Va7uu9B3M",
+    "name": "Commander",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "When the Pokémon enters the battlefield or at the beginning of its turn, if their is an allied Dondozo on the field, it goes inside the mouth of Dondozo. This Pokémon then issues commands from there. This Pokemon is considered untargetable by all effects and abilities except recalling, and its own abilities until it leaves Dondozos mouth as a standard action. It can attack as normal from within Dondonzo, but cannot avoid AOE damage. As long as this Pokemon is in Dondozo's mouth, Dondozo cannot switch out, and it gain's +2 CS in all stats.",
+        "set": "When the Pokémon enters the battlefield or at the beginning of its turn, if their is an allied Dondozo on the field, it goes inside the mouth of Dondozo. This Pokémon then issues commands from there. This Pokemon is considered untargetable by all effects and abilities except recalling, and its own abilities until it leaves Dondozos mouth as a Pokémon Action. It can attack as normal from within Dondonzo, but cannot avoid AOE damage. As long as this Pokemon is in Dondozo's mouth, Dondozo cannot switch out, and it gain's +2 CS in all stats."
+      }
+    ]
+  },
+  {
+    "_key": "!items!r8QALyZIZbX2XI2q",
+    "_id": "r8QALyZIZbX2XI2q",
+    "name": "Drizzle",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!s4tS05rHSzDskJST",
+    "_id": "s4tS05rHSzDskJST",
+    "name": "Bad Dreams",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!sTR2Scv0LewlYITW",
+    "_id": "sTR2Scv0LewlYITW",
+    "name": "Sunbathe",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily x5 – Rapid Action",
+        "set": "Daily x5 – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!tLxxCaULW1E6NdPJ",
+    "_id": "tLxxCaULW1E6NdPJ",
+    "name": "Rally",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!w0Q7vPVRIXmYiTeF",
+    "_id": "w0Q7vPVRIXmYiTeF",
+    "name": "Psychic Surge",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!w5xfL4tul12d4MVp",
+    "_id": "w5xfL4tul12d4MVp",
+    "name": "Empower",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!wwGnvLri2jpoS0RP",
+    "_id": "wwGnvLri2jpoS0RP",
+    "name": "Leaf Guard",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!x5IFc89sZjXwUe6F",
+    "_id": "x5IFc89sZjXwUe6F",
+    "name": "Mini-Noses",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Daily - Standard Action",
+        "set": "Daily - Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!x5Ifm5IHmYf0jtsq",
+    "_id": "x5Ifm5IHmYf0jtsq",
+    "name": "Starswirl",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Rapid Spin. The user may activate this Ability to user Rapid Spin as a Rapid Action.",
+        "set": "Connection - Rapid Spin. The user may activate this Ability to user Rapid Spin as a Trainer or Pokémon Action."
+      },
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xNUrDN3kHhd950Ao",
+    "_id": "xNUrDN3kHhd950Ao",
+    "name": "Chlorofury",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x2 – Rapid Action",
+        "set": "Scene x2 – Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xhjgbopRyNS1nOHB",
+    "_id": "xhjgbopRyNS1nOHB",
+    "name": "Celebrate",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Rapid Action",
+        "set": "At-Will - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!xnDCbGOzFKtyi4LL",
+    "_id": "xnDCbGOzFKtyi4LL",
+    "name": "Flower Gift",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ylT7dKJeRCFA4hRH",
+    "_id": "ylT7dKJeRCFA4hRH",
+    "name": "Ice Face",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "The user begins the battle with two ticks of temporary hit points. As a Standard Action in Hail, they may gain two ticks of temporary hit points. The user is immune to damage from Hail. While the user has Temporary Hit Points from this Feature, it is in Ice Face form, otherwise it is in Noice Face form. Innate.",
+        "set": "The user begins the battle with two ticks of temporary hit points. As a Pokémon Action in Hail, they may gain two ticks of temporary hit points. The user is immune to damage from Hail. While the user has Temporary Hit Points from this Feature, it is in Ice Face form, otherwise it is in Noice Face form. Innate."
+      }
+    ]
+  },
+  {
+    "_key": "!items!yyh8vUVk3EPRTi6k",
+    "_id": "yyh8vUVk3EPRTi6k",
+    "name": "Toxic Nourishment",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene - Rapid Action",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!zKMZu1mXxkBQA3Af",
+    "_id": "zKMZu1mXxkBQA3Af",
+    "name": "Aqua Bullet",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Connection - Aqua Jet/Flip Turn. The user may use Water-Type Moves as a Full Action to gain Sky 10 and shift in a straight line before attempting to use their Move. When shifting this way, the user does not provoke attacks of opportunity.",
+        "set": "Connection - Aqua Jet/Flip Turn. The user may use Water-Type Moves as both a Pokémon Action and a Movement Action to gain Sky 10 and shift in a straight line before attempting to use their Move. When shifting this way, the user does not provoke attacks of opportunity."
+      }
+    ]
+  },
+  {
+    "_key": "!items!zsUI5UfX8919TRuY",
+    "_id": "zsUI5UfX8919TRuY",
+    "name": "Noctem [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "Scene x3 - Rapid Action",
+        "set": "Scene x3 - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ztjoTjB46kPDTEfV",
+    "_id": "ztjoTjB46kPDTEfV",
+    "name": "Suction Cups",
+    "_ops": [
+      {
+        "path": "system.frequency",
+        "expect": "At-Will - Shift Action",
+        "set": "At-Will - Movement Action"
+      }
+    ]
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "_key": "!items!5flSoZTeFmviBByQ",
+    "_id": "5flSoZTeFmviBByQ",
+    "name": "Double Up (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!A8UPfr9BQ6ffFr4m",
+    "_id": "A8UPfr9BQ6ffFr4m",
+    "name": "Inspiring Dreams (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!BrVEaa1eDqFfFzFx",
+    "_id": "BrVEaa1eDqFfFzFx",
+    "name": "Raring to Go! (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!E48L5So0QCNB2H65",
+    "_id": "E48L5So0QCNB2H65",
+    "name": "Intercept",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You intercept an attack within your Movement Capabilities at the cost of your next turns Shift Action. The attack is made against you and cannot miss. (Note: This can be used at 0 Spirit)",
+        "set": "You intercept an attack within your Movement Capabilities at the cost of your next turns Movement Action. The attack is made against you and cannot miss. (Note: This can be used at 0 Spirit)"
+      }
+    ]
+  },
+  {
+    "_key": "!items!GSeGiTVQtJqOKGpI",
+    "_id": "GSeGiTVQtJqOKGpI",
+    "name": "Double Training (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!NCbrKdh5U0qJDZgX",
+    "_id": "NCbrKdh5U0qJDZgX",
+    "name": "Tough it Out! (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!RV7lDcq6aptrotLM",
+    "_id": "RV7lDcq6aptrotLM",
+    "name": "Acting Out",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "At the end of the current turn, you immediately take an additional At-Will Standard Action or Shift Action. This does not use up your turn for the round, cannot be used while Exhausted, and still incurs all penalties for taking a standard action (such as Poison).",
+        "set": "At the end of the current turn, you immediately take an additional At-Will Trainer or Pokémon Action or Movement Action. This does not use up your turn for the round, cannot be used while Exhausted, and still incurs all penalties for taking a Trainer or Pokémon Action (such as Poison)."
+      }
+    ]
+  },
+  {
+    "_key": "!items!S0k2ZszrWjpqVcSP",
+    "_id": "S0k2ZszrWjpqVcSP",
+    "name": "Tough Mindset (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Yl34l48Z2hP9L0RW",
+    "_id": "Yl34l48Z2hP9L0RW",
+    "name": "Night-Time Stroll (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ZbGX51iGXGvsc1Xq",
+    "_id": "ZbGX51iGXGvsc1Xq",
+    "name": "Lucky Day (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!oFTqgkFQcN0MdJLe",
+    "_id": "oFTqgkFQcN0MdJLe",
+    "name": "Ancestral Knowledge (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!tMaPsmK6LOK4H1ww",
+    "_id": "tMaPsmK6LOK4H1ww",
+    "name": "Deep Sleep (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!w7Bxc132TxRpzg4X",
+    "_id": "w7Bxc132TxRpzg4X",
+    "name": "For the Team! (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!wUsmajhcP05hk5jj",
+    "_id": "wUsmajhcP05hk5jj",
+    "name": "Extended Preperation (Rest)",
+    "_ops": [
+      {
+        "path": "system.trigger",
+        "expect": "Extended Action",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  }
+]

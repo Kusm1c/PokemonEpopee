@@ -229,6 +229,9 @@ class PTUDiceCheck {
      * @param {Object} context.attack
      * @param {DcCollection} context.dcs
      * @param {string} context.title
+     * @param {object} [context.dialogContext] choices of a roll dialog already answered
+     *        (the later hits of a multi-strike move): no dialog is opened
+     * @param {{index: number, max: number}} [context.hit] which hit of a multi-strike move
      * @param {CheckCallback} callback
      * @returns 
      */
@@ -240,7 +243,7 @@ class PTUDiceCheck {
         const rollMode = rollModeArg ?? (this.options.has("secret") ? (game.user.isGM ? "gmroll" : "blindroll") : "roll");
 
         const toggles = this.collectToggles();
-        const dialogContext = await (async () => {
+        const dialogContext = context.dialogContext ?? await (async () => {
             if (skipDialog) return {
                 rollMode,
                 fortuneType: null,
@@ -260,6 +263,7 @@ class PTUDiceCheck {
             });
         })();
         if (!dialogContext) return null;
+        this.dialogContext = dialogContext;
 
         // Epopee: "If used as a Pass Move" and the like, ticked in the dialog.
         const toggled = dialogContext.toggles ?? [];
@@ -381,20 +385,23 @@ class PTUDiceCheck {
                     type,
                     skipDialog,
                     isReroll,
-                    rollResult: result
+                    rollResult: result,
+                    hit: context.hit ?? null
                 },
                 modifierName: this.statistic.slug,
                 modifiers: this.statistic.modifiers.map(m => m.toObject()),
                 origin: options.origin,
                 // A move with no damage has nothing to roll automatically: left unresolved,
                 // its message keeps the "Use" button that applies its effects to the targets hit.
-                resolved: targets.length > 0 && this.item?.isDamaging !== false ? game.settings.get("pe", "autoRollDamage") : false,
+                // A multi-strike move always rolls its own damage.
+                resolved: targets.length > 0 && this.item?.isDamaging !== false ? !!context.hit || game.settings.get("pe", "autoRollDamage") : false,
             }
         }
         if (attack) flags.pe.attack = attack;
         if (type === "initiative") flags.core.initiativeRoll = true;
 
-        const message = await this.createMessage({roll, rollMode, flags, type, extraTags: [...rollCountTags(rollCount), ...toggleTags]});
+        const hitTags = context.hit ? [localize("PTU.Epopee.MultiStrike.Hit", context.hit)] : [];
+        const message = await this.createMessage({roll, rollMode, flags, type, extraTags: [...hitTags, ...rollCountTags(rollCount), ...toggleTags]});
 
         if (callback) {
             const msg = message instanceof ChatMessage ? message : new ChatMessage(message);
@@ -408,6 +415,7 @@ class PTUDiceCheck {
             rolls: this.rolls,
             targets,
             rollResult: result,
+            message,
         }
     }
 

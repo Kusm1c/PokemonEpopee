@@ -82,6 +82,7 @@ class AttackMessagePTU extends ChatMessagePTU {
             event,
             options: this.context.options ?? [],
             rollResult: this.context.rollResult ?? null,
+            hit: this.context.hit ?? null,
             actor: this.actor,
             targets: this.targets,
             callback: () => {

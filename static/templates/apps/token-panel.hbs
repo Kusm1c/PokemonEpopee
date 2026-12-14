@@ -12,13 +12,13 @@
                     </div>
                 {{/each}}
                 {{!-- <div class="action">
-                    <i class="fas fa-play" title="Standard Action"></i>
+                    <i class="fas fa-play" title="{{peLocalize "PTU.Epopee.MoveTags.Frequency.trainer-or-pokemon-action"}}"></i>
                 </div>
                 <div class="action">
-                    <i class="fas fa-arrows-alt" title="Shift Action"></i>
+                    <i class="fas fa-arrows-alt" title="{{peLocalize "PTU.Epopee.MoveTags.Frequency.movement-action"}}"></i>
                 </div>
                 <div class="action">
-                    <i class="fas fa-asterisk" title="Swift Action"></i>
+                    <i class="fas fa-asterisk" title="{{peLocalize "PTU.Epopee.MoveTags.Frequency.free-action"}}"></i>
                 </div> --}}
             </div>
         </div>
@@ -43,7 +43,7 @@
                                     </div>
                                     <div class="tags">
                                         {{#if attack.frequency}}
-                                            <div class="tag frequency" title="{{frequencyLabel attack.frequency}}">
+                                            <div class="tag frequency pe-help" title="{{frequencyHelp attack.frequency}}">
                                                 {{frequencyLabel attack.frequency}}
                                             </div>
                                         {{/if}}
@@ -56,7 +56,7 @@
                                             </div>
                                         {{/if}}
                                         {{#if attack.ac}}
-                                            <div class="tag ac" title="{{attack.ac}}">
+                                            <div class="tag ac pe-help" title="{{accuracyHelp attack.ac}}">
                                                 PRÉ : {{attack.ac}}
                                             </div>
                                         {{else}}
@@ -89,12 +89,12 @@
                                     </div>
                                     {{/if}}
                                     {{#if struggle.ac}}
-                                    <div class="tag ac" title="{{struggle.ac}}">
+                                    <div class="tag ac pe-help" title="{{accuracyHelp struggle.ac}}">
                                         PRÉ : {{struggle.ac}}
                                     </div>
                                     {{/if}}
                                     {{#if struggle.frequency}}
-                                    <div class="tag frequency" title="{{frequencyLabel struggle.frequency}}">
+                                    <div class="tag frequency pe-help" title="{{frequencyHelp struggle.frequency}}">
                                         {{frequencyLabel struggle.frequency}}
                                     </div>
                                     {{/if}}
@@ -120,8 +120,8 @@
                             </div>
                             <div class="tags">
                                 {{#if feat.frequency}}
-                                    <div class="tag frequency" title="{{feat.frequency}}">
-                                        <span>{{feat.frequency}}</span>
+                                    <div class="tag frequency" title="{{frequencyText feat.frequency}}">
+                                        <span>{{frequencyText feat.frequency}}</span>
                                     </div>
                                 {{/if}}
                             </div>
@@ -144,8 +144,8 @@
                             </div>
                             <div class="tags">
                                 {{#if ability.frequency}}
-                                    <div class="tag frequency" title="{{ability.frequency}}">
-                                        {{ability.frequency}}
+                                    <div class="tag frequency" title="{{frequencyText ability.frequency}}">
+                                        {{frequencyText ability.frequency}}
                                     </div>
                                 {{/if}}
                             </div>

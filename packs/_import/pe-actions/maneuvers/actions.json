@@ -1,0 +1,156 @@
+[
+  {
+    "_key": "!items!2zNJC8bz6YgPiyvB",
+    "_id": "2zNJC8bz6YgPiyvB",
+    "name": "Attack of Opportunity",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You may make a Struggle Attack against the triggering foe as an Interrupt. You may use Attack of Opportunity only once per round. Attacks of Opportunity cannot be made by Sleeping, Flinched, or Paralyzed targets.<br>&nbsp;<br>&nbsp;Attacks of Opportunity can be triggered in multiple ways:<br>&nbsp;»An adjacent foe uses a Push, Grapple, Disarm, Trip, or Dirty Trick Maneuver that does not target you.<br>&nbsp;»An adjacent foe stands up.<br>&nbsp;»An adjacent foe uses a Ranged attack that does not target someone adjacent to it.<br>&nbsp;»An adjacent foe uses a Standard Action to pick up or retrieve an item.<br>&nbsp;»An adjacent foe An adjacent foe Shifts out of a Square adjacent to you.",
+        "set": "You may make a Struggle Attack against the triggering foe as an Interrupt. You may use Attack of Opportunity only once per round. Attacks of Opportunity cannot be made by Sleeping, Flinched, or Paralyzed targets.<br>&nbsp;<br>&nbsp;Attacks of Opportunity can be triggered in multiple ways:<br>&nbsp;»An adjacent foe uses a Push, Grapple, Disarm, Trip, or Dirty Trick Maneuver that does not target you.<br>&nbsp;»An adjacent foe stands up.<br>&nbsp;»An adjacent foe uses a Ranged attack that does not target someone adjacent to it.<br>&nbsp;»An adjacent foe uses a Trainer or Pokémon Action to pick up or retrieve an item.<br>&nbsp;»An adjacent foe An adjacent foe Shifts out of a Square adjacent to you."
+      },
+      {
+        "path": "system.action",
+        "expect": "Free",
+        "set": "Free Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!5vLCQi4Y7mlHO3lC",
+    "_id": "5vLCQi4Y7mlHO3lC",
+    "name": "Sprint",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Standard",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!7icGm985W4USPuAZ",
+    "_id": "7icGm985W4USPuAZ",
+    "name": "Intercept Ranged",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Full Action, Interrupt",
+        "set": "Trainer or Pokémon Action + Movement Action, Interrupt"
+      }
+    ]
+  },
+  {
+    "_key": "!items!9YhszSRMgofcjRNg",
+    "_id": "9YhszSRMgofcjRNg",
+    "name": "Manipulate - Terrorize",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Scene - Standard",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!IdSjNhvDeRb8JvqY",
+    "_id": "IdSjNhvDeRb8JvqY",
+    "name": "Disengage",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Shift",
+        "set": "Movement Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!QlxxTMsMrFMXw5UC",
+    "_id": "QlxxTMsMrFMXw5UC",
+    "name": "Manipulate - Flirt",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Scene - Standard",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!R7FSE1JqkH8pQw6N",
+    "_id": "R7FSE1JqkH8pQw6N",
+    "name": "Incercept Melee",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Full Action, Interupt",
+        "set": "Trainer or Pokémon Action + Movement Action, Interrupt"
+      }
+    ]
+  },
+  {
+    "_key": "!items!Sh5xpkv0W9OVpuFO",
+    "_id": "Sh5xpkv0W9OVpuFO",
+    "name": "Disarm",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Standard",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!dCy0llmgJuPwi2h9",
+    "_id": "dCy0llmgJuPwi2h9",
+    "name": "Trip",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Standard",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!ewrsBKgEodXb9DpI",
+    "_id": "ewrsBKgEodXb9DpI",
+    "name": "Grapple",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "You and the target each make opposed Combat or Athletics Checks. If you win, you and the target each become Grapples, and you gain Dominance in the Grapple.<br>&nbsp;<br>&nbsp;Pokemon and Trainers that are Grappled<br>&nbsp;» Are Vulnerable.<br>&nbsp;»Cannot take Shift Actions, or any actions that would cause them to Shift.<br>&nbsp;»Gain a -6 penalty to Accuracy rolls if targeting any-one outside the Grapple.<br>&nbsp;»Additionally, Grapply has other effects on whether the target has or doesn't have dominance.<br>&nbsp;<br>&nbsp;If a target begins their turn as part of a Grapple but with no Dominance, they may choose to contest the Grapple as a Full Action. If they do, all participants make opposed Combat or Athletics Checks. Whoever wins then may choose to either continue the Grapple and gain Dominance, or to end the Grapple<br>&nbsp;<br>&nbsp;If a target has the Phasing or Teleport Capability, they may use those to escape from a Grapple on their turn with no check required.<br>&nbsp;<br>&nbsp;If a Target Begins their turn as part of a Grapple and has Dominance, they may take one of the following actions as a Full action.<br>&nbsp;»End the Grapple<br>&nbsp;»Secure:They gain a +3 Bonus to the next opposed check they make in the Grapple.<br>&nbsp;»Attack: They may automatically hit with an Unarmed Struggle attack.<br>&nbsp;»Move: They Shift, dragging the other person in the grapple with them. The user's Movement Capability is lowered by the other grappler's Weight Class",
+        "set": "You and the target each make opposed Combat or Athletics Checks. If you win, you and the target each become Grapples, and you gain Dominance in the Grapple.<br>&nbsp;<br>&nbsp;Pokemon and Trainers that are Grappled<br>&nbsp;» Are Vulnerable.<br>&nbsp;»Cannot take Movement Actions, or any actions that would cause them to Shift.<br>&nbsp;»Gain a -6 penalty to Accuracy rolls if targeting any-one outside the Grapple.<br>&nbsp;»Additionally, Grapply has other effects on whether the target has or doesn't have dominance.<br>&nbsp;<br>&nbsp;If a target begins their turn as part of a Grapple but with no Dominance, they may choose to contest the Grapple as both a Trainer or Pokémon Action and a Movement Action. If they do, all participants make opposed Combat or Athletics Checks. Whoever wins then may choose to either continue the Grapple and gain Dominance, or to end the Grapple<br>&nbsp;<br>&nbsp;If a target has the Phasing or Teleport Capability, they may use those to escape from a Grapple on their turn with no check required.<br>&nbsp;<br>&nbsp;If a Target Begins their turn as part of a Grapple and has Dominance, they may take one of the following actions as both a Trainer or Pokémon Action and a Movement Action.<br>&nbsp;»End the Grapple<br>&nbsp;»Secure:They gain a +3 Bonus to the next opposed check they make in the Grapple.<br>&nbsp;»Attack: They may automatically hit with an Unarmed Struggle attack.<br>&nbsp;»Move: They Shift, dragging the other person in the grapple with them. The user's Movement Capability is lowered by the other grappler's Weight Class"
+      },
+      {
+        "path": "system.action",
+        "expect": "Standard",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!fNywVmxXfZLzYE9p",
+    "_id": "fNywVmxXfZLzYE9p",
+    "name": "Manipulate - Bon Mot",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Scene - Standard",
+        "set": "Scene - Trainer or Pokémon Action"
+      }
+    ]
+  },
+  {
+    "_key": "!items!tKMu4se1zg3wmwPG",
+    "_id": "tKMu4se1zg3wmwPG",
+    "name": "Push",
+    "_ops": [
+      {
+        "path": "system.action",
+        "expect": "Standard",
+        "set": "Trainer or Pokémon Action"
+      }
+    ]
+  }
+]

@@ -178,8 +178,9 @@ class PTUAttackCheck extends PTUDiceCheck {
      * @override 
      * @param {boolean} isReroll
      * @param {CheckCallback} callback
+     * @param {object} [extra] `dialogContext` and `hit`, see PTUDiceCheck#execute
     */
-    async execute(callback, isReroll = false) {
+    async execute(callback, isReroll = false, extra = {}) {
         const title = game.i18n.format("PTU.Action.AttackRoll", { move: this.item.name });
         // Epopee: accuracy is rolled on a d100.
         const diceSize = ACCURACY_DIE;
@@ -311,10 +312,46 @@ class PTUAttackCheck extends PTUDiceCheck {
             attack,
             title,
             dcs,
-            type: "attack-roll"
+            type: "attack-roll",
+            ...extra
         },
             callback
         );
+    }
+
+    /**
+     * Epopee: a multi-strike move (Double, Five, Ten Strike) rolls its accuracy hit after
+     * hit, until one misses or the move's maximum is reached, each target on its own. The
+     * roll dialog opens once. Each hit is its own card; the hits that landed are then
+     * handed to `onHits` together, for their damage.
+     * @param {((hits: {message: ChatMessage, targets: object[], rollResult: number}[]) => Promise<void>)?} onHits
+     */
+    async executeHits(onHits = null) {
+        const max = this.item.maxHits;
+        const contexts = this._contexts;
+        const hits = [];
+        let first = null;
+        for (let index = 1; index <= max; index++) {
+            const result = await this.execute(null, false, {
+                hit: { index, max },
+                dialogContext: index > 1 ? this.dialogContext : undefined
+            });
+            if (!result) break;
+            first ??= result;
+
+            const landed = result.targets.filter((target) => target.outcome === "hit" || target.outcome === "crit-hit");
+            if (!landed.length) break;
+            hits.push({ message: result.message, targets: landed, rollResult: result.rollResult });
+
+            // Only the targets hit are rolled against again.
+            this._contexts = new Collection([...this._contexts.entries()].filter(([uuid]) => landed.some((t) => t.actor === uuid)));
+        }
+        this._contexts = contexts;
+        // What the move's resolution reads: the first roll says whether anyone was hit.
+        this.rolls = first?.rolls;
+
+        if (hits.length && onHits) await onHits(hits);
+        return first;
     }
 
     /** @override */
@@ -368,7 +405,7 @@ class PTUAttackCheck extends PTUDiceCheck {
      * @param {CheckCallback?} callback
      * @returns {Promise<AttackRoll>}
      */
-    async executeAttack(callback = null, attackStatistic = null) {
+    async executeAttack(callback = null, attackStatistic = null, onHits = null) {
         await this.prepareContexts(attackStatistic);
         if (!this.attackNoTargets()) return null;
         if (!this.attackOutOfRange()) return null;
@@ -378,7 +415,9 @@ class PTUAttackCheck extends PTUDiceCheck {
         this.prepareStatistic();
 
         await this.beforeRoll();
-        const roll = await this.execute(callback);
+        // Without a target nothing says whether a hit landed: one roll, as any other move.
+        const multiStrike = (this.item?.maxHits ?? 1) > 1 && (this.isSelfAttack || this._contexts.size > 0);
+        const roll = multiStrike ? await this.executeHits(onHits) : await this.execute(callback);
         await this.afterRoll();
 
         return roll;

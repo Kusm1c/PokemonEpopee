@@ -47,79 +47,61 @@
                                     <div class="type-select" style="background: url('{{peTypeImage "/systems/pe/static/css/images/types2/" item.system.category "IC.png"}}');"></div>
                                 </div>
                             </div>
-                            <div class="move-other-info mt-2">
+                            <div class="move-other-info pe-move-fields mt-2">
+                                {{!-- Read-only, in the player's language; the Details tab keeps the data as written. --}}
+                                {{#with view as |move|}}
                                 <span>
                                     PRÉ
-                                    <input
-                                        class="ml-1 mr-1"
-                                        type="text"
-                                        value="{{item.system.ac}}"
-                                        disabled
-                                    />
+                                    {{#with move.accuracy as |accuracy|}}
+                                        <span class="pe-field{{#if accuracy.tip}} pe-preview{{/if}}{{#if accuracy.help}} pe-help{{/if}}{{#if accuracy.tone}} pe-raised-{{accuracy.tone}}{{/if}}"{{#if accuracy.help}} title="{{accuracy.help}}"{{/if}}>{{accuracy.ac}}{{#if accuracy.tip}}<template>{{> "systems/pe/static/templates/partials/move-tip.hbs" accuracy.tip}}</template>{{/if}}</span>
+                                    {{else}}
+                                        <span class="pe-field">—</span>
+                                    {{/with}}
                                 </span>
                                 <span>
                                     {{peLocalize "PTU.Epopee.ItemSheet.Abbr.Frequency"}}
-                                    <input
-                                        class="ml-1 mr-1"
-                                        type="text"
-                                        value="{{item.system.frequency}}"
-                                        disabled
-                                    />
+                                    {{#with move.frequency as |frequency|}}
+                                        <span class="pe-field pe-help" title="{{frequency.help}}">{{frequency.label}}</span>
+                                    {{else}}
+                                        <span class="pe-field">—</span>
+                                    {{/with}}
                                 </span>
                                 <span style="flex: 0 0 100%;">
                                     {{peLocalize "PTU.Epopee.ItemSheet.Abbr.Range"}}
-                                    <input
-                                        class="ml-1 mr-1"
-                                        type="text"
-                                        value="{{item.system.range}}"
-                                        disabled
-                                    />
-                                </span>
-                                <span>
-                                    {{peLocalize "PTU.Epopee.ItemSheet.Abbr.DB"}}
-                                    <input
-                                        class="ml-1 mr-1"
-                                        type="text"
-                                        value="{{item.system.damageBase}}"
-                                        disabled
-                                    />
-                                </span>
-                                <span>
-                                    {{#if (bigger item.system.damageBase 0)}}
-                                        <span>
-                                            {{getDb (calcDb item.system)}}
-                                        </span>
-                                        +
-                                        <input
-                                            class="ml-1 mr-1"
-                                            type="number"
-                                            value="{{item.system.damageBonus}}"
-                                            disabled
-                                        />
+                                    {{#each move.ranges}}
+                                        <span class="pe-field{{#if help}} pe-help{{/if}}"{{#if help}} title="{{help}}"{{/if}}>{{label}}</span>
                                     {{else}}
-                                        
-                                    {{/if}}
+                                        <span class="pe-field">—</span>
+                                    {{/each}}
+                                </span>
+                                <span style="flex: 0 0 100%;">
+                                    {{peLocalize "PTU.Epopee.ItemSheet.Abbr.DB"}}
+                                    {{#with move.damage as |damage|}}
+                                        <span class="pe-field{{#if damage.tip}} pe-preview{{/if}}{{#if damage.help}} pe-help{{/if}}{{#if damage.tone}} pe-raised-{{damage.tone}}{{/if}}"{{#if damage.help}} title="{{damage.help}}"{{/if}}>{{damage.db}}{{#if damage.tip}}<template>{{> "systems/pe/static/templates/partials/move-tip.hbs" damage.tip}}</template>{{/if}}</span>
+                                        {{#if (getDb damage.db)}}
+                                            <span class="pe-field-note">{{getDb damage.db}}{{#if @root.item.system.damageBonus}} + {{@root.item.system.damageBonus}}{{/if}}</span>
+                                        {{/if}}
+                                    {{else}}
+                                        <span class="pe-field">—</span>
+                                    {{/with}}
                                 </span>
                                 <span style="flex: 0 0 100%;">
                                     {{peLocalize "PTU.Epopee.ItemSheet.Abbr.Contest"}}
-                                    <input
-                                        class="ml-1 mr-1"
-                                        type="text"
-                                        value="{{item.system.contestType}}"
-                                        disabled
-                                    />
+                                    {{#if (contestLabel @root.item.system.contestType)}}
+                                        <span class="pe-field{{#if (contestHelp @root.item.system.contestType)}} pe-help{{/if}}"{{#if (contestHelp @root.item.system.contestType)}} title="{{contestHelp @root.item.system.contestType}}"{{/if}}>{{contestLabel @root.item.system.contestType}}</span>
+                                    {{else}}
+                                        <span class="pe-field">—</span>
+                                    {{/if}}
                                 </span>
-                                <span class="d-flex justify-content-between" style="flex: 0 0 100%">
+                                <span style="flex: 0 0 100%">
                                     {{peLocalize "PTU.Epopee.ItemSheet.Abbr.Keywords"}}
-                                    <input 
-                                        type="text" 
-                                        class="pe-tagify system-keywords" 
-                                        name="" 
-                                        value="{{json item.system.keywords}}" 
-                                        data-dtype="JSON"
-                                        disabled
-                                    />
+                                    {{#each move.keywords}}
+                                        <span class="pe-field{{#if help}} pe-help{{/if}}"{{#if help}} title="{{help}}"{{/if}}>{{label}}</span>
+                                    {{else}}
+                                        <span class="pe-field">—</span>
+                                    {{/each}}
                                 </span>
+                                {{/with}}
                             </div>
                         </div>
                     </div>

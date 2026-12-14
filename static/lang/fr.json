@@ -159,7 +159,157 @@
   },
   "PTU": {
     "Epopee": {
+        "TagHelp": {
+          "Range": {
+            "melee": "Mêlée : vise une cible adjacente au lanceur.",
+            "range": "Portée {n} : vise à {n} m au maximum.",
+            "self": "Soi : la Capacité s'applique au lanceur.",
+            "field": "Terrain : affecte tout le champ de bataille.",
+            "burst": "Onde {n} : cercle autour du lanceur ; touche toutes les cibles dans un rayon de {n} m.",
+            "cone": "Cône {n} : touche la zone qui s'évase devant le lanceur sur {n} m (la case adjacente, puis des rangées de 3 m de large).",
+            "line": "Ligne {n} : touche tout ce qui se trouve sur une ligne droite de {n} m de long et 1 m de large partant du lanceur, alliés compris.",
+            "wide-line": "Ligne large {n} : ligne droite de {n} m de long et 3 m de large partant du lanceur, alliés compris.",
+            "blast": "Détonation {n} : explosion en cercle de {n} m de rayon autour de la cible ; tout ce qui s'y trouve est touché, alliés compris.",
+            "close-blast": "Détonation proche {n} : explosion en cercle de {n} m de rayon collée au lanceur ; tout ce qui s'y trouve est touché.",
+            "clost-blast": "Détonation proche {n} : explosion en cercle de {n} m de rayon collée au lanceur ; tout ce qui s'y trouve est touché.",
+            "wr": "Portée d'arme : utilise la portée de l'arme maniée.",
+            "movement-range": "Distance de déplacement : la portée dépend du déplacement du lanceur.",
+            "see-effect": "Portée décrite dans l'effet de la Capacité.",
+            "special": "Portée particulière : voir l'effet de la Capacité.",
+            "range-focus-rank": "Portée égale au Rang de Concentration du lanceur, en mètres.",
+            "all-adjacent-foes": "Touche tous les ennemis adjacents au lanceur.",
+            "hazard": "Danger : pose un piège sur les cases indiquées par l'effet ; il agit sur les ennemis.",
+            "none": "Portée non précisée : voir l'effet de la Capacité."
+          },
+          "Target": "La Capacité vise {n} cible.",
+          "Targets": "La Capacité vise jusqu'à {n} cibles.",
+          "Keyword": {
+            "ally": "Soutien : une cible qui n'est pas ennemie du lanceur n'oppose pas son Évasion (ÉVA).",
+            "aura": "Aura : manipule l'Aura ; certains Talents et effets la renforcent ou y réagissent.",
+            "berry": "Baie : le type et la BDD dépendent de la Baie tenue.",
+            "blessing": "Bénédiction : protection partagée par l'équipe, que chaque allié peut activer jusqu'à épuisement ; elle reste même si le lanceur est K.O.",
+            "coat": "Manteau : donne un effet à la cible tant qu'il persiste ; Relais le transmet.",
+            "dance": "Danse : certains Talents et Traits réagissent aux danses.",
+            "dash": "Ruée : inutilisable si le lanceur est Immobilisé.",
+            "double-strike": "Double Coup : jusqu'à 2 coups. La précision est jetée coup par coup jusqu'au premier raté ; chaque coup au but lance ses dégâts (automatique).",
+            "environ": "Environnement : l'effet dépend du terrain où se trouve le lanceur.",
+            "execute": "Exécution : si elle touche, la cible est mise K.O. ; le jet ne peut être ni modifié ni relancé.",
+            "exhaust": "Épuisement : au tour suivant, le lanceur perd son Action de Pokémon, son Action de Mouvement et l'Action de Commandement de son Dresseur. La Capacité échoue si l'une d'elles est déjà dépensée.",
+            "five-strike": "Cinq Coups : jusqu'à 5 coups. La précision est jetée coup par coup jusqu'au premier raté ; chaque coup au but lance ses dégâts (automatique).",
+            "fling": "Dégommage : la BDD et l'effet dépendent de l'objet lancé.",
+            "free-action": "Action Gratuite : utilisable à volonté tant que c'est le tour d'Initiative du personnage.",
+            "friendly": "Amical : ne touche pas les alliés.",
+            "full-action": "Consomme l'Action de Dresseur ou de Pokémon et l'Action de Mouvement.",
+            "groundsource": "Source terrestre : part du sol. Ignore la pénalité de terrain difficile et traverse le terrain bloquant ; sans effet sur une cible en vol ou en lévitation.",
+            "hazard": "Danger : pose un piège sur les cases indiquées par l'effet ; il agit sur les ennemis.",
+            "healing": "Soin : rend des PV ou soigne ; certains effets s'appliquent aux Capacités de Soin.",
+            "illusion": "Illusion : certains Talents, Aptitudes ou Traits permettent de l'ignorer.",
+            "interrupt": "Interruption : se déclare au milieu du tour d'un autre. Le lanceur perd son tour de ce round, ou le suivant s'il a déjà agi.",
+            "jaw": "Morsure : capacité de mâchoires ; certains Talents augmentent sa BDD.",
+            "max": "Max : le jet de précision ne peut pas la faire rater (certains effets, si). Si elle rate, elle inflige des dégâts résistés de deux crans de plus, effets secondaires compris. Ne peut pas devenir Amicale.",
+            "moderate": "Modérée : les dégâts n'ajoutent que le Fragment (25 %, arrondi au supérieur) de l'Attaque ou de l'Attaque Spéciale. C'est le cas par défaut.",
+            "pass": "Passage : le lanceur fonce en ligne droite sur 4 m au maximum, attaque chaque cible traversée (un jet de précision par cible) et finit sur une case libre.",
+            "playtest": "Test : Capacité à l'essai, ses règles peuvent encore changer.",
+            "pledge": "Aire : combinée à une autre Capacité d'Aire d'un allié, crée un effet de terrain décrit dans l'effet.",
+            "powder": "Poudre : sans effet sur les types Plante.",
+            "powerful": "Puissante : les dégâts ajoutent l'Attaque ou l'Attaque Spéciale entière.",
+            "priority": "Priorité : si le lanceur n'a pas encore agi ce round, il peut jouer son tour immédiatement, sans attendre son Initiative. Se déclare entre deux tours.",
+            "punch": "Poing : capacité de coup de poing ; certains Talents augmentent sa BDD.",
+            "push": "Poussée : repousse la cible du nombre de mètres indiqué, en l'éloignant du lanceur.",
+            "reaction": "Réaction : comme une Interruption, mais se joue une fois le déclencheur entièrement résolu.",
+            "reckless": "Risky : la capacité met le lanceur en danger (voir son effet) ; le Talent Reckless augmente sa BDD.",
+            "recoil": "Recul {n} : le lanceur perd {n} des dégâts qu'il inflige.",
+            "self": "Soi : la Capacité s'applique au lanceur.",
+            "set-up": "Préparation : se joue sur deux tours, la préparation d'abord, la résolution au tour suivant.",
+            "shield": "Bouclier : Interruption déclenchée par une attaque adverse, qui en annule généralement l'effet.",
+            "slice": "Tranchant : capacité de lame ; certains Talents augmentent sa BDD.",
+            "smite": "Châtiment : si elle rate, elle inflige quand même des dégâts, résistés d'un cran de plus, sans effets secondaires.",
+            "social": "Social : ne peut pas être Interceptée et ignore le Clonage.",
+            "sonic": "Sonore : capacité à base de son ; certains Talents et effets y réagissent ou y sont immunisés.",
+            "special": "Particulier : voir l'effet de la Capacité.",
+            "spirit-surge": "Élan spirituel : son effet s'active même sans toucher de cible, à condition de réussir le jet de précision demandé.",
+            "ten-strike": "Dix Coups : jusqu'à 10 coups. La précision est jetée coup par coup jusqu'au premier raté ; chaque coup au but lance ses dégâts (automatique).",
+            "trigger": "Déclencheur : utilisable seulement quand la condition décrite dans l'effet est remplie.",
+            "weather": "Météo : crée ou modifie la météo.",
+            "weight-class": "Catégorie de poids : l'effet dépend de la catégorie de poids.",
+            "wind": "Vent : certaines météos et certains Talents la renforcent ou y réagissent.",
+            "all-adjacent-foes": "Touche tous les ennemis adjacents au lanceur.",
+            "movement-action": "Action de Mouvement : se joue avec l'Action de Mouvement, qui permet de se déplacer.",
+            "trainer-or-pokemon-action": "Action de Dresseur ou de Pokémon : se joue avec l'une de ces deux actions."
+          },
+          "Frequency": {
+            "at-will": "À volonté : utilisable à chaque tour, sans limite.",
+            "static": "Statique : effet permanent, rien à activer ni à dépenser.",
+            "eot": "Un tour sur deux : après usage, indisponible au tour suivant.",
+            "scene": "{max} fois par Scène. Se recharge à la fin de la Scène.",
+            "daily": "{max} fois par jour. Se recharge au repos.",
+            "turn": "{max} fois par tour. Se recharge au début du tour, à la fin du combat et de la Scène.",
+            "left": " Restant : {remaining}/{max}.",
+            "special": "Fréquence particulière : voir l'effet de la Capacité.",
+            "free-action": "Action Gratuite : utilisable à volonté tant que c'est le tour d'Initiative du personnage.",
+            "full-action": "Consomme l'Action de Dresseur ou de Pokémon et l'Action de Mouvement.",
+            "movement-action": "Action de Mouvement : permet de se déplacer.",
+            "trainer-action": "Action de Dresseur : utiliser un objet, lancer une Capacité, réaliser un jet de Capacité, rappeler ou sortir jusqu'à 2 Pokémon (ou en rappeler 1 et en sortir 1), ou la convertir en Action de Mouvement.",
+            "pokemon-action": "Action de Pokémon : comme l'Action de Dresseur, pour un Pokémon ; elle ne permet ni de sortir des Pokémon ni d'utiliser certains objets.",
+            "trainer-or-pokemon-action": "Se joue avec une Action de Dresseur ou de Pokémon.",
+            "command-action": "Action de Commandement : donne 1 Action de Mouvement et 1 Action de Pokémon à un Pokémon du Dresseur."
+          },
+          "Category": {
+            "physical": "Physique : les dégâts ajoutent l'Attaque du lanceur (son Fragment si la Capacité est Modérée) ; la cible retire le Fragment de sa Défense.",
+            "special": "Spéciale : les dégâts ajoutent l'Attaque Spéciale du lanceur (son Fragment si la Capacité est Modérée) ; la cible retire le Fragment de sa Défense Spéciale.",
+            "status": "Statut : n'inflige pas de dégâts, seuls ses effets s'appliquent."
+          },
+          "Type": {
+            "Intro": "Type {type}.",
+            "Strong": "Super efficace contre : {list}.",
+            "Weak": "Peu efficace contre : {list}.",
+            "Immune": "Sans effet sur : {list}.",
+            "Stab": "STAB ajouté aux dégâts si le lanceur a ce type."
+          },
+          "Db": "Base de Dégâts {db} : {dice}, avant le STAB, l'Attaque et les MdS du lanceur.",
+          "DbUnknown": "Base de Dégâts {db} : voir l'effet de la Capacité.",
+          "Accuracy": "Le jet de précision (d100) doit atteindre {ac} + l'Évasion (ÉVA) de la cible. Plus le nombre est bas, plus la Capacité est précise ; 01 à 05 rate toujours.",
+          "Contest": {
+            "cool": "Sang-Froid : style de concours lié à l'Attaque ; ses dés viennent de Commandement.",
+            "tough": "Robustesse : style de concours lié à la Défense ; ses dés viennent d'Intimidation.",
+            "beauty": "Beauté : style de concours lié à l'Attaque Spéciale ; ses dés viennent d'Intuition.",
+            "smart": "Intelligence : style de concours lié à la Défense Spéciale ; ses dés viennent de Ruse.",
+            "cute": "Grâce : style de concours lié à la Vitesse ; ses dés viennent de Charme."
+          }
+        },
         "MoveTags": {
+          "Contest": {
+            "cool": "Sang-Froid",
+            "tough": "Robustesse",
+            "beauty": "Beauté",
+            "smart": "Intelligence",
+            "cute": "Grâce"
+          },
+          "Appeal": {
+            "steady-performance": "Performance régulière",
+            "incentives": "Encouragements",
+            "catching-up": "Rattrapage",
+            "sabotage": "Sabotage",
+            "exhausting-act": "Numéro épuisant",
+            "exhausting-performance": "Numéro épuisant",
+            "desperation": "Désespoir",
+            "excitement": "Effervescence",
+            "good-show": "Beau spectacle !",
+            "reliable": "Valeur sûre",
+            "special-attention": "Attention particulière",
+            "seen-nothing-yet": "Vous n'avez encore rien vu",
+            "unsettling": "Déstabilisation",
+            "get-ready": "Tenez-vous prêts !",
+            "inversed-appeal": "Appel inversé",
+            "reflective-appeal": "Appel en miroir",
+            "safe-option": "Choix prudent",
+            "double-time": "Double tempo",
+            "big-show": "Grand spectacle",
+            "tease": "Taquinerie",
+            "saving-grace": "Planche de salut",
+            "attention-grabber": "Accroche-regard",
+            "gamble": "Pari"
+          },
           "Or": "ou",
           "Target": "{n} cible",
           "Targets": "{n} cibles",
@@ -172,10 +322,9 @@
             "cone": "Cône",
             "line": "Ligne",
             "wide-line": "Ligne large",
-            "blast": "Zone",
-            "ranged-blast": "Zone à distance",
-            "close-blast": "Zone proche",
-            "clost-blast": "Zone proche",
+            "blast": "Détonation",
+            "close-blast": "Détonation proche",
+            "clost-blast": "Détonation proche",
             "wr": "Portée d'arme",
             "movement-range": "Distance de déplacement",
             "see-effect": "Voir effet",
@@ -184,6 +333,8 @@
             "range-focus-rank": "Portée [Rang de Concentration]"
           },
           "Keyword": {
+            "moderate": "Modéré",
+            "powerful": "Puissant",
             "smite": "Châtiment",
             "dash": "Ruée",
             "max": "Max",
@@ -215,25 +366,24 @@
             "groundsource": "Source terrestre",
             "powder": "Poudre",
             "hazard": "Danger",
-            "rapid-action": "Action rapide",
-            "reckless": "Téméraire",
+            "reckless": "Risky",
             "blessing": "Bénédiction",
             "coat": "Manteau",
             "ally": "Soutien",
             "reaction": "Réaction",
-            "free-action": "Action libre",
-            "full-action": "Action complète",
-            "shift-action": "Action de Déplacement",
+            "free-action": "Action Gratuite",
+            "full-action": "Action et Mouvement",
             "execute": "Exécution",
             "illusion": "Illusion",
-            "pledge": "Serment",
+            "pledge": "Aire",
             "environ": "Environnement",
-            "sharp": "Acéré",
             "fling": "Dégommage",
             "berry": "Baie",
             "weight-class": "Catégorie de poids",
             "special": "Spécial",
-            "self": "Soi"
+            "self": "Soi",
+            "movement-action": "Action de Mouvement",
+            "trainer-or-pokemon-action": "Action de Dresseur ou de Pokémon"
           },
           "Frequency": {
             "at-will": "À volonté",
@@ -241,12 +391,14 @@
             "scene": "Scène",
             "daily": "Journalier",
             "static": "Statique",
-            "standard-action": "Action Standard",
-            "free-action": "Action libre",
-            "shift-action": "Action de Déplacement",
-            "swift-action": "Action rapide",
-            "extended-action": "Action prolongée",
-            "special": "Spécial"
+            "free-action": "Action Gratuite",
+            "special": "Spécial",
+            "full-action": "Action et Mouvement",
+            "movement-action": "Action de Mouvement",
+            "trainer-action": "Action de Dresseur",
+            "pokemon-action": "Action de Pokémon",
+            "trainer-or-pokemon-action": "Action de Dresseur ou de Pokémon",
+            "command-action": "Action de Commandement"
           }
         },
         "Preview": {
@@ -274,7 +426,8 @@
           "Damage": "Dégâts (min – max)",
           "CritDamage": "Coup Critique (min – max)",
           "DamageFoot": "Estimation avant la Défense, les MdS défensives et l'efficacité des types.",
-          "FiveStrike": "Cinq Coups : un d8 fixe le nombre de coups (1 à 5), qui multiplie la BDD.",
+          "MultiStrike": "Multi-coups : jusqu'à {max} coups, un jet de précision puis de dégâts par coup, jusqu'au premier raté.",
+          "AllHits": "{max} coups au but (min – max)",
           "Options": "Options à cocher au jet",
           "NotCounted": "Non compté ci-dessus",
           "ToTick": "à cocher",
@@ -634,8 +787,8 @@
           "complete": "Complète"
         },
         "Action": {
-          "deplacement": "Action de Déplacement",
-          "capacite": "Action de Capacité",
+          "deplacement": "Action de Mouvement",
+          "capacite": "Action de Pokémon",
           "dresseur": "Action de Dresseur",
           "commandement": "Action de Commandement"
         },
@@ -674,6 +827,7 @@
           "Cured": "Le statut prend fin.",
           "CloneHit": "Le clone de {actor} encaisse {hp} dégâts (reste {left} PV).",
           "CloneBroken": "Le clone de {actor} encaisse {hp} dégâts et disparaît ; le surplus est perdu.",
+          "CloneIgnored": "Le clone de {actor} est ignoré : {move} ({tag}) atteint directement sa cible.",
           "Recall": "{name} est rappelé : {statuses} purgé(s).",
           "Detonation": "La {status} de {name} explose !",
           "DetonationDetail": "(4 Fragments de PV × intensité {intensity})"
@@ -703,7 +857,7 @@
             "nothing": "Rien ne se passe."
           },
           "confused": {
-            "weak": "N'a accès qu'à son Action de Déplacement, et subit des dégâts égaux à sa plus haute valeur « Modérée » d'Attaque ou d'Attaque Spéciale.",
+            "weak": "N'a accès qu'à son Action de Mouvement, et subit des dégâts égaux à sa plus haute valeur « Modérée » d'Attaque ou d'Attaque Spéciale.",
             "average": "Subit des dégâts égaux à sa plus haute valeur « Modérée » d'Attaque ou d'Attaque Spéciale."
           },
           "poisoned": {
@@ -716,12 +870,12 @@
             "nothing": "Rien ne se passe."
           },
           "paralysis": {
-            "stuck": "N'a pas accès à son Action de Déplacement et subit -20 à tous ses jets de compétence.",
-            "slowed": "N'a pas accès à son Action de Déplacement."
+            "stuck": "N'a pas accès à son Action de Mouvement et subit -20 à tous ses jets de compétence.",
+            "slowed": "N'a pas accès à son Action de Mouvement."
           },
           "fear": {
-            "flees": "Ne peut utiliser son Action de Déplacement que pour fuir, et subit -20 à tous ses jets de compétence.",
-            "frozen": "N'a pas accès à son Action de Déplacement."
+            "flees": "Ne peut utiliser son Action de Mouvement que pour fuir, et subit -20 à tous ses jets de compétence.",
+            "frozen": "N'a pas accès à son Action de Mouvement."
           },
           "rage": {
             "enraged": "Ne peut utiliser que des Capacités Physiques ou Spéciales (pas de Capacité de Statut).",
@@ -1674,7 +1828,12 @@
         "origin": "Origine",
         "five-strike": "Cinq Coups",
         "ranged-launching-distance": "À distance",
-        "ally": "Soutien|Allié"
+        "ally": "Soutien|Allié",
+        "sonic": "Sonore|Son",
+        "reckless": "Risky|Téméraire|Contrecoup"
+      },
+      "MultiStrike": {
+        "Hit": "Coup {index}/{max}"
       },
       "TurnOrder": {
         "Speaker": "Ordre du tour",
@@ -1818,7 +1977,7 @@
     "HardenedEffect4": "Immunisé à la perte de PV (mais pas aux dégâts) provenant de tous les effets.",
     "HardenedEffect5": "Résistance Tous Dégâts un peu plus",
     "InjuryEffect1": "Impossible de récupérer des PV en se reposant.",
-    "InjuryEffect2": "Take {injuries} Dégâts à chaque fois qu'une Action Standard est faites en Combat",
+    "InjuryEffect2": "Take {injuries} Dégâts à chaque fois qu'une Action de Dresseur ou de Pokémon est faite en Combat",
     "InjuryEffect3": "Mort",
     "Training": "Entraînement",
     "TrainingTrained": "Entraîné",

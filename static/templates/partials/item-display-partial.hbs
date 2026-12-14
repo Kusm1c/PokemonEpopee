@@ -112,7 +112,7 @@
                         </div>
                         <div class="item-tags">
                             {{#unless (usageUnlimited item)}}
-                                <div class="tag shadowless item-usage" data-tooltip="{{item.system.frequency}}">{{usageLabel item}}</div>
+                                <div class="tag shadowless item-usage" data-tooltip="{{frequencyText item.system.frequency}}">{{usageLabel item}}</div>
                             {{/unless}}
                             {{#if item.isOverriden}}
                                 <div class="tag shadowless tooltip" title="{{peLocalize "PTU.Epopee.ItemList.ConditionOverridden"}}">

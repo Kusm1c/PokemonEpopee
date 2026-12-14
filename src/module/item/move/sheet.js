@@ -15,6 +15,9 @@ class PTUMoveSheet extends PTUItemSheet {
         if(!game.settings.get("pe", "homebrew.nuclearType")) data.types = data.types.filter(type => type != "Nuclear");
         if(!game.settings.get("pe", "homebrew.shadowType")) data.types = data.types.filter(type => type != "Shadow");
 
+        // Epopee: the tags as shown, translated and explained (item/move/preview.js).
+        data.view = Handlebars.helpers.moveView(this.item);
+
         return data;
     }
 }
