@@ -7636,6 +7636,11 @@ a.content-link {
   white-space: nowrap;
 }
 
+// A list's title takes the whole line of its box, so its rows always go below it.
+.pe.sheet.gen8 .swsh-box .swsh-body > .item-list-header {
+    width: 100%;
+}
+
 // Epopee: species tools on the Pokemon sheet, and the species comparison of the level-up.
 .pe.sheet .pe-species-tools {
     display: flex;
@@ -7826,10 +7831,72 @@ body.pe-alt-details .pe-move-tooltip .pe-move-tip {
 .pe-help {
   cursor: help;
 }
+/* A tag fills up while its tooltip is about to open (item/move/tooltips.js, OPEN_DELAY). */
+.pe-tip-waiting {
+  position: relative;
+}
+.pe-tip-waiting::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0.22;
+  pointer-events: none;
+  animation: pe-tip-fill 0.5s linear forwards;
+}
+@keyframes pe-tip-fill {
+  to {
+    width: 100%;
+  }
+}
 .pe-tag-tooltip .tooltipster-content {
   font-size: 12px;
   line-height: 1.35;
   text-align: left;
+}
+.pe-type-tip {
+  font-size: 12px;
+  text-align: left;
+}
+.pe-type-block {
+  margin-bottom: 6px;
+}
+.pe-type-block > strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.pe-type-strong {
+  color: #1e7b34;
+}
+.pe-type-weak {
+  color: #b3541e;
+}
+.pe-type-immune {
+  color: #555;
+}
+.pe-type-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.pe-type-chip {
+  padding: 0 7px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+.pe-type-chip.pe-type-light {
+  color: #222224;
+  text-shadow: none;
+}
+.pe-type-note {
+  font-size: 11px;
+  font-style: italic;
 }
 .pe .pe-move-fields > span {
   flex-wrap: wrap;
@@ -7853,4 +7920,18 @@ body.pe-alt-details .pe-move-tooltip .pe-move-tip {
 .pe .pe-move-fields .pe-field.pe-raised-kind {
   background: #1559b7;
   color: #fff;
+}
+/* Narrative text boxes grow with what is written in them. `rows` stops applying once
+   they size to content, so min-height keeps an empty box as tall as before. */
+.pe.sheet.gen8.actor.compact .tab.narrative textarea {
+  field-sizing: content;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: calc(2lh + 8px);
+  max-height: none;
+}
+
+.pe.sheet.gen8.actor.compact .tab.narrative textarea[rows="3"] {
+  min-height: calc(3lh + 8px);
 }

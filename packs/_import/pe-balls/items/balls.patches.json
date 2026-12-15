@@ -1,0 +1,1000 @@
+[
+  {
+    "_id": "slWfCt4O8yD0cXuC",
+    "_key": "!items!slWfCt4O8yD0cXuC",
+    "name": "Basic Ball",
+    "_ops": [
+      {
+        "path": "system.modifier",
+        "expect": 0,
+        "set": -15
+      },
+      {
+        "path": "system.effect",
+        "expect": "Une Pokéball basique, souvent juste appelée <i>Pokéball</i>.",
+        "set": "<p>La Ball standard, iconique des Dresseurs Pokémon. -15 au jet de capture.</p><blockquote><p>500 ₽ + 3 Noigrumes Rouges</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "dQLYYQDlmCbgFHz6",
+    "_key": "!items!dQLYYQDlmCbgFHz6",
+    "name": "Great Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Great Ball",
+        "set": "Super Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Great Ball",
+        "set": "Super Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": "great-ball",
+        "set": "super-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": 10,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "A better Poké Ball with no special effects. +10  Modifier.",
+        "set": "<p>Une Ball standard, meilleure qu’une Poké Ball. +0 au jet de capture.</p><blockquote><p>1 000 ₽ + 4 Noigrumes Rouges, 2 Bleus</p><p>Une partie des Noigrumes peut être remplacée par des Basic Ball.</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "yJco0xyHka0Bfk0C",
+    "_key": "!items!yJco0xyHka0Bfk0C",
+    "name": "Ultra Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Ultra Ball",
+        "set": "Hyper Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Ultra Ball",
+        "set": "Hyper Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": "ultra-ball",
+        "set": "hyper-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": 20,
+        "set": 15
+      },
+      {
+        "path": "system.effect",
+        "expect": "The best generic Poké Ball. +20 Modifier.",
+        "set": "<p>Une Ball standard, meilleure qu’une Super Ball. +15 au jet de capture.</p><blockquote><p>1 500 ₽ + 4 Noigrumes Rouges, 2 Bleus, 2 Noirs, 1 Jaune</p><p>Une partie des Noigrumes peut être remplacée par des Super Ball.</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "J1ZZKx19Jm46RSJ4",
+    "_key": "!items!J1ZZKx19Jm46RSJ4",
+    "name": "Lure Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Lure Ball",
+        "set": "Appât Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Lure Ball",
+        "set": "Appât Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "appât-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if the target was baited into the encounter with food.",
+        "set": "<p>+30 au jet de capture sur un Pokémon obnubilé par un appât.</p><blockquote><p>500 ₽ + 3 Noigrumes Bleus</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Used Bait?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Appât Ball — Pokémon obnubilé par un appât ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 30
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "Be5yPkNoR5HYkp9h",
+    "_key": "!items!Be5yPkNoR5HYkp9h",
+    "name": "Dive Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Dive Ball",
+        "set": "Scuba Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Dive Ball",
+        "set": "Scuba Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "scuba-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if the target was found underwater or underground.",
+        "set": "<p>+20 au jet de capture sur un Pokémon vivant sous l’eau ou rencontré en milieu aquatique.</p><blockquote><p>500 ₽ + 2 Noigrumes Bleus, 1 Blanc</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Underwater/underground?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Scuba Ball — vit sous l’eau ou rencontré en milieu aquatique ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 20
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "vwGtLLZ0U1mbHzEk",
+    "_key": "!items!vwGtLLZ0U1mbHzEk",
+    "name": "Dusk Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Dusk Ball",
+        "set": "Sombre Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Dusk Ball",
+        "set": "Sombre Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "sombre-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if it is dark, or if there is very little light out, when used.",
+        "set": "<p>+20 au jet de capture dans les endroits sombres ou pendant la nuit.</p><blockquote><p>500 ₽ + 2 Noigrumes Noirs, 1 Bleu</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Darkness?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Sombre Ball — endroit sombre ou nuit ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 20
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "3WZ1SjFAF8nSQfBn",
+    "_key": "!items!3WZ1SjFAF8nSQfBn",
+    "name": "Quick Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Quick Ball",
+        "set": "Rapide Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Quick Ball",
+        "set": "Rapide Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": "quick-ball",
+        "set": "rapide-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": 25,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "-5 to Modifier after 1 round of the encounter, -10 to Modifier after round 2, -25 to modifier after round 3.",
+        "set": "<p>+25 au jet de capture lorsqu’elle est utilisée hors combat ou lors de la première Manche d’un combat.</p><blockquote><p>500 ₽ + 2 Noigrumes Blancs, 1 Jaune</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "0W7lg1gF7uWIYtsU",
+    "_key": "!items!0W7lg1gF7uWIYtsU",
+    "name": "Heavy Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Heavy Ball",
+        "set": "Masse Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Heavy Ball",
+        "set": "Masse Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "masse-ball"
+      },
+      {
+        "path": "system.modifier",
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+5 Modifier for each Weight Class the target is above 1.",
+        "set": "<p>+5 au jet de capture par catégorie de poids du Pokémon.</p><blockquote><p>500 ₽ + 2 Noigrumes Noirs, 1 Rouge</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "I1tZvsAzQgTNSPib",
+    "_key": "!items!I1tZvsAzQgTNSPib",
+    "name": "Level Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Level Ball",
+        "set": "Niveau Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Level Ball",
+        "set": "Niveau Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "niveau-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if the target is under half the level your active Pokémon is.",
+        "set": "<p>+10 au jet de capture par tranche de 10 niveaux d’écart entre le Pokémon et votre allié Pokémon de plus haut niveau sur le terrain.</p><blockquote><p>500 ₽ + 2 Noigrumes Rouges, 1 Jaune</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "target 1/2 your level?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ],
+        "set": []
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "0OIuj8vmHHahGdmu",
+    "_key": "!items!0OIuj8vmHHahGdmu",
+    "name": "Moon Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Moon Ball",
+        "set": "Lune Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Moon Ball",
+        "set": "Lune Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "lune-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if the target evolves with an Evolution Stone.",
+        "set": "<p>+30 au jet de capture sur un Pokémon pouvant évoluer grâce à une Pierre Lune ou provenant de l’espace.</p><blockquote><p>500 ₽ + 2 Noigrumes Jaunes, 1 Blanc</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Use Evo Stone?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Lune Ball — évolue par Pierre Lune ou vient de l’espace ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 30
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "h1pK58XM9nHYktm1",
+    "_key": "!items!h1pK58XM9nHYktm1",
+    "name": "Love Ball",
+    "_ops": [
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "love-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+30 Modifier if the user has an active Pokémon that is of the same evolutionary line as the target, and the opposite gender. Does not work with genderless Pokémon.",
+        "set": "<p>+30 au jet de capture sur un Pokémon Amoureux.</p><blockquote><p>500 ₽ + 2 Noigrumes Roses, 1 Blanc</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "label": "Opposite gender?",
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 30
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Love Ball — cible Amoureuse ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "target:condition:infatuation",
+                  "manual"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 30
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "2CqsSkD7AQQPDcgl",
+    "_key": "!items!2CqsSkD7AQQPDcgl",
+    "name": "Nest Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Nest Ball",
+        "set": "Faiblo Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Nest Ball",
+        "set": "Faiblo Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "faiblo-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if the target is under level 10.",
+        "set": "<p>+20 au jet de capture sur un Pokémon ayant l’Aptitude Aspirant.</p><blockquote><p>500 ₽ + 2 Noigrumes Roses, 1 Rouge</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25,
+            "label": "target under lv10?"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Faiblo Ball — cible Aspirant ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "target:capability:underdog",
+                  "manual"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 20
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "DHGOva7RuJIosngC",
+    "_key": "!items!DHGOva7RuJIosngC",
+    "name": "Timer Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Timer Ball",
+        "set": "Chrono Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Timer Ball",
+        "set": "Chrono Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "chrono-ball"
+      },
+      {
+        "path": "system.modifier",
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+5 to the Modifier after every round since the beginning of the encounter, until the Modifier is +25.",
+        "set": "<p>+3 au jet de capture par Manche de combat passée.</p><blockquote><p>500 ₽ + 2 Noigrumes Noirs, 1 Blanc</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "ZnKwJTJTk5p5S6LV",
+    "_key": "!items!ZnKwJTJTk5p5S6LV",
+    "name": "Repeat Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Repeat Ball",
+        "set": "Bis Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Repeat Ball",
+        "set": "Bis Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": "repeat-ball",
+        "set": "bis-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if you already own a Pokémon of the target’s species.",
+        "set": "<p>+30 au jet de capture sur un Pokémon déjà dans votre équipe ou dans celle d’autres personnages joueurs.</p><blockquote><p>500 ₽ + 2 Noigrumes Verts, 1 Rouge</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25,
+            "label": "been caught before?"
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Bis Ball — espèce déjà dans une équipe ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "capture:species-in-party",
+                  "manual"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 30
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "BVXqYbshv4HIgOmA",
+    "_key": "!items!BVXqYbshv4HIgOmA",
+    "name": "Net Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Net Ball",
+        "set": "Filet Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Net Ball",
+        "set": "Filet Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "filet-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": null,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "+25 Modifier if the target is Water or Bug type.",
+        "set": "<p>+20 au jet de capture sur un Pokémon de type Eau ou Insecte.</p><blockquote><p>500 ₽ + 2 Noigrumes Bleus, 1 Vert</p></blockquote>"
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "or": [
+                "target:types:water",
+                "target:types:bug"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-capture-roll",
+            "value": 25
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "label": "Filet Ball",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "target:types:water",
+                  "target:types:bug"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 20
+          }
+        ]
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "okhcdkoCYYKcNHMD",
+    "_key": "!items!okhcdkoCYYKcNHMD",
+    "name": "Luxury Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Luxury Ball",
+        "set": "Luxe Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Luxury Ball",
+        "set": "Luxe Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "luxe-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": 5,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "A caught Pokémon is easily pleased and starts with a raised happiness. +5 modifier.",
+        "set": "<p>La Capture est un Moment d’Éclat : la Poké Ball est tellement agréable et confortable que cela affecte la mentalité et la domestication du Pokémon.</p><blockquote><p>500 ₽ + 2 Noigrumes Noirs, 1 Rose</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "XBWS34dzmEdRKfwO",
+    "_key": "!items!XBWS34dzmEdRKfwO",
+    "name": "Friend Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Friend Ball",
+        "set": "Copain Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Friend Ball",
+        "set": "Copain Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "copain-ball"
+      },
+      {
+        "path": "system.modifier",
+        "expect": 5,
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "A caught Pokémon will start with +1 Loyalty. +5 Modifier.",
+        "set": "<p>Le Pokémon capturé gagne immédiatement +5 Loyauté.</p><blockquote><p>500 ₽ + 2 Noigrumes Verts, 1 Rose</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.124,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "PzZGjwgU4rh8NeU7",
+    "_key": "!items!PzZGjwgU4rh8NeU7",
+    "name": "Premier Ball",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Premier Ball",
+        "set": "Honor Ball"
+      },
+      {
+        "path": "system.name",
+        "expect": "Premier Ball",
+        "set": "Honor Ball"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "honor-ball"
+      },
+      {
+        "path": "system.modifier",
+        "set": 0
+      },
+      {
+        "path": "system.effect",
+        "expect": "Given as promotional balls during sales.",
+        "set": "<p>Le Pokémon capturé reçoit l’équivalent des effets de 2 Poffins de votre choix.</p><blockquote><p>500 ₽ + 2 Noigrumes Blancs, 1 Rouge</p></blockquote>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  }
+]

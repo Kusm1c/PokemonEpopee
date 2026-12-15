@@ -13,6 +13,22 @@ import { moveAc } from "./accuracy.js";
 /** Types left out of the match-ups: not types of their own, or homebrew. */
 const HIDDEN_TYPES = ["Untyped", "Nuclear", "Shadow"];
 
+/** The colour of each type, as on its icon (static/css/images/types2), and whether the name on it is dark. */
+const TYPE_COLORS = {
+    Normal: ["#919aa2"], Fighting: ["#ce416b"], Flying: ["#8fa9de"], Poison: ["#aa6bc8"], Ground: ["#d97845"],
+    Rock: ["#c5b78c", true], Bug: ["#91c12f"], Ghost: ["#5269ad"], Steel: ["#5a8ea2"], Fire: ["#ff9d55"],
+    Water: ["#5090d6"], Grass: ["#63bc5a"], Electric: ["#f4d23c", true], Psychic: ["#fa7179"],
+    Ice: ["#73cec0", true], Dragon: ["#0b6dc3"], Dark: ["#5a5465"], Fairy: ["#ec8fe6"]
+};
+
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** A type's name on its colour. */
+function typeChip(type) {
+    const [color = "#68707a", dark = false] = TYPE_COLORS[type] ?? [];
+    return `<span class="pe-type-chip${dark ? " pe-type-light" : ""}" style="background: ${color};">${escapeHtml(typeLabel(type))}</span>`;
+}
+
 function help(path, data) {
     const key = `PTU.Epopee.TagHelp.${path}`;
     const text = localize(key, data);
@@ -79,28 +95,32 @@ function frequencyHelp(frequency, spent = null) {
     return sentences([first, ...rest]);
 }
 
-/** The type, and what it does to each defending type, from the type chart in use. */
+/**
+ * What a move of this type does to each defending type, from the type chart in use: one
+ * block per outcome, each type on its colour. HTML, for the <template> of the tag.
+ */
 function typeHelp(type) {
     const name = String(type ?? "").trim();
-    if (!name) return null;
     const chart = CONFIG.PTU.data.typeEffectiveness ?? {};
-    const intro = help("Type.Intro", { type: typeLabel(name) });
-    if (!chart[name] || name === "Untyped") return intro;
+    if (!chart[name] || name === "Untyped") return null;
 
-    const matching = (test) => Object.keys(chart)
-        .filter((defender) => !HIDDEN_TYPES.includes(defender))
-        .filter((defender) => test(Number(chart[defender]?.effectiveness?.[name])))
-        .map(typeLabel)
-        .join(", ");
-    const line = (key, list) => (list ? help(`Type.${key}`, { list }) : null);
+    const block = (key, tone, test) => {
+        const defenders = Object.keys(chart)
+            .filter((defender) => !HIDDEN_TYPES.includes(defender))
+            .filter((defender) => test(Number(chart[defender]?.effectiveness?.[name])));
+        const title = help(`Type.${key}`);
+        if (!defenders.length || !title) return "";
+        return `<div class="pe-type-block"><strong class="pe-type-${tone}">${escapeHtml(title)}</strong>`
+            + `<div class="pe-type-chips">${defenders.map(typeChip).join("")}</div></div>`;
+    };
+    const stab = help("Type.Stab");
 
-    return sentences([
-        intro,
-        line("Strong", matching((m) => m > 1)),
-        line("Weak", matching((m) => m > 0 && m < 1)),
-        line("Immune", matching((m) => m === 0)),
-        help("Type.Stab")
-    ]);
+    return `<div class="pe-type-tip">${[
+        block("Strong", "strong", (m) => m > 1),
+        block("Weak", "weak", (m) => m > 0 && m < 1),
+        block("Immune", "immune", (m) => m === 0),
+        stab ? `<div class="pe-type-note">${escapeHtml(stab)}</div>` : ""
+    ].join("")}</div>`;
 }
 
 const categoryHelp = (category) => (category ? help(`Category.${String(category).toLowerCase()}`) : null);

@@ -1,0 +1,158 @@
+[
+ {
+  "_id": "2C7HSokfWnJFysjJ",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.2C7HSokfWnJFysjJ",
+  "name": "Whiteout (Tier 3)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Ice-Type Moves are <strong>Critical Hits on 18-20</strong>. If a Move already has an extended Critical Hit range, <strong>that range is increased by +3</strong>.</p></li><li><p>Ice-Type creatures gain +10 Physical Damage Reduction.</p></li><li><p>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn, <strong>and are always @UUID[Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Damaging Water-Type Moves deal damage as if they were Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All Hazards</strong> gain the Ice-Type.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Ice-Type Moves and Physical Steel-Type Moves <strong>now @UUID[Compendium.pe.effects.7F4dkJoDuD7wNcEK]{Freeze} on 18+</strong>. If the Move already Freezes, <strong>the Effect Range for Freeze increases by 2</strong>.</p></li></ul>",
+    "set": "<ul><li><p>Ice-Type Moves are <strong>Critical Hits on 85+</strong>. If a Move already has an extended Critical Hit range, <strong>that range is increased by +15</strong>.</p></li><li><p>Ice-Type creatures gain +10 Physical Damage Reduction.</p></li><li><p>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn, <strong>and are always @UUID[Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt]{Slowed}</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Damaging Water-Type Moves deal damage as if they were Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All Hazards</strong> gain the Ice-Type.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Ice-Type Moves and Physical Steel-Type Moves <strong>now @UUID[Compendium.pe.effects.7F4dkJoDuD7wNcEK]{Freeze} on 85+</strong>. If the Move already Freezes, <strong>the Effect Range for Freeze increases by 10</strong>.</p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "FTqtnKvnn0QYJjHC",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.FTqtnKvnn0QYJjHC",
+  "name": "Hailstorm (Tier 2)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Ice-Type Moves are Critical Hits on 19-20. If a Move already has an extended Critical Hit range, that range is increased by +2.</p></li><li><p>Ice-Type creatures gain <strong>+10</strong> Physical Damage Reduction.</p></li><li><p><strong>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>@UUID[Compendium.pe.moves.nJnfeqvu1znRWtOl]{Spikes} and @UUID[Compendium.pe.moves.XklsarNBfkknbU8O]{Stealth Rock} Hazards gain the Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Ice-Type Moves and Physical Steel-Type Moves now @UUID[Compendium.pe.effects.7F4dkJoDuD7wNcEK]{Freeze} on 19+. If the Move already Freezes, the Effect Range for Freeze increases by 1.</strong></p></li></ul>",
+    "set": "<ul><li><p>Ice-Type Moves are Critical Hits on 90+. If a Move already has an extended Critical Hit range, that range is increased by +10.</p></li><li><p>Ice-Type creatures gain <strong>+10</strong> Physical Damage Reduction.</p></li><li><p><strong>All non-Ice Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>@UUID[Compendium.pe.moves.nJnfeqvu1znRWtOl]{Spikes} and @UUID[Compendium.pe.moves.XklsarNBfkknbU8O]{Stealth Rock} Hazards gain the Ice-Type.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>Ice-Type Moves and Physical Steel-Type Moves now @UUID[Compendium.pe.effects.7F4dkJoDuD7wNcEK]{Freeze} on 90+. If the Move already Freezes, the Effect Range for Freeze increases by 5.</strong></p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "ZYjNu2vxlx8lAGBt",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.ZYjNu2vxlx8lAGBt",
+  "name": "Snowy (Tier 1)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p><strong>Ice-Type Moves are Critical Hits on 19-20. If a Move already has an extended Critical Hit range, that range is increased by +2.</strong></p></li><li><p><strong>Ice-Type creatures gain +5 Physical Damage Reduction.</strong></p></li></ul>",
+    "set": "<ul><li><p><strong>Ice-Type Moves are Critical Hits on 90+. If a Move already has an extended Critical Hit range, that range is increased by +10.</strong></p></li><li><p><strong>Ice-Type creatures gain +5 Physical Damage Reduction.</strong></p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "IAEQNRN3dhavHlYn",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.IAEQNRN3dhavHlYn",
+  "name": "Smoggy (Tier 1)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p><strong>Poison-Type Attacks gain +2 DB, and gain +1 to their Effect Range.</strong></p></li><li><p><strong>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</strong></p></li></ul>",
+    "set": "<ul><li><p><strong>Poison-Type Attacks gain +2 DB, and gain +5 to their Effect Range.</strong></p></li><li><p><strong>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</strong></p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "gkgZ3BYSGis8Uhxi",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.gkgZ3BYSGis8Uhxi",
+  "name": "Choking Cloud (Tier 2)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Poison-Type Attacks gain +2 DB, and gain +1 to their Effect Range.</p></li><li><p>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</p></li><li><p><strong>All non-Poison and Steel-Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.pe.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>While a creature is afflicted with @UUID[Compendium.pe.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.pe.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.pe.effects.wqzPWKMbwvOWLVoI]{Vulnerable}.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.pe.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are @UUID[Compendium.pe.effects.Item.299X6pActAV8ITz7]{Poisoned}.</strong></p></li></ul><blockquote><p>This effect is only partially Automated!</p></blockquote>",
+    "set": "<ul><li><p>Poison-Type Attacks gain +2 DB, and gain +5 to their Effect Range.</p></li><li><p>All non-Poison and Steel-Type creatures receive a -2 Penalty to their Save Rolls.</p></li><li><p><strong>All non-Poison and Steel-Type creatures lose a Tick of Hit Points at the end of their turn.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.pe.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>While a creature is afflicted with @UUID[Compendium.pe.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.pe.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.pe.effects.wqzPWKMbwvOWLVoI]{Vulnerable}.</strong></p></li></ul><blockquote><p>Drag @UUID[Compendium.pe.effects.XbtFo6c8W2cEt7U8]{Condition: Choking Cloud} on any non-Poison and Steel type to automate this effect. Adding to global weather does not work.</p></blockquote><ul><li><p><strong>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are @UUID[Compendium.pe.effects.Item.299X6pActAV8ITz7]{Poisoned}.</strong></p></li></ul><blockquote><p>This effect is only partially Automated!</p></blockquote>"
+   }
+  ]
+ },
+ {
+  "_id": "Ituwb8YlUkp5boxz",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.Ituwb8YlUkp5boxz",
+  "name": "Acid Storm (Tier 3)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Poison-Type Attacks <strong>gain +3 DB</strong>, and <strong>gain +2 to their Effect Range</strong>.</p></li><li><p><strong>All non-Poison Type creatures receive a -4 Penalty to their Save Rolls</strong>.</p></li><li><p><strong>All non-Poison Type creatures lose a Tick of Hit Points, and Poison-Type creatures gain a Tick of Temporary Hit Points, at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>While a creature is afflicted with @UUID[Compendium.pe.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.pe.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.pe.effects.wqzPWKMbwvOWLVoI]{Vulnerable} <strong>and have a -5 penalty to both Physical and Special Damage Reduction.</strong></p></li></ul><blockquote><p>Only the Damage Reduction part of this effect is automated!</p></blockquote><ul><li><p>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are <strong>@UUID[Compendium.pe.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>",
+    "set": "<ul><li><p>Poison-Type Attacks <strong>gain +3 DB</strong>, and <strong>gain +10 to their Effect Range</strong>.</p></li><li><p><strong>All non-Poison Type creatures receive a -4 Penalty to their Save Rolls</strong>.</p></li><li><p><strong>All non-Poison Type creatures lose a Tick of Hit Points, and Poison-Type creatures gain a Tick of Temporary Hit Points, at the end of their turn.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>While a creature is afflicted with @UUID[Compendium.pe.effects.Item.299X6pActAV8ITz7]{Poisoned} or @UUID[Compendium.pe.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}, they are @UUID[Compendium.pe.effects.wqzPWKMbwvOWLVoI]{Vulnerable} <strong>and have a -5 penalty to both Physical and Special Damage Reduction.</strong></p></li></ul><blockquote><p>Only the Damage Reduction part of this effect is automated!</p></blockquote><ul><li><p>When a creature takes a Critical Hit from a @CompSearch[moves keywords=Slice]{Move with the “Slice” Keyword}, they are <strong>@UUID[Compendium.pe.effects.Item.39Ty93ddaWcIhagZ]{Badly Poisoned}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>"
+   }
+  ]
+ },
+ {
+  "_id": "YBWVC5IMxZYqnabl",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.YBWVC5IMxZYqnabl",
+  "name": "Blistering Heat (Tier 2)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p><span>Fire-Type Attacks gain +2 DB, and Ice-Type Attacks have their DB decreased by 2.</span></p></li><li><p><span>Grass-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</span></p></li><li><p><span><strong>Fire-Type Attacks are one step more effective on Water-Types (if a Move is Resisted, it is now Neutral).</strong></span></p></li><li><p><span><strong>All non-Fire and Grass Type creatures suffer -2 to their Accuracy and Save rolls.</strong></span></p></li><li><p><span><strong>Fire-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.pe.effects.NA1Vn8A2h6JIIUhj]{Burn} on 19+. If the Move already Burns, the Effect Range for Burn increases by 2.</strong></span></p></li></ul>",
+    "set": "<ul><li><p><span>Fire-Type Attacks gain +2 DB, and Ice-Type Attacks have their DB decreased by 2.</span></p></li><li><p><span>Grass-Types gain +1 to their Movement Capabilities, and their Initiative is increased by +5.</span></p></li><li><p><span><strong>Fire-Type Attacks are one step more effective on Water-Types (if a Move is Resisted, it is now Neutral).</strong></span></p></li><li><p><span><strong>All non-Fire and Grass Type creatures suffer -2 to their Accuracy and Save rolls.</strong></span></p></li><li><p><span><strong>Fire-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.pe.effects.NA1Vn8A2h6JIIUhj]{Burn} on 90+. If the Move already Burns, the Effect Range for Burn increases by 10.</strong></span></p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "4faymH1bVfUFQiUM",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.4faymH1bVfUFQiUM",
+  "name": "Desiccating Heat (Tier 3)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Fire-Type Attacks <strong>gain +3 DB</strong>, and <strong>all Ice-Type and Water-Type Attacks fail to activate</strong>.</p></li><li><p><strong>Fire-Type Attacks are one step more super effective on all Types, and are super effective against Water-Types</strong>.</p></li><li><p><strong>All Abilities that trigger off of Sunny Weather have their effect values double</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Fire-Type Moves and Physical Steel-Type Moves <strong>now inflict @UUID[Compendium.pe.effects.NA1Vn8A2h6JIIUhj]{Burn} on 17+.</strong> If the Move already Burns, <strong>the Effect Range for Burn increases by 4</strong>.</p></li></ul>",
+    "set": "<ul><li><p>Fire-Type Attacks <strong>gain +3 DB</strong>, and <strong>all Ice-Type and Water-Type Attacks fail to activate</strong>.</p></li><li><p><strong>Fire-Type Attacks are one step more super effective on all Types, and are super effective against Water-Types</strong>.</p></li><li><p><strong>All Abilities that trigger off of Sunny Weather have their effect values double</strong>.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>Fire-Type Moves and Physical Steel-Type Moves <strong>now inflict @UUID[Compendium.pe.effects.NA1Vn8A2h6JIIUhj]{Burn} on 80+.</strong> If the Move already Burns, <strong>the Effect Range for Burn increases by 20</strong>.</p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "KPTl4Ok92yhWblt7",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.KPTl4Ok92yhWblt7",
+  "name": "Radshower (Tier 2)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Nuclear-Types gain <strong>+2</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+10</strong>.</p></li><li><p>Non-Nuclear-Type creatures have one of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures lose a Tick of Hit Points at the end of their turn</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures take +10 bonus damage from all attacks.</strong></p></li><li><p><strong>Nuclear-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.pe.effects.xE6uIFWZoYXAZQxA]{Flinch} on 19+. If the Move already Flinches, the Effect Range for Flinches increases by 2.</strong></p></li></ul>",
+    "set": "<ul><li><p>Nuclear-Types gain <strong>+2</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+10</strong>.</p></li><li><p>Non-Nuclear-Type creatures have one of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures lose a Tick of Hit Points at the end of their turn</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p><strong>All non-Nuclear- and Steel-Type creatures take +10 bonus damage from all attacks.</strong></p></li><li><p><strong>Nuclear-Type Moves and Physical Steel-Type Moves now inflict @UUID[Compendium.pe.effects.xE6uIFWZoYXAZQxA]{Flinch} on 90+. If the Move already Flinches, the Effect Range for Flinches increases by 10.</strong></p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "km9RudFAY1778m0q",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.km9RudFAY1778m0q",
+  "name": "Neutrino Superabundance (Tier 3)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Nuclear-Types gain <strong>+3</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+15</strong>.</p></li><li><p>Non-Nuclear-Type creatures have <strong>two</strong> of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All non-Nuclear- and Steel-Type creatures lose one Tick of Hit Points at the end of their turn.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All <strong>non-Nuclear-Type</strong> creatures take <strong>+15</strong> bonus damage from all attacks.</p></li><li><p>Nuclear-Type Moves and Physical Steel-Type Moves now<strong> </strong>inflict @UUID[Compendium.pe.effects.xE6uIFWZoYXAZQxA]{Flinch} on <strong>17+</strong>. If the Move already Flinches, the Effect Range for Flinches increases by <strong>4.</strong></p></li></ul>",
+    "set": "<ul><li><p>Nuclear-Types gain <strong>+3</strong> to their Movement Capabilities, and their Initiative is increased by <strong>+15</strong>.</p></li><li><p>Non-Nuclear-Type creatures have <strong>two</strong> of their Abilities randomly disabled.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All non-Nuclear- and Steel-Type creatures lose one Tick of Hit Points at the end of their turn.</p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>All <strong>non-Nuclear-Type</strong> creatures take <strong>+15</strong> bonus damage from all attacks.</p></li><li><p>Nuclear-Type Moves and Physical Steel-Type Moves now<strong> </strong>inflict @UUID[Compendium.pe.effects.xE6uIFWZoYXAZQxA]{Flinch} on <strong>80+</strong>. If the Move already Flinches, the Effect Range for Flinches increases by <strong>20.</strong></p></li></ul>"
+   }
+  ]
+ },
+ {
+  "_id": "0GMIk3XYbhKK4xrZ",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.0GMIk3XYbhKK4xrZ",
+  "name": "Heavy Fog (Tier 2)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as 1 size smaller than usual for this calculation.</p></li><li><p>Creatures can only see clearly in a <strong>2m radius</strong> of themselves. Every meter beyond that between a creature and another square imposes a <strong>-2 penalty to Accuracy Rolls and Perception Checks</strong> regarding that square and its occupants. This does not affect Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.pe.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or detecting senses other than vision.</p></li><li><p><strong>Flanked creatures take +5 bonus damage from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</strong></p></li><li><p><strong>Psychic-Type creatures have the Effect Range of their Moves increased by +1, and receive a +2 bonus to all Combat Maneuver rolls.</strong></p></li><li><p><strong>All Stealth checks made to Hide are rolled as if they were 1 Skill Rank higher. Each additional Rank above Master confers an additional +2 to the roll result.</strong></p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote>",
+    "set": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as 1 size smaller than usual for this calculation.</p></li><li><p>Creatures can only see clearly in a <strong>2m radius</strong> of themselves. Every meter beyond that between a creature and another square imposes a <strong>-2 penalty to Accuracy Rolls and Perception Checks</strong> regarding that square and its occupants. This does not affect Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.pe.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or detecting senses other than vision.</p></li><li><p><strong>Flanked creatures take +5 bonus damage from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</strong></p></li><li><p><strong>Psychic-Type creatures have the Effect Range of their Moves increased by +5, and receive a +2 bonus to all Combat Maneuver rolls.</strong></p></li><li><p><strong>All Stealth checks made to Hide are rolled as if they were 1 Skill Rank higher. Each additional Rank above Master confers an additional +2 to the roll result.</strong></p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote>"
+   }
+  ]
+ },
+ {
+  "_id": "6ePgZ3VcQU5qUr65",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.6ePgZ3VcQU5qUr65",
+  "name": "Tule Fog (Tier 3)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as <strong>2 sizes</strong> smaller than usual for this calculation.</p></li><li><p><strong>All creatures are @UUID[Compendium.pe.effects.g2QutQJutABxFIw6]{Blinded}. Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.pe.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or other detecting senses other than vision are not Blinded from Tule Fog.</strong></p></li><li><p>Flanked creatures take <strong>+10 bonus damage</strong> from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</p></li><li><p>Psychic-Type creatures have the Effect Range of their Moves <strong>increased by +2</strong>, and receive a <strong>+5 bonus to all Combat Maneuver rolls</strong>.</p></li><li><p>All Stealth checks made to Hide are rolled as if they were <strong>2 Skill Ranks higher</strong>. Each additional Rank above Master confers an <strong>additional +3 to the roll result</strong>.</p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote>",
+    "set": "<ul><li><p>Creatures being attacked by other creatures gain +1 Evasion for each size the attacker is larger than them. Bug-Type creatures count as <strong>2 sizes</strong> smaller than usual for this calculation.</p></li><li><p><strong>All creatures are @UUID[Compendium.pe.effects.g2QutQJutABxFIw6]{Blinded}. Bug- or Psychic-Type creatures and creatures with @UUID[Compendium.pe.capabilities.vA7vGdfceeDzi5sc]{Blindsense} or other detecting senses other than vision are not Blinded from Tule Fog.</strong></p></li><li><p>Flanked creatures take <strong>+10 bonus damage</strong> from all Damaging Attacks. Psychic-Type creatures cannot be Flanked, and Bug-Type creatures are always considered to be Flanking.</p></li><li><p>Psychic-Type creatures have the Effect Range of their Moves <strong>increased by +10</strong>, and receive a <strong>+5 bonus to all Combat Maneuver rolls</strong>.</p></li><li><p>All Stealth checks made to Hide are rolled as if they were <strong>2 Skill Ranks higher</strong>. Each additional Rank above Master confers an <strong>additional +3 to the roll result</strong>.</p></li></ul><blockquote><p>Fog weather effect is not Automated!</p></blockquote>"
+   }
+  ]
+ },
+ {
+  "_id": "JO37oFyHv5GBPjbE",
+  "_key": "!journal.pages!XaqlAbknAD3Tpx5E.JO37oFyHv5GBPjbE",
+  "name": "Eclipse (Tier 3)",
+  "_ops": [
+   {
+    "path": "text.content",
+    "expect": "<ul><li><p>Ghost, Dark, and Fairy-Type Attacks <strong>gain +3 DB</strong>.</p></li><li><p>The Light Level is treated as @UUID[Compendium.pe.journals.cP772AChmDjr486z.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures. <strong>Additionally, all Ghost, Dark, and Fairy-Type creatures gain +1 Evasion and have the Effect Range of their Moves increased by +2.</strong></p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote><ul><li><p>When a Ghost, Dark, or Fairy-Type creature inflicts a Persistent or Volatile Status Affliction on a target, that target is also Cursed. <strong>The target is also @UUID[Compendium.pe.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When used by a creature with the Ghost, Dark, or Fairy-Type, Moves with the “Hazard” Keyword increase their Range by +2, and the number of Hazards they create is increased by 50% (minimum 1). <strong>Additionally, any @CompSearch[moves keywords=Blessing]{Blessings} created by the Moves or Abilities of a Ghost, Dark, and Fairy-Type creature receive an additional activation.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When a creature comes into contact with or is affected by a @CompSearch[moves keywords=Hazard]{Hazard} created by Ghost, Dark, and Fairy-Type creature, that creature loses a Tick of Hit Points <strong>and becomes @UUID[Compendium.pe.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}</strong>, alongside the Hazard’s normal effects. <strong>The creator of the Hazard can choose to make the Hazard deal damage as though it were Ghost, Dark, or Fairy-Type, depending on which of these Types the creator of the Hazards is (so a Grimmsnarl can choose for the Tick to be either Fairy or Dark-Typed). When given a Type, apply Weakness and Resistance for the Hazard's damage dealt and do not apply stats.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>",
+    "set": "<ul><li><p>Ghost, Dark, and Fairy-Type Attacks <strong>gain +3 DB</strong>.</p></li><li><p>The Light Level is treated as @UUID[Compendium.pe.journals.cP772AChmDjr486z.JournalEntryPage.rzEXd4hoGRL4V2AS]{Darkness} for all non-Ghost, Dark, and Fairy-Type creatures. <strong>Additionally, all Ghost, Dark, and Fairy-Type creatures gain +1 Evasion and have the Effect Range of their Moves increased by +10.</strong></p></li></ul><blockquote><p>In Foundry you can turn off Global Illumination to activate this, normal light sources such as Flashlights &amp; the Glow Capability still function, and so would things like Darkvision.</p></blockquote><ul><li><p>When a Ghost, Dark, or Fairy-Type creature inflicts a Persistent or Volatile Status Affliction on a target, that target is also Cursed. <strong>The target is also @UUID[Compendium.pe.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When used by a creature with the Ghost, Dark, or Fairy-Type, Moves with the “Hazard” Keyword increase their Range by +2, and the number of Hazards they create is increased by 50% (minimum 1). <strong>Additionally, any @CompSearch[moves keywords=Blessing]{Blessings} created by the Moves or Abilities of a Ghost, Dark, and Fairy-Type creature receive an additional activation.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote><ul><li><p>When a creature comes into contact with or is affected by a @CompSearch[moves keywords=Hazard]{Hazard} created by Ghost, Dark, and Fairy-Type creature, that creature loses a Tick of Hit Points <strong>and becomes @UUID[Compendium.pe.effects.Item.uxkB2vhF5HGjQAZY]{Suppressed}</strong>, alongside the Hazard’s normal effects. <strong>The creator of the Hazard can choose to make the Hazard deal damage as though it were Ghost, Dark, or Fairy-Type, depending on which of these Types the creator of the Hazards is (so a Grimmsnarl can choose for the Tick to be either Fairy or Dark-Typed). When given a Type, apply Weakness and Resistance for the Hazard's damage dealt and do not apply stats.</strong></p></li></ul><blockquote><p>This part of the effect is not Automated!</p></blockquote>"
+   }
+  ]
+ }
+]

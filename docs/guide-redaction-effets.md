@@ -100,7 +100,7 @@ sans lui (`item/feat/numbering.js`, `stripTraitNumber`).
 | Aptitude | capability, capacité spéciale | objet `capability` |
 | Trait | feature, talent de classe | objet `feat` |
 | Atout | edge | objet `edge` |
-| Poké-Atout | Atout Pokémon, Poké Edge | objet `pokeedge` (1 au maximum tous les 10 niveaux) |
+| Poké-Atout | Atout Pokémon, Poké Edge | objet `pokeedge` (1 au maximum tous les 15 niveaux) |
 | Action de Commandement | action de commandement | voir 4.1 (non suivi par le code) |
 | Action de Mouvement | Action de Déplacement, action de repositionnement, Shift Action | `Movement Action` (4.1) |
 | Action de Dresseur | action de dresseur, action, action standard | `Trainer Action` (4.1) |

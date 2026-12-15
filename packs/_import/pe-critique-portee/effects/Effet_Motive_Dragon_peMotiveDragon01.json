@@ -1,0 +1,67 @@
+{
+ "folder": "cCM0awlDiATvW03q",
+ "name": "Effet : Motivé (Dragon)",
+ "type": "effect",
+ "img": "/systems/pe/static/css/images/icons/effect_icon.png",
+ "system": {
+  "origin": "",
+  "effect": "Augmente la portée de Critique de 20 (Coup Critique sur 75+). Prend fin si le porteur est rappelé.",
+  "snippet": "",
+  "rules": [
+   {
+    "key": "ActiveEffectLike",
+    "predicate": [],
+    "mode": "add",
+    "path": "system.modifiers.critRange.mod",
+    "phase": "applyAEs",
+    "value": 20
+   }
+  ],
+  "enabled": true,
+  "slug": "effect-pumped-dragon",
+  "schema": {
+   "version": 0.127,
+   "lastMigration": null
+  },
+  "referenceEffect": "",
+  "source": {
+   "value": "Homebrew"
+  },
+  "stackSlugs": false,
+  "keywords": [],
+  "uses": {
+   "spent": 0
+  },
+  "level": {
+   "value": 1
+  },
+  "duration": {
+   "value": -1,
+   "unit": "unlimited",
+   "expiry": null
+  },
+  "start": {
+   "value": 0,
+   "initiative": null
+  },
+  "target": null,
+  "tokenIcon": {
+   "show": true
+  },
+  "badge": null,
+  "context": null
+ },
+ "effects": [],
+ "ownership": {
+  "default": 2
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "pe",
+  "systemVersion": "0.1.1",
+  "coreVersion": "14.368"
+ },
+ "_id": "peMotiveDragon01",
+ "sort": 1000001,
+ "_key": "!items!peMotiveDragon01"
+}

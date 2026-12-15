@@ -19,6 +19,10 @@ const { Migration120Rules } = await import("../src/module/migration/migrations/1
 const { RULES_120 } = await import("../src/module/migration/data/rules-120.js");
 const { Migration121Rules } = await import("../src/module/migration/migrations/121-rules.js");
 const { RULES_121 } = await import("../src/module/migration/data/rules-121.js");
+const { Migration126Rules } = await import("../src/module/migration/migrations/126-rules.js");
+const { RULES_126 } = await import("../src/module/migration/data/rules-126.js");
+const { Migration127Rules } = await import("../src/module/migration/migrations/127-rules.js");
+const { RULES_127 } = await import("../src/module/migration/data/rules-127.js");
 const { extractRemoveEffects } = await import("../src/module/rules/helpers.js");
 const { PTUPredicate } = await import("../src/module/system/predication.js");
 
@@ -294,6 +298,69 @@ await test("Atout: a Compteur d'Atout on the user once the attack is resolved", 
     assert.equal(apply.affects, "origin");
     assert.deepEqual(apply.selectors, ["{item|id}-resolved"]);
     assert.match(apply.uuid, /^Compendium\.pe\.effects\.Item\.[A-Za-z0-9]{16}$/);
+});
+
+await test("126: unedited copies of the moves with fixed secondary effects get their rules; an edited or newer one is left", async () => {
+    const migration = new Migration126Rules();
+    for (const [id, entry] of Object.entries(RULES_126)) {
+        const copy = (system) => ({ flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system });
+        const old = copy({ schema: { version: 0.119 }, rules: structuredClone(entry.from), effect: entry.effect?.from });
+        await migration.updateItem(old);
+        assert.ok(sameRules(old.system.rules, entry.to), entry.name);
+        assert.equal(old.system.effect, entry.effect?.to, entry.name);
+        const edited = copy({ rules: [{ key: "FlatModifier", selectors: "x", value: 1 }] });
+        await migration.updateItem(edited);
+        assert.equal(edited.system.rules.length, 1, entry.name);
+        const newer = copy({ schema: { version: 0.126 }, rules: structuredClone(entry.from) });
+        await migration.updateItem(newer);
+        assert.ok(sameRules(newer.system.rules, entry.from), entry.name);
+    }
+});
+
+await test("126: Springtide Storm raises the user, or lowers the target in Therian Forme, never both", () => {
+    const rules = Object.values(RULES_126).find((e) => e.name === "Springtide Storm").to;
+    const [origin, target] = rules.filter((r) => r.key === "ApplyEffect");
+    const passes = (rule, options) => new PTUPredicate(rule.predicate).test(options);
+    assert.ok(passes(origin, []) && !passes(target, []));
+    assert.ok(!passes(origin, ["move:mode:therian"]) && passes(target, ["move:mode:therian"]));
+});
+
+await test("127: unedited copies with fixed critical / effect ranges get their rules and text; an edited or newer one is left", async () => {
+    const migration = new Migration127Rules();
+    for (const [id, entry] of Object.entries(RULES_127)) {
+        const copy = (system) => ({ flags: { core: { sourceId: `Compendium.pe.${entry.pack}.Item.${id}` } }, system });
+        const old = copy({ schema: { version: 0.119 }, rules: structuredClone(entry.from), effect: entry.effect?.from });
+        await migration.updateItem(old);
+        assert.ok(sameRules(old.system.rules, entry.to), entry.name);
+        assert.equal(old.system.effect, entry.effect?.to, entry.name);
+        const edited = copy({ rules: [{ key: "FlatModifier", selectors: "x", value: 1 }] });
+        await migration.updateItem(edited);
+        assert.equal(edited.system.rules.length, 1, entry.name);
+        const newer = copy({ schema: { version: 0.127 }, rules: structuredClone(entry.from) });
+        await migration.updateItem(newer);
+        assert.ok(sameRules(newer.system.rules, entry.from), entry.name);
+    }
+});
+
+await test("127: Beam Cannon only counts ranged single-target moves, Trick Shot only ranged damaging ones", () => {
+    const passes = (rule, options) => new PTUPredicate(rule.predicate).test(options);
+    const rule = (name) => Object.values(RULES_127).find((e) => e.name === name).to[0];
+    assert.ok(passes(rule("Effect: Beam Cannon"), ["move:range:6"]));
+    assert.ok(!passes(rule("Effect: Beam Cannon"), ["move:range:melee"]));
+    assert.ok(!passes(rule("Effect: Beam Cannon"), ["move:range:6", "move:area"]));
+    assert.ok(passes(rule("Effect: Trick Shot"), ["move:range:6", "move:area", "move:category:special"]));
+    assert.ok(!passes(rule("Effect: Trick Shot"), ["move:range:melee", "move:category:physical"]));
+});
+
+await test("127: Dragon Cheer gives +20 to Dragon types and +10 to the others, never both", () => {
+    const rules = RULES_127.ocMZ5Ntq5UZkCUHI.to;
+    const passes = (rule, options) => new PTUPredicate(rule.predicate).test(options);
+    for (const affects of ["target", "origin"]) {
+        const prefix = affects === "target" ? "target" : "self";
+        const pair = rules.filter((r) => r.affects === affects);
+        assert.equal(pair.filter((r) => passes(r, [`${prefix}:types:dragon`])).length, 1);
+        assert.equal(pair.filter((r) => passes(r, [`${prefix}:types:fire`])).length, 1);
+    }
 });
 
 await test("121: unedited copies of the moves with Damage Base choices / counters get their rules; an edited or newer one is left", async () => {

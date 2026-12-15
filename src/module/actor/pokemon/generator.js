@@ -102,7 +102,8 @@ export class PokemonGenerator {
         this.tokenImg = (() => {
             if(!this.img) return;
             const tokenImageExtension = game.settings.get("pe", "generation.defaultTokenImageExtension");
-            if(this.img.endsWith(tokenImageExtension)) return this.img;
+            const { sprite } = this.species.system;
+            if(this.img.endsWith(tokenImageExtension) || [sprite?.default, sprite?.shiny].includes(this.img)) return this.img;
             const actorImageExtension = game.settings.get("pe", "generation.defaultImageExtension");
             return this.img.replace(actorImageExtension, tokenImageExtension);
         })();
@@ -418,6 +419,10 @@ export class PokemonGenerator {
     }
 
     static async getImage(species, { gender = game.i18n.localize("PTU.Male"), shiny = false, extension = game.settings.get("pe", "generation.defaultImageExtension"), suffix = "" } = {}) {
+        // Epopee: an image set on the species sheet wins over the sprite folder.
+        const own = (shiny && species.system.sprite?.shiny) || species.system.sprite?.default;
+        if (own) return own;
+
         // Check for default
         let path = species.getImagePath({ gender, shiny, extension, suffix });
         let result = await fetch(path)

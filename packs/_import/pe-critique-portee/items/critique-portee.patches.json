@@ -1,0 +1,34 @@
+[
+ {
+  "_id": "GRNFFXDGwgfFxqeh",
+  "_key": "!items!GRNFFXDGwgfFxqeh",
+  "name": "Dire Hit",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Increases Critical Hit Range of all moves by +2.",
+    "set": "Increases Critical Hit Range of all moves by +10."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "1DRUhFxU6Y72ODAA",
+  "_key": "!items!1DRUhFxU6Y72ODAA",
+  "name": "Lansat Berry",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Increases Critical Range by +1 for the remainder of the encounter. Goûts : Épicé, Sucré, Acide, Sec, Amer. Tier 2.",
+    "set": "Increases Critical Range by +5 for the remainder of the encounter. Goûts : Épicé, Sucré, Acide, Sec, Amer. Tier 2."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ }
+]

@@ -57,12 +57,27 @@ class PTUSpeciesSheet extends PTUItemSheet {
             return "entry";
         })();
 
+        data.appId = this.appId;
+        data.sizeClasses = Object.fromEntries(["", "Tiny", "Small", "Medium", "Large", "Huge", "Gigantic"].map(size => [size, size]));
+        data.missingSelfStage = data.editable && !this.item.system.evolutions?.some(stage => stage.uuid === this.item.uuid);
+
         return data;
     }
 
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);
+
+        if(this.isEditable) {
+            this._fillSuggestions(html);
+            html.find("input.species-add-input").on("change", (event) => this._onAddByName(event));
+            html.find("button.species-add-self").on("click", (event) => {
+                event.preventDefault();
+                const evolutions = [...(this.item.system.evolutions ?? []), {level: 1, slug: this.item.slug, uuid: this.item.uuid, other: {restrictions: []}}];
+                return this.item.update({"system.evolutions": evolutions});
+            });
+        }
+        else html.find(".species-add").remove();
         
         html.find('.item[data-item-uuid] .item-name').on('click', async (event) => {
             event.preventDefault();
@@ -149,6 +164,124 @@ class PTUSpeciesSheet extends PTUItemSheet {
         return ["capability", "ability", "move", "item", "species"]
     }
 
+    /**
+     * Add a capability, ability, move, evolution stage or evolution item to the species.
+     * @param {Item} item
+     * @param {object} [target] where it was dropped or typed
+     */
+    async _addDocument(item, {itemType, itemSubtype, index, level} = {}) {
+        if(!this.allowedDropTypes.includes(item.type)) return;
+        switch(item.type) {
+            case "capability": {
+                const otherCapabilities = this.item.system.capabilities.other ?? [];
+                if(otherCapabilities.find(c => c.slug == item.slug)) return;
+
+                otherCapabilities.push({slug: item.slug, uuid: item.uuid});
+                return this.item.update({"system.capabilities.other": otherCapabilities});
+            }
+            case "ability": {
+                const abilities = this.item.system.abilities;
+                
+                if(abilities.basic?.find(a => a.slug == item.slug)) return;
+                if(abilities.advanced?.find(a => a.slug == item.slug)) return;
+                if(abilities.high?.find(a => a.slug == item.slug)) return;
+
+                // If the drop was targeted on a specific subtype, add the ability to that subtype
+                if(itemType == "ability" && itemSubtype) {
+                    abilities[itemSubtype].push({slug: item.slug, uuid: item.uuid});
+                }
+                // Otherwise add it to basic
+                else {
+                    abilities.basic.push({slug: item.slug, uuid: item.uuid});
+                }
+
+                return this.item.update({"system.abilities": abilities});
+            }
+            case "move": {
+                const moves = this.item.system.moves;
+
+                // If the drop was targeted on a specific subtype, add the move to that subtype
+                if(itemType == "move" && itemSubtype && itemSubtype != "level") {
+                    if(moves[itemSubtype]?.find(m => m.slug == item.slug)) return;
+                    moves[itemSubtype].push({uuid: item.uuid, slug: item.slug});
+
+                    this.dragMove = item.slug;
+                }
+                // Otherwise add it to level
+                else {
+                    if(moves.level?.find(m => m.slug == item.slug)) return;
+                    if(this.dragMove == item.slug) {
+                        this.dragMove = null;
+                        return;
+                    }
+                    moves.level.unshift({uuid: item.uuid, slug: item.slug, level: Number(level) || 1});
+                }
+
+                return this.item.update({"system.moves": moves});
+            }
+            case "species": {
+                const evolutions = this.item.system.evolutions;
+                if(evolutions.find(e => e.slug == item.slug)) return;
+
+                const level = item.system?.evolutions?.find(e => e.slug == item.slug)?.level ?? 0;
+                const evolutionItem = item.system?.evolutions?.find(e => e.slug == item.slug)?.other?.evolutionItem ?? undefined;
+                const restrictions = item.system?.evolutions?.find(e => e.slug == item.slug)?.other?.restrictions ?? [];
+
+                evolutions.push({level, slug: item.slug, uuid: item.uuid, other: {
+                    evolutionItem,
+                    restrictions
+                }});
+                return this.item.update({"system.evolutions": evolutions});
+            }
+            case "item": {
+                if(index === undefined) return;
+
+                const evolutions = this.item.system.evolutions;
+                if(evolutions[index]?.other?.evolutionItem?.slug == item.slug) return;
+
+                evolutions[index].other.evolutionItem = {slug: item.slug, uuid: item.uuid};
+                return this.item.update({"system.evolutions": evolutions});
+            }
+        }
+    }
+
+    /** Fill the name fields' suggestions: world items first, then every Item compendium. */
+    async _fillSuggestions(html) {
+        const types = {ability: "ability", move: "move", capability: "capability", evolution: "species"};
+        this.suggestions = {};
+        const found = Object.fromEntries(Object.values(types).map(type => [type, new Map()]));
+        const add = (type, name, uuid) => {
+            const key = name.trim().toLocaleLowerCase();
+            if(found[type] && !found[type].has(key)) found[type].set(key, {name, uuid});
+        };
+        for(const item of game.items) add(item.type, item.name, item.uuid);
+        for(const pack of game.packs.filter(p => p.documentName === "Item")) {
+            for(const entry of await pack.getIndex()) add(entry.type, entry.name, entry.uuid ?? `Compendium.${pack.collection}.Item.${entry._id}`);
+        }
+        for(const [list, type] of Object.entries(types)) {
+            this.suggestions[list] = found[type];
+            const options = [...found[type].values()].map(({name}) => `<option value="${foundry.utils.escapeHTML(name)}"></option>`).join("");
+            const datalist = html.find(`datalist[id="${this.appId}-species-add-${list}"]`);
+            datalist.html(options);
+        }
+        html.find("input.species-add-input").each((_, input) => input.setAttribute("list", `${this.appId}-species-add-${input.dataset.itemType}`));
+    }
+
+    async _onAddByName(event) {
+        event.preventDefault();
+        // The field is not part of the species: keep the form from submitting it.
+        event.stopPropagation();
+        const {itemType, itemSubtype} = event.currentTarget.dataset;
+        const name = event.currentTarget.value.trim();
+        if(!name) return;
+        const entry = this.suggestions?.[itemType]?.get(name.toLocaleLowerCase());
+        const item = entry ? await fromUuid(entry.uuid) : null;
+        if(!item) return ui.notifications.warn(game.i18n.format("PTU.Epopee.ItemList.NameNotFound", {name}));
+        this.dragMove = null;
+        event.currentTarget.value = "";
+        return this._addDocument(item, {itemType, itemSubtype});
+    }
+
     /** @override */
     _onDragStart(event) {
         const li = event.currentTarget;
@@ -177,83 +310,8 @@ class PTUSpeciesSheet extends PTUItemSheet {
             if(!this.allowedDropTypes.includes(item.type)) return;
 
 
-            switch(item.type) {
-                case "capability": {
-                    const otherCapabilities = this.item.system.capabilities.other ?? [];
-                    if(otherCapabilities.find(c => c.slug == item.slug)) return;
-
-                    otherCapabilities.push({slug: item.slug, uuid: item.uuid});
-                    return this.item.update({"system.capabilities.other": otherCapabilities});
-                }
-                case "ability": {
-                    const abilities = this.item.system.abilities;
-                    
-                    if(abilities.basic?.find(a => a.slug == item.slug)) return;
-                    if(abilities.advanced?.find(a => a.slug == item.slug)) return;
-                    if(abilities.high?.find(a => a.slug == item.slug)) return;
-
-                    const {itemType, itemSubtype} = event.currentTarget?.dataset ?? {};
-
-                    // If the drop was targeted on a specific subtype, add the ability to that subtype
-                    if(itemType == "ability" && itemSubtype) {
-                        abilities[itemSubtype].push({slug: item.slug, uuid: item.uuid});
-                    }
-                    // Otherwise add it to basic
-                    else {
-                        abilities.basic.push({slug: item.slug, uuid: item.uuid});
-                    }
-
-                    return this.item.update({"system.abilities": abilities});
-                }
-                case "move": {
-                    const moves = this.item.system.moves;
-
-                    const {itemType, itemSubtype} = event.currentTarget?.dataset ?? {};
-
-                    // If the drop was targeted on a specific subtype, add the move to that subtype
-                    if(itemType == "move" && itemSubtype && itemSubtype != "level") {
-                        if(moves[itemSubtype]?.find(m => m.slug == item.slug)) return;
-                        moves[itemSubtype].push({uuid: item.uuid, slug: item.slug});
-
-                        this.dragMove = item.slug;
-                    }
-                    // Otherwise add it to level
-                    else {
-                        if(moves.level?.find(m => m.slug == item.slug)) return;
-                        if(this.dragMove == item.slug) {
-                            this.dragMove = null;
-                            return;
-                        }
-                        moves.level.unshift({uuid: item.uuid, slug: item.slug, level: Number(data.level) || 1});
-                    }
-
-                    return this.item.update({"system.moves": moves});
-                }
-                case "species": {
-                    const evolutions = this.item.system.evolutions;
-                    if(evolutions.find(e => e.slug == item.slug)) return;
-
-                    const level = item.system?.evolutions?.find(e => e.slug == item.slug)?.level ?? 0;
-                    const evolutionItem = item.system?.evolutions?.find(e => e.slug == item.slug)?.other?.evolutionItem ?? undefined;
-                    const restrictions = item.system?.evolutions?.find(e => e.slug == item.slug)?.other?.restrictions ?? [];
-
-                    evolutions.push({level, slug: item.slug, uuid: item.uuid, other: {
-                        evolutionItem,
-                        restrictions
-                    }});
-                    return this.item.update({"system.evolutions": evolutions});
-                }
-                case "item": {
-                    const {index} = event.currentTarget?.dataset ?? {};
-                    if(index === undefined) return;
-
-                    const evolutions = this.item.system.evolutions;
-                    if(evolutions[index]?.other?.evolutionItem?.slug == item.slug) return;
-
-                    evolutions[index].other.evolutionItem = {slug: item.slug, uuid: item.uuid};
-                    return this.item.update({"system.evolutions": evolutions});
-                }
-            }
+            const {itemType, itemSubtype, index} = event.currentTarget?.dataset ?? {};
+            return this._addDocument(item, {itemType, itemSubtype, index, level: data.level});
         }
 
         // If there is no current Target this already ran so ignore
@@ -350,22 +408,19 @@ class PTUSpeciesSheet extends PTUItemSheet {
     /** @override */
     _updateObject(event, formData) {
         const expanded = foundry.utils.expandObject(formData);
+        expanded.system ??= {};
 
-        const types = [...new Set(Object.values(expanded.system.type))].filter(type => type != "Untyped" && type != "");
-        if(types.length == 0) types.push("Untyped");
-        expanded.system.types = types;
+        if(expanded.system.type) {
+            const types = [...new Set(Object.values(expanded.system.type))].filter(type => type != "Untyped" && type != "");
+            if(types.length == 0) types.push("Untyped");
+            expanded.system.types = types;
+            delete expanded.system.type;
+        }
 
-        if(expanded.system.capabilities?.naturewalk) {
-            expanded.system.capabilities.naturewalk = Array.isArray(expanded.system.capabilities.naturewalk) ? expanded.system.capabilities.naturewalk : expanded.system.capabilities.naturewalk.split(",").map(naturewalk => naturewalk.trim());
-        }
-        if(expanded.system.breeding?.eggGroups) {
-            expanded.system.breeding.eggGroups = Array.isArray(expanded.system.breeding.eggGroups) ? expanded.system.breeding.eggGroups : expanded.system.breeding.eggGroups.split(",").map(eggGroup => eggGroup.trim());
-        }
-        if(expanded.system.habitats) {
-            expanded.system.habitats = Array.isArray(expanded.system.habitats) ? expanded.system.habitats : expanded.system.habitats.split(",").map(habitat => habitat.trim());
-        }
-        if(expanded.system.diet) {
-            expanded.system.diet = Array.isArray(expanded.system.diet) ? expanded.system.diet : expanded.system.diet.split(",").map(diet => diet.trim());
+        // Comma-separated fields; an emptied one is an empty list.
+        const list = (value) => (Array.isArray(value) ? value : String(value ?? "").split(",")).map(v => String(v).trim()).filter(Boolean);
+        for(const [parent, key] of [[expanded.system.capabilities, "naturewalk"], [expanded.system.breeding, "eggGroups"], [expanded.system, "habitats"], [expanded.system, "diet"]]) {
+            if(parent && parent[key] !== undefined) parent[key] = list(parent[key]);
         }
         
         if(expanded.system.moves?.level) {
@@ -407,8 +462,9 @@ class PTUSpeciesSheet extends PTUItemSheet {
                     return evolution;
                 });
             for(let i = 0; i < evolutions.length; i++) {
-                evolutions[i].other.restrictions = Array.isArray(expanded.system.evolutions[i].other.restrictions) ? expanded.system.evolutions[i].other.restrictions : expanded.system.evolutions[i].other.restrictions.split(",").map(restriction => restriction.trim());
-                evolutions[i].other.evolutionItem = this.item.system.evolutions[i].other.evolutionItem;
+                evolutions[i].other ??= {};
+                evolutions[i].other.restrictions = list(evolutions[i].other.restrictions);
+                evolutions[i].other.evolutionItem = this.item.system.evolutions[i].other?.evolutionItem;
             }
 
             expanded.system.evolutions = evolutions.sort((a, b) => a.level - b.level);

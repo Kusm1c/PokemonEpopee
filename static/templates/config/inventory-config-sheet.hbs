@@ -5,6 +5,13 @@
     <div class="ball-themes element light-color {{ballStyle}}"></div>
     <div class="ball-themes element band {{ballStyle}}"></div>
     <main class="sheet-body h-100 d-flex flex-column" style="gap: 8px;">
+        <div class="d-flex flex-column" style="gap: 2px;">
+            <label class="d-flex flex-row align-items-center" style="gap: 6px;">
+                <input type="checkbox" name="shareInventory" {{checked shareInventory}} />
+                <span>{{peLocalize "PTU.Epopee.Inventory.Sections.ShareInventory"}}</span>
+            </label>
+            <small>{{peLocalize "PTU.Epopee.Inventory.Sections.ShareInventoryHint"}}</small>
+        </div>
         <div class="d-flex flex-row align-items-center" style="gap: 6px;">
             <input type="text" name="newSection" maxlength="40" autocomplete="off" placeholder="{{peLocalize "PTU.Epopee.Inventory.Sections.NewPlaceholder"}}" style="flex: 1 1 auto;" />
             <button type="button" class="add-section" style="flex: 0 0 auto; width: auto;"><i class="fas fa-plus"></i> {{peLocalize "PTU.Epopee.Inventory.Sections.Add"}}</button>

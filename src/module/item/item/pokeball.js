@@ -7,6 +7,8 @@ import { localize } from "../../i18n.js";
 import { esquiveValue, precisionBonus, secondaryStages } from "../../stats/secondary.js";
 import { mdsTerm } from "../../combat-math/formula.js";
 import { CAPTURE_BASE_DC, captureHpDifficulty } from "../../system/capture.js";
+import { ballBonusLines, ballBonuses, conditionText } from "../../system/ball-bonus.js";
+import { slugName } from "../sheet/ball-tab.js";
 
 /** PTR's AC 4 for a throw, on the d100 (5t - 5, like the moves' AC since schema 0.116). */
 const POKEBALL_THROW_AC = 15;
@@ -56,6 +58,71 @@ class PokeballItem extends PTUItemItem {
 
     get modifier() {
         return this.system.modifier ?? 0;
+    }
+
+    /**
+     * Epopee: what the Balls' rules test on the target and the table (predicates).
+     * @param {PTUActor} target
+     * @returns {string[]}
+     */
+    captureRollOptions(target) {
+        const options = [];
+        for (const condition of target.conditions?.contents ?? []) options.push(`target:condition:${condition.slug}`);
+
+        const isUnderdog = (target.species?.system?.capabilities?.other ?? []).some(c => c.slug === "underdog")
+            || target.items.some(i => i.type === "capability" && ["underdog", "aspirant"].includes(i.slug));
+        if (isUnderdog) options.push("target:capability:underdog");
+
+        // Same species already in the party (not the box) of a player character.
+        const species = target.species?.slug;
+        const inParty = !!species && game.actors.some(a => {
+            if (a.type !== "pokemon" || a.uuid === target.uuid || a.species?.slug !== species) return false;
+            const trainer = a.partyTrainer;
+            return !!trainer && (trainer === this.actor || trainer.hasPlayerOwner);
+        });
+        if (inParty) options.push("capture:species-in-party");
+
+        return options;
+    }
+
+    /**
+     * Epopee: what the Ball's bonuses look at (system/ball-bonus.js).
+     * @param {Token} token the target's token
+     * @param {PTUActor} target
+     * @param {Set<string>} options the capture's roll options
+     */
+    captureFacts(token, target, options) {
+        const tokenId = token?.document?.id ?? token?.id;
+        const combat = game.combat?.started && game.combat.combatants.some(c => c.tokenId === tokenId)
+            ? game.combat
+            : null;
+        // "On the field": the combatants in combat, else the tokens of the scene.
+        const field = combat
+            ? combat.combatants.map(c => c.actor)
+            : (canvas.tokens?.placeables ?? []).map(t => t.actor);
+        const allyLevels = field
+            .filter(a => a?.type === "pokemon" && a !== target && a.alliance === this.actor.alliance)
+            .map(a => Number(a.system.level?.current) || 0);
+
+        const capabilities = target.system.capabilities ?? {};
+        const aptitudes = [
+            ...(target.species?.system?.capabilities?.other ?? []).map(c => c.slug),
+            ...target.items.filter(i => i.type === "capability").map(i => i.slug)
+        ];
+
+        return {
+            types: target.types ?? [],
+            conditions: (target.conditions?.contents ?? []).map(c => c.slug),
+            capabilities: aptitudes.filter(Boolean),
+            speciesInParty: options.has("capture:species-in-party"),
+            round: combat?.round ?? 0,
+            weightClass: Number(capabilities["Weight Class"] ?? target.species?.system?.size?.weightClass) || 0,
+            targetLevel: Number(target.system.level?.current) || 0,
+            allyLevel: Math.max(0, ...allyLevels),
+            movement: Math.max(0, ...["Overland", "Swim", "Sky", "Burrow", "Levitate"].map(k => Number(capabilities[k]) || 0)),
+            weather: game.combat?.flags?.pe?.weather?.slug ?? "",
+            options
+        };
     }
 
     /** @override */
@@ -200,6 +267,8 @@ class PokeballItem extends PTUItemItem {
                 viewOnly: params.getFormula ?? false,
             });
 
+            for (const option of this.captureRollOptions(target.actor)) context.options.add(option);
+
             // Epopee: the difficulty of the capture: a positive modifier makes it harder
             // (system/capture.js).
             const DCModifiers = [];
@@ -339,6 +408,22 @@ class PokeballItem extends PTUItemItem {
                     label: localize("PTU.Epopee.Modifiers.Pokeball"),
                     modifier: this.modifier
                 }));
+
+                // The Ball's own bonuses. Same slug as the base modifier: a written bonus
+                // replaces it, never adds to it.
+                const facts = this.captureFacts(target, target.actor, context.options);
+                for (const line of ballBonusLines(ballBonuses(this.system, this.slug), facts)) {
+                    // A line to tick by hand must say what it asks.
+                    const text = line.bonus.text?.trim()
+                        || (line.manual && line.bonus.type !== "manual" ? conditionText(line.bonus, slugName) : "");
+                    rollModifiers.push(new PTUModifier({
+                        slug: "ball-modifier",
+                        label: text ? `${this.name} — ${text}` : this.name,
+                        modifier: line.value,
+                        manual: line.manual,
+                        predicate: line.manual ? ["manual"] : []
+                    }));
+                }
             }
 
             rollModifiers.push(
@@ -409,6 +494,33 @@ class PokeballItem extends PTUItemItem {
         return this.action.capture({ event, target, /*callback: (...args) => this.applyCapture(args)*/ });
     }
 
+    /**
+     * Epopee: what the Ball does to the Pokémon it catches (`system.ball.capture`), and the
+     * sheet background it gives it (`system.ball.theme`).
+     * @param {PTUActor} pokemon
+     * @returns {object} update data for the caught Pokémon
+     */
+    captureUpdates(pokemon) {
+        const { capture = {}, theme = "" } = this.system.ball ?? {};
+        const updates = {};
+
+        if (theme) updates["flags.pe.ballTheme"] = { ball: this.name, theme };
+        else updates["flags.pe.-=ballTheme"] = null;
+
+        let { checked = 0, unlocked = 10 } = pokemon.system.loyalty ?? {};
+        if (capture.moment) {
+            updates["system.narrative.momentsOfBrilliance"] = [...(pokemon.system.narrative?.momentsOfBrilliance ?? []), this.name];
+            unlocked = Math.min(20, unlocked + 1);
+            updates["system.loyalty.unlocked"] = unlocked;
+        }
+        const loyalty = Number(capture.loyalty) || 0;
+        if (loyalty) updates["system.loyalty.checked"] = Math.clamp(checked + loyalty, 0, unlocked);
+
+        if (capture.heal) updates["system.health.value"] = pokemon.system.health.max;
+
+        return updates;
+    }
+
     async applyCapture(args) {
         const trainers = game.users.contents.map(c => c.character).filter(c => c?.type === "character");
         // If the trainer is not in the list, add them to the front
@@ -453,7 +565,8 @@ class PokeballItem extends PTUItemItem {
                                 default: game.settings.get("pe", "transferOwnershipDefaultValue") || CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE,
                                 [user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER
                             },
-                            "system.pokeball": this.name
+                            "system.pokeball": this.name,
+                            ...this.captureUpdates(pokemon)
                         }
                         if (location !== "available") {
                             pokemonUpdateData["flags.pe.party"] = {

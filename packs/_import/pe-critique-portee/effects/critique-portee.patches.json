@@ -1,0 +1,243 @@
+[
+ {
+  "_id": "bHFPSVqFwplErRwk",
+  "_key": "!items!bHFPSVqFwplErRwk",
+  "name": "Effect: Trick Shot",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 15,
+      "priority": null
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Trick Shot",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -10
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       {
+        "not": "move:range:melee"
+       },
+       {
+        "not": "move:range:self"
+       },
+       {
+        "not": "move:category:status"
+       }
+      ],
+      "hideIfDisabled": false,
+      "selectors": "crit-range",
+      "value": 15,
+      "label": "Trick Shot"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "label": "Trick Shot",
+      "hideIfDisabled": false,
+      "selectors": "ranged-attack",
+      "value": -10
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "hKDt3x8jXspwaFA2",
+  "_key": "!items!hKDt3x8jXspwaFA2",
+  "name": "Effect: Beam Cannon",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.critRange.mod",
+      "phase": "applyAEs",
+      "value": 15
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [],
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 15
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       {
+        "not": "move:range:melee"
+       },
+       {
+        "not": "move:range:self"
+       },
+       {
+        "not": "move:area"
+       }
+      ],
+      "hideIfDisabled": false,
+      "selectors": "crit-range",
+      "value": 15,
+      "label": "Beam Cannon"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       {
+        "not": "move:range:melee"
+       },
+       {
+        "not": "move:range:self"
+       },
+       {
+        "not": "move:area"
+       }
+      ],
+      "hideIfDisabled": false,
+      "selectors": "effect-range",
+      "value": 15,
+      "label": "Beam Cannon"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "i8425lVaQaZt2U1H",
+  "_key": "!items!i8425lVaQaZt2U1H",
+  "name": "Effect: Eclipse",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "selectors": [
+       "ghost-damage-base",
+       "dark-damage-base",
+       "fairy-damage-base"
+      ],
+      "hideIfDisabled": false,
+      "value": 3
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "selectors": [
+       "ghost-damage-base",
+       "dark-damage-base",
+       "fairy-damage-base"
+      ],
+      "hideIfDisabled": false,
+      "value": 3
+     },
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       {
+        "or": [
+         "self:types:ghost",
+         "self:types:dark",
+         "self:types:fairy"
+        ]
+       }
+      ],
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "uw7VK1VsedaJlhl2",
+  "_key": "!items!uw7VK1VsedaJlhl2",
+  "name": "Effect: Heavy Fog",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:psychic"
+      ],
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "sY0fzMJmAQ5N9Vty",
+  "_key": "!items!sY0fzMJmAQ5N9Vty",
+  "name": "Effect: Tule Fog",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "ActiveEffectLike",
+      "predicate": [
+       "self:types:psychic"
+      ],
+      "mode": "add",
+      "path": "system.modifiers.effectRange.mod",
+      "phase": "applyAEs",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ }
+]

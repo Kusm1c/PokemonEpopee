@@ -355,7 +355,7 @@ function moveView(move) {
 
     return {
         frequency: frequencyTag(move),
-        type: type ? { img: type, label: typeLabel(type), help: typeHelp(type) } : null,
+        type: type ? { img: type, label: typeLabel(type), html: typeHelp(type) } : null,
         category: category ? { img: category, label: categoryLabel(category), help: categoryHelp(category) } : null,
         damage,
         accuracy,

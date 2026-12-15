@@ -1,4 +1,5 @@
 import { localizedTypeImage } from "../types/images.js";
+import { sourceUuidOf } from "../system/compendium-sync.js";
 import { frequencyLabel } from "./move/labels.js";
 import { RuleElements } from "../rules/index.js";
 import { localize } from "../i18n.js";
@@ -61,8 +62,9 @@ class PTUItem extends Item {
     }
 
     get usable() {
-        // A Talent or an object that changes the turn order is used from its chat card.
-        return !!this.flags?.pe?.turnAction;
+        // A Talent or an object that changes the turn order, or an object with its own
+        // action (Carapace Mue), is used from its chat card.
+        return !!(this.flags?.pe?.turnAction || this.flags?.pe?.useAction);
     }
 
     get range() {
@@ -375,35 +377,21 @@ class PTUItem extends Item {
 
     async refreshFromCompendium() {
         if (!this.isOwned) return ui.notifications.error(localize("PTU.Epopee.Notify.RefreshNotOwned"));
+        if (!sourceUuidOf(this.toObject())) return ui.notifications.warn(localize("PTU.Epopee.Notify.RefreshNoSource"));
 
-        if (!this.sourceId?.startsWith("Compendium.")) {
-            console.warn("PTU | Item must be from a compendium to refresh from compendium");
-            return;
-        }
-
-        const currentSource = this.toObject();
-        const latestSource = (await fromUuid(this.sourceId))?.toObject();
-        if (!latestSource) return ui.notifications.error(localize("PTU.Epopee.Notify.RefreshNoSource"));
-        else if (latestSource.type !== this.type) return ui.notifications.error(localize("PTU.Epopee.Notify.RefreshTypeMismatch"));
-
-        const updatedImage = currentSource.img.endsWith(".svg") ? latestSource.img : currentSource.img;
-        const updates = {
-            img: updatedImage,
-            system: latestSource.system,
-        }
-
-        if (this.type === "item") {
-            // Preserve the current quantity
-            const { quantity } = currentSource.data;
-            updates.system.quantity = quantity;
-        }
-
-        await this.update(updates, { diff: false, recursive: false });
+        const { pendingUpdate, applyUpdate } = await import("../setup/compendium-refresh.js");
+        const update = await pendingUpdate(this);
+        if (update) await applyUpdate(update);
         ui.notifications.info(localize("PTU.Epopee.Notify.Refreshed", { name: this.name }));
     }
 
     async use(options = {}) {
-        if (!this.flags?.pe?.turnAction || !this.actor || !this.isOwner) return;
+        if (!this.actor || !this.isOwner) return;
+        if (this.flags?.pe?.useAction === "shed-shell") {
+            const { useShedShell } = await import("../statuses/shed-shell.js");
+            return useShedShell(this, options);
+        }
+        if (!this.flags?.pe?.turnAction) return;
         const { runTurnAction } = await import("../combat/turn-actions.js");
         return runTurnAction(this, { targets: options.targets ?? [...game.user.targets] });
     }

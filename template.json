@@ -812,6 +812,7 @@
       "dexentry": "",
       "number": -1,
       "form": "",
+      "sprite": { "default": "", "shiny": "" },
       "stats": {
         "hp": 0,
         "atk": 0,
@@ -859,6 +860,7 @@
         "tutor": []
       },
       "skills": {
+        "dexterity": { "value": 2, "modifier": 0, "type": "body" },
         "acrobatics": {
           "value": 2,
           "modifier": 0,

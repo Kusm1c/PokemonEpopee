@@ -137,6 +137,8 @@ class PTUMove extends PTUItem {
         for (const range of ranges) {
             rollOptions.all[`move:range:${sluggify(range)}`] = true;
         }
+        // Epopee: the move covers an area - "1-Target" rules (Beam Cannon) test its absence.
+        if (ranges.some(range => /blast|burst|cone|line|field/i.test(range))) rollOptions.all["move:area"] = true;
 
         if (this.isDamaging) {
             rollOptions.all[`move:damage-base:${this.damageBase.postStab}`] = true;
@@ -281,7 +283,8 @@ class PTUMove extends PTUItem {
         // no threshold to meet - its effect simply happens - so it passes as Infinity
         // rather than failing as 0.
         const roll = Number.isFinite(Number(accuracy)) && accuracy !== null ? Number(accuracy) : Infinity;
-        const options = this.actor.getRollOptions(["all", "attack"]);
+        // With the move's own options: a ranged-only Effect Range bonus must see that it is melee.
+        const options = [...this.actor.getRollOptions(["all", "attack"]), ...this.getRollOptions("attack")];
         const domainsFor = (suffix) => [
             `${this.id}-damage-${suffix}`,
             `${this.slug}-damage-${suffix}`,

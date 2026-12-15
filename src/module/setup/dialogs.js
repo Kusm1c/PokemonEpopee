@@ -9,6 +9,9 @@
  * Each macro's command is now one line, e.g. `game.pe.epopee.environment()`.
  */
 
+import { refreshItems } from "./compendium-refresh.js";
+import { MigrationRunner } from "../migration/runner/index.js";
+import { ballEffectHtml } from "../system/ball-bonus.js";
 import {
     WEATHER_DEFINITIONS, FIELD_DEFINITIONS, ZONE_DEFINITIONS,
     HAZARD_DEFINITIONS, WALL_DEFINITIONS
@@ -285,4 +288,45 @@ function journey() {
     openJourney();
 }
 
-export { environment, hazard, wall, travel, recall, narrativeBlock, sharedInventory, navigation, journey };
+/**
+ * A new Poké Ball in the world's items, opened on its "Poké Ball" tab: everything else is
+ * set from the sheet. It starts as a Basic Ball (-15).
+ */
+async function createBall() {
+    if (!game.user.can("ITEM_CREATE")) return ui.notifications.warn(localize("PTU.Epopee.Setup.Ball.NoRight"));
+
+    const name = await Dialog.prompt({
+        title: localize("PTU.Epopee.Setup.Ball.Title"),
+        content: `<form><div class="form-group"><label>${localize("PTU.Epopee.Setup.Ball.Name")}</label><input type="text" name="name" autofocus/></div></form>`,
+        label: localize("PTU.Epopee.Setup.Ball.Create"),
+        callback: (html) => html.find('[name="name"]').val().trim(),
+        rejectClose: false
+    });
+    if (!name) return null;
+
+    const ball = { bonuses: [], capture: { loyalty: 0, heal: false, moment: false }, theme: "", craft: "" };
+    const item = await Item.create({
+        name,
+        type: "item",
+        img: "systems/pe/images/item_icons/basic ball.webp",
+        system: {
+            subtype: "pokeball",
+            category: "PokeBalls",
+            keywords: ["Poke Ball"],
+            quantity: "1",
+            cost: "",
+            modifier: -15,
+            effect: ballEffectHtml({ modifier: -15 }),
+            ball,
+            source: { value: "PE" },
+            schema: { version: MigrationRunner.LATEST_SCHEMA_VERSION }
+        }
+    });
+    if (!item) return null;
+
+    item.sheet._tabs[0].active = "ball";
+    item.sheet.render(true);
+    return item;
+}
+
+export { createBall, environment, hazard, wall, travel, recall, narrativeBlock, sharedInventory, navigation, journey, refreshItems };

@@ -11,6 +11,8 @@
  * Pure module - no Foundry globals - so it can be exercised from a test script.
  */
 
+import { ballBonusLines, ballBonuses } from "./ball-bonus.js";
+
 /** The difficulty of a target with no modifier. */
 const CAPTURE_BASE_DC = 1;
 
@@ -40,4 +42,16 @@ function captureDegree({ natural, total, dc }) {
     return total >= dc ? "hit" : "miss";
 }
 
-export { CAPTURE_BASE_DC, CAPTURE_NATURAL, captureHpDifficulty, captureDegree };
+/**
+ * The bonus of one of the four Balls of variable value that carry no `system.ball` yet (owned
+ * copies made before it): the others are written on the item (system/ball-bonus.js).
+ *
+ * @param {string} slug the Ball's slug
+ * @param {object} [facts] see evaluateBonus
+ * @returns {number} 0 for any other Ball
+ */
+function ballSituationalBonus(slug, facts = {}) {
+    return ballBonusLines(ballBonuses(null, slug), facts).reduce((total, line) => total + line.value, 0);
+}
+
+export { CAPTURE_BASE_DC, CAPTURE_NATURAL, ballSituationalBonus, captureHpDifficulty, captureDegree };

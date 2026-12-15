@@ -23,4 +23,6 @@ export { Migration122Classes } from './122-classes.js';
 export { Migration123ClassNames } from './123-class-names.js';
 export { Migration124Capture } from './124-capture.js';
 export { Migration125TurnOrder } from './125-turn-order.js';
+export { Migration126Rules } from './126-rules.js';
+export { Migration127Rules } from './127-rules.js';
 

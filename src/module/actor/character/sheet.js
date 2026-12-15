@@ -13,7 +13,7 @@ import { localize } from "../../i18n.js";
 import { isMaxControlOverridden, maxControlLevel } from "./progression.js";
 import { clampStages } from "../../combat-math/formula.js";
 import { SheetLayoutConfig, applySheetLayout } from "../sheet/sheet-layout.js";
-import { DROP_CATEGORY, getCategoryLinks, ownerActor, prepareLinkedSections, promptConfigureSection } from "../sheet/inventory-sections.js";
+import { DROP_CATEGORY, canViewInventory, getCategoryLinks, ownerActor, prepareLinkedSections, promptConfigureSection } from "../sheet/inventory-sections.js";
 import { giveItem, transferItem } from "../sheet/inventory-transfer.js";
 import { splitClassMoves } from "../class-moves.js";
 import { stripTraitNumber } from "../../item/feat/numbering.js";
@@ -570,7 +570,10 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		// Update Inventory Item
 		html.find('.item-edit').click((ev) => {
 			const li = $(ev.currentTarget).parents('.item');
-			const item = ownerActor(this.actor, li[0]).items.get(li.data('itemId'));
+			const owner = ownerActor(this.actor, li[0]);
+			// A character who only shares their inventory cannot have an item's sheet opened by others.
+			if (owner !== this.actor && !owner.testUserPermission(game.user, "OBSERVER") && !this._canEditOn(owner)) return;
+			const item = owner.items.get(li.data('itemId'));
 			item?.sheet.render(true);
 		});
 
@@ -708,7 +711,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		// Onto a section that shows another character's items: they go to that character.
 		if (link) {
 			const target = game.actors.get(link.actorId);
-			if (!target || !target.testUserPermission(game.user, "OBSERVER")) {
+			if (!canViewInventory(target)) {
 				ui.notifications.warn(localize("PTU.Epopee.Inventory.Sections.NotVisible"));
 				return false;
 			}

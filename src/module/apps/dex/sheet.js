@@ -46,10 +46,18 @@ class PTUDexSheet extends FormApplication {
                     return map;
                 }, new Map()))
                 .then(map => PTUDexSheet.speciesMap = map)
+                .then(() => this._addWorldSpecies())
                 .then(() => this.render(true));
         } else {
+            this._addWorldSpecies();
             this.speciesDocs = Array.from(PTUDexSheet.speciesMap.values());
         }
+    }
+
+    /** Epopee: species created in the world show too, without a reload. */
+    _addWorldSpecies() {
+        for (const species of game.items.filter(i => i.type === "species")) PTUDexSheet.speciesMap.set(species.dexSlug, species);
+        this.speciesDocs = Array.from(PTUDexSheet.speciesMap.values());
     }
 
     get allowedTypes() {

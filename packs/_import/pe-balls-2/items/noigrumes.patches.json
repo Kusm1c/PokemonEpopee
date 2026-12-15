@@ -1,0 +1,226 @@
+[
+  {
+    "_id": "uqSBEZvhGjfFx8BI",
+    "_key": "!items!uqSBEZvhGjfFx8BI",
+    "name": "Red Apricorn",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Red Apricorn",
+        "set": "Noigrume Rouge"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "noigrume-rouge"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used to make Level Balls.",
+        "set": "<p>Ingrédient d’artisanat des Poké Balls. Chaque Poké Ball artisanale en demande 3 ou plus, selon le modèle.</p><p>Noigrumes Rouges par Ball :</p><ul><li><p>Basic Ball : 3</p></li><li><p>Super Ball : 4</p></li><li><p>Hyper Ball : 4</p></li><li><p>Masse Ball : 1</p></li><li><p>Niveau Ball : 2</p></li><li><p>Faiblo Ball : 1</p></li><li><p>Bis Ball : 1</p></li><li><p>Honor Ball : 1</p></li></ul>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "sVqd4iABHBjGV4ky",
+    "_key": "!items!sVqd4iABHBjGV4ky",
+    "name": "Blue Apricorn",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Blue Apricorn",
+        "set": "Noigrume Bleu"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "noigrume-bleu"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used to make Lure Balls.",
+        "set": "<p>Ingrédient d’artisanat des Poké Balls. Chaque Poké Ball artisanale en demande 3 ou plus, selon le modèle.</p><p>Noigrumes Bleus par Ball :</p><ul><li><p>Super Ball : 2</p></li><li><p>Hyper Ball : 2</p></li><li><p>Appât Ball : 3</p></li><li><p>Scuba Ball : 2</p></li><li><p>Sombre Ball : 1</p></li><li><p>Filet Ball : 2</p></li></ul>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "AOpwLlhEyyupgxoQ",
+    "_key": "!items!AOpwLlhEyyupgxoQ",
+    "name": "Black Apricorn",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Black Apricorn",
+        "set": "Noigrume Noir"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "noigrume-noir"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used to make Heavy Balls.",
+        "set": "<p>Ingrédient d’artisanat des Poké Balls. Chaque Poké Ball artisanale en demande 3 ou plus, selon le modèle.</p><p>Noigrumes Noirs par Ball :</p><ul><li><p>Hyper Ball : 2</p></li><li><p>Sombre Ball : 2</p></li><li><p>Masse Ball : 2</p></li><li><p>Chrono Ball : 2</p></li><li><p>Luxe Ball : 2</p></li></ul>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "Ya2E1j0rYQc8DIzv",
+    "_key": "!items!Ya2E1j0rYQc8DIzv",
+    "name": "Yellow Apricorn",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Yellow Apricorn",
+        "set": "Noigrume Jaune"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "noigrume-jaune"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used to make Moon Balls.",
+        "set": "<p>Ingrédient d’artisanat des Poké Balls. Chaque Poké Ball artisanale en demande 3 ou plus, selon le modèle.</p><p>Noigrumes Jaunes par Ball :</p><ul><li><p>Hyper Ball : 1</p></li><li><p>Rapide Ball : 1</p></li><li><p>Niveau Ball : 1</p></li><li><p>Lune Ball : 2</p></li></ul>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "GvwXkhjQV22euvVa",
+    "_key": "!items!GvwXkhjQV22euvVa",
+    "name": "White Apricorn",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "White Apricorn",
+        "set": "Noigrume Blanc"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "noigrume-blanc"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used to make Fast Balls.",
+        "set": "<p>Ingrédient d’artisanat des Poké Balls. Chaque Poké Ball artisanale en demande 3 ou plus, selon le modèle.</p><p>Noigrumes Blancs par Ball :</p><ul><li><p>Scuba Ball : 1</p></li><li><p>Rapide Ball : 2</p></li><li><p>Lune Ball : 1</p></li><li><p>Love Ball : 1</p></li><li><p>Chrono Ball : 1</p></li><li><p>Honor Ball : 2</p></li></ul>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "JPV293LYQNNy5EzX",
+    "_key": "!items!JPV293LYQNNy5EzX",
+    "name": "Pink Apricorn",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Pink Apricorn",
+        "set": "Noigrume Rose"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "noigrume-rose"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used to make Love Balls.",
+        "set": "<p>Ingrédient d’artisanat des Poké Balls. Chaque Poké Ball artisanale en demande 3 ou plus, selon le modèle.</p><p>Noigrumes Roses par Ball :</p><ul><li><p>Love Ball : 2</p></li><li><p>Faiblo Ball : 2</p></li><li><p>Luxe Ball : 1</p></li><li><p>Copain Ball : 1</p></li></ul>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  },
+  {
+    "_id": "FeuH5JfRj5cyxTJ1",
+    "_key": "!items!FeuH5JfRj5cyxTJ1",
+    "name": "Green Apricorn",
+    "_ops": [
+      {
+        "path": "name",
+        "expect": "Green Apricorn",
+        "set": "Noigrume Vert"
+      },
+      {
+        "path": "system.slug",
+        "expect": null,
+        "set": "noigrume-vert"
+      },
+      {
+        "path": "system.effect",
+        "expect": "Used to make Friend Balls.",
+        "set": "<p>Ingrédient d’artisanat des Poké Balls. Chaque Poké Ball artisanale en demande 3 ou plus, selon le modèle.</p><p>Noigrumes Verts par Ball :</p><ul><li><p>Bis Ball : 2</p></li><li><p>Filet Ball : 1</p></li><li><p>Copain Ball : 2</p></li></ul>"
+      },
+      {
+        "path": "system.source.value",
+        "expect": "PTR Compendiums",
+        "set": "PE"
+      },
+      {
+        "path": "system.schema.version",
+        "expect": 0.11,
+        "set": 0.127
+      }
+    ]
+  }
+]

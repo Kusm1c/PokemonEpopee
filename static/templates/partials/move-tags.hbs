@@ -10,9 +10,10 @@
     </div>
 {{/with}}
 {{#with move.type as |type|}}
-    <div class="tag gradient{{#if type.help}} pe-help{{/if}}" title="{{type.help}}">
+    <div class="tag gradient{{#if type.html}} pe-help{{/if}}">
         <img src="{{loadTypeImageIcon type.img}}" alt="{{type.label}}"/>
         <span>{{type.label}}</span>
+        {{#if type.html}}<template>{{{type.html}}}</template>{{/if}}
     </div>
 {{/with}}
 {{#with move.category as |category|}}

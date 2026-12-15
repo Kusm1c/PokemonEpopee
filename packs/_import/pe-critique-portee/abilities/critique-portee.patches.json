@@ -1,0 +1,218 @@
+[
+ {
+  "_id": "LNI32pzlJX2yqBlu",
+  "_key": "!items!LNI32pzlJX2yqBlu",
+  "name": "Razor Edge",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": "crit-range",
+      "value": 10,
+      "slug": "razor-edge"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [],
+      "hideIfDisabled": false,
+      "selectors": [
+       "poison-tail-crit-range",
+       "aqua-tail-crit-range",
+       "iron-tail-crit-range",
+       "tail-slap-crit-range",
+       "dragon-tail-crit-range"
+      ],
+      "value": 15,
+      "slug": "razor-edge"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Connection - Poison Tail. The user's Critical Hit Range on all Moves is increased by +2; any Moves with \"Tail\" in their name have their Critical Hit Range increased by +3 instead.",
+    "set": "Connection - Poison Tail. The user's Critical Hit Range on all Moves is increased by +10; any Moves with \"Tail\" in their name have their Critical Hit Range increased by +15 instead."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "mTkL67jPVruV3TVD",
+  "_key": "!items!mTkL67jPVruV3TVD",
+  "name": "Ugly",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "damage-received",
+      "uuid": "Compendium.pe.effects.Item.xE6uIFWZoYXAZQxA",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The Pokémon’s Moves Flinch Targets on a roll of 19+. If a move already has a chance of Flinching foes, The effect Range is increased by +2. During the Introduction Stage of a Contest using this Pokémon, any 6s that are rolled instead count as 1s.",
+    "set": "The Pokémon’s Moves Flinch Targets on a roll of 90+. If a move already has a chance of Flinching foes, The effect Range is increased by +10. During the Introduction Stage of a Contest using this Pokémon, any 6s that are rolled instead count as 1s."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "I0qzmUj5HSvUYTKX",
+  "_key": "!items!I0qzmUj5HSvUYTKX",
+  "name": "Frostbite",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "ice-damage-received",
+      "uuid": "Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt",
+      "range": "85",
+      "value": "",
+      "affects": "target"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "The user's damaging Ice-Type attacks cause the target to become Slowed on 18+, and the Effect Range for Freeze on these Moves is increased by +1. If the Move does not cause Freezing, it now causes Freezing on a roll of 20.",
+    "set": "The user's damaging Ice-Type attacks cause the target to become Slowed on 85+, and the Effect Range for Freeze on these Moves is increased by +5. If the Move does not cause Freezing, it now causes Freezing on a roll of 95+."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "yZiHvAvegkNMcJxu",
+  "_key": "!items!yZiHvAvegkNMcJxu",
+  "name": "Fiery Crash",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:dash"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "damage-base",
+      "value": 2
+     }
+    ],
+    "set": [
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "move:dash"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "damage-base",
+      "value": 2
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       "move:dash",
+       {
+        "not": "target:types:fire"
+       }
+      ],
+      "selectors": "fire-damage-received",
+      "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+      "range": "90",
+      "value": "",
+      "affects": "target"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "Whenever the user uses a Move with the Dash keyword, they may either increase that Move’s Damage Base by +2, or change the Move to be Fire-Type if it was not already. All Moves with the Dash keyword performed as Fire-Typed burn their target on 19+, or increase the effect range by +2 if they could already inflict Burn.\n<blockquote><b>Automation Tip:</b> The damage-base increase is automated, so when making a variant for a non-Fire type move to make it a Fire-type move; it shouldn't benefit from the Damage Base bonus, so lower the base-DB by 2 and the automation will work flawlessly!</blockquote>",
+    "set": "Whenever the user uses a Move with the Dash keyword, they may either increase that Move’s Damage Base by +2, or change the Move to be Fire-Type if it was not already. All Moves with the Dash keyword performed as Fire-Typed burn their target on 90+, or increase the effect range by +10 if they could already inflict Burn.\n<blockquote><b>Automation Tip:</b> The damage-base increase is automated, so when making a variant for a non-Fire type move to make it a Fire-type move; it shouldn't benefit from the Damage Base bonus, so lower the base-DB by 2 and the automation will work flawlessly!</blockquote>"
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "75v2VtTChiVSf9oh",
+  "_key": "!items!75v2VtTChiVSf9oh",
+  "name": "Ragelope",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user’s Physical Attacks gain the following effect Range: On 18+, the user becomes Enraged and gains +1 Speed CS. If the user is already Enraged, they gain +1 Attack CS instead.",
+    "set": "The user’s Physical Attacks gain the following effect Range: On 85+, the user becomes Enraged and gains +1 Speed CS. If the user is already Enraged, they gain +1 Attack CS instead."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "Pa0AfSlUnIRrorkc",
+  "_key": "!items!Pa0AfSlUnIRrorkc",
+  "name": "Lancer",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "RollOption",
+      "domain": "attack",
+      "option": "lancer:shift",
+      "toggleable": true,
+      "label": "Lancer : déplacé d'au moins 3 m"
+     },
+     {
+      "key": "FlatModifier",
+      "predicate": [
+       "lancer:shift"
+      ],
+      "hideIfDisabled": false,
+      "selectors": "crit-range",
+      "value": 15,
+      "label": "Lancer"
+     }
+    ]
+   },
+   {
+    "path": "system.effect",
+    "expect": "During their turn, if the user Shifts at least 3 meters, they gain a +3 Bonus to Critical Hit Range until the beginning of their next turn. If they do not Shift or Disengage at all, they gain +5 Damage Reduction until the beginning of their next turn.",
+    "set": "During their turn, if the user Shifts at least 3 meters, they gain a +15 Bonus to Critical Hit Range until the beginning of their next turn. If they do not Shift or Disengage at all, they gain +5 Damage Reduction until the beginning of their next turn."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { CAPTURE_BASE_DC, captureDegree, captureHpDifficulty } from "../src/module/system/capture.js";
+import { CAPTURE_BASE_DC, ballSituationalBonus, captureDegree, captureHpDifficulty } from "../src/module/system/capture.js";
 import { convertCaptureItem, flipValue } from "../src/module/migration/capture-124.js";
 
 let failures = 0;
@@ -85,6 +85,15 @@ test("convertCaptureItem: Capture Expert gives +5 to the throw", () => {
     const item = { _id: "x", system: { rules: [{ key: "FlatModifier", selectors: "pokeball-throw", value: 1 }] } };
     convertCaptureItem(item, "AlaVe40v8FCAz0yc");
     assert.equal(item.system.rules[0].value, 5);
+});
+
+test("ballSituationalBonus: the Balls of variable value", () => {
+    assert.deepEqual([0, 1, 2].map(round => ballSituationalBonus("rapide-ball", { round })), [25, 25, 0]);
+    assert.deepEqual([0, 1, 4].map(round => ballSituationalBonus("chrono-ball", { round })), [0, 0, 9]);
+    assert.equal(ballSituationalBonus("masse-ball", { weightClass: 4 }), 20);
+    assert.equal(ballSituationalBonus("niveau-ball", { allyLevel: 39, targetLevel: 10 }), 20);
+    assert.equal(ballSituationalBonus("niveau-ball", { allyLevel: 5, targetLevel: 30 }), 0);
+    assert.equal(ballSituationalBonus("super-ball", { round: 1, weightClass: 6 }), 0);
 });
 
 if (failures) {

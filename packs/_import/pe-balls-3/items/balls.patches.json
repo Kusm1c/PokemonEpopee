@@ -1,0 +1,630 @@
+[
+  {
+    "_id": "0OIuj8vmHHahGdmu",
+    "_key": "!items!0OIuj8vmHHahGdmu",
+    "name": "Lune Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "manual",
+              "value": 30,
+              "arg": "",
+              "text": "sur un Pokémon pouvant évoluer grâce à une Pierre Lune ou provenant de l’espace",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Jaunes, 1 Blanc"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Lune Ball — évolue par Pierre Lune ou vient de l’espace ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 30,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "0W7lg1gF7uWIYtsU",
+    "_key": "!items!0W7lg1gF7uWIYtsU",
+    "name": "Masse Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "per-weight-class",
+              "value": 5,
+              "arg": "",
+              "text": "",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Noirs, 1 Rouge"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "2CqsSkD7AQQPDcgl",
+    "_key": "!items!2CqsSkD7AQQPDcgl",
+    "name": "Faiblo Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "target-capability",
+              "value": 20,
+              "arg": "Aspirant",
+              "text": "",
+              "manual": true
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Roses, 1 Rouge"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Faiblo Ball — cible Aspirant ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "target:capability:underdog",
+                  "manual"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 20,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "3WZ1SjFAF8nSQfBn",
+    "_key": "!items!3WZ1SjFAF8nSQfBn",
+    "name": "Rapide Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "first-round",
+              "value": 25,
+              "arg": "",
+              "text": "",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Blancs, 1 Jaune"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "BVXqYbshv4HIgOmA",
+    "_key": "!items!BVXqYbshv4HIgOmA",
+    "name": "Filet Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "target-type",
+              "value": 20,
+              "arg": "water,bug",
+              "text": "",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Bleus, 1 Vert"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Filet Ball",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "target:types:water",
+                  "target:types:bug"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 20,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "Be5yPkNoR5HYkp9h",
+    "_key": "!items!Be5yPkNoR5HYkp9h",
+    "name": "Scuba Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "manual",
+              "value": 20,
+              "arg": "",
+              "text": "sur un Pokémon vivant sous l’eau ou rencontré en milieu aquatique",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Bleus, 1 Blanc"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Scuba Ball — vit sous l’eau ou rencontré en milieu aquatique ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 20,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "DHGOva7RuJIosngC",
+    "_key": "!items!DHGOva7RuJIosngC",
+    "name": "Chrono Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "per-round",
+              "value": 3,
+              "arg": "",
+              "text": "",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Noirs, 1 Blanc"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "I1tZvsAzQgTNSPib",
+    "_key": "!items!I1tZvsAzQgTNSPib",
+    "name": "Niveau Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "per-level-gap",
+              "value": 10,
+              "arg": "10",
+              "text": "",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Rouges, 1 Jaune"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "J1ZZKx19Jm46RSJ4",
+    "_key": "!items!J1ZZKx19Jm46RSJ4",
+    "name": "Appât Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "manual",
+              "value": 30,
+              "arg": "",
+              "text": "sur un Pokémon obnubilé par un appât",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 3 Noigrumes Bleus"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Appât Ball — Pokémon obnubilé par un appât ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 30,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "PzZGjwgU4rh8NeU7",
+    "_key": "!items!PzZGjwgU4rh8NeU7",
+    "name": "Honor Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Blancs, 1 Rouge"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "XBWS34dzmEdRKfwO",
+    "_key": "!items!XBWS34dzmEdRKfwO",
+    "name": "Copain Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [],
+          "capture": {
+            "loyalty": 5,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Verts, 1 Rose"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "ZnKwJTJTk5p5S6LV",
+    "_key": "!items!ZnKwJTJTk5p5S6LV",
+    "name": "Bis Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "species-in-party",
+              "value": 30,
+              "arg": "",
+              "text": "",
+              "manual": true
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Verts, 1 Rouge"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Bis Ball — espèce déjà dans une équipe ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "capture:species-in-party",
+                  "manual"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 30,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "dQLYYQDlmCbgFHz6",
+    "_key": "!items!dQLYYQDlmCbgFHz6",
+    "name": "Super Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "1 000 ₽ + 4 Noigrumes Rouges, 2 Bleus\nUne partie des Noigrumes peut être remplacée par des Basic Ball."
+        }
+      }
+    ]
+  },
+  {
+    "_id": "h1pK58XM9nHYktm1",
+    "_key": "!items!h1pK58XM9nHYktm1",
+    "name": "Love Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "target-condition",
+              "value": 30,
+              "arg": "infatuation",
+              "text": "sur un Pokémon Amoureux",
+              "manual": true
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Roses, 1 Blanc"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Love Ball — cible Amoureuse ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              {
+                "or": [
+                  "target:condition:infatuation",
+                  "manual"
+                ]
+              }
+            ],
+            "hideIfDisabled": false,
+            "value": 30,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "okhcdkoCYYKcNHMD",
+    "_key": "!items!okhcdkoCYYKcNHMD",
+    "name": "Luxe Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": true
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Noirs, 1 Rose"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "slWfCt4O8yD0cXuC",
+    "_key": "!items!slWfCt4O8yD0cXuC",
+    "name": "Basic Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 3 Noigrumes Rouges"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "vwGtLLZ0U1mbHzEk",
+    "_key": "!items!vwGtLLZ0U1mbHzEk",
+    "name": "Sombre Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [
+            {
+              "type": "manual",
+              "value": 20,
+              "arg": "",
+              "text": "dans les endroits sombres ou pendant la nuit",
+              "manual": false
+            }
+          ],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "500 ₽ + 2 Noigrumes Noirs, 1 Bleu"
+        }
+      },
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "label": "Sombre Ball — endroit sombre ou nuit ?",
+            "selectors": [
+              "{item|id}-capture-roll"
+            ],
+            "predicate": [
+              "manual"
+            ],
+            "hideIfDisabled": false,
+            "value": 20,
+            "slug": "ball-modifier"
+          }
+        ],
+        "set": []
+      }
+    ]
+  },
+  {
+    "_id": "yJco0xyHka0Bfk0C",
+    "_key": "!items!yJco0xyHka0Bfk0C",
+    "name": "Hyper Ball",
+    "_ops": [
+      {
+        "path": "system.ball",
+        "set": {
+          "bonuses": [],
+          "capture": {
+            "loyalty": 0,
+            "heal": false,
+            "moment": false
+          },
+          "theme": "",
+          "craft": "1 500 ₽ + 4 Noigrumes Rouges, 2 Bleus, 2 Noirs, 1 Jaune\nUne partie des Noigrumes peut être remplacée par des Super Ball."
+        }
+      }
+    ]
+  }
+]

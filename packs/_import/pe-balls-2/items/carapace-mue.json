@@ -1,0 +1,50 @@
+{
+  "_id": "IhdmeBJgd3mf5mP2",
+  "_key": "!items!IhdmeBJgd3mf5mP2",
+  "name": "Carapace Mue",
+  "type": "item",
+  "img": "systems/pe/images/item_icons/shoal shell.webp",
+  "system": {
+    "origin": "",
+    "effect": "<p>Action Gratuite. Votre Pokémon échappe à tous les Pièges qui l’affectent et est rappelé ; vous envoyez aussitôt un autre Pokémon à sa place.</p><p>Consommable à usage unique.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "carapace-mue",
+    "schema": {
+      "version": 0.127,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Combat"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "quantity": 1,
+    "category": "",
+    "cost": "",
+    "consumable": true,
+    "subtype": "",
+    "container": false,
+    "heldSlot": "",
+    "free": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "useAction": "shed-shell",
+      "showInTokenPanel": false
+    }
+  }
+}

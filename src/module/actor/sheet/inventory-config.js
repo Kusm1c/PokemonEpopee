@@ -1,5 +1,5 @@
 import { localize } from "../../i18n.js";
-import { createSection, prepareLinkedSections, isBuiltInCategory, DROP_CATEGORY, promptDeleteSection, promptConfigureSection } from "./inventory-sections.js";
+import { createSection, isInventoryShared, setInventoryShared, prepareLinkedSections, isBuiltInCategory, DROP_CATEGORY, promptDeleteSection, promptConfigureSection } from "./inventory-sections.js";
 class InventoryConfigSheet extends FormApplication {
 
     /** @override */
@@ -9,7 +9,7 @@ class InventoryConfigSheet extends FormApplication {
 			classes: ['pe', 'sheet', 'actor', 'gen8', "inventory", "config"],
 			template: 'systems/pe/static/templates/config/inventory-config-sheet.hbs',
 			width: 600,
-			height: 330,
+			height: 400,
             resizable: true,
             dragDrop: [{dragSelector: ".item-list .item", dropSelector: ".swsh-box, .item-list .item"}]
 		});
@@ -37,6 +37,7 @@ class InventoryConfigSheet extends FormApplication {
         // Epopee: the names the actor gave its sections, and which ones can be deleted
         // (the ones the player created).
         data.categoryLabels = prepareLinkedSections(this.object.actor).labels;
+        data.shareInventory = isInventoryShared(this.object.actor);
         data.deletable = Object.fromEntries(
             [...data.columns.available, ...data.columns.one, ...data.columns.two]
                 .map(category => [category, !isBuiltInCategory(category) && category !== DROP_CATEGORY])
@@ -66,6 +67,9 @@ class InventoryConfigSheet extends FormApplication {
         html.find('.move-two').click((ev) => this._moveCategory(ev, "two"));
 
         // Epopee: sections a player creates, renames and deletes.
+        // Epopee: whether expedition inventories may show this character's inventory.
+        html.find('input[name="shareInventory"]').change((ev) => setInventoryShared(this.object.actor, ev.currentTarget.checked));
+
         html.find('.add-section').click((ev) => this._addSection(ev, html));
         html.find('input[name="newSection"]').on('keydown', (ev) => {
             // Enter adds the section; it must not submit (and so close) the window.

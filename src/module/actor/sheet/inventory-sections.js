@@ -28,6 +28,9 @@ export const LABELS_FLAG = "itemCategoryLabels";
 /** Actor flag holding the referenced inventories, by section key. */
 export const LINKS_FLAG = "itemCategoryLinks";
 
+/** Actor flag: the character's owner lets expedition inventories show their inventory. */
+export const SHARE_FLAG = "shareInventory";
+
 /** Longest shown name; a section title has to fit a sheet column. */
 export const MAX_LABEL_LENGTH = 40;
 
@@ -170,13 +173,34 @@ export async function configureSection(actor, category, { label, actorId, showAl
     });
 }
 
-/** The characters an inventory can reference: other trainers the user can see. */
+/** Whether the owner of a character lets expedition inventories show their inventory. */
+export function isInventoryShared(actor) {
+    return actor?.getFlag?.("pe", SHARE_FLAG) === true;
+}
+
+/**
+ * Whether the user may see a character's inventory in a section that references it.
+ *
+ * Seeing it takes no ownership level: the player of a character who wants their sheet
+ * kept private says "I share my inventory" instead (and only the items of the section
+ * show - nothing else of the character). The GM and the character's owners always see it.
+ */
+export function canViewInventory(actor) {
+    return !!actor && (game.user.isGM || actor.isOwner || isInventoryShared(actor));
+}
+
+/** Share (or stop sharing) an actor's inventory with the expedition inventories. */
+export async function setInventoryShared(actor, shared) {
+    await actor.setFlag("pe", SHARE_FLAG, shared === true);
+}
+
+/** The characters an inventory can reference: the ones whose inventory the user may see. */
 export function linkableActors(actor) {
     return game.actors
         .filter(other => other.type === "character"
             && other.id !== actor.id
             && !other.getFlag("pe", "sharedInventory")
-            && other.testUserPermission(game.user, "OBSERVER"))
+            && canViewInventory(other))
         .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -293,12 +317,48 @@ export function inventorySlots(actor) {
 }
 
 /**
+ * Everything an item confers, down the chain: what it records as granted
+ * (`flags.pe.itemGrants`) and what records it as its granter (`flags.pe.grantedBy`) - an
+ * automation writes both, and either is enough. Goes through the actor's own items.
+ *
+ * @param {Item} item
+ * @param {Map<string, Item[]>} byGranter the actor's items, by the id of the item that granted them
+ * @param {Set<string>} [seen]
+ * @returns {Item[]}
+ */
+function conferredItems(item, byGranter, seen = new Set()) {
+    if (seen.has(item.id)) return [];
+    seen.add(item.id);
+
+    const direct = new Map();
+    for (const grant of Object.values(item.flags?.pe?.itemGrants ?? {})) {
+        const granted = grant?.id ? item.actor?.items.get(grant.id) : null;
+        if (granted) direct.set(granted.id, granted);
+    }
+    for (const granted of byGranter.get(item.id) ?? []) direct.set(granted.id, granted);
+
+    return [...direct.values()].flatMap(granted => [granted, ...conferredItems(granted, byGranter, seen)]);
+}
+
+/**
  * The items of a referenced inventory a section shows: those that take slots, or all of
- * them. A bag that takes no slot still shows when something inside it does.
+ * them. An item that takes no slot still shows when its automations confer items that do
+ * not take one either - a weapon that grants a move, a bag with something in it. An item
+ * that has no free slot (a move, a capability) counts as one that takes a slot.
  */
 function linkedItems(target, showAll) {
+    const byGranter = new Map();
+    for (const other of target.items) {
+        const granter = other.flags?.pe?.grantedBy?.id;
+        if (!granter) continue;
+        if (!byGranter.has(granter)) byGranter.set(granter, []);
+        byGranter.get(granter).push(other);
+    }
+
     return (target.itemTypes.item ?? [])
-        .filter(item => showAll || !item.system.free || (item.grants ?? []).some(grant => !grant.system.free))
+        .filter(item => showAll
+            || !item.system.free
+            || conferredItems(item, byGranter).some(granted => !granted.system.free))
         .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 }
 
@@ -319,9 +379,10 @@ export function prepareLinkedSections(actor) {
         const named = typeof labels[category] === "string" && labels[category].trim() ? labels[category] : null;
         const base = named ?? target?.name ?? defaultCategoryLabel(category);
 
-        if (!target || !target.testUserPermission(game.user, "OBSERVER")) {
+        if (!canViewInventory(target)) {
             result.items[category] = [];
-            result.labels[category] = `${base} (${localize("PTU.Epopee.Inventory.Sections.Inaccessible")})`;
+            const why = target ? "NotShared" : "Inaccessible";
+            result.labels[category] = `${base} (${localize(`PTU.Epopee.Inventory.Sections.${why}`)})`;
             continue;
         }
 

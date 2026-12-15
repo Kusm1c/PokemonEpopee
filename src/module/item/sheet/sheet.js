@@ -1,7 +1,9 @@
 import { sluggify, sortStringRecord } from "../../../util/misc.js";
 import { RuleElements } from "../../rules/index.js";
 import { localize } from "../../i18n.js";
+import { sourceUuidOf } from "../../system/compendium-sync.js";
 import { RULE_ELEMENT_FORMS, RuleElementForm } from "./rule-elements/index.js";
+import { activateBallListeners, ballTabData } from "./ball-tab.js";
 
 class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
     /** @override */
@@ -80,6 +82,12 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             )
         }
 
+        if (this.item.type === "item") {
+            data.isBall = this.item.system.subtype === "pokeball";
+            data.canBeBall = ["", "item", "pokeball"].includes(this.item.system.subtype ?? "");
+            if (data.isBall) data.ball = ballTabData(this.item);
+        }
+
         if(this.item.flags.pe?.showInTokenPanel === undefined) {
             if(this.item.type === "item" && this.item.roll) data.item.flags.pe.showInTokenPanel = true;
             if (["move", "ability", "feat", "effect"].includes(this.item.type)) data.item.flags.pe.showInTokenPanel = true;
@@ -110,6 +118,16 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
     _getHeaderButtons() {
         const buttons = super._getHeaderButtons();
 
+        // Epopee: an owned copy of a compendium entry can be brought up to date.
+        if (this.object.isOwned && this.object.isOwner && sourceUuidOf(this.object.toObject())) {
+            buttons.unshift({
+                label: localize("PTU.Epopee.Sheet.Menu.Refresh"),
+                class: "refresh-from-compendium",
+                icon: "fas fa-rotate",
+                onclick: () => this.object.refreshFromCompendium()
+            });
+        }
+
 		buttons.unshift({
 			label: localize("PTU.Epopee.Sheet.Menu.SendToChat"),
 			class: ".to-chat",
@@ -123,6 +141,8 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);
+
+        activateBallListeners(html, this.item);
 
         html.find('select[data-action=select-rule-element]').on('change', (event) => {
             this.selectedRuleElementType = event.target.value;

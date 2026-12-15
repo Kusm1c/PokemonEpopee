@@ -74,6 +74,20 @@ const EPOPEE_MACROS = [
         img: "icons/svg/wingfoot.svg",
         gmOnly: true,
         command: "game.pe.epopee.journey();"
+    },
+    {
+        key: "refresh-items",
+        name: "Actualiser les objets liés aux compendiums",
+        img: "icons/svg/upgrade.svg",
+        gmOnly: true,
+        command: "game.pe.epopee.refreshItems();"
+    },
+    {
+        key: "create-ball",
+        name: "Créer une Poké Ball",
+        img: "systems/pe/images/item_icons/basic ball.webp",
+        gmOnly: true,
+        command: "game.pe.epopee.createBall();"
     }
 ];
 

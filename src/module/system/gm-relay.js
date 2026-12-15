@@ -200,8 +200,12 @@ async function deleteItemsOn(actor, ids) {
 onSocket(ITEMS_EDIT, async ({ requestId, userId, gmId, actorUuid, operation, payload }) => {
     if (game.user.id !== gmId) return;
     const actor = await fromUuid(actorUuid);
+    // Only on a character the requester owns, or whose owner shares the inventory.
+    const requester = game.users.get(userId);
+    const allowed = !!actor && !!requester
+        && (actor.testUserPermission(requester, "OWNER") || actor.getFlag("pe", "shareInventory") === true);
     let ok = false;
-    if (actor && Array.isArray(payload)) {
+    if (allowed && Array.isArray(payload)) {
         if (operation === "update") {
             await actor.updateEmbeddedDocuments("Item", payload);
             ok = true;

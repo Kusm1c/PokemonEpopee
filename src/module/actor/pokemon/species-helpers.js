@@ -48,7 +48,8 @@ async function getSpeciesImages(species, { gender, shiny } = {}) {
     if (!img) return { img: null, tokenImg: null };
 
     const tokenExtension = game.settings.get("pe", "generation.defaultTokenImageExtension");
-    if (img.endsWith(tokenExtension)) return { img, tokenImg: img };
+    const { sprite } = species.system;
+    if (img.endsWith(tokenExtension) || [sprite?.default, sprite?.shiny].includes(img)) return { img, tokenImg: img };
     const actorExtension = game.settings.get("pe", "generation.defaultImageExtension");
     return { img, tokenImg: img.replace(actorExtension, tokenExtension) };
 }

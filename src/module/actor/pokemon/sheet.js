@@ -1,3 +1,4 @@
+import { ballTheme } from "./ball-theme.js";
 import { MAX_MOVES_PER_KIND, MAX_STATUSES } from "./config.js";
 import { splitClassMoves } from "../class-moves.js";
 import { statusHeaderButtons, activateStatusListeners } from "../../statuses/sheet-buttons.js";
@@ -50,12 +51,13 @@ export class PTUPokemonSheet extends PTUActorSheet {
 
 	get ballStyle() {
 		if (this.actor.flags.pe.theme) return this.actor.flags.pe.theme;
-		if (this.actor.system.pokeball) {
-			const ball = this.actor.system.pokeball.toLowerCase().replace('ball', '').trim();
-			if (ball == "basic" || ball == "poke") return "default";
-			return ball;
-		}
-		return "default";
+		const name = this.actor.system.pokeball;
+		// A Ball written in the world may choose its background (`system.ball.theme`): kept
+		// on the Pokémon at capture, else read from the world item of that name.
+		const caught = this.actor.flags.pe.ballTheme;
+		if (caught?.theme && caught.ball === name) return caught.theme;
+		const custom = name && game.items.find(i => i.name === name && i.system.subtype === "pokeball")?.system.ball?.theme;
+		return custom || ballTheme(name);
 	}
 
 	/** @override */
@@ -731,7 +733,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			}
 		}
 
-		// Epopee: at most 1 Poke-Atout every 10 levels (Pusher ones are not counted).
+		// Epopee: at most 1 Poke-Atout every 15 levels (Pusher ones are not counted).
 		const dropped = await Item.implementation.fromDropData(data);
 		if (dropped?.type === "pokeedge" && !this.actor.items.has(dropped.id)
 			&& dropped.system?.origin?.toLowerCase() !== "pusher") {

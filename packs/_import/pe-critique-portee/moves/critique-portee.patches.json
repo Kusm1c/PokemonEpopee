@@ -1,0 +1,109 @@
+[
+ {
+  "_id": "TbqvNIqswHYAVHOW",
+  "_key": "!items!TbqvNIqswHYAVHOW",
+  "name": "Focus Energy",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [],
+      "selectors": "{item|id}-damage-dealt",
+      "uuid": "Compendium.pe.effects.Item.GGzbwfYV5wqMIF9u",
+      "range": "1",
+      "value": "",
+      "affects": "origin"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "ocMZ5Ntq5UZkCUHI",
+  "_key": "!items!ocMZ5Ntq5UZkCUHI",
+  "name": "Dragon Cheer",
+  "_ops": [
+   {
+    "path": "system.rules",
+    "expect": [],
+    "set": [
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       {
+        "not": "target:types:dragon"
+       }
+      ],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.GGzbwfYV5wqMIF9u",
+      "range": "1",
+      "value": "",
+      "affects": "target"
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       "target:types:dragon"
+      ],
+      "selectors": "{item|id}-damage-received",
+      "uuid": "Compendium.pe.effects.Item.peMotiveDragon01",
+      "range": "1",
+      "value": "",
+      "affects": "target"
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       {
+        "not": "self:types:dragon"
+       }
+      ],
+      "selectors": "{item|id}-damage-dealt",
+      "uuid": "Compendium.pe.effects.Item.GGzbwfYV5wqMIF9u",
+      "range": "1",
+      "value": "",
+      "affects": "origin"
+     },
+     {
+      "key": "ApplyEffect",
+      "predicate": [
+       "self:types:dragon"
+      ],
+      "selectors": "{item|id}-damage-dealt",
+      "uuid": "Compendium.pe.effects.Item.peMotiveDragon01",
+      "range": "1",
+      "value": "",
+      "affects": "origin"
+     }
+    ]
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ },
+ {
+  "_id": "wfPqkBCNoGkNVDeS",
+  "_key": "!items!wfPqkBCNoGkNVDeS",
+  "name": "Maneuver: Hide",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "You may Shift as if you are Slowed. If you end this movement behind Blocking Terrain or in Obscuring Terrain, make a Stealth skill check with a DC of 14 plus 1 for every creature that can observe you. On a success you become Hidden. While Hidden, you have +10 Évasion (ÉVA) against single-target attacks. Area of effect attacks do not suffer this penalty. Additionally, your next single target attack against a creature while Hidden has an increased +2 bonus to Accuracy checks, and an increased Critical and Effect Range of +1.\n\nA creature can make a contested Perception Skill Check against your Stealth Skill Check to remove your Hidden condition. Your Hidden condition is also removed if you take a hostile action against a creature, or you are damaged by a direct attack.",
+    "set": "You may Shift as if you are Slowed. If you end this movement behind Blocking Terrain or in Obscuring Terrain, make a Stealth skill check with a DC of 14 plus 1 for every creature that can observe you. On a success you become Hidden. While Hidden, you have +10 Évasion (ÉVA) against single-target attacks. Area of effect attacks do not suffer this penalty. Additionally, your next single target attack against a creature while Hidden has an increased +10 bonus to Accuracy checks, and an increased Critical and Effect Range of +5.\n\nA creature can make a contested Perception Skill Check against your Stealth Skill Check to remove your Hidden condition. Your Hidden condition is also removed if you take a hostile action against a creature, or you are damaged by a direct attack."
+   },
+   {
+    "path": "system.schema.version",
+    "set": 0.127
+   }
+  ]
+ }
+]
