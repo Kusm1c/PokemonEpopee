@@ -116,9 +116,9 @@ function readRows(html) {
 function quotedCraft(effect) {
     const quote = /<blockquote>([\s\S]*?)<\/blockquote>/.exec(effect ?? "")?.[1];
     if (!quote) return "";
-    const element = document.createElement("div");
-    element.innerHTML = quote.replace(/<\/p>/g, "</p>\n");
-    return element.textContent.split("\n").map(line => line.trim()).filter(Boolean).join("\n");
+    // DOMParser: what was typed in the effect is not run.
+    const { body } = new DOMParser().parseFromString(quote.replace(/<\/p>/g, "</p>\n"), "text/html");
+    return body.textContent.split("\n").map(line => line.trim()).filter(Boolean).join("\n");
 }
 
 async function writeEffect(item) {

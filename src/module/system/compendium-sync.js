@@ -113,4 +113,87 @@ function changedFields(current, merged) {
     return fields;
 }
 
-export { sourceUuidOf, mergeFromCompendium, changedFields, keptKeys };
+/* -------------------------------------------- */
+/*  Texts the players rewrite                    */
+/* -------------------------------------------- */
+
+/** What can be rewritten by hand, by column of the preview; every other field is "data". */
+const GROUPS = {
+    name: ["name"],
+    description: ["effect", "snippet", "notes", "entry", "description"],
+    img: ["img"]
+};
+const TEXT_FIELDS = Object.values(GROUPS).flat();
+const RANK = { clean: 0, unknown: 1, custom: 2 };
+
+const groupOf = (field) => Object.keys(GROUPS).find(group => GROUPS[group].includes(field)) ?? "data";
+const valueOf = (source, field) => (field === "name" || field === "img" ? source[field] : source.system?.[field]);
+
+/** A short hash of a text, blind to line endings and outer spaces. */
+function hash(text) {
+    const clean = String(text ?? "").replace(/\r\n?/g, "\n").trim();
+    let value = 0x811c9dc5;
+    for (let i = 0; i < clean.length; i++) value = Math.imul(value ^ clean.charCodeAt(i), 0x01000193);
+    return (value >>> 0).toString(36);
+}
+
+/** The compendium's texts, kept on a copy (`flags.pe.synced`) to tell later what was rewritten. */
+function fingerprint(latest) {
+    return Object.fromEntries(TEXT_FIELDS.map(field => [field, hash(valueOf(latest, field))]));
+}
+
+/**
+ * The columns of the preview for one copy. A text is "clean" (still what the compendium said,
+ * so it can follow it), "custom" (rewritten since) or "unknown" (copied before texts were
+ * recorded): only "clean" ones, and the values and rules, are ticked.
+ * @param {object} current source data of the copy
+ * @param {object} latest  source data of the compendium entry
+ * @param {object} merged  mergeFromCompendium(current, latest)
+ * @param {string[]} fields changedFields(current, merged)
+ */
+function changeGroups(current, latest, merged, fields) {
+    const synced = current.flags?.pe?.synced;
+    // "(Feu) [Pyromane]" is the copy's, not a rewritten name.
+    const suffix = merged.name.startsWith(latest.name) ? merged.name.slice(latest.name.length) : "";
+    const groups = {};
+    for (const field of fields) {
+        const group = groupOf(field);
+        const entry = groups[group] ??= { fields: [], state: "clean" };
+        entry.fields.push(field);
+        if (group === "data") continue;
+
+        let value = valueOf(current, field);
+        if (field === "name" && suffix && value.endsWith(suffix)) value = value.slice(0, -suffix.length);
+        let state = "clean";
+        if (synced?.[field] !== undefined) state = synced[field] === hash(value) ? "clean" : "custom";
+        else if (String(value ?? "").trim()) state = "unknown";
+        if (RANK[state] > RANK[entry.state]) entry.state = state;
+    }
+    for (const [group, entry] of Object.entries(groups)) entry.selected = group === "data" || entry.state === "clean";
+    return groups;
+}
+
+/**
+ * The update of a copy, limited to the columns ticked.
+ * @param {Set<string>} selected among "name", "description", "img", "data"
+ * @returns {{name: string, img: string, system: object}|null} null when nothing is ticked
+ */
+function selectedData(current, latest, merged, selected, { sluggify }) {
+    if (!selected.size) return null;
+    const system = selected.has("data") ? { ...merged.system } : { ...current.system };
+
+    const texts = selected.has("description") ? merged.system : current.system;
+    for (const field of GROUPS.description) {
+        if (texts?.[field] === undefined) delete system[field];
+        else system[field] = texts[field];
+    }
+
+    const name = selected.has("name") ? merged.name : current.name;
+    if ("name" in system) system.name = name;
+    // A renamed copy keeps the slug of what it is: its rules look for it.
+    if (selected.has("data") && name !== merged.name && !system.slug) system.slug = sluggify(latest.name);
+
+    return { name, img: selected.has("img") ? merged.img : current.img, system };
+}
+
+export { sourceUuidOf, mergeFromCompendium, changedFields, keptKeys, fingerprint, changeGroups, selectedData };

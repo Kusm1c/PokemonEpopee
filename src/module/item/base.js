@@ -329,6 +329,15 @@ class PTUItem extends Item {
         await super._preCreate(data, options, user);
 
         this._source.system.rules = this._source.system.rules.filter((r) => !r.removeUponCreate);
+
+        // Epopee: a copy remembers what the compendium said, so that a later refresh can tell
+        // a text a player rewrote from one that is merely out of date.
+        const uuid = sourceUuidOf(this._source);
+        if (uuid && !this.pack && !this._source.flags?.pe?.synced) {
+            const { sourceFingerprint } = await import("../setup/compendium-refresh.js");
+            const synced = await sourceFingerprint(uuid, this.type);
+            if (synced) this.updateSource({ "flags.pe.synced": synced });
+        }
     }
 
     /** @override */
@@ -379,10 +388,8 @@ class PTUItem extends Item {
         if (!this.isOwned) return ui.notifications.error(localize("PTU.Epopee.Notify.RefreshNotOwned"));
         if (!sourceUuidOf(this.toObject())) return ui.notifications.warn(localize("PTU.Epopee.Notify.RefreshNoSource"));
 
-        const { pendingUpdate, applyUpdate } = await import("../setup/compendium-refresh.js");
-        const update = await pendingUpdate(this);
-        if (update) await applyUpdate(update);
-        ui.notifications.info(localize("PTU.Epopee.Notify.Refreshed", { name: this.name }));
+        const { refreshItem } = await import("../setup/compendium-refresh.js");
+        await refreshItem(this);
     }
 
     async use(options = {}) {

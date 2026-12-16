@@ -5,7 +5,7 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sourceUuidOf, mergeFromCompendium, changedFields } from "../src/module/system/compendium-sync.js";
+import { sourceUuidOf, mergeFromCompendium, changedFields, fingerprint, changeGroups, selectedData } from "../src/module/system/compendium-sync.js";
 
 const sluggify = (text) => text.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, "-").replace(/^-|-$/g, "");
 const merge = (current, latest) => mergeFromCompendium(current, latest, { sluggify });
@@ -56,4 +56,65 @@ test("a bracket that belongs to the compendium name is not doubled; custom image
     const merged = merge(current, latest);
     assert.equal(merged.name, "Friend Ball [F&S Playtest]");
     assert.equal(merged.img, "worlds/teleta/ball.png");
+});
+
+/** What the preview offers, and what applying its ticks writes. */
+function preview(current, latest) {
+    const merged = merge(current, latest);
+    const groups = changeGroups(current, latest, merged, changedFields(current, merged));
+    const apply = (ticked = Object.keys(groups).filter(g => groups[g].selected)) =>
+        selectedData(current, latest, merged, new Set(ticked), { sluggify });
+    return { groups, apply };
+}
+
+const old = item("Great Ball", { effect: "<p>old</p>", modifier: 0, quantity: 3, slug: null });
+const latest = item("Super Ball", { effect: "<p>new</p>", modifier: -15, quantity: 1, slug: null });
+const synced = { flags: { pe: { synced: fingerprint(old) } } };
+
+test("untouched texts follow the compendium", () => {
+    const { groups, apply } = preview({ ...old, ...synced }, latest);
+    assert.deepEqual(Object.values(groups).map(g => [g.state, g.selected]), [["clean", true], ["clean", true], ["clean", true]]);
+    assert.equal(apply().name, "Super Ball");
+    assert.equal(apply().system.effect, "<p>new</p>");
+});
+
+test("rewritten name and description are unticked and kept; values still update", () => {
+    const current = { ...old, ...synced, name: "Porte-bonheur", system: { ...old.system, effect: "<p>Offerte par Mamie.</p>" } };
+    const { groups, apply } = preview(current, latest);
+    assert.deepEqual([groups.name.state, groups.name.selected, groups.description.state, groups.description.selected],
+        ["custom", false, "custom", false]);
+    const data = apply();
+    assert.equal(data.name, "Porte-bonheur");
+    assert.equal(data.system.effect, "<p>Offerte par Mamie.</p>");
+    assert.equal(data.system.modifier, -15);
+    assert.equal(data.system.quantity, 3);
+    assert.equal(data.system.slug, "super-ball");
+});
+
+test("without a record the texts are unticked, an empty one is not at risk", () => {
+    const { groups } = preview(old, latest);
+    assert.deepEqual([groups.name.state, groups.description.state, groups.data.selected], ["unknown", "unknown", true]);
+    const empty = preview({ ...old, system: { ...old.system, effect: "" } }, latest);
+    assert.equal(empty.groups.description.selected, true);
+});
+
+test("a text added where the compendium has none counts as rewritten", () => {
+    const current = { ...old, ...synced, system: { ...old.system, snippet: "note du joueur" } };
+    const { groups, apply } = preview(current, latest);
+    assert.equal(groups.description.state, "custom");
+    assert.equal(apply().system.snippet, "note du joueur");
+});
+
+test("a choice suffix is not a rewritten name", () => {
+    const base = { name: "Affinité", type: "feat", img: "systems/pe/a.webp", flags: {}, system: { slug: null, rules: [] } };
+    const current = { ...base, name: "Affinité (Feu)", flags: { pe: { rulesSelections: { x: "fire" }, synced: fingerprint(base) } } };
+    const { groups } = preview(current, { ...base, name: "Affinité élémentaire" });
+    assert.deepEqual([groups.name.state, groups.name.selected], ["clean", true]);
+});
+
+test("only what is ticked is written; nothing ticked writes nothing", () => {
+    const { apply } = preview({ ...old, ...synced }, latest);
+    assert.equal(apply([]), null);
+    const data = apply(["description"]);
+    assert.deepEqual([data.name, data.system.effect, data.system.modifier], ["Great Ball", "<p>new</p>", 0]);
 });

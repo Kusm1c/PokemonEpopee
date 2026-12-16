@@ -1817,7 +1817,7 @@
         },
         "Refresh": {
           "Title": "Actualiser les objets liés aux compendiums",
-          "Hint": "Les copies reprennent le nom, le texte, les valeurs et les règles du compendium : une copie retouchée à la main est écrasée. La quantité, la catégorie, l’objet tenu, les utilisations et les choix faits sont conservés. Rien ne change avant la validation de la liste.",
+          "Hint": "Les copies sont comparées à leur compendium. Vous choisissez ensuite, objet par objet, ce qui est remplacé. La quantité, la catégorie, l’objet tenu, les utilisations et les choix faits sont toujours conservés.",
           "ScopeAll": "Tous les acteurs, tokens non liés et objets du monde.",
           "ScopeSelected": "Tokens sélectionnés seulement : {names}.",
           "WorldItems": "Objets du monde",
@@ -1826,7 +1826,24 @@
           "Count": "{count} objet(s) à actualiser :",
           "UpToDate": "Tout est déjà à jour.",
           "Done": "{count} objet(s) actualisé(s) sur {total}.",
-          "GmOnly": "Réservé au MJ."
+          "GmOnly": "Réservé au MJ.",
+          "PreviewHint": "Cochez ce qui doit reprendre le compendium. Les noms, descriptions et images réécrits à la main sont décochés. La case d’en-tête coche toute une colonne.",
+          "All": "Toute la colonne",
+          "Compare": "Voir les différences",
+          "Current": "Actuel",
+          "Compendium": "Compendium",
+          "Column": {
+            "name": "Nom",
+            "description": "Description",
+            "img": "Image",
+            "data": "Valeurs et règles"
+          },
+          "State": {
+            "custom": "réécrit",
+            "customHint": "Modifié depuis la dernière synchronisation avec le compendium.",
+            "unknown": "à vérifier",
+            "unknownHint": "Copié avant le suivi des textes : impossible de savoir s’il a été retouché ou s’il est seulement ancien."
+          }
         },
         "Recall": {
           "NoToken": "Sélectionne ou cible le Pokémon rappelé dans sa Poké Ball.",

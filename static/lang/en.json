@@ -1827,7 +1827,7 @@
         },
         "Refresh": {
           "Title": "Refresh compendium-linked items",
-          "Hint": "Copies take the compendium's name, text, values and rules: a copy edited by hand is overwritten. Quantity, category, held slot, uses and choices are kept. Nothing changes before you accept the list.",
+          "Hint": "Copies are compared with their compendium entry. You then choose, item by item, what gets replaced. Quantity, category, held slot, uses and choices are always kept.",
           "ScopeAll": "Every actor, unlinked token and world item.",
           "ScopeSelected": "Selected tokens only: {names}.",
           "WorldItems": "World items",
@@ -1836,7 +1836,24 @@
           "Count": "{count} item(s) to refresh:",
           "UpToDate": "Everything is up to date.",
           "Done": "{count} of {total} item(s) refreshed.",
-          "GmOnly": "GM only."
+          "GmOnly": "GM only.",
+          "PreviewHint": "Tick what should follow the compendium. Names, descriptions and images rewritten by hand are unticked. The header box ticks a whole column.",
+          "All": "Whole column",
+          "Compare": "Show differences",
+          "Current": "Current",
+          "Compendium": "Compendium",
+          "Column": {
+            "name": "Name",
+            "description": "Description",
+            "img": "Image",
+            "data": "Values and rules"
+          },
+          "State": {
+            "custom": "rewritten",
+            "customHint": "Changed since it was last synced with the compendium.",
+            "unknown": "check",
+            "unknownHint": "Copied before texts were tracked: it may have been rewritten, or merely be out of date."
+          }
         },
         "Recall": {
           "NoToken": "Select or target the Pokémon recalled to its Poké Ball.",
