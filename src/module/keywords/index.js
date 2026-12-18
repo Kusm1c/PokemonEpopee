@@ -82,7 +82,9 @@ async function loadKeywordAliases() {
 
     for (const language of game.system.languages ?? []) {
         try {
-            const response = await fetch(`systems/${game.system.id}/${language.path}`);
+            // Foundry already gives the path from the data root in recent versions.
+            const path = language.path.startsWith("systems/") ? language.path : `systems/${game.system.id}/${language.path}`;
+            const response = await fetch(path);
             if (!response.ok) continue;
             load(await response.json());
         } catch (error) {

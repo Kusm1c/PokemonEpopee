@@ -1,0 +1,475 @@
+[
+  {
+    "_id": "TPnKUJZ2MRWsy52s",
+    "_key": "!items!TPnKUJZ2MRWsy52s",
+    "name": "Cristal brut",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/raw crystal.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Matière brute sans effet en jeu : matériau d’artisanat pour l’Artificier, ou à revendre pour 500 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "cristal-brut",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [
+        "Crafting",
+        "Artificer"
+      ],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "yYgZ7sWyZaG00MW5",
+    "_key": "!items!yYgZ7sWyZaG00MW5",
+    "name": "Pépite",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/nugget.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 5 000 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "pépite",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "alsKApSztNUXVy7t",
+    "_key": "!items!alsKApSztNUXVy7t",
+    "name": "Maxi Pépite",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/big nugget.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 20 000 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "maxi-pépite",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "6ZSN3GGzO78IN63f",
+    "_key": "!items!6ZSN3GGzO78IN63f",
+    "name": "Perle",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/pearl.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 1 000 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "perle",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "LbGV45c1ypE7Tvz1",
+    "_key": "!items!LbGV45c1ypE7Tvz1",
+    "name": "Grande Perle",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/big pearl.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 4 000 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "grande-perle",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "DsDWJRMTQ9Vdbb8s",
+    "_key": "!items!DsDWJRMTQ9Vdbb8s",
+    "name": "Perle Triple",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/pearl string.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 10 000 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "perle-triple",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "RivCetvRqJ5afG0A",
+    "_key": "!items!RivCetvRqJ5afG0A",
+    "name": "Poussière Étoile",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/stardust.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 1 500 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "poussière-étoile",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "JkFULAAMbhCwBjb4",
+    "_key": "!items!JkFULAAMbhCwBjb4",
+    "name": "Morceau d’Étoile",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/star piece.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 6 000 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "morceau-détoile",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "HjT1eyB6E9BoC6Mk",
+    "_key": "!items!HjT1eyB6E9BoC6Mk",
+    "name": "Morceau Comète",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/comet shard.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 12 500 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "morceau-comète",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  },
+  {
+    "_id": "D2uvN2JsEOO9GDI9",
+    "_key": "!items!D2uvN2JsEOO9GDI9",
+    "name": "Os Rare",
+    "type": "item",
+    "img": "systems/pe/static/images/item_icons/rare bone.webp",
+    "system": {
+      "origin": "",
+      "effect": "<p>Objet de valeur, sans effet en jeu. Revente : 2 500 ₽.</p>",
+      "snippet": "",
+      "rules": [],
+      "enabled": true,
+      "slug": "os-rare",
+      "schema": {
+        "version": 0.127,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "quantity": 1,
+      "category": "",
+      "cost": "",
+      "consumable": false,
+      "subtype": "",
+      "container": false,
+      "heldSlot": "",
+      "free": false
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false
+      }
+    }
+  }
+]

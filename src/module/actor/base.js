@@ -1005,6 +1005,9 @@ class PTUActor extends Actor {
                     updates.push({ id: otherTurns[i - 1].id, value: actualInit });
                 }
             }
+            // Every client runs this, but only one may write on the combat: the players
+            // have no permission on it and got an error for each change of their actor.
+            if (game.user !== game.users.activeGM) return;
             this.combatant.combat.setMultipleInitiatives(updates);
         }
     }

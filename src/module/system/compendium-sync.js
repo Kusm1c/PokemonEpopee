@@ -25,11 +25,81 @@ function sourceUuidOf(item) {
     return uuid.replace(/^Compendium\.ptu\./, "Compendium.pe.");
 }
 
+/* -------------------------------------------- */
+/*  Variants made by a choice or a grant         */
+/* -------------------------------------------- */
+
+const isChoiceSet = (rule) => /(^|\.)ChoiceSet$/.test(String(rule?.key));
+const hasValue = (value) => value !== undefined && value !== null && value !== "";
+
+/** The rules of the copy that was chosen or set when it was created, matched to the compendium's. */
+function ownRule(current, rule, nth) {
+    const same = (current ?? []).filter(r => String(r.key) === String(rule.key));
+    // Several choices: by their flag when both name it, else in order.
+    return (rule.flag && same.find(r => r.flag === rule.flag)) || same[nth];
+}
+
 /**
- * The compendium's name, with what the copy added to it: the choice made ("(Feu)") and
- * what granted it ("[Pistolet à Fléchettes]").
+ * The compendium's rules, keeping what was chosen or set when the copy was created: the
+ * choice, its flag and roll option, a rule switched off.
+ * @param {object[]} current  the copy's rules
+ * @param {object[]} latest   the compendium's rules
+ * @param {object} [selections] `flags.pe.rulesSelections`, when the rule lost its choice
  */
-function mergedName(current, latest) {
+function mergedRules(current, latest, selections = {}) {
+    const seen = {};
+    return (latest ?? []).filter(rule => !rule.removeUponCreate).map(rule => {
+        const key = String(rule.key);
+        const nth = seen[key] = (seen[key] ?? -1) + 1;
+        const own = ownRule(current, rule, nth);
+        const merged = { ...rule };
+        for (const field of ["selection", "flag"]) {
+            if (merged[field] === undefined && own?.[field] !== undefined) merged[field] = own[field];
+        }
+        if (isChoiceSet(merged) && !hasValue(merged.selection) && hasValue(selections[merged.flag])) {
+            merged.selection = selections[merged.flag];
+        }
+        // "skill-enhancement" became "skill-enhancement:<choice>" when the choice was made.
+        if (merged.rollOption && String(own?.rollOption ?? "").startsWith(`${merged.rollOption}:`)) {
+            merged.rollOption = own.rollOption;
+        }
+        if (own?.ignored && !hasValue(merged.selection)) merged.ignored = true;
+        return merged;
+    });
+}
+
+/** A choice the compendium now asks for and the copy cannot answer: the item must be re-added. */
+function brokenChoice(rules) {
+    return (rules ?? []).filter(isChoiceSet).some(rule => {
+        if (rule.ignored) return false;
+        if (!hasValue(rule.selection)) return !rule.allowNoSelection;
+        // Another list (a path, a query), or an entry dropped on the prompt: nothing to check.
+        if (!Array.isArray(rule.choices) || rule.allowedDrops) return false;
+        const values = rule.choices.map(c => c.value);
+        return !values.includes(rule.selection) && !values.some(v => String(v).includes("{"));
+    });
+}
+
+/** "(Feu) (Eau)" for the labels of the choices made, without doubling. */
+function choiceSuffix(base, labels) {
+    let suffix = "";
+    for (const label of labels) {
+        const part = ` (${label})`;
+        if (!`${base}${suffix}`.toLowerCase().endsWith(part.toLowerCase())) suffix += part;
+    }
+    return suffix;
+}
+
+const sameName = (a, b) => String(a ?? "").normalize("NFC").trim().toLowerCase() === String(b ?? "").normalize("NFC").trim().toLowerCase();
+
+/**
+ * The compendium's name, with what the copy added to it: the choices made ("(Feu)") and
+ * what granted it ("[Pistolet à Fléchettes]").
+ * @param {object[]} rules the merged rules
+ * @param {string[]|null} [choiceLabels] the choices' labels; null to keep those the name has
+ * @param {string|null} [granterName] name of the item whose rule granted this one
+ */
+function mergedName(current, latest, rules, { choiceLabels = null, granterName = null } = {}) {
     let own = String(current.name ?? "");
     let granter = "";
     if (current.flags?.pe?.grantedBy) {
@@ -37,46 +107,40 @@ function mergedName(current, latest) {
         if (match && !latest.name.endsWith(match[0].trim())) {
             granter = ` ${match[0].trim()}`;
             own = own.slice(0, match.index);
+        } else if (!match && granterName && !sameName(granterName, latest.name)) {
+            granter = ` [${granterName}]`;
         }
     }
+
     let choice = "";
-    if (Object.keys(current.flags?.pe?.rulesSelections ?? {}).length) {
-        const match = own.match(/\s*\([^()]*\)$/);
+    const chosen = rules.some(r => isChoiceSet(r) && hasValue(r.selection) && r.adjustName !== false)
+        || Object.keys(current.flags?.pe?.rulesSelections ?? {}).length > 0;
+    if (chosen && choiceLabels?.length) choice = choiceSuffix(latest.name, choiceLabels);
+    else if (chosen) {
+        const match = own.match(/(\s*\([^()]*\))+$/);
         if (match && !latest.name.endsWith(match[0].trim())) choice = ` ${match[0].trim()}`;
     }
     return { name: `${latest.name}${choice}${granter}`, granter };
 }
 
-/** The compendium's rules, keeping what was chosen or set when the copy was created. */
-function mergedRules(current, latest) {
-    const seen = {};
-    return (latest ?? []).filter(rule => !rule.removeUponCreate).map(rule => {
-        const key = String(rule.key);
-        const nth = seen[key] = (seen[key] ?? -1) + 1;
-        const own = (current ?? []).filter(r => String(r.key) === key)[nth];
-        const merged = { ...rule };
-        for (const field of ["selection", "flag"]) {
-            if (merged[field] === undefined && own?.[field] !== undefined) merged[field] = own[field];
-        }
-        return merged;
-    });
-}
-
 /**
  * @param {object} current  source data of the copy
- * @param {object} latest   source data of the compendium entry, already migrated
+ * @param {object} latest   source data of the compendium entry, already migrated (and with the
+ *                          granter's `overwrites`, if a rule granted the copy)
  * @param {object} options
  * @param {(text: string) => string} options.sluggify
+ * @param {string[]|null} [options.choiceLabels] see mergedName
+ * @param {string|null} [options.granterName]
  * @returns {{name: string, img: string, system: object}}
  */
-function mergeFromCompendium(current, latest, { sluggify }) {
+function mergeFromCompendium(current, latest, { sluggify, choiceLabels, granterName }) {
     const system = { ...latest.system };
     for (const key of keptKeys(current.type)) {
         if (current.system?.[key] !== undefined) system[key] = current.system[key];
     }
-    system.rules = mergedRules(current.system?.rules, latest.system?.rules);
+    system.rules = mergedRules(current.system?.rules, latest.system?.rules, current.flags?.pe?.rulesSelections);
 
-    const { name, granter } = mergedName(current, latest);
+    const { name, granter } = mergedName(current, latest, system.rules, { choiceLabels, granterName });
     if (system.stackSlugs && current.system?.slug) system.slug = current.system.slug;
     // A granted item keeps the slug of what it is, not of its suffixed name.
     else if (granter && !system.slug) system.slug = sluggify(latest.name);
@@ -163,13 +227,18 @@ function changeGroups(current, latest, merged, fields) {
         if (group === "data") continue;
 
         let value = valueOf(current, field);
-        if (field === "name" && suffix && value.endsWith(suffix)) value = value.slice(0, -suffix.length);
+        if (field === "name" && suffix && value.toLowerCase().endsWith(suffix.toLowerCase())) value = value.slice(0, -suffix.length);
         let state = "clean";
-        if (synced?.[field] !== undefined) state = synced[field] === hash(value) ? "clean" : "custom";
+        // The compendium's own words are not a rewriting (a variant that lost its suffix).
+        if (value === valueOf(latest, field)) state = "clean";
+        else if (synced?.[field] !== undefined) state = synced[field] === hash(value) ? "clean" : "custom";
         else if (String(value ?? "").trim()) state = "unknown";
         if (RANK[state] > RANK[entry.state]) entry.state = state;
     }
-    for (const [group, entry] of Object.entries(groups)) entry.selected = group === "data" || entry.state === "clean";
+    if (groups.data && brokenChoice(merged.system.rules)) groups.data.state = "choice";
+    for (const [group, entry] of Object.entries(groups)) {
+        entry.selected = group === "data" ? entry.state !== "choice" : entry.state === "clean";
+    }
     return groups;
 }
 
@@ -196,4 +265,4 @@ function selectedData(current, latest, merged, selected, { sluggify }) {
     return { name, img: selected.has("img") ? merged.img : current.img, system };
 }
 
-export { sourceUuidOf, mergeFromCompendium, changedFields, keptKeys, fingerprint, changeGroups, selectedData };
+export { sourceUuidOf, mergeFromCompendium, mergedRules, changedFields, keptKeys, fingerprint, changeGroups, selectedData };

@@ -444,6 +444,7 @@
           "level": "Niveau",
           "quest": "Quête",
           "move": "Capacité",
+          "relearn": "Réapprendre",
           "class": "Classe"
         },
         "DcLabel": "DD d'Entraînement",
@@ -454,6 +455,7 @@
           "level": "[NIVEAU] Gagner 1 Niveau, ou son équivalent en points d'expérience.",
           "quest": "[QUÊTE] Créer une nouvelle quête personnelle.",
           "move": "[CAPACITÉ] Apprendre une capacité technique via une DT (en possédant l'objet) ou un Trait.",
+          "relearn": "[RÉAPPRENDRE] Apprendre une capacité que le Pokémon aurait pu apprendre par niveau précédemment, qu’il n’a pas déjà.",
           "class": "[CLASSE] Appliquer l’effet unique d’un Trait issu d’une Classe."
         },
         "GainLine": "Gain : {gain}",
@@ -1842,7 +1844,9 @@
             "custom": "réécrit",
             "customHint": "Modifié depuis la dernière synchronisation avec le compendium.",
             "unknown": "à vérifier",
-            "unknownHint": "Copié avant le suivi des textes : impossible de savoir s’il a été retouché ou s’il est seulement ancien."
+            "unknownHint": "Copié avant le suivi des textes : impossible de savoir s’il a été retouché ou s’il est seulement ancien.",
+            "choice": "choix à refaire",
+            "choiceHint": "Le compendium demande un choix que cette copie n’a pas (ou plus) : retirez l’objet et ajoutez-le à nouveau plutôt que de l’actualiser."
           }
         },
         "Recall": {
@@ -2355,6 +2359,7 @@
       "UndoResetPoints": "Reprendre les points acquis",
       "ResetPointsHint": "Oublie les points de niveau déjà placés pour les répartir à nouveau. Appliqué à la validation.",
       "NotLearnableByLevel": "{move} ne s'apprend pas par niveau (jusqu'au niveau {level}) pour cette espèce.",
+      "TierOccupied": "{ability} n'a pas été ajouté : le palier « {tier} » a déjà un Talent.",
       "TechnicalDropHint": "Un Pokémon d'un Maître des Capacités (classe) peut apprendre ses Capacités Naturelles comme Capacité Technique."
     },
     "MassGenerator": {

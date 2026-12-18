@@ -25,4 +25,6 @@ export { Migration124Capture } from './124-capture.js';
 export { Migration125TurnOrder } from './125-turn-order.js';
 export { Migration126Rules } from './126-rules.js';
 export { Migration127Rules } from './127-rules.js';
+export { Migration128AssetsSlugs } from './128-assets-slugs.js';
+export { Migration129AbilityTiers } from './129-ability-tiers.js';
 

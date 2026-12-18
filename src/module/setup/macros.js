@@ -85,7 +85,7 @@ const EPOPEE_MACROS = [
     {
         key: "create-ball",
         name: "Créer une Poké Ball",
-        img: "systems/pe/images/item_icons/basic ball.webp",
+        img: "systems/pe/static/images/item_icons/basic ball.webp",
         gmOnly: true,
         command: "game.pe.epopee.createBall();"
     }

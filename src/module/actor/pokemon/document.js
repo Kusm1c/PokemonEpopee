@@ -6,6 +6,7 @@ import { promptUserFor, queryUser, LEVEL_UP } from "../../system/prompts.js";
 import { sluggify } from "../../../util/misc.js";
 import { localize } from "../../i18n.js";
 import { getSpeciesImages, tokenSize } from "./species-helpers.js";
+import { tierOccupants } from "./ability-tiers.js";
 import { PTUModifier } from "../modifiers.js";
 import { stabValue } from "../../combat-math/formula.js";
 import { resolvePartyTrainer } from "./party.js";
@@ -87,6 +88,8 @@ class PTUPokemonActor extends PTUActor {
      */
     preparePartyRuleElements() {
         const trainer = this.partyTrainer;
+        // Read back by trainer-pokemon-sync.js, to prepare only the Pokémon that changed hands.
+        this._appliedPartyTrainer = trainer?.uuid ?? null;
         if (!trainer) return [];
 
         const rules = [];
@@ -750,8 +753,17 @@ class PTUPokemonActor extends PTUActor {
         toAdd.push(...(result.moves?.add ?? []));
         toRemove.push(...(result.moves?.remove ?? []).map(m => m.id ?? m._id));
 
+        const removedAbilities = new Set((result.abilities?.remove ?? []).map(a => a.id ?? a._id));
         for (const ability of result.abilities?.add ?? []) {
             const currentAbility = this.itemTypes.ability.find(a => a.slug === ability.slug);
+            // The window offers a tier only while it is empty. If the Pokémon holds an ability
+            // there by now (another level-up, an edit made meanwhile), a second one is not stacked.
+            if (tierOccupants(this.itemTypes.ability, ability.tier, removedAbilities, item => item === currentAbility).length > 0) {
+                const name = fromUuidSync(ability.uuid, { strict: false })?.name ?? ability.slug;
+                console.warn(`PokemonEpopee | ${this.uuid}: ${name} not added, the ${ability.tier} tier already has an ability.`);
+                ui.notifications.warn(game.i18n.format("PTU.LevelUpForm.TierOccupied", { ability: name, tier: ability.tier }));
+                continue;
+            }
             if (currentAbility && !currentAbility.flags?.pe?.abilityChosen) {
                 await currentAbility.update({
                     "flags.pe.abilityChosen": ability.tier

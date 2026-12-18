@@ -5,6 +5,7 @@ import { RuleElements } from "../rules/index.js";
 import { localize } from "../i18n.js";
 import { processGrantDeletions } from "../rules/rule-element/grant-item/helper.js";
 import { sluggify } from "../../util/misc.js"
+import { fixAssetPath } from "../../util/asset-paths.js";
 import { GrantItemRuleElement } from "../rules/rule-element/grant-item/rule-element.js";
 
 class PTUItem extends Item {
@@ -102,6 +103,8 @@ class PTUItem extends Item {
 
     /** @override */
     prepareBaseData() {
+        // Shown right even straight from a compendium; what is stored is left as it is.
+        this.img = fixAssetPath(this.img);
         this.flags.pe = foundry.utils.mergeObject({ rulesSelections: {} }, this.flags.pe ?? {});
 
         this.flags.pe = foundry.utils.mergeObject(this.flags.pe ?? {}, {
@@ -294,7 +297,7 @@ class PTUItem extends Item {
 
         if (game.combat && outputSources.some(i => i.type === "condition" && sluggify(i.name) === "fainted")) {
             const combatant = game.combat.getCombatantsByActor(actor)?.[0]
-            if (combatant && !combatant.defeated) await combatant.update({ defeated: true })
+            if (combatant && !combatant.defeated && combatant.canUserModify(game.user, "update", { defeated: true })) await combatant.update({ defeated: true })
         }
 
         return super.createDocuments(outputSources, context);
@@ -316,7 +319,7 @@ class PTUItem extends Item {
             }
             if (game.combat && items.some(i => i.type === "condition" && i.slug === "fainted")) {
                 const combatant = game.combat.getCombatantsByActor(actor)?.[0]
-                if (combatant && combatant.defeated) await combatant.update({ defeated: false })
+                if (combatant && combatant.defeated && combatant.canUserModify(game.user, "update", { defeated: false })) await combatant.update({ defeated: false })
             }
 
             ids = Array.from(new Set(items.map((i) => i._id)).filter((id) => actor.items.has(id)));

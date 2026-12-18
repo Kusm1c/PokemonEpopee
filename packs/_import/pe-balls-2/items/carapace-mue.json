@@ -3,7 +3,7 @@
   "_key": "!items!IhdmeBJgd3mf5mP2",
   "name": "Carapace Mue",
   "type": "item",
-  "img": "systems/pe/images/item_icons/shoal shell.webp",
+  "img": "systems/pe/static/images/item_icons/shed shell.webp",
   "system": {
     "origin": "",
     "effect": "<p>Action Gratuite. Votre Pokémon échappe à tous les Pièges qui l’affectent et est rappelé ; vous envoyez aussitôt un autre Pokémon à sa place.</p><p>Consommable à usage unique.</p>",

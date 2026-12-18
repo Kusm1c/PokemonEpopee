@@ -16,11 +16,14 @@
             </div>
         </div>
     {{/if}}
+    {{#unless noSource}}
     <div class="item source">
         <label>{{peLocalize "PTU.Epopee.Rules.Source"}}</label>
         <input class="ml-1 mr-1" type="text" name="system.source.value" value="{{item.system.source.value}}"/>
         <div class="item-controls"></div>
     </div>
+    {{/unless}}
+    {{#unless noSlug}}
     <div class="item slug">
         <label for="system.slug">{{peLocalize "PTU.Epopee.Rules.Slug"}}</label>
         <input class="ml-1 mr-1" name="system.slug" type="text" value="{{item.system.slug}}"/>
@@ -28,6 +31,7 @@
             <a class="item-control sluggify" data-action="regenerate-slug" title="{{peLocalize "PTU.Epopee.Rules.RegenerateSlug"}}"><i class="fas fa-sync-alt"></i></a>
         </div>
     </div>
+    {{/unless}}
     <div class="item slug">
         <label for="system.stackSlugs">{{localize "ITEM.StackSlugs"}}</label>
         <input class="ml-1 mr-1" style="flex: none;" name="system.stackSlugs" type="checkbox" {{checked item.system.stackSlugs}}/>

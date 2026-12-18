@@ -1,0 +1,230 @@
+[
+  {
+    "_id": "1jb5jRkNwIoBNw1K",
+    "_key": "!items!1jb5jRkNwIoBNw1K",
+    "name": "Joyau Sol",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/ground gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "2ATwCwaqgiRPmWNi",
+    "_key": "!items!2ATwCwaqgiRPmWNi",
+    "name": "Joyau Poison",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/poison gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "GdgUpMsnezHITpDY",
+    "_key": "!items!GdgUpMsnezHITpDY",
+    "name": "Joyau Glace",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/ice gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "I59uGFyp6NQtbHSR",
+    "_key": "!items!I59uGFyp6NQtbHSR",
+    "name": "Joyau Normal",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/normal gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "JpNk6Fhh0PCaQAIc",
+    "_key": "!items!JpNk6Fhh0PCaQAIc",
+    "name": "Joyau Électrik",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/electric gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "M0sty4HL1FSWurbY",
+    "_key": "!items!M0sty4HL1FSWurbY",
+    "name": "Joyau Vol",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/flying gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "RyS9s5IirH9asDZT",
+    "_key": "!items!RyS9s5IirH9asDZT",
+    "name": "Joyau Eau",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/water gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "VpZNJRtSYLuUN1D0",
+    "_key": "!items!VpZNJRtSYLuUN1D0",
+    "name": "Joyau Combat",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/fighting gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "cuzimR3rxo0QroYS",
+    "_key": "!items!cuzimR3rxo0QroYS",
+    "name": "Joyau Psy",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/psychic gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "ePvT9J3O6Ue2jhtI",
+    "_key": "!items!ePvT9J3O6Ue2jhtI",
+    "name": "Joyau Acier",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/steel gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "fgzxjMH6DwFqHFzm",
+    "_key": "!items!fgzxjMH6DwFqHFzm",
+    "name": "Joyau Dragon",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/dragon gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "h4JLsrQelghu58py",
+    "_key": "!items!h4JLsrQelghu58py",
+    "name": "Joyau Ténèbres",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/dark gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "lMZf2FNGOyi4jtL6",
+    "_key": "!items!lMZf2FNGOyi4jtL6",
+    "name": "Joyau Fée",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/fairy gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "nFCHpdID9RUTfWUS",
+    "_key": "!items!nFCHpdID9RUTfWUS",
+    "name": "Joyau Plante",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/grass gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "r8Sq0WxSb79u7bIj",
+    "_key": "!items!r8Sq0WxSb79u7bIj",
+    "name": "Joyau Feu",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/fire gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "t1NLLJ9fCg7CtfMD",
+    "_key": "!items!t1NLLJ9fCg7CtfMD",
+    "name": "Joyau Spectre",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/ghost gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "ueK0GHs4MmQRFQKJ",
+    "_key": "!items!ueK0GHs4MmQRFQKJ",
+    "name": "Joyau Roche",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/rock gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "yGS2mLk6W5ulQf8J",
+    "_key": "!items!yGS2mLk6W5ulQf8J",
+    "name": "Joyau Insecte",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "/systems/pe/css/images/icons/item_icon.png",
+        "set": "systems/pe/static/images/item_icons/bug gem.webp"
+      }
+    ]
+  },
+  {
+    "_id": "IhdmeBJgd3mf5mP2",
+    "_key": "!items!IhdmeBJgd3mf5mP2",
+    "name": "Carapace Mue",
+    "_ops": [
+      {
+        "path": "img",
+        "expect": "systems/pe/images/item_icons/shoal shell.webp",
+        "set": "systems/pe/static/images/item_icons/shed shell.webp"
+      }
+    ]
+  }
+]

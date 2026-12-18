@@ -308,7 +308,7 @@ async function createBall() {
     const item = await Item.create({
         name,
         type: "item",
-        img: "systems/pe/images/item_icons/basic ball.webp",
+        img: "systems/pe/static/images/item_icons/basic ball.webp",
         system: {
             subtype: "pokeball",
             category: "PokeBalls",

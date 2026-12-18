@@ -449,6 +449,7 @@
           "level": "Level",
           "quest": "Quest",
           "move": "Move",
+          "relearn": "Relearn",
           "class": "Class"
         },
         "DcLabel": "Training DC",
@@ -459,6 +460,7 @@
           "level": "[LEVEL] Gain 1 Level, or its worth in experience.",
           "quest": "[QUEST] Create a new personal quest.",
           "move": "[MOVE] Learn a technical move through a TR (owning the item) or a Trait.",
+          "relearn": "[RELEARN] Learn a move the Pokémon could have learned by level before, and does not already have.",
           "class": "[CLASS] Apply the unique effect of a Trait from a Class."
         },
         "GainLine": "Gain: {gain}",
@@ -1852,7 +1854,9 @@
             "custom": "rewritten",
             "customHint": "Changed since it was last synced with the compendium.",
             "unknown": "check",
-            "unknownHint": "Copied before texts were tracked: it may have been rewritten, or merely be out of date."
+            "unknownHint": "Copied before texts were tracked: it may have been rewritten, or merely be out of date.",
+            "choice": "choose again",
+            "choiceHint": "The compendium asks for a choice this copy does not have: remove the item and add it again rather than refreshing it."
           }
         },
         "Recall": {
@@ -2365,6 +2369,7 @@
       "UndoResetPoints": "Keep the spent points",
       "ResetPointsHint": "Forgets the level points already spent so they can be spent again. Applied on submit.",
       "NotLearnableByLevel": "This species does not learn {move} by level (up to level {level}).",
+      "TierOccupied": "{ability} was not added: the {tier} tier already has an ability.",
       "TechnicalDropHint": "The Pokemon of a Move Tutor (class) can learn their Natural Moves as a Technical Move."
     },
 

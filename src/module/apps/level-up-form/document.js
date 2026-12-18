@@ -4,6 +4,7 @@ import { PTUPokemonActor } from "../../actor/index.js"
 import { PokemonGenerator } from "../../actor/pokemon/generator.js";
 import { MAX_MOVES_PER_KIND } from "../../actor/pokemon/config.js";
 import { matchesEntry, speciesStages, stageLabel } from "../../actor/pokemon/species-helpers.js";
+import { ABILITY_TIERS, abilitiesByTier } from "../../actor/pokemon/ability-tiers.js";
 import { speciesDiff } from "./species-diff.js";
 
 class LevelUpData {
@@ -61,17 +62,22 @@ class LevelUpData {
      * The chosen ability of each tier, and what can still be chosen. Changing species swaps
      * each chosen ability for the one at the same place in the new species' list, whatever
      * the level, so that going back to the previous species restores the previous ability.
+     *
+     * An ability that has no tier yet (dropped on the sheet, a Pokémon from another world)
+     * holds the tier of the list of the Pokémon's species that names it, so that its slot is
+     * not offered again: the level-up then records the tier on it.
      */
     #setAbilities(species) {
         const owned = this.pokemon.itemTypes.ability;
         const changing = species !== this.pokemon.species && species.slug !== this.pokemon.species.slug;
-        const thresholds = { basic: 0, advanced: 20, high: 40 };
+        const thresholds = ABILITY_TIERS;
+        const { held } = abilitiesByTier(owned, this.pokemon.species.system.abilities, matchesEntry);
 
         this.abilities = { basic: [], advanced: [], high: [], current: {}, helpText: {}, remove: [] };
 
         for (const [tier, threshold] of Object.entries(thresholds)) {
             const list = species.system.abilities[tier] ?? [];
-            let current = owned.find(a => a.flags.pe?.abilityChosen === tier);
+            let current = held[tier];
 
             if (changing && current && !list.some(entry => matchesEntry(current, entry))) {
                 const place = (this.pokemon.species.system.abilities[tier] ?? []).findIndex(entry => matchesEntry(current, entry));

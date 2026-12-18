@@ -70,25 +70,51 @@ export const TrainerPokemonSync = {
               if (pokemon.partyTrainer?.id === trainer.id || pokemon.flags?.pe?.party?.trainer === trainer.id) refreshPokemon(pokemon);
           }
       };
+      // Several items of one Trainer changed together (a drop, the compendium refresh):
+      // their party is prepared once, not once per item.
+      const pendingParties = new Map();
+      const queueParty = (trainer) => {
+          if (pendingParties.size === 0) {
+              setTimeout(() => {
+                  const trainers = [...pendingParties.values()];
+                  pendingParties.clear();
+                  trainers.forEach(refreshParty);
+              }, 0);
+          }
+          pendingParties.set(trainer.id, trainer);
+      };
+      // What the compendium refresh records on an item changes nothing to its rules.
+      const isBookkeeping = (key) => key === "_id" || key.startsWith("_stats") || key.startsWith("flags.pe.synced");
       for (const hook of ["createItem", "deleteItem", "updateItem"]) {
           Hooks.on(hook, (item, changes) => {
               const trainer = item.parent;
               if (trainer?.documentName !== "Actor" || trainer.type !== "character") return;
-              const touchedRules = hook === "updateItem" && (foundry.utils.hasProperty(changes ?? {}, "system.rules") || foundry.utils.hasProperty(changes ?? {}, "flags.pe"));
+              let touchedRules = false;
+              if (hook === "updateItem") {
+                  const keys = Object.keys(foundry.utils.flattenObject(changes ?? {})).filter((k) => !isBookkeeping(k));
+                  if (keys.length === 0) return;
+                  touchedRules = keys.some((k) => k.startsWith("system.rules") || k.startsWith("flags.pe"));
+              }
               if (!hasPartyRules(item) && !touchedRules) return;
-              refreshParty(trainer);
+              queueParty(trainer);
           });
       }
 
+      // The Trainer the party rules were last prepared from is no longer the right one.
+      const changedTrainer = (pokemon) => (pokemon.partyTrainer?.uuid ?? null) !== (pokemon._appliedPartyTrainer ?? null);
+
       // The Pokémon moved to another folder, changed owner or party flags.
       Hooks.on("updateActor", (actor, changes) => {
-          const moved = "folder" in (changes ?? {}) || "ownership" in (changes ?? {});
+          const moved = "folder" in (changes ?? {});
           if (actor.type === "pokemon") {
-              if (moved || foundry.utils.hasProperty(changes ?? {}, "flags.pe.party")) refreshPokemon(actor);
+              const owned = "ownership" in (changes ?? {});
+              if (moved || owned || foundry.utils.hasProperty(changes ?? {}, "flags.pe.party")) refreshPokemon(actor);
               return;
           }
           // A Trainer moved to another folder: the "Party" folders around may now be theirs.
-          if (actor.type === "character" && moved) allPokemon().forEach(refreshPokemon);
+          // Their permissions are not read by the party (party.js), so changing them prepares
+          // no Pokémon at all - preparing every one of them froze the table.
+          if (actor.type === "character" && moved) allPokemon().filter(changedTrainer).forEach(refreshPokemon);
       });
 
       // A "Party" / "Box" folder renamed or moved.

@@ -176,14 +176,6 @@ function _registerPTUHelpers() {
     //         return move.owner ? move.owner.critRange : 0;
     //     });
 
-    Handlebars.registerHelper("aeTypes", function (id) {
-        const types = Object.entries(CONST.ACTIVE_EFFECT_MODES).reduce((obj, e) => {
-            obj[e[1]] = game.i18n.localize("EFFECT.MODE_" + e[0]);
-            return obj;
-        }, {});
-        return id ? types[id] : types;
-    })
-
     //     Handlebars.registerHelper("calcFrequencyIconPath", function (frequency, currentUseCount) {
     //         const basePath = "systems/pe/images/icons/";
     //         const useCount = Number(currentUseCount);

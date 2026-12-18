@@ -2941,6 +2941,29 @@ a.content-link img {
   background: var(--pe-chat-link-bg);
   color: var(--pe-chat-text);
 }
+/* Epopee: Jet d'Entraînement - the [NIVEAU] button. It sits on the card's title bar,
+   which stays dark in both themes, so one set of light-on-red colours serves both. */
+.chat-message.message .pe-training-result .training-gain {
+  display: flex;
+  justify-content: center;
+  padding: 0.25rem 0;
+}
+.chat-message.message .pe-training-result .training-gain button {
+  background: #c0392b;
+  color: #fff;
+  border: 1px solid #ff8a80;
+  font-weight: bold;
+  text-shadow: none;
+}
+.chat-message.message .pe-training-result .training-gain button:is(:hover, :focus-visible) {
+  background: #a93226;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+.chat-message.message .pe-training-result .training-gain button:disabled {
+  opacity: 0.6;
+}
 
 .pe.pokemon.drag-in section {
   background: linear-gradient(45deg, #ecdbeb, #dffffe);

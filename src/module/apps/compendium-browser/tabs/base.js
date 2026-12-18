@@ -1,4 +1,5 @@
 import { sluggify } from '../../../../util/misc.js';
+import { fixAssetPath } from '../../../../util/asset-paths.js';
 
 export class CompendiumBrowserTab {
     #domParser = new DOMParser();
@@ -93,7 +94,9 @@ export class CompendiumBrowserTab {
             return this.sortResult(this.indexData.filter(this.filterIndexData.bind(this)));
         })();
         this.totalItemCount = currentIndex.length;
-        return currentIndex.slice(start, this.scrollLimit);
+        const slice = currentIndex.slice(start, this.scrollLimit);
+        for (const entry of slice) entry.img = fixAssetPath(entry.img);
+        return slice;
     }
 
     /** Returns a clean copy of the filterData for this tab. Initializes the tab if necessary. */

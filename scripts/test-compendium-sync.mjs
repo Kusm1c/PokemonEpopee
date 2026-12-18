@@ -118,3 +118,69 @@ test("only what is ticked is written; nothing ticked writes nothing", () => {
     const data = apply(["description"]);
     assert.deepEqual([data.name, data.system.effect, data.system.modifier], ["Great Ball", "<p>new</p>", 0]);
 });
+
+/* A variant made by a choice: the choice lives in the rule, not in the item's flags. */
+const skillEdge = {
+    name: "Compétence Basique", type: "edge", img: "systems/pe/a.webp", flags: {},
+    system: {
+        name: "Basic Skills", slug: "basic-skills", effect: "Tu montes une Compétence.",
+        rules: [{ key: "ChoiceSet", adjustName: true, choices: [{ label: "intuition", value: "system.skills.intuition.value.mod" }] },
+            { key: "ActiveEffectLike", path: "{item|flags.pe.rulesSelections.basicSkills}", value: 1 }]
+    }
+};
+const chosen = (name) => ({
+    ...skillEdge, name,
+    system: { ...skillEdge.system, rules: [{ ...skillEdge.system.rules[0], selection: "system.skills.intuition.value.mod", flag: "basicSkills" }, skillEdge.system.rules[1]] }
+});
+const variant = (current, latest = skillEdge, options = {}) => {
+    const merged = mergeFromCompendium(current, latest, { sluggify, choiceLabels: ["Intuition"], ...options });
+    return { merged, groups: changeGroups(current, latest, merged, changedFields(current, merged)) };
+};
+
+test("the choice made stays: name, selection and flag", () => {
+    const { merged, groups } = variant(chosen("Compétence Basique (Intuition)"));
+    assert.equal(merged.name, "Compétence Basique (Intuition)");
+    assert.equal(merged.system.name, "Compétence Basique (Intuition)");
+    assert.deepEqual([merged.system.rules[0].selection, merged.system.rules[0].flag], ["system.skills.intuition.value.mod", "basicSkills"]);
+    assert.deepEqual(groups, {});
+});
+
+test("without labels, the suffix the name has is kept", () => {
+    const { merged } = variant(chosen("Compétence Basique (Intuition)"), skillEdge, { choiceLabels: null });
+    assert.equal(merged.name, "Compétence Basique (Intuition)");
+});
+
+test("a suffix lost to an earlier refresh is written again, and ticked", () => {
+    const { merged, groups } = variant(chosen("Compétence Basique"));
+    assert.equal(merged.name, "Compétence Basique (Intuition)");
+    assert.deepEqual([groups.name.state, groups.name.selected], ["clean", true]);
+});
+
+test("a variant renamed by its player stays unticked", () => {
+    const { groups } = variant(chosen("Flair de Lina"));
+    assert.equal(groups.name.selected, false);
+});
+
+test("a new choice the copy cannot answer leaves the rules unticked", () => {
+    const latest = { ...skillEdge, system: { ...skillEdge.system, rules: [...skillEdge.system.rules, { key: "ChoiceSet", flag: "second", choices: [{ value: "a" }] }] } };
+    const { groups } = variant(chosen("Compétence Basique (Intuition)"), latest);
+    assert.deepEqual([groups.data.state, groups.data.selected], ["choice", false]);
+});
+
+test("choices follow their flag when the compendium reorders them; a roll option keeps its choice", () => {
+    const current = [{ key: "ChoiceSet", flag: "a", selection: "1" }, { key: "ChoiceSet", flag: "b", selection: "2", rollOption: "x:deux" }];
+    const rules = mergeFromCompendium(
+        { name: "n", type: "edge", img: "", flags: {}, system: { rules: current } },
+        { name: "n", type: "edge", img: "", flags: {}, system: { rules: [{ key: "ChoiceSet", flag: "b", rollOption: "x" }, { key: "ChoiceSet", flag: "a" }] } },
+        { sluggify }
+    ).system.rules;
+    assert.deepEqual(rules.map(r => [r.flag, r.selection, r.rollOption]), [["b", "2", "x:deux"], ["a", "1", undefined]]);
+});
+
+test("a granted item gets its granter back in its name", () => {
+    const latest = { name: "Sensibilité Feu", type: "capability", img: "", flags: {}, system: { slug: null, rules: [] } };
+    const current = { ...latest, flags: { pe: { grantedBy: { id: "g" } } } };
+    const merged = mergeFromCompendium(current, latest, { sluggify, granterName: "Sensibilité Élémentaire (Feu)" });
+    assert.equal(merged.name, "Sensibilité Feu [Sensibilité Élémentaire (Feu)]");
+    assert.equal(merged.system.slug, "sensibilité-feu");
+});

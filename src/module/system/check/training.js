@@ -1,7 +1,8 @@
 /**
  * Epopee: the Jet d'Entraînement - 1d100 against the Pokémon's Training Difficulty.
  *
- * 1. The player picks the training type first ([NIVEAU], [QUÊTE], [CAPACITÉ], [CLASSE]):
+ * 1. The player picks the training type first ([NIVEAU], [QUÊTE], [CAPACITÉ],
+ *    [RÉAPPRENDRE], [CLASSE]):
  *    it decides which modifiers apply. It joins the check as the roll option
  *    `training:<type>` and the selector `training-<type>-check`, beside "training-check".
  *    A Trait that boosts only quest trainings: a FlatModifier on "training-check" with the

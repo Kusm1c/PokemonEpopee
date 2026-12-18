@@ -3,7 +3,8 @@
  * world) from their source. Macro "Actualiser les objets liés aux compendiums", and the
  * "Actualiser" button of an owned item's sheet.
  */
-import { sourceUuidOf, mergeFromCompendium, changedFields, fingerprint, changeGroups, selectedData } from "../system/compendium-sync.js";
+import { sourceUuidOf, mergeFromCompendium, mergedRules, changedFields, fingerprint, changeGroups, selectedData } from "../system/compendium-sync.js";
+import { stripTraitNumber } from "../item/feat/numbering.js";
 import { MigrationList } from "../migration/index.js";
 import { MigrationRunner } from "../migration/runner/index.js";
 import { sluggify } from "../../util/misc.js";
@@ -41,14 +42,57 @@ async function sourceFingerprint(uuid, type) {
     return latest?.type === type ? fingerprint(latest) : null;
 }
 
+/** A choice's label as ChoiceSet wrote it in the name (skills are listed by their key). */
+function choiceText(label) {
+    return game.i18n.has(`PTU.Skills.${label}`) ? game.i18n.localize(`PTU.Skills.${label}`) : game.i18n.localize(label);
+}
+
+/** The labels of the choices made, in order; null if one cannot be told. */
+async function choiceLabels(rules) {
+    const labels = [];
+    for (const rule of rules) {
+        if (!/(^|\.)ChoiceSet$/.test(String(rule.key)) || rule.adjustName === false) continue;
+        const { selection, choices } = rule;
+        if (selection === undefined || selection === null || selection === "") continue;
+
+        let label = Array.isArray(choices)
+            ? choices.find(c => c.value === selection)?.label
+            : typeof choices === "string" ? foundry.utils.getProperty(CONFIG.PTU, choices)?.[selection] : null;
+        // A compendium entry chosen without a label of its own goes by its name.
+        if (!label && /^(Compendium|Item)\./.test(String(selection))) label = (await fromUuid(selection))?.name;
+        if (typeof label !== "string") return null;
+        labels.push(choiceText(label));
+    }
+    return labels;
+}
+
+/** The GrantItem rule that made this copy, with the granting item's name; null otherwise. */
+function grantOf(item) {
+    const granter = item.parent?.items.get(item.flags.pe?.grantedBy?.id);
+    if (!granter) return null;
+    const [flag] = Object.entries(granter.flags.pe?.itemGrants ?? {}).find(([, grant]) => grant.id === item.id) ?? [];
+    // A class Trait filed under its class is linked by its own id: no rule granted it.
+    if (!flag || flag === item.id) return null;
+    const rules = (granter.toObject().system.rules ?? []).filter(r => /(^|\.)GrantItem$/.test(String(r.key)));
+    const rule = rules.find(r => r.flag === flag) ?? (rules.length === 1 ? rules[0] : null);
+    if (rule?.replaceSelf) return null;
+    return { name: stripTraitNumber(granter.name), overwrites: rule?.overwrites ?? null };
+}
+
 /** A copy against its compendium entry, or null (no source, or another type). */
 async function compare(item, cache = new Map()) {
     const current = item.toObject();
     const uuid = sourceUuidOf(current);
     if (!uuid) return null;
-    const latest = await latestSource(uuid, cache);
+    let latest = await latestSource(uuid, cache);
     if (!latest || latest.type !== current.type) return null;
-    const merged = mergeFromCompendium(current, latest, { sluggify });
+
+    // A granted copy may differ from the entry by what the granting rule overwrites.
+    const grant = grantOf(item);
+    if (grant?.overwrites) latest = foundry.utils.mergeObject(foundry.utils.deepClone(latest), foundry.utils.deepClone(grant.overwrites));
+
+    const rules = mergedRules(current.system?.rules, latest.system?.rules, current.flags?.pe?.rulesSelections);
+    const merged = mergeFromCompendium(current, latest, { sluggify, choiceLabels: await choiceLabels(rules), granterName: grant?.name });
     const fields = changedFields(current, merged);
     return { item, current, latest, merged, fields, groups: changeGroups(current, latest, merged, fields) };
 }
@@ -67,9 +111,11 @@ async function recordSynced(entries) {
         // An item an unlinked token has not changed follows its actor: writing to it would end that.
         const token = item.parent?.isToken ? item.parent.token : null;
         if (token && !token.delta?._source?.items?.some(i => i._id === item.id)) continue;
+        // Deleted while the preview was open (a grant replaced it): nothing left to write on.
+        if (!(item.parent ? item.parent.items.has(item.id) : game.items.has(item.id))) continue;
 
         const synced = fingerprint(latest);
-        if (foundry.utils.objectsEqual(item.flags.pe?.synced ?? {}, synced)) continue;
+        if ((foundry.utils.equals ?? foundry.utils.objectsEqual)(item.flags.pe?.synced ?? {}, synced)) continue;
         if (!byParent.has(item.parent)) byParent.set(item.parent, []);
         byParent.get(item.parent).push({ _id: item.id, "flags.pe.synced": synced });
     }
@@ -142,7 +188,7 @@ function previewRow(entry, index) {
     const cells = COLUMNS.map(column => {
         const group = entry.groups[column];
         if (!group) return `<span style="text-align:center;opacity:0.4;">—</span>`;
-        const badge = column === "data" || group.state === "clean"
+        const badge = group.state === "clean"
             ? ""
             : `<small title="${escape(localize(`${K}.State.${group.state}Hint`))}">${localize(`${K}.State.${group.state}`)}</small>`;
         return `<label style="display:flex;flex-direction:column;align-items:center;"><input type="checkbox" data-row="${index}" data-column="${column}" ${group.selected ? "checked" : ""}/>${badge}</label>`;

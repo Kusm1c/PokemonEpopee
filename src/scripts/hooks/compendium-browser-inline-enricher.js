@@ -6,7 +6,7 @@
  * @return {Object} New Object for filter data, merged with provided
  */
 function checkboxes(values, paramName, filterData) {
-    const fd = deepClone(filterData)
+    const fd = foundry.utils.deepClone(filterData)
     fd.checkboxes[paramName].selected = []
     for (const optionName of Object.keys(fd.checkboxes[paramName].options)) {
         fd.checkboxes[paramName].options[optionName].selected = false;
@@ -29,7 +29,7 @@ function checkboxes(values, paramName, filterData) {
  * @return {Object} New Object for filter data, merged with provided
  */
 function multiselects(positives, negatives, conjunction, paramName, filterData) {
-    const fd = deepClone(filterData)
+    const fd = foundry.utils.deepClone(filterData)
 
     if (conjunction) fd.multiselects[paramName].conjunction = conjunction;
 
@@ -62,7 +62,7 @@ function multiselects(positives, negatives, conjunction, paramName, filterData) 
  * @return {Object} New Object for filter data, merged with provided
  */
 function sliders(min, max, paramName, filterData) {
-    const fd = deepClone(filterData)
+    const fd = foundry.utils.deepClone(filterData)
 
     if (min === 0 || min) fd.sliders[paramName].values.min = min
     if (max === 0 || max) fd.sliders[paramName].values.max = max
@@ -78,7 +78,7 @@ function sliders(min, max, paramName, filterData) {
  * @return {Object} New Object for filter data, merged with provided
  */
 function selects(value, paramName, filterData) {
-    const fd = deepClone(filterData);
+    const fd = foundry.utils.deepClone(filterData);
     const legalOptionNames = Object.keys(fd.selects[paramName].options);
     if (legalOptionNames.includes(value)) fd.selects[paramName].selected = value;
     return fd;
@@ -92,7 +92,7 @@ function selects(value, paramName, filterData) {
  * @return {Object} New Object for filter data, merged with provided
  */
 function order(by, dir, filterData) {
-    const fd = deepClone(filterData)
+    const fd = foundry.utils.deepClone(filterData)
     if (by) fd.order.by = by
     if (dir) fd.order.direction = by
     return fd
@@ -105,7 +105,7 @@ function order(by, dir, filterData) {
  * @return {Object} New Object for filter data, merged with provided
  */
 function search(values, filterData) {
-    const fd = deepClone(filterData)
+    const fd = foundry.utils.deepClone(filterData)
     if (values) fd.search.text = values.join(" ")
     return fd
 }
