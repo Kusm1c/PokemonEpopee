@@ -1,0 +1,26 @@
+{{!-- Epopee: what players see of a species sheet before the species is scanned. --}}
+<form autocomplete="off">
+    <p class="instructions">{{intro}}</p>
+    {{#each groups as |group|}}
+        <fieldset class="pe-visibility-group">
+            <legend>{{group.label}}</legend>
+            {{#each group.elements as |element|}}
+                <div class="form-group">
+                    <label for="pe-visibility-{{element.key}}">{{element.label}}</label>
+                    <div class="form-fields">
+                        <select id="pe-visibility-{{element.key}}" name="{{element.key}}">
+                            {{#each element.levels as |level|}}
+                                <option value="{{level.value}}" {{#if level.selected}}selected{{/if}}>{{level.label}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <p class="notes">{{element.hint}}</p>
+                </div>
+            {{/each}}
+        </fieldset>
+    {{/each}}
+    <div class="form-group buttons">
+        <button type="submit"><i class="far fa-save"></i> {{localize "SETTINGS.Save"}}</button>
+        <button type="button" name="reset"><i class="fas fa-undo"></i> {{localize "PTU.Settings.ResetChanges"}}</button>
+    </div>
+</form>

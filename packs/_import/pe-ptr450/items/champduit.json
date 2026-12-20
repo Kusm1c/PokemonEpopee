@@ -1,0 +1,66 @@
+{
+  "_id": "peChampDuit00001",
+  "_key": "!items!peChampDuit00001",
+  "name": "Champ’Duit",
+  "type": "item",
+  "img": "systems/pe/static/images/item_icons/terrain extender.webp",
+  "system": {
+    "origin": "",
+    "effect": "<p>Objet tenu. Quand son porteur lance un Champ (Champ Électrifié, Champ Herbu, Champ Brumeux, Champ Psychique…), le Champ dure 8 tours au lieu de 5 (la fenêtre Météo le propose d'elle-même).</p><p>Revente : 2 000 ₽.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "champduit",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Held Item"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "quantity": 1,
+    "category": "",
+    "cost": "",
+    "consumable": false,
+    "subtype": "",
+    "container": false,
+    "heldSlot": "",
+    "free": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "i18n": {
+        "fr": {
+          "name": "Champ’Duit"
+        },
+        "en": {
+          "name": "Terrain Extender",
+          "system": {
+            "effect": "<p>Held Item. When its holder starts a Terrain (Electric Terrain, Grassy Terrain, Misty Terrain, Psychic Terrain…), the Terrain lasts 8 rounds instead of 5 (the Weather window offers it by itself).</p><p>Resale: 2,000 ₽.</p>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

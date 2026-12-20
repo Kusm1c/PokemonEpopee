@@ -1,22 +1,73 @@
-<div class="hint-text">
-    <h3>{{localize "PTU.WeatherLabel"}}</h3>
-    {{{localize "PTU.WeatherHint"}}}
-</div>
-<div class="effects">
-    {{#each effects}}
-        <div class="effect {{#if (is mode 'disabled')}}disabled{{/if}}" data-id="{{id}}">
-            <img src="{{icon}}" alt="{{name}}" class="icon">
-            <span class="name">{{name}}</span>
-            <select name="mode" class="mode-select">
-                {{selectOptions ../modeOptions selected=mode localize=true}}
-            </select>
-            <div class="item-controls">
-                <a class="item-control effect-to-chat" title="{{peLocalize "PTU.Epopee.Apps.Weather.SendToChat"}}"><i
-                        class="fas fa-external-link-alt"></i></a>
-                {{#if (isGm)}}
-                    <a class="item-control effect-delete" title="{{peLocalize "PTU.Epopee.Apps.Weather.Delete"}}"><i class="fas fa-trash"></i></a>
-                {{/if}}
-            </div>
+<div class="pe-weather">
+    <aside class="pe-weather-library">
+        {{#if isGM}}
+            <details class="pe-weather-list" data-list="weather" open>
+                <summary><i class="fas fa-cloud-sun"></i> {{peLocalize "PTU.Epopee.Environment.Kind.weatherPlural"}} <span class="count">{{library.weather.length}}</span></summary>
+                <ol>
+                    {{#each library.weather}}
+                        <li class="pe-weather-entry" data-uuid="{{uuid}}" draggable="true">
+                            <img src="{{img}}" alt=""/>
+                            <span class="name" data-tooltip="{{peLocalize "PTU.Epopee.Apps.Weather.OpenSheet"}}">{{name}}</span>
+                            <a class="add" data-tooltip="{{peLocalize "PTU.Epopee.Apps.Weather.Add"}}"><i class="fas fa-plus"></i></a>
+                        </li>
+                    {{else}}
+                        <li class="empty">{{peLocalize "PTU.Epopee.Apps.Weather.EmptyLibrary"}}</li>
+                    {{/each}}
+                </ol>
+            </details>
+            <details class="pe-weather-list" data-list="fields" open>
+                <summary><i class="fas fa-mountain-sun"></i> {{peLocalize "PTU.Epopee.Environment.Kind.fieldsAndZones"}} <span class="count">{{library.fieldCount}}</span></summary>
+                {{#each library.fieldsAndZones as |group|}}
+                    <h4>{{group.label}}</h4>
+                    <ol>
+                        {{#each group.entries}}
+                            <li class="pe-weather-entry" data-uuid="{{uuid}}" draggable="true">
+                                <img src="{{img}}" alt=""/>
+                                <span class="name" data-tooltip="{{peLocalize "PTU.Epopee.Apps.Weather.OpenSheet"}}">{{name}}</span>
+                                <a class="add" data-tooltip="{{peLocalize "PTU.Epopee.Apps.Weather.Add"}}"><i class="fas fa-plus"></i></a>
+                            </li>
+                        {{else}}
+                            <li class="empty">—</li>
+                        {{/each}}
+                    </ol>
+                {{/each}}
+            </details>
+            <a class="pe-weather-reload" data-tooltip="{{peLocalize "PTU.Epopee.Apps.Weather.Reload"}}"><i class="fas fa-rotate"></i> {{peLocalize "PTU.Epopee.Apps.Weather.ReloadShort"}}</a>
+        {{/if}}
+    </aside>
+
+    <section class="pe-weather-active">
+        <div class="hint-text">
+            <h3>{{localize "PTU.WeatherLabel"}}</h3>
+            <p>{{peLocalize "PTU.Epopee.Apps.Weather.Hint"}}</p>
+            <p class="pe-weather-combat"><i class="fas fa-swords"></i> {{combat}}</p>
         </div>
-    {{/each}}
+        <div class="effects">
+            {{#each effects}}
+                <div class="effect pe-kind-{{kind}}" data-id="{{id}}">
+                    <img src="{{icon}}" alt="{{name}}" class="icon">
+                    <div class="pe-weather-name">
+                        <span class="name">{{name}}</span>
+                        <span class="pe-weather-kind">{{kindLabel}}{{#if source}} · {{source}}{{/if}}</span>
+                    </div>
+                    <label class="pe-weather-rounds" data-tooltip="{{peLocalize "PTU.Epopee.Apps.Weather.RoundsHint"}}">
+                        <i class="fas fa-hourglass-half"></i>
+                        <input type="number" name="remaining" min="1" step="1" value="{{remaining}}" placeholder="∞" {{#unless ../isGM}}disabled{{/unless}}/>
+                        {{#if total}}<span class="total">/ {{total}}</span>{{/if}}
+                    </label>
+                    <select name="mode" class="mode-select" {{#unless ../isGM}}disabled{{/unless}}>
+                        {{selectOptions ../modeOptions selected=mode localize=true}}
+                    </select>
+                    <div class="item-controls">
+                        <a class="item-control effect-to-chat" title="{{peLocalize "PTU.Epopee.Apps.Weather.SendToChat"}}"><i class="fas fa-external-link-alt"></i></a>
+                        {{#if ../isGM}}
+                            <a class="item-control effect-delete" title="{{peLocalize "PTU.Epopee.Apps.Weather.Delete"}}"><i class="fas fa-trash"></i></a>
+                        {{/if}}
+                    </div>
+                </div>
+            {{else}}
+                <p class="pe-weather-empty">{{peLocalize "PTU.Epopee.Apps.Weather.DropHere"}}</p>
+            {{/each}}
+        </div>
+    </section>
 </div>

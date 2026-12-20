@@ -1,0 +1,29 @@
+{
+  "_id": "Uut6FpUzRObtZvBm",
+  "_key": "!items!Uut6FpUzRObtZvBm",
+  "name": "Trick Room",
+  "_ops": [
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvZoneDistor1"
+    },
+    {
+      "path": "system.effect",
+      "expect": "<p>À partir du début de la manche suivante, et pendant 5 manches, la zone est sous Distorsion (Rewinding) : l'ordre d'Initiative est inversé et les combattants, Dresseurs compris, jouent de la plus basse Initiative à la plus haute.</p><p>Les placements « en premier », « en dernier » et « juste après » (Talents, Après Vous) ne sont pas inversés. Utilisée de nouveau, la Capacité relance les 5 manches.</p>",
+      "set": "<p>Pendant 5 manches, la zone est sous Distorsion : l'ordre d'Initiative est inversé et les combattants, Dresseurs compris, jouent de la plus basse Initiative à la plus haute. L'inversion commence dès la manche en cours : le combattant qui joue finit son tour, puis le jeu reprend par le dernier de la liste qui n'a pas encore joué.</p><p>Les placements « en premier », « en dernier » et « juste après » (Talents, Après Vous) ne sont pas inversés. Utilisée de nouveau, la Capacité relance les 5 manches. La Zone se suit dans la fenêtre Météo.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.en.system.effect",
+      "expect": null,
+      "set": "<p>For 5 rounds, the area is under Trick Room: the Initiative order is reversed and combatants, Trainers included, act from the lowest Initiative to the highest. The reversal starts with the current round: the combatant whose turn it is finishes it, then play resumes with the last one in the order who has not acted yet.</p><p>“First”, “last” and “right after” placements (Abilities, After You) are not reversed. Used again, the Move restarts the 5 rounds. The Zone is tracked in the Weather window.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

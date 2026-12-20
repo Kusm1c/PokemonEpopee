@@ -1,0 +1,107 @@
+{
+  "_id": "peEnvChampElec01",
+  "_key": "!items!peEnvChampElec01",
+  "name": "Champ Électrifié",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/ElectricIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Champ.</strong> Un seul Champ à la fois. Lancé par une Capacité ou un Talent, il dure 5 tours, 8 si le lanceur tient un Champ’Duit. Il n'affecte que ceux qui touchent le sol : pas les Pokémon de type Vol, ceux qui ont l'Aptitude Lévitation, ni ceux qui sont en vol ou en stationnaire.</p><ul><li>Au sol : immunisé au Sommeil (le statut n'est pas posé).</li><li>Capacités Électrik lancées depuis le sol : +2 MdS de dégâts.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:field:electric"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "effect:electric-terrain"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "electric-damage-stages"
+        ],
+        "value": 2,
+        "predicate": [
+          "self:grounded"
+        ],
+        "hideIfDisabled": false,
+        "label": "Champ Électrifié"
+      }
+    ],
+    "enabled": true,
+    "slug": "champ-électrifié",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "field",
+        "key": "electric",
+        "duration": 5,
+        "extendedDuration": 8,
+        "extenders": [
+          "champduit"
+        ],
+        "grounded": true
+      },
+      "i18n": {
+        "fr": {
+          "name": "Champ Électrifié"
+        },
+        "en": {
+          "name": "Electric Terrain",
+          "system": {
+            "effect": "<p><strong>Terrain.</strong> Only one Terrain at a time. When a Move or an Ability starts it, it lasts 5 rounds, or 8 if the user holds a Terrain Extender. It only affects those touching the ground: not Flying-types, Pokémon with the Levitate Capability, nor those flying or hovering.</p><ul><li>On the ground: immune to Sleep (the Status is not applied).</li><li>Electric-type Moves used from the ground: +2 damage Combat Stages.</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

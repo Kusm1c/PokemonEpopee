@@ -93,6 +93,12 @@
                                         <span class="pe-field">—</span>
                                     {{/if}}
                                 </span>
+                                {{#if @root.item.learnedFrom}}
+                                <span style="flex: 0 0 100%;">
+                                    {{localize "ITEM.LearnedFrom"}}
+                                    <span class="pe-field">{{localize (lookup @root.config.moves.learnedFrom @root.item.learnedFrom)}}</span>
+                                </span>
+                                {{/if}}
                                 <span style="flex: 0 0 100%">
                                     {{peLocalize "PTU.Epopee.ItemSheet.Abbr.Keywords"}}
                                     {{#each move.keywords}}
@@ -190,6 +196,15 @@
                 <label for="system.contestType">{{localize "ITEM.ContestType"}}</label>
                 <input class="ml-1 mr-1" name="system.contestType" type="text" value="{{item.system.contestType}}" placeholder="{{localize "ITEM.ContestType"}}"/>
             </div>
+            {{#if item.isOwned}}
+            <div class="item-row">
+                <label for="flags.pe.learnedFrom">{{localize "ITEM.LearnedFrom"}}</label>
+                <select class="ml-1 mr-1" name="flags.pe.learnedFrom" {{#if editLocked}}disabled{{/if}}>
+                    {{!-- Blank = worked out from the species' lists each time: saving the sheet does not freeze it --}}
+                    {{selectOptions config.moves.learnedFrom selected=item.flags.pe.learnedFrom blank=(concat (localize "PTU.Move.LearnedFrom.Auto") (localize (lookup config.moves.learnedFrom item.learnedFrom))) localize=true}}
+                </select>
+            </div>
+            {{/if}}
             <div class="item-row">
                 <label for="system.referenceEffect">{{localize "ITEM.ReferenceEffect"}}</label>
                 <span class="ml-1 mr-1 effect">{{#if referenceEffect}}{{{referenceEffect}}}{{else}}{{localize "PTU.SelectNone"}}{{/if}}</span>

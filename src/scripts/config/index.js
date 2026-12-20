@@ -123,6 +123,16 @@ const data = {
       "Status": "PTU.Move.Category.Status",
       "Physical": "PTU.Move.Category.Physical",
       "Special": "PTU.Move.Category.Special",
+    },
+    // PTR 4.5.0 (67177ee4e): where an owned move comes from (PTUMove#learnedFrom)
+    learnedFrom: {
+      "level": "PTU.Move.LearnedFrom.Level.Label",
+      "tm": "PTU.Move.LearnedFrom.TM.Label",
+      "egg": "PTU.Move.LearnedFrom.Egg.Label",
+      "tutor": "PTU.Move.LearnedFrom.Tutor.Label",
+      "grant": "PTU.Move.LearnedFrom.Grant.Label",
+      "alpha": "PTU.Move.LearnedFrom.Alpha.Label",
+      "unknown": "PTU.Move.LearnedFrom.Unknown.Label"
     }
   },
   weather: {
@@ -350,7 +360,7 @@ export const PTUCONFIG = {
     documentClass: PTUUser
   },
   Capabilities: {
-    numericNonMovement: ["highJump", "longJump", "power", "weightClass", "throwingRange"],
+    numericNonMovement: ["highJump", "longJump", "jump", "power", "intelligence", "humanSpeak", "weightClass", "throwingRange"],
     stringArray: ["naturewalk", "other"],
   }
 }

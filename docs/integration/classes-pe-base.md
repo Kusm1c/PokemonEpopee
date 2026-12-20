@@ -3,9 +3,9 @@
 Source : `PE - Classes - Classes de Base.csv` (7 Classes, 35 Traits), puis les arbitrages du
 29/11/2026. La version 2 remplace la première : mêmes `_id`, textes et règles revus, scripts
 du système corrigés et étendus, passage complet des données au d100 (lot `pe-d100`).
-Version 3 (30/11/2026) : Évasion (ÉVA) à la place des évasions de PTR, textes passés au d100,
+Version 3 (30/11/2026) : Esquive (ESQ) à la place des évasions de PTR, textes passés au d100,
 règles fausses, Réaction Imprévisible, Calmant, `allowDuplicate`, règles d'équipe (lot `pe-v3`, §9) ;
-puis MdS de Précision / Évasion en dés, bonus de précision, chat (§10) ; enfin lancer de Poké Ball,
+puis MdS de Précision / Esquive en dés, bonus de précision, chat (§10) ; enfin lancer de Poké Ball,
 Frost Slash, Lame d'Air (§11).
 
 ## 1. Livraison et import
@@ -16,7 +16,7 @@ Frost Slash, Lame d'Air (§11).
 |---|---|
 | `packs/_import/pe-classes-base` | 7 Classes + 35 Traits (`feats`), 20 Capacités de Trait (`moves`), 12 Effets (`effects`), 23 Aptitudes (`capabilities`), leurs dossiers ; 7 marqueurs de suppression (Effets remplacés par les règles d'équipe) ; 1 correctif de l'Aptitude Télépathe |
 | `packs/_import/pe-d100` | 841 correctifs champ par champ (un fichier `d100.patches.json` par pack) dans `moves` (801), `effects` (22), `maneuvers` (10), `abilities` (4), `items` (3), `edges` (1) : passage au d100 (§5), source « PE » des 3 Capacités communes, Ordre : Résilience |
-| `packs/_import/pe-v3` | 345 correctifs (un fichier `v3.patches.json` par pack) : Évasion (ÉVA), textes au d100, règles fausses, Traits (§9), bonus de précision (§10), Frost Slash et Lame d'Air (§11) |
+| `packs/_import/pe-v3` | 345 correctifs (un fichier `v3.patches.json` par pack) : Esquive (ESQ), textes au d100, règles fausses, Traits (§9), bonus de précision (§10), Frost Slash et Lame d'Air (§11) |
 
 **Importer** (Foundry fermé, depuis la racine du dépôt) :
 
@@ -74,7 +74,7 @@ précision ; `Migration119Rules` (§11.2) donne ses règles à Frost Slash.
 | Conseils Critiques | +10 = critique sur 85+ ; l'Effet porte maintenant `critRange` +10 (échelle d100, §5) |
 | Condition de Victoire | Remplacé par « À toi de jouer ! » |
 | refocus | « concentrer » (texte d'ambiance de Conseils Critiques) ; ajouté au lexique et au vérificateur |
-| Puissance Autoritaire | Table des 8 jauges dans le Trait et la Capacité : 1 PV, 2 Attaque, 3 Défense, 4 Attaque Spéciale, 5 Défense Spéciale, 6 Vitesse, 7 Précision (PRE), 8 Évasion (ÉVA) |
+| Puissance Autoritaire | Table des 8 jauges dans le Trait et la Capacité : 1 PV, 2 Attaque, 3 Défense, 4 Attaque Spéciale, 5 Défense Spéciale, 6 Vitesse, 7 Précision (PRE), 8 Esquive (ESQ) |
 | Tiens-toi prêt ! | +10 en Initiative (`system.modifiers.initiative.mod`) au lieu de la Vitesse |
 | Nature Combattante | Slug `nature-combattante` : se cumule avec le STAB de type (`epopee-stab`) ; valeur `@actor.system.stab` |
 | Se préparer au pire | « en ignorant leurs limites de portée » retiré |
@@ -82,12 +82,12 @@ précision ; `Migration119Rules` (§11.2) donne ses règles à Frost Slash.
 | Sous les feux des projecteurs | « Si vous déplacez ainsi votre propre initiative alors que c'est votre tour, celui-ci prend fin. » |
 | Suggestion | « tant que vous êtes conscient **et** à X m ou moins » |
 | Toucher Mental | Description de l'Aptitude Télépathe alignée sur celle du Trait (canal mental, pensées simples, jet de Concentration) ; le Trait dit « un Pokémon ou un Dresseur » |
-| `fr.json` | `SKILL.dexterity` = « Habileté » ; « Moments d'Éclat » (fiche et Entraînement) ; « Évasion » conservé |
+| `fr.json` | `SKILL.dexterity` = « Habileté » ; « Moments d'Éclat » (fiche et Entraînement) ; « Esquive » conservé |
 | Lecture de combat | 9 m (`Range 9`) |
 | Portées | `Range 15` pour toute Capacité de Trait visant un Pokémon ou un personnage (En avant !, Tiens-toi prêt !, À toi de jouer !, Exercice Fougueux, Calmant, Conseils Critiques, Coup Parfait, Réaction Imprévisible (autre cible), Suggestion) ; les Ordres l'avaient déjà |
 | Seuils `ApplyEffect`, CA 1 à 9 | Convertis en `5t - 5` (§5) |
 | Calmant | Effet remplacé par le texte fourni ; plus de limite 1/tour ni de jet DD 50 |
-| Évasion (ÉVA) | Remplace « Esquive » dans tous les textes du lot et le lexique |
+| Esquive (ESQ) | Terme du lexique : la version 3 employait « Évasion (ÉVA) », remplacé le 20/12/2026 par le lot `pe-esquive-esq` |
 | Fréquence des Traits | `Static` pour tout Trait qui donne une Capacité : c'est la Capacité qui décompte |
 | Source « PE » | Aussi sur Lutte, Réaction et Garde (lot `pe-d100`) |
 
@@ -125,7 +125,7 @@ données par le Trait (`GrantItem`) ; mot-clé `Soutien` quand elles visent un a
 | Intello | Connaissances Studieuses | +20 permanent en Concentration<br>Choix de 2 compétences de Connaissance, +20 permanent chacune | Rien n'empêche de choisir deux fois la même compétence |
 | Intello | Coup Parfait | Capacité « Coup Parfait » → Effet avec choix de la statistique (+1 MdS) | Déclenchement (passif traité par une Capacité) |
 | Combattant | Nature Combattante | +STAB (@actor.system.stab) à tous les jets de dégâts, cumulé avec le STAB de type<br>Donne la Capacité Rengorgement | — |
-| Combattant | Bonne Préparation | +1 à tous les modes de déplacement<br>+1 aux dégâts par MdS (valeur absolue, 5 statistiques + Précision (PRE) + Évasion (ÉVA)) | — |
+| Combattant | Bonne Préparation | +1 à tous les modes de déplacement<br>+1 aux dégâts par MdS (valeur absolue, 5 statistiques + Précision (PRE) + Esquive (ESQ)) | — |
 | Combattant | Réaction Imprévisible | Capacité « Réaction Imprévisible » (vous êtes visé) → Effet : PV temporaires = nombre de MdS choisi × Fragment de PV<br>Capacité « Réaction Imprévisible (autre cible) » → Effet sur le personnage visé : difficulté du jet de précision +2 × nombre de MdS choisi (sélecteur evasion) | Retrait des MdS sur la fiche |
 | Combattant | Puissance Autoritaire | Capacité-carte « Puissance Autoritaire » avec jet 4d8 intégré et table des 8 jauges | Application des MdS |
 | Combattant | Sursaut de Combat | — | Économie d'actions non suivie par le système |
@@ -159,7 +159,7 @@ remplacent, le lot les supprime.
 | Règle **`ResetUses`** (recharge des usages à la création) | `rules/rule-element/reset-uses.js` | En avant ! |
 | **Compteur des Traits** (type `feat` suivi, dé de la fiche = décompte + discussion, étiquette d'usages sur les listes) | `usage/engine.js`, `item/feat/document.js`, `item-display-partial.hbs` | — (aucun Trait limité sans Capacité dans ce lot) |
 | Fréquences : période **`1/tour`** (recharge au début du tour de l'acteur) et jetons français | `usage/frequency.js`, `usage/engine.js`, `scripts/hooks/usage.js` | — (Calmant n'est plus limité) |
-| Mot-clé **`Soutien`** (`Ally`) : pas d'Évasion opposée par un non-ennemi | `system/check/attack.js`, `keywords` dans `static/lang/*.json` | 7 Capacités de soutien |
+| Mot-clé **`Soutien`** (`Ally`) : pas d'Esquive opposée par un non-ennemi | `system/check/attack.js`, `keywords` dans `static/lang/*.json` | 7 Capacités de soutien |
 | Option de jet `move:contest:<style>` | `item/move/document.js` | Esthétique |
 | Options de jet `travel`, `travel:navigation`, `travel:terrain:<id>`, `travel:pace:<id>` sur le jet du Navigateur | `travel/navigation.js`, `actor/base.js` (`extraRollOptions`) | Passage sûr |
 | **Relais MJ** pour créer des Effets sur un acteur que l'utilisateur ne possède pas (§6.1) | `system/gm-relay.js` ; `item/move/document.js`, `item/effect-types/effect/document.js`, `message/damage.js` | Calmant, Réaction Imprévisible (autre cible)… |
@@ -181,7 +181,7 @@ Désormais un modificateur sans slug est propre à son objet : +10. Même cause 
 d'un Trait multiple, et pour Nature Combattante qui reprenait volontairement le slug du STAB.
 
 Ordre : Résilience avait un second défaut : ses +5 portaient sur les trois évasions de PTR, qu'aucun
-jet de l'Épopée ne lit. Le lot `pe-d100` les remplace par +5 en Évasion (ÉVA)
+jet de l'Épopée ne lit. Le lot `pe-d100` les remplace par +5 en Esquive (ESQ)
 (`system.secondaryStats.esquive.mod.mod`).
 
 ## 5. Coups critiques et passage au d100
@@ -222,7 +222,7 @@ d'origine. Les 7 Capacités « toujours critique » restent volontairement à +1
 ### 5.3 Reste en d20 (non converti, à trancher)
 
 - ~~**Textes** des Capacités~~ : réécrits en version 3 (§9.2).
-- ~~**Évasions de PTR**~~ : converties en Évasion (ÉVA) en version 3 (§9.1).
+- ~~**Évasions de PTR**~~ : converties en Esquive (ESQ) en version 3 (§9.1).
 - ~~**Modificateurs de précision**~~ (`acBonus`, `attack-roll` ±1/±2) : MdS de Précision ou
   valeurs ×5 en version 3 (§10.2).
 - ~~**Réaction Imprévisible**~~ : +5 par MdS en version 3.
@@ -290,9 +290,11 @@ version 2 et de `pe-d100` (détail et listes : `packs/_import/pe-v3/README.md`),
 345 documents en tout. Import simulé sur une copie des packs : 345 correctifs, 0 conflit ; second
 passage : rien à faire. Vérificateur : 0 erreur, 0 avertissement sur les deux lots.
 
-### 9.1 Évasion (ÉVA) au lieu des évasions de PTR
+### 9.1 Esquive (ESQ) au lieu des évasions de PTR
 
-Le jet de précision ne lit que l'Évasion (ÉVA) (`system.secondaryStats.esquive`) et les
+> Le 20/12/2026, le terme « Évasion (ÉVA) » employé par cette version est remplacé partout par « Esquive (ESQ) » (lot `pe-esquive-esq`).
+
+Le jet de précision ne lit que l'Esquive (ESQ) (`system.secondaryStats.esquive`) et les
 `FlatModifier` `evasion`. Les trois évasions de PTR (`system.modifiers.evasion.physical / special /
 speed`) ne changeaient rien.
 
@@ -302,16 +304,16 @@ speed`) ne changeaient rien.
   inchangé (Focus (Evasion) garde +5, « +5 à une statistique »). Une seule conversion,
   `convertItemEvasionToEsquive` (`migration/d100.js`), sert au lot et à `Migration117Esquive`, qui
   traite aussi les objets des acteurs et les évasions saisies sur les fiches (la plus haute, ×5,
-  ajoutée au modificateur d'Évasion (ÉVA) ; les trois remises à 0).
+  ajoutée au modificateur d'Esquive (ESQ) ; les trois remises à 0).
 - **Textes (101 documents)** : tout modificateur d'évasion chiffré, avec ou sans règle, passe au
-  d100 et devient « Évasion (ÉVA) » (« +1 Evasion » → « +5 Évasion (ÉVA) », « +2 to Speed Evasion »
-  → « +10 to Évasion (ÉVA) », « -2 penalty to Evasion » → « -10 penalty to Évasion (ÉVA) ») ; les
+  d100 et devient « Esquive (ESQ) » (« +1 Evasion » → « +5 Esquive (ESQ) », « +2 to Speed Evasion »
+  → « +10 to Esquive (ESQ) », « -2 penalty to Evasion » → « -10 penalty to Esquive (ESQ) ») ; les
   textes français qui disaient « Esquive » aussi (Coupe-Vent, Mur Fumigène +2 → +10 ; Voile Sable
-  « +1 MdS d'Esquive » → « +5 en Évasion (ÉVA) » ; Anticipation, Ordre : Résilience, Réaction : le
+  « +1 MdS d'Esquive » → « +5 en Esquive (ESQ) » ; Anticipation, Ordre : Résilience, Réaction : le
   nom seul).
-- **Effets génériques** renommés Évasion +5 / -5 / +10 / -10 (slugs inchangés), avec un texte.
-- **Code** : l'Esprit (variante playtest) donnait ±1 aux trois évasions → ±5 en Évasion (ÉVA) ;
-  libellés Endurci (+5 critique et portée d'effet, +5 Évasion (ÉVA)) ; le vérificateur signale tout
+- **Effets génériques** renommés Esquive +5 / -5 / +10 / -10 (slugs inchangés), avec un texte.
+- **Code** : l'Esprit (variante playtest) donnait ±1 aux trois évasions → ±5 en Esquive (ESQ) ;
+  libellés Endurci (+5 critique et portée d'effet, +5 Esquive (ESQ)) ; le vérificateur signale tout
   chemin `system.modifiers.evasion.*`.
 
 ### 9.2 Seuils d20 dans les textes
@@ -354,9 +356,9 @@ speed`) ne changeaient rien.
 | `GrantItem` lit `allowDuplicate` (§6.2) ; l'éditeur n'écrit plus que `allowduplicate` | `grant-item/rule-element.js`, `item/sheet/rule-elements/grant-item-form.js` |
 | Règles d'équipe : le Dresseur se lit dans le dossier du Pokémon (« Party » d'un dossier de Dresseur → ce Dresseur, « Box » → aucun), puis ses drapeaux, puis le personnage du seul joueur propriétaire. Rafraîchies quand le Pokémon change de dossier, de propriétaire ou de drapeaux, quand un Dresseur change de dossier, quand un dossier est renommé ou déplacé, quand un joueur change de personnage ; tokens non liés compris | `actor/pokemon/party.js` (nouveau, pur), `actor/pokemon/document.js` (`partyTrainer`), `scripts/hooks/trainer-pokemon-sync.js`, `message/damage.js` (Finis-le !) |
 | Une CA ou une base de dégâts vide (`""`) valait 0 : 24 Capacités (Tachyon Cutter « cannot miss », Max Knuckle, Guardian of Alola, Shadow Mist…) faisaient un jet de précision CA 0. Vide = pas de jet, comme `--` | `item/move/accuracy.js` (nouveau), `item/move/document.js`, `system/check/attack.js` |
-| Évasion (ÉVA) : conversion, Migration117, schéma 0.117, Esprit, Endurci | `migration/d100.js`, `migration/migrations/117-esquive.js`, `migration/runner/base.js`, `actor/pokemon/document.js`, `static/lang/*.json` |
+| Esquive (ESQ) : conversion, Migration117, schéma 0.117, Esprit, Endurci | `migration/d100.js`, `migration/migrations/117-esquive.js`, `migration/runner/base.js`, `actor/pokemon/document.js`, `static/lang/*.json` |
 | Vérificateur : `allowDuplicate` n'est plus une erreur (avertissement si les deux orthographes se contredisent) ; évasions de PTR signalées | `scripts/check-content.mjs` |
-| Tests : 9 cas (Évasion, Dresseur de l'équipe, CA) | `scripts/test-d100.mjs` ; les 13 suites `test-*.mjs` passent |
+| Tests : 9 cas (Esquive, Dresseur de l'équipe, CA) | `scripts/test-d100.mjs` ; les 13 suites `test-*.mjs` passent |
 
 ### 9.6 Préfixe `effect-`
 
@@ -374,8 +376,8 @@ Voir §10.5 (les points de la première version de cette liste sont traités ou 
 
 ### 9.9 À regarder dans Foundry
 
-1. Lancer le monde en MJ : migration 0.117 (résumé affiché). Un Pokémon avec Sand Veil : Évasion
-   (ÉVA) +5 sur la fiche ; un Effet « Évasion -10 » posé : -10.
+1. Lancer le monde en MJ : migration 0.117 (résumé affiché). Un Pokémon avec Sand Veil : Esquive
+   (ESQ) +5 sur la fiche ; un Effet « Esquive -10 » posé : -10.
 2. Réaction Imprévisible (autre cible), 2 MdS : difficulté du jet de précision +10.
 3. Calmant sur un PNJ : pas de jet, bouton « Utiliser », Confus posé.
 4. Donner deux fois le même Trait : avertissement « déjà accordé », pas de doublon.
@@ -387,7 +389,7 @@ Voir §10.5 (les points de la première version de cette liste sont traités ou 
 Même lot `pe-v3` (pas encore importé sur le poste : il a été régénéré avec ces ajouts), schéma
 **0.118**.
 
-### 10.1 MdS de Précision (PRE) et d'Évasion (ÉVA) : un dé par MdS
+### 10.1 MdS de Précision (PRE) et d'Esquive (ESQ) : un dé par MdS
 
 Elles valaient ±1 chacune sur le d100. Comme les MdS des autres statistiques, chacune est
 maintenant un dé, selon le niveau de celui qui la porte (`MDS_DIE_BY_LEVEL`, déjà utilisé pour les
@@ -396,9 +398,9 @@ N MdS = Nd. Une MdS négative retire les dés.
 
 - **Précision** : les dés de l'attaquant sont écrits dans la formule du jet de précision
   (« 1d100 + 2d4 + 15 »), ils apparaissent dans le détail du jet sur la carte.
-- **Évasion** : les dés de la cible, à son propre niveau (comme les MdS défensives sur les dégâts),
-  sont lancés au moment du jet et ajoutés à la difficulté de cette cible, sur une ligne « MdS Évasion
-  (ÉVA) +2d4 : 5 ». Pas de dés contre une cible Vulnérable, une cible d'une Capacité de soutien
+- **Esquive** : les dés de la cible, à son propre niveau (comme les MdS défensives sur les dégâts),
+  sont lancés au moment du jet et ajoutés à la difficulté de cette cible, sur une ligne « MdS Esquive
+  (ESQ) +2d4 : 5 ». Pas de dés contre une cible Vulnérable, une cible d'une Capacité de soutien
   alliée, ni sur soi.
 - Le total de la statistique (fiche, `secondaryStats.<clé>.total`) ne compte plus les MdS ; la jauge
   de la fiche affiche les dés (« 2d4 »), comme pour les autres statistiques.
@@ -472,7 +474,7 @@ valeurs d20, les évasions de PTR de la fiche de Dresseur (masquées).
 
 1. Migration 0.118 au lancement (résumé affiché).
 2. Un Pokémon niveau 25 à +2 MdS de Précision : jet « 1d100 + 2d6 + … ». Une cible à -1 MdS
-   d'Évasion : ligne « MdS Évasion (ÉVA) -1d… » dans sa difficulté.
+   d'Esquive : ligne « MdS Esquive (ESQ) -1d… » dans sa difficulté.
 3. Mud-Slap touche : la cible a -1 MdS de Précision sur sa jauge.
 4. Icône de Calmant : carte dans le chat, « Utiliser » pose Confus sur la cible.
 5. Un Trait envoyé dans le chat, en thème clair puis sombre : titre, texte et pied lisibles.
@@ -487,9 +489,9 @@ Le lancer se résout maintenant comme le jet de précision d'une Capacité :
 
 - jet : 1d100 + Précision (PRE) du lanceur + les dés de ses MdS de Précision, à son niveau
   (« 1d100 + 1d4 + 5 ») ; les modificateurs `pokeball-throw` / `attack-roll` comme avant ;
-- difficulté : **CA 15** + Évasion (ÉVA) de la cible + les dés de ses MdS d'Évasion, à son niveau,
-  et ses modificateurs `evasion` ; -10 si elle est prise en tenaille ; sans Évasion si elle est
-  Vulnérable. La carte l'affiche comme pour une Capacité (« Évasion de … »).
+- difficulté : **CA 15** + Esquive (ESQ) de la cible + les dés de ses MdS d'Esquive, à son niveau,
+  et ses modificateurs `evasion` ; -10 si elle est prise en tenaille ; sans Esquive si elle est
+  Vulnérable. La carte l'affiche comme pour une Capacité (« Esquive de … »).
 
 Avant, le lancer prenait l'ancien `acBonus` de PTR (vide depuis le §10.2) et la CA 4 de PTR comme
 malus sur le d100, contre l'évasion de Vitesse de PTR : il touchait presque toujours. La CA 4 de PTR
@@ -538,8 +540,8 @@ lancer).
 ### 11.5 À regarder dans Foundry
 
 1. Migration 0.119 au lancement (résumé affiché).
-2. Lancer une Poké Ball sur un Pokémon à +1 MdS d'Évasion : difficulté « Évasion de … » = 15 + son
-   Évasion (ÉVA) + 1 dé ; un lanceur à +1 MdS de Précision : « 1d100 + 1d… » sur la carte.
+2. Lancer une Poké Ball sur un Pokémon à +1 MdS d'Esquive : difficulté « Esquive de … » = 15 + son
+   Esquive (ESQ) + 1 dé ; un lanceur à +1 MdS de Précision : « 1d100 + 1d… » sur la carte.
 3. Frost Slash : la fenêtre de jet montre la case « Utilisée en Capacité de passage (Pass) ».
    Cochée : étiquette sur la carte, critique dès 85 ; décochée : Gelé sur 90+ à l'application des
    dégâts.

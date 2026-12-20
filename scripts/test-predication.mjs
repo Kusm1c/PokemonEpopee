@@ -33,5 +33,23 @@ test("compound statements wrap comparisons", () => {
     assert.equal(check({ or: [{ gte: ["move:damage-base", 10] }, "target:flanked"] }, ["move:damage-base:4", "target:flanked"]), true);
 });
 
+test("a trailing + or - compares the number of the same option (self:level:10+)", () => {
+    assert.equal(check("self:level:10+", ["self:level:12"]), true);
+    assert.equal(check("self:level:10+", ["self:level:10"]), true);
+    assert.equal(check("self:level:10+", ["self:level:9"]), false);
+    assert.equal(check("self:level:10-", ["self:level:9"]), true);
+    assert.equal(check("target:distance:4+", ["target:distance:6"]), true);
+    assert.equal(check("self:level:10+", []), false);
+});
+
+test("the suffix reads only the option itself, not a longer one", () => {
+    assert.equal(check("self:level:10+", ["self:level:max:20"]), false);
+});
+
+test("a suffix inside a compound statement", () => {
+    assert.equal(check({ and: ["self:level:20+", "self:gender:female"] }, ["self:level:25", "self:gender:female"]), true);
+    assert.equal(check({ and: ["self:level:20+", "self:gender:female"] }, ["self:level:25", "self:gender:male"]), false);
+});
+
 if (failures) { console.error(`\n${failures} test(s) failed`); process.exit(1); }
 console.log("\nAll predication tests passed.");

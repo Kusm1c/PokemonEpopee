@@ -7,6 +7,8 @@ import { processGrantDeletions } from "../rules/rule-element/grant-item/helper.j
 import { sluggify } from "../../util/misc.js"
 import { fixAssetPath } from "../../util/asset-paths.js";
 import { GrantItemRuleElement } from "../rules/rule-element/grant-item/rule-element.js";
+import { applyContentI18n } from "../system/content-i18n.js";
+import { refusesStatus } from "../environment/rules.js";
 
 class PTUItem extends Item {
 
@@ -29,13 +31,23 @@ class PTUItem extends Item {
         if (stored != null && typeof stored !== "string") {
             console.warn(`PokemonEpopee | ${this.uuid}: system.slug is ${typeof stored}, falling back to the name.`);
         }
-        return sluggify(this.name);
+        return sluggify(this.baseName);
+    }
+
+    /** The stored name, whatever language the item is shown in (see content-i18n.js). */
+    get baseName() {
+        return this._source?.name ?? this.name;
     }
 
     get grantedBy() {
       // return this.flags.pe.grantedBy ? this.actor?.items.get(this.flags.pe.grantedBy.id) : null;
       const id = this.flags.pe.grantedBy?.id ?? "";
       return ((id === this.id) ? null : (this.actor?.items.get(id) ?? null));
+    }
+
+    /** Put here by a MassApplyEffect rule (rules/rule-element/mass-apply-effect.js). */
+    get isMassApplyEffect() {
+        return !!this.flags?.pe?.massApplyEffect;
     }
 
     get grantedBySameType() {
@@ -105,6 +117,8 @@ class PTUItem extends Item {
     prepareBaseData() {
         // Shown right even straight from a compendium; what is stored is left as it is.
         this.img = fixAssetPath(this.img);
+        // Shown in the client's language (French or English); the stored fields are kept.
+        applyContentI18n(this);
         this.flags.pe = foundry.utils.mergeObject({ rulesSelections: {} }, this.flags.pe ?? {});
 
         this.flags.pe = foundry.utils.mergeObject(this.flags.pe ?? {}, {
@@ -182,6 +196,18 @@ class PTUItem extends Item {
         return Array.from(toReturn).sort();
     }
 
+    /**
+     * Retrieve additional roll options that are based on the interaction between this item and a target.
+     * For example, a move which is super effective against the target would want to include an additional
+     * "super-effective" roll option when calculating damage.
+     * 
+     * These should be VERY minimal, since we don't want to constantly have to recalculate things if they
+     * don't actually depend on the target or affect a roll.
+     */
+    getRollOptionsWithTarget(target, domains = []) {
+        return [];
+    }
+
     /** @override */
     getRollData() {
         return { actor: this.actor, item: this };
@@ -229,6 +255,11 @@ class PTUItem extends Item {
         const outputSources = [];
 
         for (const source of sources) {
+            // Champ Électrifié / Champ Brumeux (environment/rules.js): the status does not land.
+            if (source.type === "condition" && refusesStatus(actor, source.system?.slug || sluggify(source.name ?? ""))) {
+                ui.notifications.info(localize("PTU.Epopee.Environment.Notify.StatusRefused", { name: source.name, actor: actor.name }));
+                continue;
+            }
             if (!validTypes.includes(source.type)) {
                 ui.notifications.error(localize("PTU.Epopee.Notify.CannotAdd", { type: game.i18n.localize(`TYPES.Item.${source.type}`), actor: actor.name }));
                 return [];
@@ -309,6 +340,17 @@ class PTUItem extends Item {
         const actor = context.parent;
         if (actor) {
             const items = ids.flatMap((id) => actor.items.get(id) ?? []);
+
+            // An Effect put by a MassApplyEffect rule (or by the weather window) goes away with
+            // its source; deleting it by hand would only see it come back.
+            if (!context.massApplyEffect && !context.globalEffect) {
+                for (const item of [...items]) {
+                    if (!item.flags?.pe?.massApplyEffect && !item.flags?.pe?.globalEffect) continue;
+                    ui.notifications.warn(localize("PTU.Epopee.Notify.AppliedByRule", { name: item.name }));
+                    items.splice(items.indexOf(item), 1);
+                    ids = ids.filter((id) => id !== item.id);
+                }
+            }
 
             for (const item of [...items]) {
                 for (const rule of item.rules) {

@@ -1,0 +1,16 @@
+{
+  "_id": "peEnvDossier0001",
+  "_key": "!folders!peEnvDossier0001",
+  "name": "Environnement",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 50000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "systemId": "pe",
+    "coreVersion": "14.368"
+  }
+}

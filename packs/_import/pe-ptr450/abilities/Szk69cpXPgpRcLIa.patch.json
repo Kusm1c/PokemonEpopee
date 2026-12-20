@@ -1,0 +1,62 @@
+{
+  "_id": "Szk69cpXPgpRcLIa",
+  "_key": "!items!Szk69cpXPgpRcLIa",
+  "name": "Orichalcum Pulse",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvClimSoleil1"
+    },
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "ActiveEffectLike",
+          "path": "system.stats.atk.stage.mod",
+          "mode": "add",
+          "value": 1,
+          "predicate": [
+            "environment:weather:sunny"
+          ],
+          "phase": "applyAEs",
+          "priority": null
+        },
+        {
+          "key": "ActiveEffectLike",
+          "path": "system.stats.atk.stage.mod",
+          "mode": "add",
+          "value": -1,
+          "predicate": [
+            "environment:weather:snowstorm"
+          ],
+          "phase": "applyAEs",
+          "priority": null
+        }
+      ]
+    },
+    {
+      "path": "system.effect",
+      "expect": "Connection - Sunny Day. The user uses Sunny Day as a Trainer or Pokémon Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While in Sunny weather, this Pokemon gains +1 Attack Combat Stages. While in Hail, this Pokemon loses -1 CS Attack Combat Stages.",
+      "set": "<p><strong>Connection:</strong> Sunny Day. As a Trainer or Pokémon Action, the Pokémon uses Sunny Day, ignoring its Frequency, as if the Move were on its Movelist.</p><p>The Weather becomes @UUID[Compendium.pe.effects.Item.peEnvClimSoleil1]{Sunny} for 5 rounds, or 8 if it holds a Heat Rock. It replaces the Weather in play.</p><p>Sunny: Fire-type Moves +2 damage Combat Stages, Water-type Moves -2 damage Combat Stages.</p><p><strong>Bonus:</strong> in Sunny Weather, the Pokémon gains +1 Attack Combat Stage; in a Snowstorm, it loses 1 Attack Combat Stage.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p><strong>Connexion :</strong> Zénith. Par une Action de Dresseur ou de Pokémon, le Pokémon lance Zénith sans tenir compte de sa fréquence, comme s'il connaissait la Capacité.</p><p>Le Climat devient @UUID[Compendium.pe.effects.Item.peEnvClimSoleil1]{Ensoleillé} pendant 5 tours, 8 s'il tient une Roche Chaude. Il remplace le Climat en jeu.</p><p>Ensoleillé : Capacités Feu +2 MdS de dégâts, Capacités Eau -2 MdS de dégâts.</p><p><strong>Bonus :</strong> par Climat Ensoleillé, le Pokémon gagne +1 MdS d'Attaque ; dans une Tempête de Neige, il perd 1 MdS d'Attaque.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

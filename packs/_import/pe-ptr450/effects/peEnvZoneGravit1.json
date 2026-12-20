@@ -1,0 +1,90 @@
+{
+  "_id": "peEnvZoneGravit1",
+  "_key": "!items!peEnvZoneGravit1",
+  "name": "Gravité",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/PsychicIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Zone.</strong> Les Zones se cumulent. Lancée par une Capacité, elle dure 5 tours.</p><ul><li>Les Pokémon qui volent ou lévitent se posent : tous touchent le sol (Champs compris).</li><li>Le type Vol et la Lévitation n'immunisent plus aux Capacités Sol.</li><li>Les Capacités aériennes ne peuvent pas être utilisées (à appliquer à la main).</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:gravity"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:zone:gravity"
+      }
+    ],
+    "enabled": true,
+    "slug": "gravité",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "zone",
+        "key": "gravity",
+        "duration": 5
+      },
+      "i18n": {
+        "fr": {
+          "name": "Gravité"
+        },
+        "en": {
+          "name": "Gravity",
+          "system": {
+            "effect": "<p><strong>Zone.</strong> Zones stack. When a Move starts one, it lasts 5 rounds.</p><ul><li>Pokémon that fly or levitate land: everyone touches the ground (Terrains included).</li><li>Flying-types and Levitate no longer grant immunity to Ground-type Moves.</li><li>Airborne Moves cannot be used (to apply by hand).</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

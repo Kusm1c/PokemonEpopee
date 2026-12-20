@@ -1,63 +1,54 @@
-import { Progress } from "../../../util/progress.js";
 import { localize } from "../../i18n.js";
-import { PokemonGenerator } from "../../actor/pokemon/generator.js";
+import { sluggify } from "../../../util/misc.js";
+import { contentLang } from "../../system/content-i18n.js";
+import { speciesTooltipHtml } from "../../item/species/labels.js";
+import { DEX_STATES, dexState, nextDexState, setDexStates, sharedDex } from "./shared-dex.js";
 
+/** Index fields the grid needs: the full documents are only loaded to open a sheet. */
+const FIELDS = ["system.number", "system.form", "system.types", "system.snippet", "system.sprite",
+    "flags.pe.i18n.fr.system.snippet", "flags.pe.i18n.en.system.snippet"];
+/** Shown only for a species whose sprite does not exist at all. */
+const MISSING = "/systems/pe/static/css/images/icons/dex_icon.png";
+/** Sprites loading at once in the background, once the visible ones are on screen. */
+const BACKGROUND_CONCURRENCY = 6;
+
+/**
+ * Epopee: the Pokédex, shared by the whole table (see shared-dex.js).
+ *
+ * Left click opens the species sheet; right click cycles Unknown -> Seen -> Captured ->
+ * Unknown. Hovering a seen or captured species shows its name, types and snippet.
+ *
+ * Sprites: each image points straight at its file - no request beforehand to test which
+ * file exists, no placeholder while waiting. The ones on screen get their `src` first
+ * (IntersectionObserver), the rest follow in the background a few at a time, so that
+ * scrolling finds them ready. A file that does not exist falls back to the next candidate
+ * extension, then to the Pokédex icon. What loaded is remembered for the session.
+ */
 class PTUDexSheet extends FormApplication {
-    static speciesArtCache = new Map();
-    static speciesMap = new Map();
+    /** dexSlug -> {id, uuid, name, number, form, types, snippet, sprite} */
+    static entries = new Map();
+    static loading = null;
+    /** dexSlug -> the image that loaded, for the rest of the session. */
+    static resolved = new Map();
+    /** The extension that worked last: tried first for the next sprite. */
+    static preferredExtension = null;
 
     constructor(actor, ballStyle, options = {}) {
-        super(actor, options);
+        super(actor ?? {}, options);
         this.ballStyle = ballStyle;
 
-        /** @type {PTUActor} */
-        this.actor = this.object;
-        if (!this.allowedTypes.includes(this.actor.type)) throw Error(`Actor type ${this.actor.type} is not allowed for this sheet.`);
+        /** @type {PTUActor|null} kept for the Trainer sheet's button; the Pokédex is shared. */
+        this.actor = actor ?? null;
+        if (this.actor && !this.allowedTypes.includes(this.actor.type)) throw Error(`Actor type ${this.actor.type} is not allowed for this sheet.`);
 
         this.hideSeen = false;
         this.hideOwned = false;
         this.hideUnknown = false;
         this.filter = "";
 
-        if (PTUDexSheet.speciesArtCache.size === 0) PTUDexSheet.speciesArtCache = new Map();
-        if (PTUDexSheet.speciesMap.size === 0) {
-            new Promise(
-                async (resolve, reject) => {
-                    const packs = Object.entries(game.settings.get("pe", "compendiumBrowserPacks")["species"]).reduce((acc, [id, value]) => {
-                        if(id === "pe.species") {
-                            if(value.load === false) acc = acc.filter(id => id !== "pe.species")
-                            return acc;
-                        }
-                        if(value?.load) acc.push(id);
-                        return acc;
-                    }, ["pe.species"]) 
-                    if (packs.length === 0) return ui.notifications.error(localize("PTU.Epopee.Notify.NoSpeciesPack"));
-                    const docs = [];
-                    for(const packId of packs) {
-                        const pack = game.packs.get(packId);
-                        if(!pack) continue;
-                        docs.push(...(await pack.getDocuments()));
-                    };
-                    resolve(docs);
-                }
-            ).then(docs => this.speciesDocs = docs)
-                .then(docs => docs.reduce((map, s) => {
-                    map.set(s.dexSlug, s);
-                    return map;
-                }, new Map()))
-                .then(map => PTUDexSheet.speciesMap = map)
-                .then(() => this._addWorldSpecies())
-                .then(() => this.render(true));
-        } else {
-            this._addWorldSpecies();
-            this.speciesDocs = Array.from(PTUDexSheet.speciesMap.values());
-        }
-    }
-
-    /** Epopee: species created in the world show too, without a reload. */
-    _addWorldSpecies() {
-        for (const species of game.items.filter(i => i.type === "species")) PTUDexSheet.speciesMap.set(species.dexSlug, species);
-        this.speciesDocs = Array.from(PTUDexSheet.speciesMap.values());
+        PTUDexSheet.load().then(() => {
+            if (this.rendered) this.render(false);
+        });
     }
 
     get allowedTypes() {
@@ -67,17 +58,86 @@ class PTUDexSheet extends FormApplication {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             title: "PTU.DexSheet.Title",
+            id: "pe-pokedex",
             classes: ["pe", "sheet", "gen8", "dex"],
             width: 625,
             height: 775,
             template: 'systems/pe/static/templates/apps/dex-sheet.hbs',
-            resizable: false,
+            resizable: true,
             submitOnChange: true,
-            submitOnClose: true,
+            submitOnClose: false,
             closeOnSubmit: false,
-            //tabs: [{ navSelector: ".tabs", contentSelector: ".sheet-body", initial: "description" }]
         });
     };
+
+    /** The species of every Pokédex compendium, from their index (light), then the world's. */
+    static load({ force = false } = {}) {
+        if (this.loading && !force) return this.loading;
+        this.loading = (async () => {
+            const settings = game.settings.get("pe", "compendiumBrowserPacks")?.["species"] ?? {};
+            const packs = Object.entries(settings).reduce((acc, [id, value]) => {
+                if (id === "pe.species") {
+                    if (value?.load === false) acc = acc.filter(p => p !== "pe.species");
+                    return acc;
+                }
+                if (value?.load) acc.push(id);
+                return acc;
+            }, ["pe.species"]);
+            if (packs.length === 0) {
+                ui.notifications.error(localize("PTU.Epopee.Notify.NoSpeciesPack"));
+                return;
+            }
+            const entries = new Map();
+            for (const packId of packs) {
+                const pack = game.packs.get(packId);
+                if (!pack) continue;
+                const index = await pack.getIndex({ fields: FIELDS });
+                for (const entry of index) {
+                    if (entry.type !== "species") continue;
+                    const uuid = entry.uuid ?? `Compendium.${pack.collection}.Item.${entry._id}`;
+                    entries.set(sluggify(entry.peBaseName ?? entry.name), this._entry(entry, uuid));
+                }
+            }
+            this.entries = entries;
+            this._addWorldSpecies();
+        })();
+        return this.loading;
+    }
+
+    static _entry(source, uuid) {
+        const system = source.system ?? {};
+        // The Dex keys species by their stored name; the name and snippet shown are localised.
+        const lang = contentLang();
+        const i18n = source.flags?.pe?.i18n ?? {};
+        return {
+            id: sluggify(source.peBaseName ?? source._source?.name ?? source.name),
+            uuid,
+            name: source.name,
+            number: Number(system.number) || 0,
+            form: system.form ?? "",
+            types: system.types ?? [],
+            snippet: i18n[lang]?.system?.snippet || i18n.en?.system?.snippet || system.snippet || "",
+            sprite: system.sprite ?? {}
+        };
+    }
+
+    /** Epopee: species created in the world show too, without a reload. */
+    static _addWorldSpecies() {
+        for (const species of game.items.filter(i => i.type === "species")) {
+            this.entries.set(species.dexSlug, this._entry(species, species.uuid));
+        }
+    }
+
+    /** The files a species' sprite may be in, most likely first (same names as PTUSpecies#getImagePath). */
+    static imageCandidates(entry) {
+        if (entry.sprite?.default) return [entry.sprite.default];
+        const dir = String(game.settings.get("pe", "generation.defaultImageDirectory") ?? "");
+        const useName = game.settings.get("pe", "generation.defaultPokemonImageNameType");
+        const extension = String(game.settings.get("pe", "generation.defaultImageExtension") ?? "png").replace(/^\./, "");
+        const base = `${dir.startsWith("/") ? "" : "/"}${dir}${dir.endsWith("/") ? "" : "/"}${useName ? entry.id : String(entry.number).padStart(3, "0")}${entry.form ? `_${entry.form}` : ""}`;
+        const extensions = [...new Set([this.preferredExtension, extension, "webp", "png"].filter(Boolean))];
+        return extensions.map(ext => `${base}.${ext}`);
+    }
 
     /** @override */
     _canDragStart(selector) {
@@ -90,38 +150,48 @@ class PTUDexSheet extends FormApplication {
 
     async getData() {
         const data = super.getData();
-
         data.ballStyle = this.ballStyle;
+        data.isGM = game.user.isGM;
 
-        const dex = foundry.utils.duplicate(this.object.system.dex);
-        const seen = new Set(dex.seen);
-        const owned = new Set(dex.owned);
+        PTUDexSheet._addWorldSpecies();
+        const dex = sharedDex();
+        const total = [...PTUDexSheet.entries.values()]
+            .map((entry) => {
+                const state = dexState(entry.id, dex);
+                return {
+                    id: entry.id,
+                    uuid: entry.uuid,
+                    name: entry.name,
+                    number: entry.number,
+                    state,
+                    seen: state === DEX_STATES.SEEN,
+                    owned: state === DEX_STATES.OWNED,
+                    known: state !== DEX_STATES.UNKNOWN,
+                    src: PTUDexSheet.resolved.get(entry.id) ?? "",
+                    candidates: JSON.stringify(PTUDexSheet.imageCandidates(entry))
+                };
+            })
+            .sort((a, b) => a.number - b.number || a.name.localeCompare(b.name));
 
-        data.dex = {
-            seen: [],
-            owned: [],
-            total: []
+        let selected = total;
+        if (this.hideSeen) selected = selected.filter(s => !s.seen);
+        if (this.hideOwned) selected = selected.filter(s => !s.owned);
+        if (this.hideUnknown) selected = selected.filter(s => s.known);
+        if (this.filter) {
+            const filter = this.filter.toLowerCase();
+            // A player cannot find an unknown species by typing its name.
+            selected = selected.filter(s => (s.known || game.user.isGM) && s.name.toLowerCase().includes(filter));
         }
-
-        data.dex.total = (this.speciesDocs ?? [])
-            .map((species) => ({
-                img: PTUDexSheet.speciesArtCache.get(species.dexSlug) ?? "/systems/pe/static/css/images/icons/dex_icon.png",
-                id: species.dexSlug,
-                name: Handlebars.helpers.formatSlug(species.dexSlug),
-                number: species.system.number,
-                seen: seen.has(species.dexSlug),
-                owned: owned.has(species.dexSlug)
-            }))
-            .sort((a, b) => a.number - b.number);
-
-        data.dex.selected = data.dex.total;
-        if (this.hideSeen) data.dex.selected = data.dex.selected.filter(s => !s.seen);
-        if (this.hideOwned) data.dex.selected = data.dex.selected.filter(s => !s.owned);
-        if (this.hideUnknown) data.dex.selected = data.dex.selected.filter(s => s.seen || s.owned);
-        if (this.filter) data.dex.selected = data.dex.selected.filter(s => s.name.toLowerCase().includes(this.filter.toLowerCase()));
 
         return {
             ...data,
+            dex: {
+                total,
+                selected,
+                seenCount: total.filter(s => s.seen).length,
+                ownedCount: total.filter(s => s.owned).length,
+                loaded: PTUDexSheet.entries.size > 0
+            },
             hideSeen: this.hideSeen,
             hideOwned: this.hideOwned,
             hideUnknown: this.hideUnknown,
@@ -129,11 +199,19 @@ class PTUDexSheet extends FormApplication {
         };
     }
 
+    /** @override Keep the grid where it was when the window is drawn again. */
+    async _render(force, options) {
+        const scroll = this.element?.find?.(".dex-grid")?.scrollTop?.() ?? 0;
+        await super._render(force, options);
+        if (scroll) this.element.find(".dex-grid").scrollTop(scroll);
+    }
+
     /** @override */
     activateListeners($html) {
         super.activateListeners($html);
 
-        $html.find(".dex-item").on("click contextmenu", this._onClickDexItem.bind(this));
+        $html.find(".dex-item").on("click", this._onOpenSpecies.bind(this));
+        $html.find(".dex-item").on("contextmenu", this._onCycleState.bind(this));
 
         let timeoutId;
         $html.find("input[name='search']").on("keyup", () => {
@@ -142,82 +220,149 @@ class PTUDexSheet extends FormApplication {
         });
 
         const search = $html.find("input[name='search']")[0];
-        search.focus(); search.value = ""; search.value = this.filter;
+        if (search) {
+            search.focus(); search.value = ""; search.value = this.filter;
+        }
 
-        if (PTUDexSheet.speciesMap?.size > 0 && PTUDexSheet.speciesArtCache.size == 0) this._lazyLoadImages();
+        this._loadImages($html[0]);
     }
 
-    _onClickDexItem(event) {
-        const target = event.currentTarget;
-        const id = target.dataset.id;
-        if (!id) return;
-
-        const isSeen = target.classList.contains("seen");
-        const isOwned = target.classList.contains("owned");
-
-        const positive = event.which === 1;
-        if (isOwned && positive) return;
-        if (isOwned && !positive) {
-            this.actor.update({
-                [`system.dex.owned`]: this.actor.system.dex.owned.filter(s => s !== id),
-                [`system.dex.seen`]: this.actor.system.dex.seen.concat(id)
-            });
-            target.classList.remove("owned");
-            target.classList.add("seen");
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Unowned", { name: Handlebars.helpers.formatSlug(id) }))
-        }
-        if (isSeen && positive) {
-            this.actor.update({
-                [`system.dex.seen`]: this.actor.system.dex.seen.filter(s => s !== id),
-                [`system.dex.owned`]: this.actor.system.dex.owned.concat(id)
-            });
-            target.classList.remove("seen");
-            target.classList.add("owned");
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Owned", { name: Handlebars.helpers.formatSlug(id) }))
-        }
-        if (isSeen && !positive) {
-            this.actor.update({
-                [`system.dex.seen`]: this.actor.system.dex.seen.filter(s => s !== id)
-            });
-            target.classList.remove("seen");
-            $(target).find(".dex-item-name").text("???");
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Unseen", { name: Handlebars.helpers.formatSlug(id) }))
-        }
-        if (!isSeen && !isOwned && positive) {
-            this.actor.update({
-                [`system.dex.seen`]: this.actor.system.dex.seen.concat(id)
-            });
-            target.classList.add("seen");
-            $(target).find(".dex-item-name").text(Handlebars.helpers.formatSlug(id));
-            return //ui.notifications.info(game.i18n.format("PTU.DexSheet.Notifications.Seen", { name: Handlebars.helpers.formatSlug(id) }))
-        }
+    /** @override */
+    async close(options) {
+        this._observer?.disconnect();
+        this._background = null;
+        return super.close(options);
     }
 
-    async _lazyLoadImages() {
-        if (!PTUDexSheet.speciesMap) return;
+    async _onOpenSpecies(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const state = Number(element.dataset.state);
+        if (state === DEX_STATES.UNKNOWN && !game.user.isGM) {
+            return ui.notifications.info(localize("PTU.Epopee.Apps.Dex.UnknownSpecies"));
+        }
+        const species = await fromUuid(element.dataset.uuid);
+        species?.sheet.render(true);
+    }
 
-        const promises = [];
-        const elements = this.element.find(".dex-item-img");
+    async _onCycleState(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const state = nextDexState(Number(element.dataset.state));
+        // Shown at once; every open Pokédex follows when the GM has written it.
+        PTUDexSheet.applyState(element, state);
+        await setDexStates({ slug: element.dataset.id, state });
+    }
 
-        for (let i = 0; i < elements.length; i++) {
-            const element = elements[i];
-            const slug = element.dataset.id ?? element.parentElement?.dataset.id;
-            if (!slug) continue;
+    /** Put one grid cell in a state, without drawing the window again. */
+    static applyState(element, state) {
+        const entry = PTUDexSheet.entries.get(element.dataset.id);
+        element.dataset.state = String(state);
+        element.classList.toggle("seen", state === DEX_STATES.SEEN);
+        element.classList.toggle("owned", state === DEX_STATES.OWNED);
+        const name = element.querySelector(".dex-item-name");
+        if (name) name.textContent = state !== DEX_STATES.UNKNOWN || game.user.isGM ? entry?.name ?? name.textContent : "???";
+        // Its tooltip says something else now (or nothing): built again on the next hover.
+        if ($(element).hasClass("tooltipstered")) $(element).tooltipster("destroy");
+    }
 
-            const species = PTUDexSheet.speciesMap.get(slug);
-            if (!species) continue;
+    /** The shared Pokédex changed: follow it in place, or redraw when a filter hides cells. */
+    refreshStates() {
+        if (!this.rendered) return;
+        if (this.hideSeen || this.hideOwned || this.hideUnknown) return this.render(false);
+        const dex = sharedDex();
+        for (const element of this.element.find(".dex-item")) {
+            const state = dexState(element.dataset.id, dex);
+            if (Number(element.dataset.state) !== state) PTUDexSheet.applyState(element, state);
+        }
+        this.element.find(".dex-count-seen").text(dex.seen.size);
+        this.element.find(".dex-count-owned").text(dex.owned.size);
+    }
 
-            const imgPromise = PokemonGenerator.getImage(species)
-                .then(img => PTUDexSheet.speciesArtCache.set(slug, img ?? "/systems/pe/static/css/images/icons/dex_icon.png"))
-                .then(() => this.element.find(`.dex-item[data-id="${slug}"] .dex-item-img img`).attr("src", PTUDexSheet.speciesArtCache.get(slug)))
+    /* -------------------------------------------- */
+    /*  Sprites                                     */
+    /* -------------------------------------------- */
 
-            promises.push(imgPromise);
+    _loadImages(root) {
+        this._observer?.disconnect();
+        const grid = root.querySelector(".dex-grid");
+        if (!grid) return;
+        const images = [...grid.querySelectorAll(".dex-item-img img")];
+        for (const img of images) {
+            img.addEventListener("load", () => this._onImageLoad(img));
+            img.addEventListener("error", () => this._onImageError(img));
+            if (img.complete && img.getAttribute("src")) img.classList.add("loaded");
+        }
+        const pending = images.filter(img => !img.getAttribute("src"));
+        if (!pending.length) return;
 
-            if (promises.length >= 50 || i === elements.length - 1) {
-                await Promise.all(promises);
-                promises.length = 0;
+        // On screen first, as soon as they are.
+        this._observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                this._observer.unobserve(entry.target);
+                this._start(entry.target, "high");
             }
-        }
+        }, { root: grid, rootMargin: "240px 0px" });
+        for (const img of pending) this._observer.observe(img);
+
+        // Then the rest, a few at a time, while nothing else is asked of the browser. An
+        // image always ends on a "load": its sprite, or the Pokédex icon once no file exists.
+        const background = { queue: pending, active: 0 };
+        this._background = background;
+        const pump = () => {
+            if (this._background !== background) return;
+            while (background.active < BACKGROUND_CONCURRENCY && background.queue.length) {
+                const img = background.queue.shift();
+                if (img.getAttribute("src") || !img.isConnected) continue;
+                background.active++;
+                img.addEventListener("load", () => {
+                    background.active--;
+                    (window.requestIdleCallback ?? setTimeout)(pump);
+                }, { once: true });
+                this._start(img, "low");
+            }
+        };
+        // Let the visible ones go first.
+        setTimeout(pump, 400);
+    }
+
+    /** Point an image at its next candidate file. */
+    _start(img, priority) {
+        if (img.getAttribute("src")) return;
+        const candidates = JSON.parse(img.dataset.candidates || "[]");
+        const index = Number(img.dataset.index ?? 0);
+        if (index >= candidates.length) return this._missing(img);
+        img.fetchPriority = priority;
+        img.dataset.index = String(index);
+        img.src = candidates[index];
+    }
+
+    _onImageLoad(img) {
+        img.classList.add("loaded");
+        const id = img.closest(".dex-item")?.dataset.id;
+        if (!id || img.dataset.exhausted) return;
+        PTUDexSheet.resolved.set(id, img.getAttribute("src"));
+        const extension = /\.(\w+)$/.exec(img.getAttribute("src") ?? "")?.[1];
+        if (extension) PTUDexSheet.preferredExtension = extension;
+        this._observer?.unobserve(img);
+    }
+
+    _onImageError(img) {
+        if (img.dataset.exhausted) return;
+        const candidates = JSON.parse(img.dataset.candidates || "[]");
+        const next = Number(img.dataset.index ?? 0) + 1;
+        if (next >= candidates.length) return this._missing(img);
+        img.dataset.index = String(next);
+        img.src = candidates[next];
+    }
+
+    _missing(img) {
+        img.dataset.exhausted = "1";
+        img.classList.add("missing", "loaded");
+        img.src = MISSING;
+        const id = img.closest(".dex-item")?.dataset.id;
+        if (id) PTUDexSheet.resolved.set(id, MISSING);
     }
 
     async _updateObject(event, formData) {
@@ -228,5 +373,12 @@ class PTUDexSheet extends FormApplication {
         this.render(true);
     }
 }
+
+// Every open Pokédex follows the shared one.
+Hooks.on("pe.dexChanged", () => {
+    for (const app of Object.values(ui.windows)) {
+        if (app instanceof PTUDexSheet) app.refreshStates();
+    }
+});
 
 export { PTUDexSheet }

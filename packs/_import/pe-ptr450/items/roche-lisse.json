@@ -1,0 +1,67 @@
+{
+  "_id": "peRocheLisse0001",
+  "_key": "!items!peRocheLisse0001",
+  "name": "Roche Lisse",
+  "type": "item",
+  "img": "systems/pe/static/images/item_icons/smooth rock.webp",
+  "system": {
+    "origin": "",
+    "effect": "<p>Objet tenu. Quand son porteur lance la Tempête de Sable (Tempête de Sable, Sable Volant…), le Climat dure 8 tours au lieu de 5 (la fenêtre Météo le propose d'elle-même).</p><p>Revente : 2 000 ₽.</p>",
+    "snippet": "",
+    "rules": [],
+    "enabled": true,
+    "slug": "roche-lisse",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "Held Item",
+      "Weather"
+    ],
+    "uses": {
+      "spent": 0
+    },
+    "quantity": 1,
+    "category": "",
+    "cost": "",
+    "consumable": false,
+    "subtype": "",
+    "container": false,
+    "heldSlot": "",
+    "free": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "i18n": {
+        "fr": {
+          "name": "Roche Lisse"
+        },
+        "en": {
+          "name": "Smooth Rock",
+          "system": {
+            "effect": "<p>Held Item. When its holder starts a Sandstorm (Sandstorm, Sand Stream…), the Weather lasts 8 rounds instead of 5 (the Weather window offers it by itself).</p><p>Resale: 2,000 ₽.</p>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

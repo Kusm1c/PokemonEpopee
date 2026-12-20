@@ -4,6 +4,7 @@ import { localize } from "../../i18n.js";
 import { sourceUuidOf } from "../../system/compendium-sync.js";
 import { RULE_ELEMENT_FORMS, RuleElementForm } from "./rule-elements/index.js";
 import { activateBallListeners, ballTabData } from "./ball-tab.js";
+import { routeLocalizedUpdate } from "../../system/content-i18n.js";
 
 class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
     /** @override */
@@ -197,12 +198,12 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             html.find("a[data-action='regenerate-slug']").click(() => {
                 if(this._submitting) return;
 
-                slugInput.value = sluggify(this.item.name);
+                slugInput.value = sluggify(this.item.baseName ?? this.item.name);
                 const event = new Event("change");
                 slugInput.dispatchEvent(event);
             });
             if(!slugInput.value) {
-                slugInput.value = sluggify(this.item.name);
+                slugInput.value = sluggify(this.item.baseName ?? this.item.name);
                 const event = new Event("change");
                 slugInput.dispatchEvent(event);
             }
@@ -287,7 +288,8 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             expanded.system.rules = rules;
         }
 
-        return super._updateObject(event, foundry.utils.flattenObject(expanded));
+        // A text shown in the client's language is saved in that language (content-i18n.js).
+        return super._updateObject(event, routeLocalizedUpdate(this.item, foundry.utils.flattenObject(expanded)));
     }
 }
 

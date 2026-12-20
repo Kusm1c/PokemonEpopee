@@ -109,7 +109,11 @@ function evaluateBonus(bonus, {
         case "per-level-gap": return scaled(Math.floor(Math.max(0, allyLevel - targetLevel) / (number > 0 ? number : 10)));
         case "target-level-max": return yes(number > 0 && targetLevel <= number);
         case "target-movement-min": return yes(number > 0 && movement >= number);
-        case "weather": return yes(weather && has([weather]));
+        // Several weathers may be in play (Climate Control): any of them counts.
+        case "weather": {
+            const active = [].concat(weather ?? []).filter(Boolean);
+            return yes(active.length > 0 && has(active));
+        }
         case "roll-option": {
             const option = String(bonus.arg ?? "").trim();
             return yes(option && new Set(options).has(option));

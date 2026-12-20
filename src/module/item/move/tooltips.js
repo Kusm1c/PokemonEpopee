@@ -131,4 +131,66 @@ function listenForTagTooltips() {
     $(document).on("mouseleave mousedown", tags, cancelWait);
 }
 
-export { activateMoveTooltips, listenForTagTooltips };
+/* -------------------------------------------- */
+/*  Tooltips built on the first hover           */
+/* -------------------------------------------- */
+
+/**
+ * Epopee: tags whose tooltip comes from what they point at - an item's snippet, a
+ * species' types - built when the pointer first rests on one, not when the page is
+ * drawn. `build` returns the HTML, or null when there is nothing to show.
+ * @type {{selector: string, build: (tag: HTMLElement) => Promise<string|null>|string|null}[]}
+ */
+const lazyTips = [];
+
+function registerLazyTooltip(selector, build) {
+    lazyTips.push({ selector, build });
+}
+
+/** Once for the whole page, after every lazy tooltip has been registered. */
+function listenForLazyTooltips() {
+    const theme = "tooltipster-shadow ball-themes";
+    const selector = lazyTips.map((tip) => tip.selector).join(", ");
+    if (!selector) return;
+    $(document).on("mouseenter", selector, async (event) => {
+        const tag = event.currentTarget;
+        // A tag that explains itself keeps its own tooltip.
+        if (tag.matches(".pe-help, .pe-preview")) return;
+        tag.dataset.peTipHover = "1";
+        if ($(tag).hasClass("tooltipstered")) return wait(tag);
+        if (tag.dataset.peTip === "none") return;
+
+        const tip = lazyTips.find((t) => tag.matches(t.selector));
+        let content = null;
+        try {
+            content = await tip?.build(tag);
+        } catch (error) {
+            console.warn("PokemonEpopee | tooltip:", error);
+        }
+        if (!content) {
+            tag.dataset.peTip = "none";
+            return;
+        }
+        if (!tag.isConnected || $(tag).hasClass("tooltipstered")) return;
+        // Foundry's own tooltip on a content link would open on top of this one.
+        if (tag.dataset.tooltip) {
+            tag.dataset.peCoreTooltip = tag.dataset.tooltip;
+            delete tag.dataset.tooltip;
+        }
+        $(tag).tooltipster({
+            ...TRIGGERS,
+            theme: `${theme} pe-tag-tooltip pe-snippet-tooltip`,
+            side: ["top", "bottom", "right", "left"],
+            content,
+            contentAsHTML: true,
+            maxWidth: 360
+        });
+        if (tag.dataset.peTipHover) wait(tag);
+    });
+    $(document).on("mouseleave mousedown", selector, (event) => {
+        delete event.currentTarget.dataset.peTipHover;
+        cancelWait();
+    });
+}
+
+export { activateMoveTooltips, listenForTagTooltips, registerLazyTooltip, listenForLazyTooltips };

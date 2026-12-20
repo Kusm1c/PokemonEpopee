@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "UMrn1csxFsoMatFC",
+    "_key": "!items!UMrn1csxFsoMatFC",
+    "name": "Lilliputh.",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "L'utilisateur gagne +20 d'Esquive, et la taille de l'utilisateur est modifiée à Petit pour le reste de la rencontre. *Confère : Rétractable @UUID[Compendium.pe.capabilities.Item.fMjX7EV6NN5Iu5a5]",
+        "set": "L'utilisateur gagne +20 en Évasion (ÉVA), et la taille de l'utilisateur est modifiée à Petit pour le reste de la rencontre. *Confère : Rétractable @UUID[Compendium.pe.capabilities.Item.fMjX7EV6NN5Iu5a5]"
+      }
+    ]
+  },
+  {
+    "_id": "TbqvNIqswHYAVHOW",
+    "_key": "!items!TbqvNIqswHYAVHOW",
+    "name": "Puissance",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "L'utilisateur devient Motivé. En étant Motivé, la Chance de Coup Critique est augmentée de 10, ou +85 si la Chance de Coup Critique n'est pas augmentée.",
+        "set": "L'utilisateur devient Motivé. En étant Motivé, la Chance de Coup Critique est augmentée de 10, ou 85+ si la Chance de Coup Critique n'est pas augmentée."
+      }
+    ]
+  },
+  {
+    "_id": "f25cGYvLApdYt14w",
+    "_key": "!items!f25cGYvLApdYt14w",
+    "name": "Feu d’Enfer",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Feu d'Enfer Brûle la cible. ignore l'Esquive de la cible s'il n'y a aucun autre combattant, terrain difficile ou obstacle à moins de 2 mètres de la cible.",
+        "set": "Feu d'Enfer Brûle la cible. ignore l'Évasion (ÉVA) de la cible s'il n'y a aucun autre combattant, terrain difficile ou obstacle à moins de 2 mètres de la cible."
+      }
+    ]
+  },
+  {
+    "_id": "xkb0LIHiVO23Vo1a",
+    "_key": "!items!xkb0LIHiVO23Vo1a",
+    "name": "Élecanon",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "Paralyse la cible. Élecanon ignore l'Esquive de la cible s'il n'y a aucun autre combattant, ni aucun Terrain Accidenté ou Terrain Bloquant à 2 mètres ou moins de la cible.",
+        "set": "Paralyse la cible. Élecanon ignore l'Évasion (ÉVA) de la cible s'il n'y a aucun autre combattant, ni aucun Terrain Accidenté ou Terrain Bloquant à 2 mètres ou moins de la cible."
+      }
+    ]
+  }
+]

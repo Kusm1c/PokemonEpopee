@@ -43,11 +43,16 @@ Plages déjà prises : 1-1025 et 1204 (officiels), 1500-1698 (Insurgence), 1987-
   (26003 → `SPOILER03 de Teleta`). Vaut aussi pour les nouvelles espèces, pour brouiller les pistes.
 - Espèce découverte : `<Nom français> de Teleta` (Opermine, Golgopathe).
 - `system.dexentry` ne nomme jamais l'espèce d'origine ni les secrets d'un hex.
+- Nom anglais (`flags.pe.i18n.en.name`) : `Teletan <nom anglais>` (Teletan Binacle) ou
+  `Teletan SPOILER<NN>` ; les textes anglais emploient le nom anglais de l'espèce.
+- Ce qu'un joueur voit d'une espèce qu'il n'a pas scannée (nom, textes, sprite…) se règle dans
+  le menu monde « Fiches d'espèce non scannées » : par défaut, nom et descriptions attendent le scan.
 
 **Révéler un nom** : renommer l'espèce dans le compendium sans toucher `_id`, `slug` ni numéro.
 Attention :
-- le Pokédex des Dresseurs (`system.dex`) est indexé sur le **nom** : une espèce « vue » ou
-  « possédée » sous le nom SPOILER devra être recochée ;
+- le Pokédex (commun à toute la table depuis le 20/12/2026, réglage monde `pe.pokedex`) est
+  indexé sur le **nom** : une espèce « vue » ou « capturée » sous le nom SPOILER devra être
+  recochée (clic droit dans le Pokédex) ;
 - les Pokémon déjà créés dans un monde gardent leur copie de l'ancienne espèce et leur nom.
 
 ## 4. Remplir la fiche
@@ -58,15 +63,26 @@ Attention :
 | `stats` | Échelle PTR (officiel ÷ 10). Variante : même total que l'original, réparti autrement. Évolution ajoutée : les stades existants ne changent pas, le nouveau gagne environ 4 à 6 points |
 | `abilities` | `basic` / `advanced` / `high`, chaque entrée `{slug, uuid}` vers `Compendium.pe.abilities.Item.<id>`. Structure proche de l'original, cohérente sur la lignée |
 | `capabilities` | `overland`, `swim`, `sky`, `levitate`, `burrow`, `highJump`, `longJump`, `power`, `naturewalk`, `other` (`{slug, uuid}`) |
-| `moves` | `level` (`level` = entier ou `"Evo"`), `machine`, `egg`, `tutor`. Retirer ce qui venait de l'ancien type, remplacer au même palier |
+| `moves` | `level` (`level` = entier ou `"Evo"`), `egg`, `tutor` (Capacités de Maîtrise, CT/CS comprises depuis le lot `pe-maitrise`) ; `machine` reste vide. Retirer ce qui venait de l'ancien type, remplacer au même palier |
 | `evolutions` | **Tous** les stades de la lignée, y compris soi-même, recopiés sur chaque fiche : `{uuid, slug, level, other: {restrictions: []}}` |
 | `size` | `sizeClass` : `Small`, `Medium`, `Large`, `Huge`, `Gigantic` |
 | `breeding` | `hatchRate: -1` pour un stade évolué |
 | `skills` | Partir de l'original ; `value` = nombre de dés, `modifier` = bonus (voir §5) |
 | `habitats` | `Forest`, `Cave`, `Beach`, `Ocean`, `Marsh`, `Mountain`… |
 | `img` | `/systems/pe/css/images/icons/dex_icon.png` |
+| `dexentry` | Paragraphes séparés par une ligne vide, **350 caractères au plus** chacun |
+| `snippet` | Résumé de **250 caractères au plus**, en français : types, habitats, comportement, régime, Capacité signature, taille. Affiché dans les info-bulles (Pokédex, liens) |
+| `research` | Notes du site The World of Pokémon (`notes`, `diet`, `care`, `caution`, `behavior` {temperament, disposition, response, category}…) ; vide pour une espèce inventée, ou rédigé à la main dans le même format |
+| `flags.pe.i18n` | **Français et anglais** (règle du 20/12/2026) : `fr` / `en` = `{ name, system: { dexentry, snippet, research: {...}, gameplay: { behavior } } }`. La fiche affiche la langue du client ; les champs stockés restent tels quels (voir `guide-redaction-effets.md` §5.1) |
+| `gameplay` | `behavior` : comportement MJ en HTML (Cible, Instinct, Sans ses Capacités, Repli, Hors combat, Règle sauvage ; liens `@UUID` vers les Capacités, avec des replis « à défaut » si le Pokémon ne les a pas) ; `guaranteedMoves` : `[{slug, uuid}]`, la Capacité qu'un sauvage connaît forcément s'il peut l'apprendre |
 
 Chaque Capacité, Talent et Aptitude doit exister dans son compendium.
+
+Pour une espèce **Teleta**, rien du site The World of Pokémon : ses textes trahiraient l'espèce
+d'origine. Ses textes (description, notes, alimentation, soins, précautions, comportement, notes
+du MJ) s'écrivent en français et en anglais dans `scripts/twop/authored/teleta.json`, que lit
+`build-species-lot.mjs`. Les notes du MJ (colonne Gameplay) peuvent nommer l'espèce d'origine ;
+les autres textes jamais.
 
 ## 5. Compétences
 
@@ -112,8 +128,12 @@ out.save(destination, lossless=True, exact=True)
    `!folders!<_id>`).
 2. `node scripts/check-content.mjs packs/_import/<lot>`
 3. Fermer Foundry, puis `.\scripts\pack-tools\pack.ps1 import <lot>`. Un document de même clé est
-   remplacé : un nouvel import écrase les retouches faites entre-temps dans Foundry.
-4. `git add -A packs static/images/sprites`, version de `system.json` augmentée, commit, push.
+   remplacé : un nouvel import écrase les retouches faites entre-temps dans Foundry. L'import
+   compacte le pack et le vérifie : s'il signale un pack incohérent, ne pas commiter.
+4. `.\scripts\pack-tools\pack.ps1 check all` (Foundry toujours fermé), puis
+   `git add -A packs static/images/sprites`, version de `system.json` augmentée, commit, push.
+   Jamais de commit de `packs/` avec Foundry ouvert : LevelDB y fusionne ses fichiers et le
+   commit emporte des `.ldb` à moitié écrits (le hook `scripts/git-hooks/pre-commit` le refuse).
 
 ### Modifier une espèce existante
 
@@ -133,4 +153,4 @@ Le mot-clé lié aux canons est `Aura` (celui de Mega Launcher) ; il n'existe pa
 1. Le dossier « Teleta » apparaît dans le compendium des espèces.
 2. Glisser une espèce sur une scène : sprite, types, stats, Talents, Capacités.
 3. Générer un Pokémon au-dessus du niveau d'évolution et vérifier la chaîne.
-4. Ouvrir le Pokédex d'un Dresseur : aucun nom non voulu.
+4. Ouvrir le Pokédex (commun) : aucun nom non voulu ; survol d'une espèce vue : nom, types, résumé.

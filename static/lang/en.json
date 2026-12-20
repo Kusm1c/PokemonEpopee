@@ -47,6 +47,7 @@
     "DamageBase": "Damage Base",
     "DamageBonus": "Damage Bonus",
     "ContestType": "Contest Type",
+    "LearnedFrom": "Learned From",
     "Quantity": "Quantity",
     "Cost": "Cost",
     "Notes": "Notes",
@@ -107,6 +108,8 @@
   "SPECIES.HighJump": "High Jump",
   "SPECIES.LongJump": "Long Jump",
   "SPECIES.Power": "Power",
+  "SPECIES.Intelligence": "Intelligence (1-10, 0 = Normal)",
+  "SPECIES.HumanSpeak": "Human Speak (1 = yes)",
   "SPECIES.Teleporter": "Teleporter",
   "SPECIES.Naturewalk": "Naturewalk",
   "SPECIES.Other": "Other Capabilities",
@@ -164,6 +167,181 @@
   },
   "PTU": {
     "Epopee": {
+      "Evolution": {
+        "Predicate": "Conditions",
+        "PredicateHint": "Optional predicate, on top of the level and the restriction: statements separated by commas (self:gender:female, item:moon-stone, party:species:<slug>, self:level:30+) or a JSON predicate. The generator only reads level and gender statements.",
+        "Complex": "complex condition",
+        "Level": "level {level}+",
+        "Gender": {
+          "male": "male",
+          "female": "female",
+          "genderless": "genderless"
+        },
+        "Item": "item: {item}",
+        "Party": "with {species} in the party",
+        "InvalidPredicate": "Invalid evolution condition, not saved: {text}"
+      },
+        "Aptitudes": {
+          "Title": "Aptitudes",
+          "NoRoll": "An Aptitude is a given: it applies with no roll and is not up for negotiation.",
+          "ExertTitle": "Going beyond",
+          "ExertRoll": "{skills} check",
+          "ExertRule": "Doing more than one's Aptitude is out of the ordinary: the GM asks for a skill check (a d20 per rank, +10 per rank) and sets the DC by how far it goes past the value above. Success is never a given.",
+          "Scale": "Scale from 1 to {max}",
+          "Yes": "Yes",
+          "No": "No",
+          "Mechanics": {
+            "Title": "Aptitudes: permanent modifiers",
+            "Hint": "The modifier is added to the Aptitude permanently (positive or negative), on top of the rules of items, Effects and Feats. Leave empty or at 0 to change nothing.",
+            "ShowAll": "Show every Aptitude",
+            "Hidden": "{count} Aptitude(s) not owned, hidden.",
+            "Reset": "Remove the manual modifier",
+            "Rules": "rules {value}",
+            "None": "No Aptitude owned.",
+            "HumanSpeakSpecies": "Per species",
+            "HumanSpeakYes": "Yes",
+            "HumanSpeakNo": "No"
+          },
+          "Size": {
+            "Title": "Size",
+            "Tiny": "Tiny",
+            "Small": "Small",
+            "Medium": "Medium",
+            "Large": "Large",
+            "Huge": "Huge",
+            "Gigantic": "Gigantic",
+            "Token": "{size} token",
+            "Desc": "The species' size category. It sizes the token by itself: nothing to set.",
+            "Real": "Actual height: {height}."
+          },
+          "Weight": {
+            "Title": "Weight",
+            "Class": "Class {n}",
+            "Desc": "The species' weight category. It belongs to the species (a modifier does not change it).",
+            "Real": "Actual weight: {weight}."
+          },
+          "Table": {
+            "power": {
+              "Title": "Average load carried",
+              "Beyond": "Past the scale (Power {max} = {kg} kg): the GM sets the load."
+            },
+            "intelligence": {
+              "Title": "Intelligence levels",
+              "Beyond": "Past the scale (Intelligence {max}): the GM sets it.",
+              "1": {
+                "Name": "Not the Ducklett that swims the farthest",
+                "Text": "long reaction time, unable to do the simplest tasks"
+              },
+              "2": {
+                "Name": "Simple-minded",
+                "Text": "can hardly string two ideas together, only reacts to what is in front of it"
+              },
+              "3": {
+                "Name": "Rather dopey",
+                "Text": "self-aware"
+              },
+              "4": {
+                "Name": "Not very clever",
+                "Text": "cannot do a task on its own but can follow others' orders"
+              },
+              "5": {
+                "Name": "Resourceful",
+                "Text": "manages simple tasks on its own: feeding, fleeing, finding shelter"
+              },
+              "6": {
+                "Name": "Normal",
+                "Text": "can make and build tools"
+              },
+              "7": {
+                "Name": "Superior",
+                "Text": "average, human intelligence"
+              },
+              "8": {
+                "Name": "Brilliant",
+                "Text": "reasons and plans ahead like a learned human, sets up its moves in advance"
+              },
+              "9": {
+                "Name": "Greatly superior",
+                "Text": "can act as a leader and act on its own"
+              },
+              "10": {
+                "Name": "Genius",
+                "Text": "supercomputer-like thought, understands the human language perfectly"
+              }
+            },
+            "size": {
+              "Title": "Size categories"
+            },
+            "weight": {
+              "Title": "Weight categories",
+              "1": "under 11 kg",
+              "2": "11 to 25 kg",
+              "3": "26 to 50 kg",
+              "4": "51 to 100 kg",
+              "5": "101 to 200 kg",
+              "6": "over 200 kg"
+            }
+          },
+          "Common": {
+            "overland": {
+              "Desc": "Distance the character walks with one movement action.",
+              "Ex1": "Covering more than {value} m with a single movement action (running start, sprint): Acrobatics check.",
+              "Ex2": "Holding that pace on slippery or cluttered ground without losing distance: Acrobatics check."
+            },
+            "swim": {
+              "Desc": "Distance the character swims with one movement action.",
+              "Ex1": "Swimming farther than {value} m with one movement action, or against a strong current: Athletics check.",
+              "Ex2": "Climbing up a waterfall or rapids: Athletics check."
+            },
+            "sky": {
+              "Desc": "Distance the character flies with one movement action.",
+              "Ex1": "Flying farther than {value} m with one movement action (dive, tailwind): Acrobatics check.",
+              "Ex2": "Turning sharply or holding course in a strong wind: Acrobatics check."
+            },
+            "levitate": {
+              "Desc": "Distance the character floats above the ground, without flying, with one movement action.",
+              "Ex1": "Floating farther than {value} m with one movement action: Acrobatics check.",
+              "Ex2": "Staying afloat above unstable ground or in a strong draft: Acrobatics check."
+            },
+            "burrow": {
+              "Desc": "Distance the character digs underground with one movement action.",
+              "Ex1": "Digging farther than {value} m with one movement action: Athletics check.",
+              "Ex2": "Digging through very hard ground (rock, ice): Athletics check."
+            },
+            "jump": {
+              "Desc": "Maximum height or length of a jump. A single value: the higher of the species' two, with no distinction between high and long jump.",
+              "Ex1": "Jumping higher or farther than {value} m: Acrobatics check.",
+              "Ex2": "Jumping from unstable footing or with no run-up: Acrobatics check."
+            },
+            "teleporter": {
+              "Desc": "Maximum distance of a teleport.",
+              "Ex1": "Teleporting beyond {value} m, or to a place out of sight: Focus check."
+            },
+            "throwingRange": {
+              "Desc": "Distance the character throws an object.",
+              "Ex1": "Throwing an object beyond {value} m: Athletics check.",
+              "Ex2": "Throwing a heavy object the usual distance: Athletics check."
+            },
+            "power": {
+              "Desc": "Raw strength, measured by the average load the character can carry (a little more if well trained). It is the GM's reference for what the character can push or how hard it hits. Fitting training can raise it, with the GM's approval.",
+              "Ex1": "Lifting, carrying or tearing free more than {kg} kg: Athletics check, DC by how far past the load it goes.",
+              "Ex2": "Pushing or pulling a mass too heavy for its carrying load: Athletics check."
+            },
+            "intelligence": {
+              "Desc": "Ability to form a simple thought: the average expected of every member of the species. The higher it is, the more the character acts on its own, without waiting for its Trainer's command, and the greater a threat the species is to an average Trainer.",
+              "Ex1": "Carrying out a task that takes more thought than its level allows (following a plan, understanding a mechanism): Focus check.",
+              "Ex2": "Improvising a ploy or strategy beyond a mind of that level: Guile check."
+            },
+            "humanSpeak": {
+              "Desc": "The character speaks the human language: it holds a real conversation, with no telepathy or translator. A species only has it if its lore justifies it (creation-myth creatures, psychic or wishing spirits); the GM can grant it to or take it from an individual in the Mechanics tab.",
+              "Ex1": "Passing for a human on the phone or in a crowd, or lying convincingly: Guile check.",
+              "Ex2": "Imitating a specific person's voice, or speaking a language the character has never heard: Guile check."
+            },
+            "naturewalk": {
+              "Desc": "The listed terrains are treated as normal terrain: they neither slow nor hinder the character."
+            }
+          }
+        },
         "TagHelp": {
           "Range": {
             "melee": "Targets a creature adjacent to the user.",
@@ -491,7 +669,7 @@
       "Precision": "Precision",
       "PrecisionAbbr": "PRÉ",
       "Esquive": "Evasiveness",
-      "EsquiveAbbr": "EVA",
+      "EsquiveAbbr": "ESQ",
       "Fragment": "Fragment: 25% of the stat, rounded up. HP is the exception: its Fragment is 5%, shown next to the health bar.",
       "CombatStages": "Combat Stages",
       "TabStatistics": "Statistics",
@@ -688,6 +866,41 @@
         }
       },
       "Environment": {
+        "Speaker": "Weather",
+        "RoundsLeft": "{n} round(s)",
+        "Forever": "until removed",
+        "Kind": {
+          "weather": "Weather",
+          "weatherPlural": "Weathers",
+          "field": "Field",
+          "zone": "Zone",
+          "fieldsAndZones": "Fields & Zones",
+          "other": "Global effect"
+        },
+        "Prompt": {
+          "Source": "Started by {source}",
+          "Duration": "Duration",
+          "Forever": "Until removed",
+          "Rounds": "rounds",
+          "DurationHint": "{base} rounds when a move or ability starts it, {extended} if its user holds the matching item (Roche, Champ'Duit).",
+          "Mode": "Applies to",
+          "Apply": "Apply",
+          "Refresh": "Already in play (ticked: replaced by the new one)",
+          "Replace": {
+            "weather": "Weathers in play (at most {limit}): tick the ones to remove",
+            "field": "Fields in play (at most {limit}): tick the ones to remove",
+            "zone": "Zones in play",
+            "null": "In play"
+          }
+        },
+        "Notify": {
+          "Missing": "Environment Effect not found: {uuid}",
+          "NoGm": "No GM connected: the weather cannot change.",
+          "Sent": "Request sent to the GM.",
+          "NotAnEffect": "Only an Effect can go in the weather window.",
+          "BlockedMove": "{name}: Psychic Terrain prevents Interrupt and Reaction moves on the ground.",
+          "StatusRefused": "{name} does not affect {actor} (field)."
+        },
         "Weather": {
           "sunny": "Sunny",
           "rainy": "Rainy",
@@ -710,6 +923,10 @@
           "tailwind": "Tailwind"
         },
         "Chat": {
+          "Start": "{name} is in play ({duration}){source}.",
+          "End": "{name} ends.",
+          "Heal": "{name} recovers {amount} HP ({effect}).",
+          "Hurt": "{name} loses {amount} HP ({effect}).",
           "WeatherStart": "The weather turns {name}.",
           "WeatherEnd": "The {name} weather clears up.",
           "FieldStart": "{name} spreads across the field.",
@@ -1268,6 +1485,7 @@
         }
       },
       "Notify": {
+        "AppliedByRule": "{name} comes from a rule or the weather window: remove it at its source.",
         "RestHealedRefilled": "{name}: healed {heal} HP, refilled {n} daily/scene use(s).",
         "RestHealed": "{name}: healed {heal} HP. Nothing to refill.",
         "SceneRefilled": "{name}: refilled {n} scene use(s) - {list}.",
@@ -1455,6 +1673,8 @@
         "CommonLoyaltyHint": "A Pokémon below this Loyalty sees the move locked. Trainers always have it."
       },
       "ItemList": {
+        "MassApplied": "Applied by a rule of another actor (MassApplyEffect)",
+        "GlobalEffect": "Applied by the weather window",
         "AddByName": "Add by name…",
         "NameNotFound": "Nothing is called “{name}”.",
         "AddSelfStage": "Add this species to its line",
@@ -1484,6 +1704,25 @@
         "DeleteEvolutionItem": "Delete Evolution Item"
       },
       "Rules": {
+        "MassApply": {
+          "Mode": "Targets",
+          "Range": "Range (m)",
+          "Alliance": "Side",
+          "IncludeSelf": "Also on the source",
+          "TargetPredicate": "Target predicate",
+          "TargetPredicateHint": "Tested against each target's roll options.",
+          "Modes": {
+            "party": "Trainer's party",
+            "allies": "Allies on the scene",
+            "enemies": "Enemies on the scene",
+            "emanation": "Aura (range)"
+          },
+          "Alliances": {
+            "all": "Everyone",
+            "allies": "Allies",
+            "enemies": "Enemies"
+          }
+        },
         "Multiple": "Multiple",
         "Complex": "Complex",
         "Single": "Single",
@@ -1538,7 +1777,7 @@
         "SunnyWeather": "Sunny Weather",
         "ColdWeather": "Cold Weather",
         "CombatStage": "CS {stat} ({stages})",
-        "EsquiveStages": "Évasion (ÉVA) CS {dice}: {total}",
+        "EsquiveStages": "Esquive (ESQ) CS {dice}: {total}",
         "SaveCheck": "Save Check Mod"
       },
       "Chat": {
@@ -1594,6 +1833,131 @@
         "DamageBase": "This move has a Damage Base of {db} ({dice}).",
         "Priority": "This move has Priority"
       },
+      "SpeciesSheet": {
+        "Tab": {
+          "Overview": "Overview",
+          "Innate": "Innate",
+          "Progression": "Progression"
+        },
+        "Category": "The {category} Pokémon",
+        "NoDescription": "No description yet.",
+        "Credit": "Research notes:",
+        "Section": {
+          "description": "Description",
+          "notes": "Research notes",
+          "behavior": "Behavior",
+          "diet": "Diet",
+          "care": "Care",
+          "caution": "Caution",
+          "didYouKnow": "Did you know?",
+          "scientific": "Scientific name",
+          "general": "General information",
+          "stats": "Stats",
+          "skills": "Skills",
+          "capabilities": "Capabilities"
+        },
+        "Genderless": "Genderless",
+        "Days": "{days} days",
+        "Custom": "Customization",
+        "Icon": "Icon",
+        "EditTexts": "Edit texts",
+        "EditTextsHint": "A blank line separates two paragraphs. Keep description paragraphs under 350 characters.",
+        "Snippet": "Snippet (250 characters at most)",
+        "Gameplay": "Gameplay",
+        "GmOnly": "(GM)",
+        "Guaranteed": "Guaranteed move (wild)",
+        "GuaranteedNone": "None.",
+        "GuaranteedHint": "A wild Pokémon of this species always knows it, if it can learn it. Drop a move here to add it.",
+        "GameplayEmpty": "No behavior yet.",
+        "EditGameplay": "Edit behavior (HTML)",
+        "Behavior": {
+          "gentle": "Gentle: skittish but friendly towards humans.",
+          "wary": "Wary: skittish and ambivalent towards humans; reacts to anything unexpected.",
+          "distrustful": "Distrustful: skittish and hostile towards humans; stays as far away as it can.",
+          "amicable": "Amicable: nonreactive and friendly towards humans, without seeking them out.",
+          "aloof": "Aloof: nonreactive; people nearby barely matter to it.",
+          "watchful": "Watchful: nonreactive but hostile to intruders, which it keeps an eye on.",
+          "friendly": "Friendly: bold and friendly; it likes being around humans.",
+          "curious": "Curious: bold; it approaches travelers to investigate them.",
+          "territorial": "Territorial: bold and hostile; it acts aggressively towards intruders."
+        },
+        "Response": {
+          "-2": "Always flees from danger.",
+          "-1": "Tends to flee from danger.",
+          "0": "May fight or flee.",
+          "1": "Tends to fight.",
+          "2": "Almost always fights."
+        },
+        "BehaviorScores": "(temperament {temperament} · disposition {disposition} · response {response})"
+      },
+      "SpeciesVisibility": {
+        "Name": "Unscanned species sheets",
+        "Label": "Configure",
+        "MenuHint": "What players see of a species sheet until they have scanned or captured it in the Pokédex. The GM sees everything.",
+        "Intro": "For each element of a species sheet, from when players see it. \"Seen\": the species was scanned in the Pokédex. \"Owned\": it was captured. The Pokédex permissions (Metagame) still decide whether the Innate and Progression tabs exist.",
+        "Unknown": "???",
+        "Locked": "Not yet recorded in the Pokédex.",
+        "Level": {
+          "always": "Always",
+          "seen": "Seen (scanned)",
+          "owned": "Owned",
+          "gm": "GM only"
+        },
+        "Group": {
+          "identity": "Identity",
+          "texts": "Descriptions",
+          "facts": "General information",
+          "game": "Game data"
+        },
+        "Element": {
+          "name": "Name (and other names)",
+          "sprite": "Sprite",
+          "types": "Types",
+          "snippet": "Summary",
+          "description": "Pokédex description and category",
+          "notes": "Research notes",
+          "behavior": "Behaviour",
+          "diet": "Diet",
+          "care": "Care",
+          "caution": "Caution",
+          "didYouKnow": "Did you know?",
+          "scientific": "Scientific name and etymology",
+          "habitat": "Habitats",
+          "physical": "Height and weight",
+          "breeding": "Breeding (egg groups, gender, hatching)",
+          "stats": "Stats",
+          "skills": "Skills",
+          "capabilities": "Capabilities",
+          "abilities": "Abilities",
+          "moves": "Moves",
+          "evolutions": "Evolutions",
+          "evolutionNames": "Names of unscanned evolutions"
+        },
+        "Hint": {
+          "name": "Replaced by \"???\", in the window and in tooltips.",
+          "sprite": "Replaced by a silhouette.",
+          "types": "",
+          "snippet": "The short text of tooltips.",
+          "description": "",
+          "notes": "From The World of Pokémon.",
+          "behavior": "",
+          "diet": "",
+          "care": "",
+          "caution": "",
+          "didYouKnow": "",
+          "scientific": "",
+          "habitat": "",
+          "physical": "",
+          "breeding": "",
+          "stats": "",
+          "skills": "",
+          "capabilities": "",
+          "abilities": "",
+          "moves": "",
+          "evolutions": "The whole line.",
+          "evolutionNames": "A stage of the line keeps \"???\" until it reaches this level itself."
+        }
+      },
       "Apps": {
         "JsonFiles": "JSON Files",
         "Dex": {
@@ -1601,8 +1965,14 @@
           "HideUnknown": "Hide Unknown",
           "HideSeen": "Hide Seen",
           "HideOwned": "Hide Owned",
-          "LeftClickHelp": "Left click a Pokémon to mark it from Unknown to Seen, or Seen to Owned",
-          "RightClickHelp": "Right click a Pokémon to mark it from Owned to Seen, or Seen to Unknown",
+          "LeftClickHelp": "Left click a Pokémon to open its species sheet",
+          "RightClickHelp": "Right click: Unknown → Seen → Owned → Unknown (one Pokédex for the whole table)",
+          "Seen": "Seen",
+          "Owned": "Owned",
+          "NoGm": "No GM connected: the shared Pokédex cannot be changed right now.",
+          "UnknownSpecies": "This species is still unknown: it must be seen first.",
+          "GmOnly": "GM only.",
+          "Migrated": "Shared Pokédex: {n} species taken over from the Trainers' Pokédex.",
           "NoResults": "No results found for \"{search}\"",
           "Loading": "Loading the Pokédex..."
         },
@@ -1665,6 +2035,16 @@
           "DeleteConfirm": "Are you sure you want to delete {name}?"
         },
         "Weather": {
+          "Hint": "Drag a weather, field or zone from the left (or any Effect) here. Only the actors of the combat in progress receive them, and those who join it.",
+          "InCombat": "Applied to the {n} actor(s) of the combat in progress.",
+          "NoCombat": "No combat in progress: nothing is applied yet.",
+          "OpenSheet": "Open its sheet",
+          "Add": "Put in play",
+          "EmptyLibrary": "No weather Effect in the compendium (import the pe-ptr450 lot).",
+          "Reload": "Reload the lists",
+          "ReloadShort": "Reload",
+          "RoundsHint": "Rounds left; empty = until removed. Counted at each new round of the combat.",
+          "DropHere": "Drop a weather, a field or a zone here.",
           "Title": "Weather",
           "SendToChat": "Send Effect to chat",
           "Delete": "Delete Effect"
@@ -1979,6 +2359,7 @@
           "Question": "Was the opposed Acrobatics check won?"
         },
         "Refused": {
+          "NoEnvironment": "This item names no weather, field or zone Effect (flags.pe.environmentEffect).",
           "NoCombat": "No combat is running.",
           "NoTarget": "Target a combatant of the current combat.",
           "OneTarget": "Target a single other combatant of the current combat.",
@@ -1994,6 +2375,7 @@
           "RoundStarted": "A combatant has already finished their turn this round."
         },
         "Tracker": {
+          "TrickRoomOpen": "Trick Room: from round {from}, until removed",
           "Value": "Initiative {value}",
           "After": "Right after {name}",
           "First": "First",
@@ -2080,6 +2462,16 @@
         "Status": "Status",
         "Physical": "Physical",
         "Special": "Special"
+      },
+      "LearnedFrom": {
+        "Auto": "Auto: ",
+        "Level": { "Label": "Level", "Hint": "Learned by level" },
+        "TM": { "Label": "TM/HM", "Hint": "Learned from a TM or HM" },
+        "Egg": { "Label": "Egg", "Hint": "Egg move" },
+        "Tutor": { "Label": "Mastery", "Hint": "Learned with Mastery (tutor)" },
+        "Grant": { "Label": "Granted", "Hint": "Granted by another item" },
+        "Alpha": { "Label": "Alpha", "Hint": "Alpha move" },
+        "Unknown": { "Label": "Unknown", "Hint": "Not on this species' move lists" }
       }
     },
 
@@ -2099,7 +2491,7 @@
     "IgnoringInjuries": "Ignoring Injuries",
     "HardenedEffect0": "Injuries beyond the 5th do not lower Maximum Hit Points",
     "HardenedEffect1": "+5 to Critical Hit and Effect Range",
-    "HardenedEffect2": "+5 Évasion (ÉVA) and +5 Initiative",
+    "HardenedEffect2": "+5 Esquive (ESQ) and +5 Initiative",
     "HardenedEffect3": "+5 Damage Reduction",
     "HardenedEffect4": "Immune to Loss of Hit Points (but not damage) from all effects",
     "HardenedEffect5": "Resist all damage one step further",
@@ -3068,6 +3460,9 @@
   "longJump": "Long Jump",
   "teleporter": "Teleporter",
   "power": "Power",
+  "intelligence": "Intelligence",
+  "jump": "Jump",
+  "humanSpeak": "Human Speak",
   "naturewalk": "Naturewalk",
   "weightClass": "Weight Class",
   "throwingRange": "Throwing Range",

@@ -8,6 +8,7 @@ import { esquiveValue, precisionBonus, secondaryStages } from "../../stats/secon
 import { mdsTerm } from "../../combat-math/formula.js";
 import { CAPTURE_BASE_DC, captureHpDifficulty } from "../../system/capture.js";
 import { ballBonusLines, ballBonuses, conditionText } from "../../system/ball-bonus.js";
+import { activeWeatherKeys } from "../../environment/global-effects.js";
 import { slugName } from "../sheet/ball-tab.js";
 
 /** PTR's AC 4 for a throw, on the d100 (5t - 5, like the moves' AC since schema 0.116). */
@@ -120,7 +121,7 @@ class PokeballItem extends PTUItemItem {
             targetLevel: Number(target.system.level?.current) || 0,
             allyLevel: Math.max(0, ...allyLevels),
             movement: Math.max(0, ...["Overland", "Swim", "Sky", "Burrow", "Levitate"].map(k => Number(capabilities[k]) || 0)),
-            weather: game.combat?.flags?.pe?.weather?.slug ?? "",
+            weather: activeWeatherKeys(),
             options
         };
     }

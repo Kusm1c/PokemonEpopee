@@ -6,6 +6,7 @@ import { MAX_MOVES_PER_KIND } from "../../actor/pokemon/config.js";
 import { matchesEntry, speciesStages, stageLabel } from "../../actor/pokemon/species-helpers.js";
 import { ABILITY_TIERS, abilitiesByTier } from "../../actor/pokemon/ability-tiers.js";
 import { speciesDiff } from "./species-diff.js";
+import { canEvolveInto, evolutionRollOptions } from "../../actor/pokemon/evolution.js";
 
 class LevelUpData {
     /**
@@ -231,6 +232,13 @@ class LevelUpData {
                 },
             }
 
+            // Evolution predicates (actor/pokemon/evolution.js) are tested at the NEW level, with the
+            // species of the Trainer's party.
+            const evolutionContext = {
+                level: this.level.new,
+                gender: this.pokemon.system.gender,
+                options: evolutionRollOptions(this.pokemon, this.level.new)
+            };
             for (let i = 0; i < this.pokemon.species.system.evolutions.length; i++) {
                 const evolution = this.pokemon.species.system.evolutions[i];
 
@@ -244,11 +252,9 @@ class LevelUpData {
                     continue;
                 }
 
-                if (evolution.other?.restrictions) {
-                    if (PokemonGenerator.isEvolutionRestricted(evolution, { gender: this.pokemon.system.gender })) continue;
-                }
+                if (!canEvolveInto(evolution, evolutionContext)) continue;
 
-                if (evolution.level <= this.level.new && this.pokemon.species.system.evolutions.findIndex(e => e.slug === (this.evolution?.slug ?? this.pokemon.species.slug)) < i) {
+                if (this.pokemon.species.system.evolutions.findIndex(e => e.slug === (this.evolution?.slug ?? this.pokemon.species.slug)) < i) {
                     this.evolutions.available.push({
                         uuid: evolution.uuid,
                         slug: evolution.slug,
@@ -402,6 +408,8 @@ class LevelUpData {
                 const source = (await fromUuid(move.uuid)).toObject();
                 // Learnt by levelling up: a Natural move, unless dropped on the Technical list.
                 source.system = { ...source.system, acquisition };
+                // Origine de Capacité: only moves the species learns by this level get here.
+                source.flags = { ...source.flags, pe: { ...source.flags?.pe, learnedFrom: "level" } };
                 movesToAdd.push(source);
             }
         }

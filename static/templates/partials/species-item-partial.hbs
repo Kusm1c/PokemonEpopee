@@ -6,6 +6,7 @@
     {{#if (is type "evolution")}}
         <div class="evolution-level"><b>{{localize "PTU.Level"}}</b></div>
         <div class="evolution-restriction center-text"><b>{{peLocalize "PTU.Epopee.ItemList.Restriction"}}</b></div>
+        <div class="evolution-predicate center-text" data-tooltip="{{peLocalize "PTU.Epopee.Evolution.PredicateHint"}}"><b>{{peLocalize "PTU.Epopee.Evolution.Predicate"}}</b></div>
         <div class="evolution-item center-text"><b>{{localize "TYPES.Item.item"}}</b></div>
     {{/if}}
     <div class="item-controls">
@@ -21,7 +22,7 @@
     {{#each items as | item |}}
         <li class="item {{../type}}-item draggable" data-item-type="{{../type}}" data-item-subtype="{{../subtype}}" data-item-uuid="{{item.uuid}}" data-item-slug="{{item.slug}}" data-item-index="{{@index}}" {{#if item.level}}data-item-level="{{item.level}}"{{/if}}>
             <div class="item-name">
-                <h4>{{formatSlug item.slug}}</h4>
+                <h4>{{#if item.name}}{{item.name}}{{else}}{{formatSlug item.slug}}{{/if}}</h4>
             </div>
             {{#if (is ../subtype "level")}}
                 <div class="move-level">
@@ -38,6 +39,9 @@
                 </div>
                 <div class="evolution-restriction">
                     <input type="text" name="system.evolutions.{{@index}}.other.restrictions" value="{{item.other.restrictions}}"/>
+                </div>
+                <div class="evolution-predicate"{{#if item.predicateHint}} data-tooltip="{{item.predicateHint}}"{{/if}}>
+                    <input type="text" name="system.evolutions.{{@index}}.predicateText" value="{{item.predicateText}}" placeholder="—"/>
                 </div>
                 <div class="evolution-item" data-index="{{@index}}">
                     {{#if item.other.evolutionItem}}

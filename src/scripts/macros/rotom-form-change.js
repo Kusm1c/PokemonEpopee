@@ -39,7 +39,8 @@ export function changeRotomForm() {
         }
         if (actor.species.slug != "rotom-normal") {
             const moveSlug = (() => {
-                switch (actor.species.system.form) {
+                // Forms are written like the sprite files ("Mow" for 479_Mow.webp).
+                switch (String(actor.species.system.form ?? "").toLowerCase()) {
                     case "fan": return "air-slash";
                     case "frost": return "blizzard";
                     case "heat": return "overheat";

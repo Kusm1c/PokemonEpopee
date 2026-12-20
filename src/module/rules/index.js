@@ -16,6 +16,7 @@ import { ActionPointsRuleElement } from "./rule-element/ap.js";
 import { ApplyEffectRuleElement } from "./rule-element/apply-effect.js";
 import { ResetUsesRuleElement } from "./rule-element/reset-uses.js";
 import { RemoveEffectRuleElement } from "./rule-element/remove-effect.js";
+import { MassApplyEffectRuleElement } from "./rule-element/mass-apply-effect.js";
 
 class RuleElements {
     static builtin = {
@@ -36,6 +37,7 @@ class RuleElements {
         "ApplyEffect": ApplyEffectRuleElement,
         "RemoveEffect": RemoveEffectRuleElement,
         "ResetUses": ResetUsesRuleElement,
+        "MassApplyEffect": MassApplyEffectRuleElement,
     }
 
     static custom = {}
@@ -75,4 +77,4 @@ class RuleElements {
     }
 }
 
-export { RuleElements, RuleElementPTU }
+export { RuleElements, RuleElementPTU, MassApplyEffectRuleElement }

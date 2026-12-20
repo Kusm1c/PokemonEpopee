@@ -810,6 +810,26 @@
         "lastMigration": null
       },
       "dexentry": "",
+      "snippet": "",
+      "research": {
+        "source": "",
+        "key": "",
+        "category": "",
+        "scientificName": "",
+        "etymology": "",
+        "habitat": "",
+        "notes": "",
+        "diet": "",
+        "care": "",
+        "caution": "",
+        "didYouKnow": "",
+        "behavior": null
+      },
+      "gameplay": {
+        "behavior": "",
+        "guaranteedMoves": [],
+        "generated": false
+      },
       "number": -1,
       "form": "",
       "sprite": { "default": "", "shiny": "" },
@@ -850,6 +870,8 @@
         "highJump": 0,
         "longJump": 0,
         "power": 0,
+        "intelligence": 0,
+        "humanSpeak": 0,
         "naturewalk": [],
         "other": []
       },

@@ -1,0 +1,12 @@
+{
+  "_id": "FewIBItOCVGoP8Ly",
+  "_key": "!items!FewIBItOCVGoP8Ly",
+  "name": "Air Lock",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment-clear"
+    }
+  ]
+}

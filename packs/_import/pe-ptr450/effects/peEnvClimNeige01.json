@@ -1,0 +1,120 @@
+{
+  "_id": "peEnvClimNeige01",
+  "_key": "!items!peEnvClimNeige01",
+  "name": "Climat : Tempête de Neige",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/IceIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Climat.</strong> Un seul Climat à la fois (deux avec Climate Control) ; il affecte toute la scène. Lancé par une Capacité ou un Talent, il dure 5 tours, 8 si le lanceur tient une Roche Glace.</p><ul><li>Ceux qui ne sont pas de type Glace : -2 MdS de Vitesse.</li><li>Type Glace : +2 MdS de Défense Spéciale.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:weather:snowstorm"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "effect:snowy"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spd.stage.mod",
+        "mode": "add",
+        "value": -2,
+        "predicate": [
+          {
+            "not": "self:types:ice"
+          }
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spdef.stage.mod",
+        "mode": "add",
+        "value": 2,
+        "predicate": [
+          "self:types:ice"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "climat-tempête-de-neige",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "weather",
+        "key": "snowstorm",
+        "duration": 5,
+        "extendedDuration": 8,
+        "extenders": [
+          "roche-glace"
+        ]
+      },
+      "i18n": {
+        "fr": {
+          "name": "Climat : Tempête de Neige"
+        },
+        "en": {
+          "name": "Weather: Snowstorm",
+          "system": {
+            "effect": "<p><strong>Weather.</strong> Only one Weather at a time (two with Climate Control); it affects the whole scene. When a Move or an Ability starts it, it lasts 5 rounds, or 8 if the user holds an Icy Rock.</p><ul><li>Those that are not Ice-type: -2 Speed Combat Stages.</li><li>Ice-types: +2 Special Defense Combat Stages.</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [
+          "en"
+        ],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

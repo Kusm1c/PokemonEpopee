@@ -1,0 +1,34 @@
+#!/bin/sh
+# Refuse a commit that carries LevelDB pack files in an unsafe state.
+#
+# LevelDB merges its files in the background. A commit taken while Foundry is open, or
+# right after an import whose merge had not finished, carries half-written or orphan .ldb
+# files: Foundry deletes them silently on the next start, but the team's compendium tools
+# break on them. See scripts/pack-tools/check-pack.mjs.
+#
+# Enable once per clone:  git config core.hooksPath scripts/git-hooks
+# Skip in an emergency:   git commit --no-verify   (then run `.\pack.ps1 check all`)
+
+packs=$(git diff --cached --name-only --diff-filter=ACMRD -- 'packs/*' | grep -v '^packs/_' || true)
+[ -z "$packs" ] && exit 0
+
+if command -v tasklist >/dev/null 2>&1 && tasklist 2>/dev/null | grep -qi '^Foundry'; then
+    echo "pre-commit : Foundry est ouvert. Ferme-le avant de commiter des packs (fichiers LevelDB en cours d'ecriture)." >&2
+    exit 1
+fi
+
+root=$(git rev-parse --show-toplevel)
+if command -v powershell.exe >/dev/null 2>&1 && [ -f "$root/scripts/pack-tools/pack.ps1" ]; then
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$root/scripts/pack-tools/pack.ps1" check all || {
+        echo "pre-commit : packs incoherents, commit refuse." >&2
+        exit 1
+    }
+elif command -v node >/dev/null 2>&1; then
+    node "$root/scripts/pack-tools/check-pack.mjs" "$root"/packs/[!_]* || {
+        echo "pre-commit : packs incoherents, commit refuse." >&2
+        exit 1
+    }
+else
+    echo "pre-commit : impossible de verifier les packs (ni pack.ps1 ni node). Lance '.\\pack.ps1 check all' avant de commiter." >&2
+    exit 1
+fi

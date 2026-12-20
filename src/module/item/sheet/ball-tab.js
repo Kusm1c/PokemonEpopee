@@ -8,7 +8,7 @@ import { sluggify } from "../../../util/misc.js";
 import { localize } from "../../i18n.js";
 import { THEMES } from "../../actor/pokemon/ball-theme.js";
 import { BONUS_TYPES, ballBonuses, ballEffectHtml } from "../../system/ball-bonus.js";
-import { WEATHER_DEFINITIONS } from "../../environment/definitions.js";
+import { WEATHER_KEYS } from "../../environment/global-effects.js";
 import { ALL_STATUS_DEFINITIONS } from "../../statuses/definitions.js";
 
 /** The Ball each theme was drawn for, by its French name (ball-theme.js). */
@@ -53,7 +53,7 @@ function ballTabData(item) {
         const [first = "", second = ""] = argument.split(",");
         const choices = {
             condition: () => sorted(Object.keys(ALL_STATUS_DEFINITIONS), "condition"),
-            weather: () => sorted(Object.keys(WEATHER_DEFINITIONS), "weather")
+            weather: () => sorted([...WEATHER_KEYS], "weather")
         }[definition.arg];
 
         return {

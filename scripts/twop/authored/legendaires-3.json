@@ -1,0 +1,926 @@
+{
+  "888": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 2,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Zacian est vénéré à Galar comme un héros qui repoussa jadis une catastrophe aux côtés de Zamazenta. Il manie une épée qui pousse de sa gueule lorsqu'il s'empare d'une Épée Rouillée. Il vit dans les forêts brumeuses et n'apparaît qu'en cas de menace grave.\n\nIl se bat avec une grâce de loup et fait tomber l'adversaire avant même qu'il ait compris d'où venait le coup.",
+      "diet": "Il chasse peu ; il se nourrirait surtout de l'énergie du lieu où il veille.",
+      "care": "Il lui faut un rôle de gardien et un compagnon digne de confiance. Il reste lié à Zamazenta et cherche à le retrouver.",
+      "caution": "Il combat jusqu'au bout lorsqu'il protège quelque chose. Ne jamais lui disputer l'Épée Rouillée."
+    },
+    "en": {
+      "notes": "Zacian is revered in Galar as a hero who once fended off disaster alongside Zamazenta. It wields a sword that grows out of its mouth when it grabs a Rusted Sword. It lives in foggy forests and appears only in case of serious threat.\n\nIt fights with a wolf's grace and knocks the opponent down before it even understands where the shot came from.",
+      "diet": "It hunts little; it would feed mainly on the energy of the place where it watches.",
+      "care": "It needs a guardian role and a trustworthy companion. It remains connected to Zamazenta and seeks to find it.",
+      "caution": "It fights to the end when it protects something. Never argue with it about the Red Sword."
+    },
+    "machineEn": true
+  },
+  "889": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 2,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Zamazenta est le bouclier de Galar, frère d'armes de Zacian. Il porte une armure qui se forme autour d'un Bouclier Rouillé. Il repousse les attaques les plus violentes et protège ceux qui se tiennent derrière lui.\n\nLes récits disent qu'il n'a jamais reculé, même face à un ennemi venu des étoiles.",
+      "diet": "Il chasse peu ; il se nourrirait surtout de l'énergie du lieu où il veille.",
+      "care": "Il lui faut quelqu'un ou quelque chose à protéger. Il reste lié à Zacian et cherche à le retrouver.",
+      "caution": "Sa charge renverse un mur. Il s'interpose sans hésiter entre un agresseur et sa cible."
+    },
+    "en": {
+      "notes": "Zamazenta is the shield of Galar, Zacian's brother in arms. It wears armor that forms around a Rusted Shield. It repels the most violent attacks and protects those who stand behind it.\n\nStories say it never backed down, even in the face of an enemy from the stars.",
+      "diet": "It hunts little; it would feed mainly on the energy of the place where it watches.",
+      "care": "It needs someone or something to protect. It remains connected to Zacian and seeks to find it.",
+      "caution": "Its charge knocks down a wall. It intervenes without hesitation between an attacker and its target."
+    },
+    "machineEn": true
+  },
+  "890": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Éthernatos serait tombé du ciel dans une météorite il y a vingt mille ans. Son cœur absorbe l'énergie de la terre et rayonne une énergie qui provoque le phénomène Dynamax. Sous sa forme Infinimax, il atteint une taille démesurée.",
+      "diet": "Il absorbe l'énergie Dynamax du sol de Galar.",
+      "care": "Personne ne garde Éthernatos sans risque : il faut lui offrir une source d'énergie stable pour éviter qu'il ne la puise ailleurs.",
+      "caution": "Son énergie déclenche le Dynamax chez les Pokémon autour de lui, sans contrôle. Ne jamais l'approcher près d'un point d'énergie."
+    },
+    "en": {
+      "notes": "Eternatus fell from the sky in a meteorite twenty thousand years ago. Its heart absorbs the energy of the earth and radiates an energy that causes the phenomenon Dynamax. In its Infinimax form, it reaches an inordinate size.",
+      "diet": "It absorbs Dynamax energy from the Galar soil.",
+      "care": "No one keeps Eternatus safe: you have to offer it a stable source of energy to prevent it from drawing it elsewhere.",
+      "caution": "Its energy triggers the Dynamax in the Pokémon around it, without control. Never approach it near an energy point."
+    },
+    "machineEn": true
+  },
+  "891": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": -1,
+      "response": 1,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Wushours s'entraîne sans relâche pour maîtriser l'art du combat. Il serre fort sa ceinture pour se concentrer. Il suit volontiers un maître qu'il respecte et apprend en l'observant.",
+      "diet": "Il mange des baies, des pousses et des racines, en grande quantité après l'entraînement.",
+      "care": "Il a besoin d'entraînement quotidien et d'un mentor. Il progresse vite quand il se sent soutenu.",
+      "caution": "Il frappe fort pour sa taille et ne mesure pas toujours sa force à l'entraînement."
+    },
+    "en": {
+      "notes": "Kubfu trains relentlessly to master the art of combat. It tightens its belt to concentrate. It willingly follows a master whom it respects and learns by observing it.",
+      "diet": "It eats berries, shoots and roots, in large quantities after training.",
+      "care": "It needs daily training and a mentor. It progresses quickly when it feels supported.",
+      "caution": "It hits hard for its size and doesn’t always measure its strength in training."
+    },
+    "machineEn": true
+  },
+  "892": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 1,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Shifours a gravi une tour pour y apprendre l'art du combat. Selon la tour, il maîtrise le Style Poing Final, qui frappe en un seul coup décisif, ou le Style Mille Poings, qui enchaîne les coups comme l'eau. Il garde sa ceinture comme un serment.",
+      "diet": "Il mange des baies et des pousses ; son régime est réglé comme son entraînement.",
+      "care": "Il a besoin d'entraînement et d'un adversaire de valeur. Il respecte les Dresseurs qui ne trichent pas.",
+      "caution": "Ses coups traversent les protections. Il considère toute provocation comme un défi."
+    },
+    "en": {
+      "notes": "Urshifu climbed a tower to learn the art of combat. Depending on the tower, it mastered the Single Strike Style, which hits in a single decisive shot, or the Rapid Strike Style, which chained hits like water. It keeps its belt like an oath.",
+      "diet": "It eats berries and shoots; its diet is regulated as its training.",
+      "care": "It needs training and a worthy opponent. It respects Trainers who don't cheat.",
+      "caution": "Its blows go through the protections. It sees any provocation as a challenge."
+    },
+    "machineEn": true
+  },
+  "893": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Zarude vit en bande dans les jungles profondes et se sert de lianes pour se déplacer et pour soigner ses blessures. Les bandes sont rudes avec les étrangers et chassent ceux qui entrent sans permission.",
+      "diet": "Il mange des fruits, des feuilles et des pousses de la jungle.",
+      "care": "Il a besoin d'une forêt dense et d'une bande. Il ne s'attache qu'à ceux qu'il a mis à l'épreuve.",
+      "caution": "Il défend sa jungle avec violence. Ses lianes peuvent ligoter un adulte."
+    },
+    "en": {
+      "notes": "Zarude lives as a gang in the deep jungles and uses creepers to move around and heal its wounds. Bands are rough with strangers and hunt those who enter without permission.",
+      "diet": "It eats fruits, leaves and shoots from the jungle.",
+      "care": "It needs a dense forest and a strip. It only cares about those it has tested.",
+      "caution": "It defends its jungle with violence. Her vines can tie up an adult."
+    },
+    "machineEn": true
+  },
+  "894": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Regieleki est fait d'énergie électrique pure. Son corps est maintenu par des anneaux qui contiennent sa puissance. Il serait l'œuvre d'une civilisation ancienne qui voulait capturer la foudre.",
+      "diet": "Il ne mange pas. Il se recharge à l'électricité ambiante.",
+      "care": "Il a besoin d'une source électrique et d'espace pour se déplacer à grande vitesse.",
+      "caution": "Ses anneaux contiennent sa puissance. S'ils cèdent, il libère une décharge destructrice."
+    },
+    "en": {
+      "notes": "Regieleki is made of pure electrical energy. Its body is held by rings that contain its power. It would be the work of an ancient civilization that wanted to capture lightning.",
+      "diet": "It doesn't eat. It recharges with ambient electricity.",
+      "care": "It needs an electrical source and space to move at high speed.",
+      "caution": "Its rings contain its power. If they give in, it releases a destructive discharge."
+    },
+    "machineEn": true
+  },
+  "895": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 2,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Regidrago a la forme d'une tête de dragon. Les chercheurs pensent qu'il a été façonné à partir des restes d'un dragon ancien. Il garde un sanctuaire et ne bouge que si on le réveille.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin de son sanctuaire et de calme.",
+      "caution": "Sa tête renferme une énergie draconique capable de raser une colline."
+    },
+    "en": {
+      "notes": "Regidrago is shaped like a dragon's head. Researchers believe it was shaped from the remains of an ancient dragon. It keeps a sanctuary and only moves if it is awakened.",
+      "diet": "It doesn't eat.",
+      "care": "It needs its sanctuary and calm.",
+      "caution": "Its head contains a draconic energy capable of shaving a hill."
+    },
+    "machineEn": true
+  },
+  "896": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Blizzeval souffle un vent glacé qui fige tout ce qu'il touche. Il fut le destrier du roi de Galar et en garde une fierté farouche. Il vit en troupeau dans les plaines enneigées et ne mange qu'une variété de carottes qui pousse dans le froid.",
+      "diet": "Il mange les Carottes Givrées, qui ne poussent que dans la neige.",
+      "care": "Il a besoin de froid et de carottes. Il retrouve sa force aux côtés de Sylveroy.",
+      "caution": "Son souffle gèle les terres. Il charge en masse."
+    },
+    "en": {
+      "notes": "Glastrier blows an icy wind that freezes everything it touches. It was the steed of the king of Galar and guarded its fierce pride. They live in flocks in the snowy plains and eat only a variety of carrots that grow in the cold.",
+      "diet": "It eats Iceroot Carrots, which grow only in the snow.",
+      "care": "It needs cold and carrots. It regains its strength alongside Calyrex.",
+      "caution": "Its breath freezes the land. It charges en masse."
+    },
+    "machineEn": true
+  },
+  "897": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 1,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Spectreval galope la nuit et lit les pensées de ceux qu'il croise. Il fut lui aussi le destrier du roi de Galar. Il vit seul dans les forêts sombres et disparaît comme une ombre dès qu'on l'aperçoit.",
+      "diet": "Il mange les Carottes Sombres, qui poussent à l'ombre.",
+      "care": "Il a besoin d'obscurité et de ses carottes. Il retrouve sa pleine force aux côtés de Sylveroy.",
+      "caution": "Il lit les intentions et frappe ceux qui veulent lui nuire."
+    },
+    "en": {
+      "notes": "Spectrier gallops at night and reads the thoughts of those it meets. It was also the steed of the king of Galar. It lives alone in the dark forests and disappears like a shadow as soon as it is seen.",
+      "diet": "It eats Shaderoot Carrots, which grow in the shade.",
+      "care": "It needs darkness and its carrots. It regains its full strength alongside Calyrex.",
+      "caution": "It reads the intentions and hits those who want to harm it."
+    },
+    "machineEn": true
+  },
+  "898": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": -1,
+      "response": 0,
+      "category": "amicable"
+    },
+    "fr": {
+      "notes": "Sylveroy est le roi des plantes. Sa sagesse est immense, mais son corps est fragile, et il ne peut combattre qu'en montant l'un de ses destriers. Il a régné sur Galar dans le passé et peut faire pousser une forêt en un instant.",
+      "diet": "Il se nourrit de l'énergie des plantes.",
+      "care": "Il a besoin d'un destrier, de jardins et de respect. Il reste fidèle à ceux qui l'ont aidé à retrouver sa monture.",
+      "caution": "Il juge les cœurs. Ceux qui méprisent la nature subissent sa colère."
+    },
+    "en": {
+      "notes": "Calyrex is the king of plants. Its wisdom is immense, but its body is fragile, and it can only fight by mounting one of its steeds. It has ruled Galar in the past and can grow a forest in an instant.",
+      "diet": "It feeds on the energy of plants.",
+      "care": "It needs a steed, gardens and respect. It remains faithful to those who helped it find its mount.",
+      "caution": "It judges hearts. Those who despise nature suffer its wrath."
+    },
+    "machineEn": true
+  },
+  "905": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 0,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Amovénus parcourt le monde en apportant le printemps sur son nuage. On dit qu'elle porte à la fois l'amour et la haine, et qu'elle tempère Boréas, Fulguris et Démétéros lorsqu'ils deviennent trop violents.",
+      "diet": "Elle se nourrit de l'énergie des fleurs.",
+      "care": "Elle a besoin de soleil et de saisons douces.",
+      "caution": "Elle peut changer l'humeur de ceux qu'elle croise, en bien comme en mal."
+    },
+    "en": {
+      "notes": "Enamorus travels the world bringing spring to its cloud. It is said to carry both love and hate, and temper Tornadus, Thundurus, and Landorus when they become too violent.",
+      "diet": "It feeds on the energy of flowers.",
+      "care": "It needs sunshine and mild seasons.",
+      "caution": "She can change the mood of those she meets, for good or for bad."
+    },
+    "machineEn": true
+  },
+  "984": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Fort-Ivoire serait un ancêtre de Donphan. Il vit dans la Zone Zéro, au cœur de Paldea, et charge tout ce qui bouge avec ses défenses gigantesques. Les chercheurs le décrivent comme une créature d'un passé lointain.",
+      "diet": "Il broute les plantes de la Zone Zéro et retourne le sol à la recherche de racines.",
+      "care": "Il a besoin d'espace pour charger et d'un sol meuble.",
+      "caution": "Sa charge est mortelle. Il attaque sans provocation."
+    },
+    "en": {
+      "notes": "Great Tusk is an ancestor of Donphan. It lives in Area Zero, in the heart of Paldea, and charges everything that moves with its gigantic defenses. Researchers describe it as a creature from the distant past.",
+      "diet": "It grazes the Area Zero plants and returns the soil in search of roots.",
+      "care": "It needs space to load and a loose floor.",
+      "caution": "Its charge is deadly. It attacks without provocation."
+    },
+    "machineEn": true
+  },
+  "985": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 0,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Hurle-Queue ressemble à un Rondoudou ancien, plus grand et sauvage. Il vit dans la Zone Zéro, au cœur de Paldea, et pousse des cris perçants pour éloigner les intrus avant d'attaquer avec sa queue. Les témoignages le décrivent comme une créature d'un passé lointain.",
+      "diet": "Il se nourrit de baies et de petits Pokémon.",
+      "care": "Il a besoin de calme : le bruit le rend agressif.",
+      "caution": "Ses cris assourdissent. Il est imprévisible et attaque par surprise."
+    },
+    "en": {
+      "notes": "Scream Tail looks like an older, larger, wild Jigglypuff. It lives in Area Zero, in the heart of Paldea, and makes piercing screams to keep intruders away before attacking with its tail. Testimonies describe it as a creature from a distant past.",
+      "diet": "It feeds on berries and small Pokémon.",
+      "care": "It needs calm: the noise makes it aggressive.",
+      "caution": "Its cries are deafening. It is unpredictable and attacks by surprise."
+    },
+    "machineEn": true
+  },
+  "986": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Fongus-Furie ressemble à un Gaulet ancien. Il vit dans la Zone Zéro, libère des spores en nuage et frappe avec une force énorme lorsqu'on approche trop.",
+      "diet": "Il absorbe les nutriments du sol et des Pokémon tombés.",
+      "care": "Il a besoin d'humidité et d'ombre.",
+      "caution": "Ses spores provoquent sommeil et hallucinations. Il frappe sans prévenir."
+    },
+    "en": {
+      "notes": "Brute Bonnet looks like an ancient Amoonguss. It lives in Area Zero, releases spores in the cloud, and hits with tremendous force when you get too close.",
+      "diet": "It absorbs nutrients from the ground and fallen Pokémon.",
+      "care": "It needs moisture and shade.",
+      "caution": "Its spores cause sleep and hallucinations. It strikes without warning."
+    },
+    "machineEn": true
+  },
+  "987": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": -1,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Flotte-Mèche ressemble à un Feuforêve ancien. Elle flotte sans bruit dans la Zone Zéro et attaque avec des ondes psychiques puissantes. Certains récits lui prêtent le pouvoir de se nourrir de la peur.",
+      "diet": "Elle se nourrirait des émotions, surtout de la peur.",
+      "care": "Elle a besoin d'un environnement calme et sombre.",
+      "caution": "Ses attaques psychiques sont redoutables. Elle se glisse derrière ceux qu'elle chasse."
+    },
+    "en": {
+      "notes": "Flutter Mane looks like an ancient Misdreavus. It floats quietly in Area Zero and attacks with powerful psychic waves. Some stories give it the power to feed on fear.",
+      "diet": "It would feed on emotions, especially fear.",
+      "care": "It needs a quiet and dark environment.",
+      "caution": "Its psychic attacks are terrible. She slips behind those she hunts."
+    },
+    "machineEn": true
+  },
+  "988": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Rampe-Ailes ressemble à un Pyrax ancien qui ne sait pas voler. Il rampe au sol à l'aide de ses ailes et frappe avec ses pattes. Il vit dans la Zone Zéro.",
+      "diet": "Il se nourrit de petits Pokémon.",
+      "care": "Il a besoin de chaleur et de terrains découverts.",
+      "caution": "Ses coups brûlent gravement. Il charge à ras du sol."
+    },
+    "en": {
+      "notes": "Slither Wing looks like an old Volcarona who can't fly. It crawls to the ground with its wings and hits with its legs. It lives in Area Zero.",
+      "diet": "It feeds on small Pokémon.",
+      "care": "It needs heat and open ground.",
+      "caution": "Its blows burn badly. It charges at ground level."
+    },
+    "machineEn": true
+  },
+  "989": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 1,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Pelage-Sablé ressemble à un Magnéton ancien couvert de fourrure. Sa fourrure magnétique attire le sable de fer, qu'il projette en tempêtes. Il vit dans la Zone Zéro.",
+      "diet": "Il absorbe l'électricité et le fer.",
+      "care": "Il a besoin d'un sol sableux et ferreux.",
+      "caution": "Son magnétisme dérègle les appareils et attire les objets métalliques."
+    },
+    "en": {
+      "notes": "Sandy Shocks looks like an ancient Magneton covered in fur. Its magnetic fur attracts the iron sand, which it projects into storms. It lives in Area Zero.",
+      "diet": "It absorbs electricity and iron.",
+      "care": "It needs a sandy and ferrous soil.",
+      "caution": "Its magnetism derails devices and attracts metal objects."
+    },
+    "machineEn": true
+  },
+  "990": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Roue-de-Fer ressemble à un Donphan fait de métal. Il viendrait d'un futur lointain et roule à grande vitesse dans la Zone Zéro, sans dévier de sa trajectoire.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin de terrains plats et dégagés.",
+      "caution": "Il écrase tout sur son passage. Ne jamais se tenir sur sa trajectoire."
+    },
+    "en": {
+      "notes": "Iron Treads looks like a metal Donphan. It would come from a distant future and ride at high speed in Area Zero, without deviating from its trajectory.",
+      "diet": "It doesn't eat.",
+      "care": "It needs flat and clear terrain.",
+      "caution": "It crushes everything in its path. Never stay on your path."
+    },
+    "machineEn": true
+  },
+  "991": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 0,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Hotte-de-Fer ressemble à un Cadoizo fait de métal. Il viendrait d'un futur lointain. Il se propulse par des jets d'eau et répand le froid autour de lui.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin de froid.",
+      "caution": "Ses attaques glacées sont redoutables, et il se déplace très vite."
+    },
+    "en": {
+      "notes": "Iron Bundle looks like a metal Delibird. It would come from a distant future. It propels itself by jets of water and spreads the cold around it.",
+      "diet": "It doesn't eat.",
+      "care": "It needs cold.",
+      "caution": "Its icy attacks are formidable, and it moves very fast."
+    },
+    "machineEn": true
+  },
+  "992": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Paume-de-Fer ressemble à un Hariyama fait de métal. Il viendrait d'un futur lointain. Ses mains énormes produisent de l'électricité.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'espace.",
+      "caution": "Ses mains écrasent n'importe quoi et électrisent ce qu'elles touchent."
+    },
+    "en": {
+      "notes": "Iron Hands looks like a Hariyama made of metal. It would come from a distant future. Its huge hands produce electricity.",
+      "diet": "It doesn't eat.",
+      "care": "It needs space.",
+      "caution": "Its hands crush anything and electrify what they touch."
+    },
+    "machineEn": true
+  },
+  "993": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Têtes-de-Fer ressemble à un Trioxhydre fait de métal. Il viendrait d'un futur lointain. Ses deux têtes latérales sont des armes plutôt que des têtes.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'espace aérien.",
+      "caution": "Il attaque à distance avec précision. Il n'a aucune pitié."
+    },
+    "en": {
+      "notes": "Iron Jugulis looks like a Hydreigon made of metal. It would come from a distant future. Its two side heads are weapons rather than heads.",
+      "diet": "It doesn't eat.",
+      "care": "It needs airspace.",
+      "caution": "It attacks at a precise distance. It has no mercy."
+    },
+    "machineEn": true
+  },
+  "994": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Mite-de-Fer ressemble à un Pyrax fait de métal. Elle viendrait d'un futur lointain. Ses ailes répandent une poussière brûlante et toxique.",
+      "diet": "Elle ne mange pas.",
+      "care": "Elle a besoin de chaleur.",
+      "caution": "Ses ailes répandent un poison brûlant. Rester à distance."
+    },
+    "en": {
+      "notes": "Iron Moth looks like a Volcarona made of metal. It would come from a distant future. Its wings spread a burning and toxic dust.",
+      "diet": "She doesn't eat.",
+      "care": "She needs heat.",
+      "caution": "Its wings spread a burning poison. Stay away."
+    },
+    "machineEn": true
+  },
+  "995": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Épine-de-Fer ressemble à un Tyranocif fait de métal. Il viendrait d'un futur lointain. Ses épines dorsales crépitent d'électricité.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'espace et d'un terrain rocheux.",
+      "caution": "Ses épines électriques sont dangereuses au contact."
+    },
+    "en": {
+      "notes": "Iron Thorns looks like a Tyranitar made of metal. It would come from a distant future. Its dorsal spines crackle with electricity.",
+      "diet": "It doesn't eat.",
+      "care": "It needs space and rocky terrain.",
+      "caution": "Its electrical spines are dangerous on contact."
+    },
+    "machineEn": true
+  },
+  "1001": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": 1,
+      "response": 0,
+      "category": "distrustful"
+    },
+    "fr": {
+      "notes": "Chongjian serait né d'un rouleau maudit et de la rancœur d'un roi avide. Il absorbe la vie des plantes autour de lui. Il a été scellé par des piquets dans le passé, et sa libération fait faner les forêts environnantes.",
+      "diet": "Il absorbe la vie des plantes.",
+      "care": "Il est maudit : le garder près de soi affaiblit les plantes et les Pokémon Plante.",
+      "caution": "Sa présence fait faner les forêts. Ses piquets ne doivent pas être arrachés."
+    },
+    "en": {
+      "notes": "Wo-Dog would have been born of a cursed roll and the rancor of a greedy king. It absorbs the life of the plants around it. It has been sealed by stakes in the past, and its release makes the surrounding forests wilt.",
+      "diet": "It absorbs the life of plants.",
+      "care": "It is cursed: keeping it close weakens plants and Pokémon plants.",
+      "caution": "Its presence makes the forests fade. Its pegs should not be ripped off."
+    },
+    "machineEn": true
+  },
+  "1002": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Baojian serait né d'une épée maudite et de la rancœur d'un roi avide. Il gèle tout autour de lui et frappe avec la vitesse d'une lame. Il a été scellé par des piquets dans le passé.",
+      "diet": "Il absorbe la chaleur.",
+      "care": "Il est maudit : le garder près de soi refroidit tout et rend les Pokémon nerveux.",
+      "caution": "Sa présence gèle l'environnement. Ses piquets ne doivent pas être arrachés."
+    },
+    "en": {
+      "notes": "Dog-Pao is born of a cursed sword and the resentment of an avid king. It freezes all around and hits with the speed of a blade. It has been sealed by pegs in the past.",
+      "diet": "It absorbs heat.",
+      "care": "It is cursed: keeping it close to you cools everything and makes the Pokémon nervous.",
+      "caution": "Its presence freezes the environment. Its pegs should not be ripped off."
+    },
+    "machineEn": true
+  },
+  "1003": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 2,
+      "response": 1,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Dinglu serait né de récipients maudits et de la rancœur d'un roi avide. Il fait trembler le sol et affaiblit ceux qui l'entourent. Il a été scellé par des piquets dans le passé.",
+      "diet": "Il absorbe l'énergie du sol.",
+      "care": "Il est maudit : le garder près de soi fait trembler la terre.",
+      "caution": "Sa présence provoque des séismes. Ses piquets ne doivent pas être arrachés."
+    },
+    "en": {
+      "notes": "Ting-Lu is said to have been born of cursed vessels and the rancor of an avid king. It makes the ground tremble and weakens those around it. It has been sealed by pegs in the past.",
+      "diet": "It absorbs energy from the soil.",
+      "care": "It is cursed: to keep it close to you makes the earth tremble.",
+      "caution": "Its presence causes earthquakes. Its pegs should not be ripped off."
+    },
+    "machineEn": true
+  },
+  "1004": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 0,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Yuyu serait né de perles maudites et de la rancœur d'un roi avide. Il fait bouillir l'eau autour de lui et nage dans la lave. Il a été scellé par des piquets dans le passé.",
+      "diet": "Il absorbe l'énergie de l'eau.",
+      "care": "Il est maudit : le garder près de soi réchauffe l'air au point de dessécher la région.",
+      "caution": "Sa présence brûle les terres. Ses piquets ne doivent pas être arrachés."
+    },
+    "en": {
+      "notes": "Chi-Yu is said to have been born of cursed pearls and the rancor of an avid king. It boils the water around it and swims in the lava. It has been sealed by pegs in the past.",
+      "diet": "It absorbs energy from water.",
+      "care": "It is cursed: keeping it close to oneself warms the air to the point of drying out the region.",
+      "caution": "Its presence burns the land. Its pegs should not be ripped off."
+    },
+    "machineEn": true
+  },
+  "1005": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Rugit-Lune ressemble à un Drattak ancien. Il vit dans la Zone Zéro et vole avec ses ailes déchirées. Il attaque avec ses crocs et ne recule devant rien.",
+      "diet": "Il se nourrit de chair.",
+      "care": "Il est dangereux à garder et exige un Dresseur expérimenté.",
+      "caution": "Ses attaques sont mortelles. Il ne fait pas de quartier."
+    },
+    "en": {
+      "notes": "Roaring Moon looks like an ancient Salamence. It lives in Area Zero and flies with its wings torn. It attacks with its fangs and does not back down in front of anything.",
+      "diet": "It feeds on flesh.",
+      "care": "It is dangerous to keep and requires an experienced Trainer.",
+      "caution": "Its attacks are deadly. It doesn't make a neighborhood."
+    },
+    "machineEn": true
+  },
+  "1006": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Garde-de-Fer ressemble à Gardevoir et Gallame, mais il est fait de métal. Il viendrait d'un futur lointain. Il manie des lames et des ondes psychiques.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'espace et d'un objectif clair.",
+      "caution": "Ses lames et ses ondes sont redoutables. Il frappe d'abord, questionne ensuite."
+    },
+    "en": {
+      "notes": "Iron Valiant looks like Gardevoir and Gallade, but it is made of metal. It would come from a distant future. It wields blades and psychic waves.",
+      "diet": "It doesn't eat.",
+      "care": "It needs space and a clear purpose.",
+      "caution": "Its blades and waves are formidable. It knocks first, then questions."
+    },
+    "machineEn": true
+  },
+  "1007": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": -1,
+      "response": 1,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Koraidon viendrait d'un passé lointain, celui de la Zone Zéro. Il est puissant et curieux, et peut porter un humain sur son dos en courant, en nageant ou en planant. Il s'attache fortement à son Dresseur.",
+      "diet": "Il mange beaucoup de fruits et de viande ; il a toujours faim.",
+      "care": "Il a besoin d'attention, de nourriture et d'exercice.",
+      "caution": "Sa force est immense. Il protège son Dresseur contre tout, y compris contre ses alliés."
+    },
+    "en": {
+      "notes": "Koraidon comes from a distant past, that of Area Zero. It is powerful and curious, and can carry a human on its back while running, swimming or hovering. It is very attached to its trainer.",
+      "diet": "It eats a lot of fruit and meat; it is always hungry.",
+      "care": "It needs attention, food and exercise.",
+      "caution": "Its strength is immense. It protects its Trainer against everything, including its allies."
+    },
+    "machineEn": true
+  },
+  "1008": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": -1,
+      "response": 1,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Miraidon viendrait d'un futur lointain. Il est rapide et curieux, et peut porter un humain sur son dos en roulant, en nageant ou en planant. Il s'attache fortement à son Dresseur.",
+      "diet": "Il absorbe l'électricité.",
+      "care": "Il a besoin d'attention, d'électricité et d'exercice.",
+      "caution": "Sa vitesse est immense. Il protège son Dresseur contre tout."
+    },
+    "en": {
+      "notes": "Miraidon came from a distant future. It is quick and curious, and can carry a human on its back while riding, swimming or hovering. It is very attached to its trainer.",
+      "diet": "It absorbs electricity.",
+      "care": "It needs attention, electricity and exercise.",
+      "caution": "Its speed is immense. It protects its trainer from everything."
+    },
+    "machineEn": true
+  },
+  "1009": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Serpente-Eau ressemble à un Suicune ancien. Il vit dans la Zone Zéro et crée des vagues avec son corps.",
+      "diet": "Il se nourrit d'eau pure.",
+      "care": "Il a besoin d'eau claire.",
+      "caution": "Ses vagues peuvent noyer."
+    },
+    "en": {
+      "notes": "Walking Wake looks like an ancient Suicune. It lives in Area Zero and creates waves with its body.",
+      "diet": "It feeds on pure water.",
+      "care": "It needs clean water.",
+      "caution": "Its waves can drown."
+    },
+    "machineEn": true
+  },
+  "1010": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Vert-de-Fer ressemble à un Viridium fait de métal. Il viendrait d'un futur lointain. Ses lames tranchent tout.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'espace.",
+      "caution": "Ses lames sont tranchantes."
+    },
+    "en": {
+      "notes": "Iron Leaves looks like a Virizion made of metal. It would come from a distant future. Its blades cut everything.",
+      "diet": "It doesn't eat.",
+      "care": "It needs space.",
+      "caution": "Its blades are sharp."
+    },
+    "machineEn": true
+  },
+  "1014": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Félicanis est l'un des Trois Fidèles de Kitakami. Les légendes locales en ont fait des héros, mais les récits anciens racontent qu'ils ont attaqué le village. Il a gagné sa force en mangeant les Mochi empoisonnés de Pêchaminus.",
+      "diet": "Il mange de tout, et raffole des Mochi.",
+      "care": "Il est violent et dominant : seul un Dresseur ferme en vient à bout.",
+      "caution": "Sa force est grande et ses chaînes de poison asservissent. Ne jamais lui offrir de Mochi."
+    },
+    "en": {
+      "notes": "Okidogi is one of Kitakami's Loyal Three. Local legends have made them heroes, but ancient accounts tell that they attacked the village. It gained its strength by eating Pecharunt's poisoned Mochi.",
+      "diet": "It eats everything, and loves Mochi.",
+      "care": "It is violent and dominant: only a firm Trainer overcomes it.",
+      "caution": "Its strength is great and its chains of poison enslave. Never give it Mochi."
+    },
+    "machineEn": true
+  },
+  "1015": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 0,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Fortusimia est l'un des Trois Fidèles de Kitakami. Rusé et sournois, il manipule les esprits par la ruse et les illusions. Il a gagné sa force en mangeant les Mochi empoisonnés de Pêchaminus.",
+      "diet": "Il mange de tout, et raffole des Mochi.",
+      "care": "Il est rusé : il teste constamment son Dresseur.",
+      "caution": "Ses illusions trompent. Ses chaînes de poison asservissent."
+    },
+    "en": {
+      "notes": "Munkidori is one of Kitakami's Loyal Three. It is cunning and cunning, manipulating minds with cunning and illusions. It gained its strength by eating Pecharunt's poisoned Mochi.",
+      "diet": "It eats everything, and loves Mochi.",
+      "care": "It is cunning: it is constantly testing its Trainer.",
+      "caution": "Its illusions are misleading. Its chains of poison enslave."
+    },
+    "machineEn": true
+  },
+  "1016": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 0,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Favianos est l'un des Trois Fidèles de Kitakami. Il séduit par ses plumes et ses parfums, et manipule ceux qui l'approchent. Il a gagné sa force en mangeant les Mochi empoisonnés de Pêchaminus.",
+      "diet": "Il mange de tout, et raffole des Mochi.",
+      "care": "Il est vaniteux et manipulateur.",
+      "caution": "Ses parfums envoûtent. Ses chaînes de poison asservissent."
+    },
+    "en": {
+      "notes": "Fezandipiti is one of Kitakami's Loyal Three. It seduces with its feathers and perfumes, and manipulates those who approach it. It gained its strength by eating Pecharunt's poisoned Mochi.",
+      "diet": "It eats everything, and loves Mochi.",
+      "care": "It is vain and manipulative.",
+      "caution": "Its perfumes are enchanted. Its chains of poison enslave."
+    },
+    "machineEn": true
+  },
+  "1017": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": 1,
+      "response": 0,
+      "category": "distrustful"
+    },
+    "fr": {
+      "notes": "Ogerpon est un Pokémon qui porte des masques, chacun lui donnant un type différent. On l'a longtemps craint comme un ogre à Kitakami, alors qu'il avait été victime des Trois Fidèles.",
+      "diet": "Il mange des fruits et des légumes.",
+      "care": "Il a besoin de compréhension et de ses masques. Il se méfie des humains.",
+      "caution": "Il protège ses masques à tout prix. Ne jamais tenter de les lui retirer."
+    },
+    "en": {
+      "notes": "Ogerpon is a Pokémon that wears masks, each giving it a different type. It was long feared as an ogre in Kitakami, when it had been a victim of the Loyal Three.",
+      "diet": "It eats fruits and vegetables.",
+      "care": "It needs understanding and its masks. It is suspicious of humans.",
+      "caution": "It protects its masks at all costs. Never try to remove them."
+    },
+    "machineEn": true
+  },
+  "1020": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Feu-Perçant ressemble à un Entei ancien. Il vit dans la Zone Zéro et crache des flammes intenses. Les témoignages le décrivent comme une créature d'un passé lointain.",
+      "diet": "Il absorbe la chaleur.",
+      "care": "Il est dangereux à garder.",
+      "caution": "Ses flammes brûlent tout."
+    },
+    "en": {
+      "notes": "Gouging Fire looks like an old Entei. It lives in Area Zero and spits out intense flames. Testimonies describe it as a creature from a distant past.",
+      "diet": "It absorbs heat.",
+      "care": "It is dangerous to keep.",
+      "caution": "Its flames burn everything."
+    },
+    "machineEn": true
+  },
+  "1021": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Ire-Foudre ressemble à un Raikou ancien. Il vit dans la Zone Zéro et génère de puissants éclairs depuis sa crinière.",
+      "diet": "Il absorbe l'électricité.",
+      "care": "Il est dangereux à garder.",
+      "caution": "Ses éclairs foudroient."
+    },
+    "en": {
+      "notes": "Raging Bolt looks like an ancient Raikou. It lives in Area Zero and generates powerful lightning from its mane.",
+      "diet": "It absorbs electricity.",
+      "care": "It is dangerous to keep.",
+      "caution": "Its lightning flashes."
+    },
+    "machineEn": true
+  },
+  "1022": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Roc-de-Fer ressemble à un Terrakium fait de métal. Il viendrait d'un futur lointain.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'espace.",
+      "caution": "Ses cornes sont tranchantes."
+    },
+    "en": {
+      "notes": "Iron Boulder looks like a metal Terrakion. It would come from a distant future.",
+      "diet": "It doesn't eat.",
+      "care": "It needs space.",
+      "caution": "Its horns are sharp."
+    },
+    "machineEn": true
+  },
+  "1023": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Chef-de-Fer ressemble à un Cobaltium fait de métal. Il viendrait d'un futur lointain.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'espace.",
+      "caution": "Ses lames psychiques sont redoutables."
+    },
+    "en": {
+      "notes": "Iron Crown looks like a Cobalion made of metal. It would come from a distant future.",
+      "diet": "It doesn't eat.",
+      "care": "It needs space.",
+      "caution": "Its psychic blades are formidable."
+    },
+    "machineEn": true
+  },
+  "1024": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": 0,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Terapagos serait à l'origine du phénomène Téracristal. Il dort au cœur de la Zone Zéro, dans une carapace de cristal. Sous sa forme Stellaire, il absorberait tous les types.",
+      "diet": "Il absorbe l'énergie Téracristal.",
+      "care": "Il a besoin de calme.",
+      "caution": "Son énergie peut transformer l'environnement et les Pokémon autour de lui."
+    },
+    "en": {
+      "notes": "Terapagos is believed to be the origin of the Terastal phenomenon. It sleeps in the heart of Area Zero, in a crystal shell. In its stellar form, it would absorb all types.",
+      "diet": "It absorbs the energy Terastal.",
+      "care": "It needs calm.",
+      "caution": "Its energy can transform the environment and the Pokémon around it."
+    },
+    "machineEn": true
+  },
+  "1025": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": -1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Pêchaminus est né d'une Pêche magique. Il contrôle les Trois Fidèles et d'autres Pokémon grâce à ses Mochi empoisonnés et à ses chaînes de poison. Il se montre capricieux et cruel.",
+      "diet": "Il mange des Pêches et des Mochi.",
+      "care": "Il est manipulateur et dangereux.",
+      "caution": "Ses chaînes de poison contrôlent l'esprit. Ne jamais accepter de nourriture de sa part."
+    },
+    "en": {
+      "notes": "Pecharunt was born from a magical fishing. It controls the Loyal Three and other Pokémon with its poisoned Mochi and poison chains. It is capricious and cruel.",
+      "diet": "It eats Peaches and Mochi.",
+      "care": "It is manipulative and dangerous.",
+      "caution": "Its chains of poison control the mind. Never accept food from it."
+    },
+    "machineEn": true
+  }
+}

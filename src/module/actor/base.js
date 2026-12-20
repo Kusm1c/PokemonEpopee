@@ -1,7 +1,6 @@
 import { sluggify } from "../../util/misc.js";
 import { canonicalRange } from "../keywords/tags.js";
 import { hasKeyword } from "../keywords/index.js";
-import { Weather } from "../apps/weather.js";
 import { PTUCombatant } from "../combat/combatant.js";
 import { PTUCondition } from "../item/index.js";
 import { ChatMessagePTU } from "../message/base.js";
@@ -24,6 +23,7 @@ import { localize } from "../i18n.js";
 import { IWRData, ImmunityData, ResistanceData, WeaknessData, scaleTypeEffectiveness } from "./iwr.js";
 import { PTUModifier, StatisticModifier } from "./modifiers.js";
 import { actsBeforeTarget, ignoresParalysisInitiative } from "../combat/turn-order.js";
+import { isGrounded } from "../environment/rules.js";
 
 /** @typedef {import('../../module/rules/rule-element/base').RuleElementPTU} RuleElementPTU */
 
@@ -113,8 +113,12 @@ class PTUActor extends Actor {
         const immunities = [...iwr.immunities];
         const all = { ...iwr.all };
 
+        // Zone Gravité (environment/global-effects.js): Vol and Lévitation no longer make immune to Sol.
+        const gravity = !!this.rollOptions?.all?.["environment:gravity"];
+
         for (const effect of effectiveness.values()) {
             if (effect instanceof ImmunityData) {
+                if (gravity && effect.type === "ground") continue;
                 immunities.push(effect);
                 all[effect.type] = 0;
             }
@@ -125,6 +129,16 @@ class PTUActor extends Actor {
             if (effect instanceof ResistanceData) {
                 resistances.push(effect);
                 all[effect.type] = (all[effect.type] ?? 1) * effect.value;
+            }
+        }
+
+        if (gravity && all.ground === 0 && this.types.includes("Flying")) {
+            const chart = CONFIG.PTU.data.typeEffectiveness ?? {};
+            all.ground = this.types
+                .filter((type) => type !== "Flying")
+                .reduce((value, type) => value * (chart[type]?.effectiveness?.Ground ?? 1), 1);
+            for (let i = immunities.length - 1; i >= 0; i--) {
+                if (String(immunities[i]?.type).toLowerCase() === "ground") immunities.splice(i, 1);
             }
         }
 
@@ -209,10 +223,8 @@ class PTUActor extends Actor {
         const activeUsers = game.users.filter((u) => u.active);
 
         // 1. The first active GM, sorted by ID
-        const firstGM = activeUsers
-            .filter((u) => u.isGM)
-            .sort((a, b) => (a.id > b.id ? 1 : -1))
-            .shift();
+        // PTR 4.5.0 (483f48cd3): the GM Foundry designates, the same one the GM relay talks to
+        const firstGM = game.users.activeGM;
         if (firstGM) return firstGM;
 
         // 2. The user with this actor assigned
@@ -220,7 +232,8 @@ class PTUActor extends Actor {
         if (primaryPlayer) return primaryPlayer;
 
         // 3. Anyone who can update the actor
-        const firstUpdater = game.users
+        // PTR 4.5.0 (483f48cd3): only connected users, or nobody would run the update
+        const firstUpdater = activeUsers
             .filter((u) => this.canUserModify(u, "update"))
             .sort((a, b) => (a.id > b.id ? 1 : -1))
             .shift();
@@ -265,6 +278,15 @@ class PTUActor extends Actor {
         for (const type of this.types) {
             this.flags.pe.rollOptions.all["self:types:" + type.toLowerCase()] = true;
         }
+
+        // Mark the currently-active combatant so predicates can gate on it
+        if (game.combat?.combatant?.actor?.uuid === this.uuid) {
+            this.flags.pe.rollOptions.all["turn:active"] = true;
+        }
+
+        // Epopee: in contact with the ground (Champs; "target:grounded" on a target).
+        if (isGrounded(this)) this.flags.pe.rollOptions.all["self:grounded"] = true;
+        else delete this.flags.pe.rollOptions.all["self:grounded"];
 
         // Call post-derived-preparation `RuleElement` hooks
         for (const rule of this.rules) {
@@ -356,33 +378,10 @@ class PTUActor extends Actor {
     }
 
     prepareRuleElements() {
-        const globalEffects = [];
-        try {
-            for (const effect of Weather.globalEffects?.values?.() ?? []) {
-                switch(effect.system.mode) {
-                    case "disabled": 
-                        continue;
-                    case "all":
-                        break;
-                    case "players":
-                        if (this.alliance !== "party") continue;
-                        break;
-                    case "opposition":
-                        if (this.alliance !== "opposition") continue;
-                        break;
-                }
-
-                const item = new CONFIG.PTU.Item.proxy(effect.toObject(), { temporary: true, parent: this })
-                item.updateSource({ "flags.core.sourceId": effect.flags?.core?.sourceId ?? effect.uuid });
-                globalEffects.push(item);
-            }
-        }
-        catch (error) {
-            console.error("PTU | Failed to prepare global effects.", error);
-        }
+        // Epopee: the weather window's Effects are real items on the combatants
+        // (environment/global-effects.js), no longer rules injected into every actor.
         return [
-            this.items.contents.flatMap((item) => item.prepareRuleElements()),
-            globalEffects.flatMap((effect) => effect.prepareRuleElements())
+            this.items.contents.flatMap((item) => item.prepareRuleElements())
         ]
             .flat()
             .filter((rule) => !rule.ignored)
@@ -1269,7 +1268,8 @@ class PTUActor extends Actor {
                 const landed = hit.message.targets.filter(t => t.outcome === "hit" || t.outcome === "crit-hit");
                 return {
                     actors: new Set(landed.map(t => t.actor.uuid)),
-                    outcomes: Object.fromEntries(landed.map(t => [t.actor.id, t.outcome])),
+                    // Keyed by token id (no dot: flags expand dotted keys), not actor id (cbbda2989).
+                    outcomes: Object.fromEntries(landed.map(t => [t.token.id, t.outcome])),
                     rollResult: hit.rollResult,
                     targets: landed
                 };
@@ -1283,7 +1283,7 @@ class PTUActor extends Actor {
                 for (const target of preTargets) {
                     if (!target.token?.object) continue;
                     targets.push(target.token.object);
-                    outcomes[target.token.actorId] = target.outcome;
+                    outcomes[target.token.id] = target.outcome;
                 }
                 if (targets.length == 0) {
                     targets.push(...game.user.targets);

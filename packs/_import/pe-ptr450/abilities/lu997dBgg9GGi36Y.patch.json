@@ -1,0 +1,22 @@
+{
+  "_id": "lu997dBgg9GGi36Y",
+  "_key": "!items!lu997dBgg9GGi36Y",
+  "name": "Type Aura (Fire)",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "MassApplyEffect",
+          "uuid": "Compendium.pe.effects.Item.peAuraTypeFire01",
+          "mode": "emanation",
+          "predicate": [],
+          "range": 3,
+          "alliance": "allies",
+          "includeSelf": true
+        }
+      ]
+    }
+  ]
+}

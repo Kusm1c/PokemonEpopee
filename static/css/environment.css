@@ -1,0 +1,60 @@
+/* Epopee: weather & global effects window (apps/weather.js) */
+.pe-weather-app .window-content { padding: 0; }
+.pe-weather { display: flex; height: 100%; gap: 0; }
+.pe-weather-library {
+    flex: 0 0 240px;
+    overflow-y: auto;
+    padding: 6px;
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.04);
+}
+.pe-weather-list { margin-bottom: 6px; }
+.pe-weather-list summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 3px 4px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.08);
+}
+.pe-weather-list summary .count { float: right; opacity: 0.6; font-weight: normal; }
+.pe-weather-list h4 { margin: 6px 0 2px; font-size: 12px; opacity: 0.75; border: none; }
+.pe-weather-list ol { list-style: none; margin: 2px 0; padding: 0; }
+.pe-weather-entry {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    cursor: grab;
+}
+.pe-weather-entry:hover { background: rgba(0, 0, 0, 0.08); }
+.pe-weather-entry img { width: 22px; height: 22px; border: none; flex: 0 0 22px; }
+.pe-weather-entry .name { flex: 1; font-size: 12px; cursor: pointer; }
+.pe-weather-entry .add { opacity: 0.6; }
+.pe-weather-entry .add:hover { opacity: 1; }
+.pe-weather-reload { display: block; text-align: right; font-size: 11px; opacity: 0.6; margin-top: 4px; }
+.pe-weather-active { flex: 1; overflow-y: auto; padding: 6px 8px; }
+.pe-weather-active .hint-text p { margin: 2px 0; font-size: 12px; }
+.pe-weather-combat { opacity: 0.75; }
+.pe-weather-active .effects { min-height: 120px; border: 1px dashed rgba(0, 0, 0, 0.25); border-radius: 6px; padding: 4px; margin-top: 6px; }
+.pe-weather-active .effect {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.pe-weather-active .effect .icon { width: 32px; height: 32px; border: none; flex: 0 0 32px; }
+.pe-weather-name { flex: 1; display: flex; flex-direction: column; }
+.pe-weather-name .name { font-weight: bold; }
+.pe-weather-kind { font-size: 11px; opacity: 0.7; }
+.pe-weather-rounds { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+.pe-weather-rounds input { width: 3.5em; text-align: center; }
+.pe-weather-rounds .total { font-size: 11px; opacity: 0.7; }
+.pe-weather-active .mode-select { flex: 0 0 130px; }
+.pe-weather-empty { text-align: center; opacity: 0.6; padding: 30px 0; }
+.pe-env-prompt .pe-env-remove { display: block; }
+.pe-env-prompt .pe-env-source { font-style: italic; opacity: 0.8; }
+.pe-env-prompt .hint { font-size: 11px; opacity: 0.7; margin: 2px 0 0; }
+/* Origine de Capacité tags (item-display-partial.hbs) */
+.pe-learned-from i { color: blueviolet; }

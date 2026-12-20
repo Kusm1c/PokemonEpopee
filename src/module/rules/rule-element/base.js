@@ -252,7 +252,9 @@ class RuleElementPTU extends foundry.abstract.DataModel {
 
         // If the source is a string, parse it for injected properties
         if(typeof source === "string") {
-            const regex = /{(actor|item|rule)\|(.*)}/g;
+            // PTR 4.5.0 (828eb0810, 3fcd0415d): innermost injection first, so that two
+            // injections side by side no longer merge into one greedy match.
+            const regex = /{(actor|item|rule)\|([^\{\}]*)}/g;
             function replaceFunc(_match, key, prop) {
                 const data = key === "rule" ? this.data : key === "actor" ? actor : key === "item" ? item : this.item;
 
@@ -265,7 +267,13 @@ class RuleElementPTU extends foundry.abstract.DataModel {
                 return String(value);
             }
 
-            return source.replace(regex, replaceFunc.bind(this));
+            // keep replacing until no more changes occur (nested injections resolve inside out)
+            let oldSource = "";
+            while (oldSource != source) {
+                oldSource = source;
+                source = source.replace(regex, replaceFunc.bind(this));
+            }
+            return source;
         }
 
         return source;

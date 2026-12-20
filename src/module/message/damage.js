@@ -119,7 +119,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "miss";
                 await this.update({
-                    [`flags.pe.context.outcomes.${target.actor.id}`]: "miss",
+                    [`flags.pe.context.outcomes.${target.token.id}`]: "miss",
                 })
             })
             $el.find(".crit .fa-crosshairs").click(async () => {
@@ -128,7 +128,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "hit";
                 await this.update({
-                    [`flags.pe.context.outcomes.${target.actor.id}`]: "hit",
+                    [`flags.pe.context.outcomes.${target.token.id}`]: "hit",
                 })
             })
             $el.find(".hit .fa-times-circle").click(async () => {
@@ -137,7 +137,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "hit";
                 await this.update({
-                    [`flags.pe.context.outcomes.${target.actor.id}`]: "hit",
+                    [`flags.pe.context.outcomes.${target.token.id}`]: "hit",
                 })
             })
             $el.find(".crit .fa-times-circle").click(async () => {
@@ -146,7 +146,7 @@ class DamageMessagePTU extends ChatMessagePTU {
                 if (!target) return;
                 target.outcome = "crit-hit";
                 await this.update({
-                    [`flags.pe.context.outcomes.${target.actor.id}`]: "crit-hit",
+                    [`flags.pe.context.outcomes.${target.token.id}`]: "crit-hit",
                 })
             })
 

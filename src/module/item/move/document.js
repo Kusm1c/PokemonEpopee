@@ -61,9 +61,33 @@ class PTUMove extends PTUItem {
         return canonicalRange(this.system.range).split(",").map(r => r.trim()).filter(Boolean);
     }
 
+    /**
+     * Where an owned move comes from (PTR 4.5.0, 67177ee4e / 2f72ec454): the value set on the move
+     * (`flags.pe.learnedFrom`), otherwise worked out from the item that grants it and the species'
+     * move lists. `null` for a move with no owner or no species (Trainer, Struggle).
+     * @returns {"level"|"tm"|"egg"|"tutor"|"grant"|"alpha"|"unknown"|null}
+     */
+    get learnedFrom() {
+        const set = this.flags?.pe?.learnedFrom;
+        if (set) return set;
+        if (this.system.isStruggle || this.system.common) return null;
+        const species = this.actor?.species;
+        if (!species) return null;
+        if (this.grantedBy) return "grant";
+        const lists = species.system?.moves ?? {};
+        const has = (list) => Array.isArray(lists[list]) && lists[list].some(m => m?.slug === this.slug);
+        if (has("level")) return "level";
+        if (has("egg")) return "egg";
+        if (has("machine")) return "tm";
+        if (has("tutor")) return "tutor";
+        return "unknown";
+    }
+
     /** @override */
     get rollOptions() {
         const options = super.rollOptions;
+        const learnedFrom = this.learnedFrom;
+        if (learnedFrom) options.item[`move:learned-from:${learnedFrom}`] = true;
         if(this.isDamaging && this.damageBase.isStab) {
             options.all['move:is-stab'] = true;
             options.item['move:is-stab'] = true;
@@ -79,6 +103,21 @@ class PTUMove extends PTUItem {
             }
         }
         return options;
+    }
+
+    /** @override */
+    getRollOptionsWithTarget(target, domains = []) {
+        const toReturn = new Set();
+        
+        // calculate effectiveness
+        const effectiveness = target?.iwr?.all?.[sluggify(this.system.type)] ?? 1;
+        if (effectiveness > 1) {
+            toReturn.add("move:super-effective");
+        } else if (effectiveness < 1) {
+            toReturn.add("move:not-very-effective");
+        }
+        
+        return Array.from(new Set(toReturn)).sort();
     }
 
     /** @override */

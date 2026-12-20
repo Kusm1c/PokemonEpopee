@@ -16,6 +16,7 @@ import { ItemSummaryRenderer } from "../sheet/item-summary.js";
 import { runTraining } from "../../system/check/training.js";
 import { getSpeciesImages, speciesStages, stageLabel, tokenSize } from "./species-helpers.js";
 import { activateMoveTooltips } from "../../item/move/tooltips.js";
+import { prepareAptitudes, resetManualModifier } from "../aptitudes.js";
 
 export class PTUPokemonSheet extends PTUActorSheet {
 	/** @override */
@@ -127,7 +128,9 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			loyaltyChecked: this.actor.system.loyalty?.checked ?? 0,
 			// Actions tab: Compétences above Capacités when set (the list order button).
 			skillsFirst: this.actor.getFlag("pe", "skillsFirst") === true,
-			statuses: this._prepareStatusCount()
+			statuses: this._prepareStatusCount(),
+			// Common Aptitudes with their tooltip, size and weight categories, Mechanics rows.
+			aptitudes: prepareAptitudes(this.actor, { showAll: this._showAllAptitudes })
 		};
 	}
 
@@ -390,6 +393,17 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		this._itemSummaryRenderer.activateListeners(html);
 
 		bindLinkedFields(this);
+
+		// Epopee: the Aptitudes box of the Mechanics tab lists the owned Aptitudes; this shows them all.
+		html.find('.aptitudes-show-all').on('change', (ev) => {
+			ev.stopPropagation();
+			this._showAllAptitudes = ev.currentTarget.checked;
+			this.render();
+		});
+		html.find('.aptitude-reset').on('click', (ev) => {
+			ev.preventDefault();
+			return resetManualModifier(this.actor, ev.currentTarget.dataset.key);
+		});
 
 		html.find('.list-order-toggle').click(async () => {
 			const current = this.actor.getFlag("pe", "skillsFirst") === true;

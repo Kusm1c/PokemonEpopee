@@ -46,7 +46,7 @@ class PTUCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
         const combat = context.combat;
         const room = combat?.flags?.pe?.trickRoom;
         context.trickRoom = combat?.started && (isReversed(room, combat.round) || room?.from === combat.round + 1)
-            ? localize("PTU.Epopee.TurnOrder.Tracker.TrickRoom", { from: room.from, until: room.until })
+            ? localize(room.until >= 9999 ? "PTU.Epopee.TurnOrder.Tracker.TrickRoomOpen" : "PTU.Epopee.TurnOrder.Tracker.TrickRoom", { from: room.from, until: room.until })
             : null;
         return context;
     }

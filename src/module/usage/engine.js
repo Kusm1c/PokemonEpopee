@@ -10,6 +10,7 @@
 
 import { PERIODS, eotRecharged, parseFrequency, resetsOn, usageState } from "./frequency.js";
 import { localize } from "../i18n.js";
+import { blockedMove } from "../environment/rules.js";
 
 /** Item types that can carry a usage pool, per the Pokemon sheet's Action lists. */
 const TRACKED_TYPES = ["move", "ability", "item", "capability", "pokeedge", "contestmove", "spiritaction", "feat"];
@@ -90,6 +91,11 @@ async function refreshEotUses(actor, round) {
  * @returns {boolean}
  */
 function canUse(item) {
+    // Champ Psychique: no Interrupt or Reaction move on the ground (environment/rules.js).
+    if (blockedMove(item)) {
+        ui.notifications.warn(localize("PTU.Epopee.Environment.Notify.BlockedMove", { name: item.name }));
+        if (!game.user.isGM) return false;
+    }
     const state = itemUsage(item);
     if (state.unlimited || !state.exhausted) return true;
 

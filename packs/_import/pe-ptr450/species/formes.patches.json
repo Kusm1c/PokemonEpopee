@@ -1,0 +1,146 @@
+[
+ {
+  "_id": "GxDqerb1nco2wmJj",
+  "_key": "!items!GxDqerb1nco2wmJj",
+  "name": "Motisma (Lavage)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "wash",
+    "set": "Wash"
+   }
+  ]
+ },
+ {
+  "_id": "LsyQYqpynY7SIivu",
+  "_key": "!items!LsyQYqpynY7SIivu",
+  "name": "Motisma (Hélice)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "fan",
+    "set": "Fan"
+   }
+  ]
+ },
+ {
+  "_id": "MVA1QojrF7DVAQN0",
+  "_key": "!items!MVA1QojrF7DVAQN0",
+  "name": "Motisma (Chaleur)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "heat",
+    "set": "Heat"
+   }
+  ]
+ },
+ {
+  "_id": "av7WeuKNeDQSKjgK",
+  "_key": "!items!av7WeuKNeDQSKjgK",
+  "name": "Motisma (Froid)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "frost",
+    "set": "Frost"
+   }
+  ]
+ },
+ {
+  "_id": "m1nka8C8Tu30gLON",
+  "_key": "!items!m1nka8C8Tu30gLON",
+  "name": "Motisma (Tonte)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "mow",
+    "set": "Mow"
+   }
+  ]
+ },
+ {
+  "_id": "4cg6ktB2a02gDY5W",
+  "_key": "!items!4cg6ktB2a02gDY5W",
+  "name": "Kyurem Noir",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "",
+    "set": "Black"
+   }
+  ]
+ },
+ {
+  "_id": "r0mKujRIxStNo8FM",
+  "_key": "!items!r0mKujRIxStNo8FM",
+  "name": "Kyurem Blanc",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "",
+    "set": "White"
+   }
+  ]
+ },
+ {
+  "_id": "iGHOjwJMUvS0NlFy",
+  "_key": "!items!iGHOjwJMUvS0NlFy",
+  "name": "Dialga (Forme Originelle)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "",
+    "set": "ORIGIN"
+   }
+  ]
+ },
+ {
+  "_id": "7ZDem3DGK7vBzFJ4",
+  "_key": "!items!7ZDem3DGK7vBzFJ4",
+  "name": "Palkia (Forme Originelle)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "",
+    "set": "ORIGIN"
+   }
+  ]
+ },
+ {
+  "_id": "Eaf1DI70URO9bHfb",
+  "_key": "!items!Eaf1DI70URO9bHfb",
+  "name": "Giratina (Forme Originelle)",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "",
+    "set": "ORIGIN"
+   }
+  ]
+ },
+ {
+  "_id": "D1lX6nxPVLGxUJ21",
+  "_key": "!items!D1lX6nxPVLGxUJ21",
+  "name": "Primo-Kyogre",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "",
+    "set": "PRIMAL"
+   }
+  ]
+ },
+ {
+  "_id": "HkPe3fKle9E1jp4M",
+  "_key": "!items!HkPe3fKle9E1jp4M",
+  "name": "Primo-Groudon",
+  "_ops": [
+   {
+    "path": "system.form",
+    "expect": "",
+    "set": "PRIMAL"
+   }
+  ]
+ }
+]

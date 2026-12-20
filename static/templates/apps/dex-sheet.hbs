@@ -24,36 +24,19 @@
         </div>
         <div class="fb-48 help-text">
             <span class="help-text mb-1">{{peLocalize "PTU.Epopee.Apps.Dex.LeftClickHelp"}}</span>
-            <span class="help-text">{{peLocalize "PTU.Epopee.Apps.Dex.RightClickHelp"}}</span>
+            <span class="help-text mb-1">{{peLocalize "PTU.Epopee.Apps.Dex.RightClickHelp"}}</span>
+            <span class="help-text dex-counts">
+                {{peLocalize "PTU.Epopee.Apps.Dex.Seen"}} <b class="dex-count-seen">{{dex.seenCount}}</b> ·
+                {{peLocalize "PTU.Epopee.Apps.Dex.Owned"}} <b class="dex-count-owned">{{dex.ownedCount}}</b> / {{dex.total.length}}
+            </span>
         </div>
-    {{!-- <div class="header d-flex flex-row justify-content-center swsh-box"> --}}
-        {{!-- <div class="swsh-header d-flex justify-content-evenly flex-row center-text pt-1 pb-1 m-0">
-            <div class="header-label" style="width: 30%;">Search</div>
-            <div class="header-label">Hide Unknown</div>
-            <div class="header-label">Hide Seen</div>
-            <div class="header-label">Hide Owned</div>
-        </div>
-        <div class="swsh-body d-flex justify-content-evenly flex-row center-text">
-            <div class="header-item" style="width: 30%;">
-                <input type="text" class="form-control" placeholder="{{peLocalize "PTU.Epopee.Apps.Dex.Search"}}" name="search" value="{{search}}"/>
-            </div>
-            <div class="header-item">
-                <input type="checkbox" class="form-check-input" name="hideUnknown" id="hide-unknown" {{checked hideUnknown}}/>
-            </div>
-            <div class="header-item">
-                <input type="checkbox" class="form-check-input" name="hideSeen" id="hide-seen" {{checked hideSeen}}/>
-            </div>
-            <div class="header-item">
-                <input type="checkbox" class="form-check-input" name="hideOwned" id="hide-owned" {{checked hideOwned}}/>
-            </div>
-        </div> --}}
     </div>
     {{#if dex.selected.length}}
         <div class="dex-grid">
             {{#each dex.selected}}
-                <div class="dex-item{{#if this.seen}} seen{{/if}}{{#if this.owned}} owned{{/if}}" data-id="{{this.id}}">
-                    <span class="dex-item-img"><img src="{{this.img}}"/></span>
-                    <div class="dex-item-name">{{#if (or this.seen this.owned)}}{{this.name}}{{else}}???{{/if}}</div>
+                <div class="dex-item{{#if this.seen}} seen{{/if}}{{#if this.owned}} owned{{/if}}" data-id="{{this.id}}" data-uuid="{{this.uuid}}" data-state="{{this.state}}">
+                    <span class="dex-item-img"><img {{#if this.src}}src="{{this.src}}" {{/if}}data-candidates="{{this.candidates}}" alt="" draggable="false" decoding="async"/></span>
+                    <div class="dex-item-name">{{#if (or this.known ../isGM)}}{{this.name}}{{else}}???{{/if}}</div>
                 </div>
             {{/each}}
         </div>

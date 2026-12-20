@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "Ewr9Oh7DddMKcWLZ",
+    "_key": "!items!Ewr9Oh7DddMKcWLZ",
+    "name": "Voile Sable",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "L'utilisateur gagne +5 Esquive. Cela augmente de +10 Esquive en étant dans une Tempête de sable ou un terrain sableux. Pendant une Tempête de sable, l'utilisateur et ses alliés ne perdent pas de Points de Vie due à la Tempête de Sable.",
+        "set": "L'utilisateur gagne +5 en Évasion (ÉVA). Cela augmente de +10 en Évasion (ÉVA) en étant dans une Tempête de sable ou un terrain sableux. Pendant une Tempête de sable, l'utilisateur et ses alliés ne perdent pas de Points de Vie due à la Tempête de Sable."
+      }
+    ]
+  },
+  {
+    "_id": "WZYBAssGyy370eLf",
+    "_key": "!items!WZYBAssGyy370eLf",
+    "name": "Regard Vif",
+    "_ops": [
+      {
+        "path": "system.effect",
+        "expect": "La Précision de l'utilisateur ne peut pas être baissé, ses Capacités ne peuvent pas avoir de pénalité de Précision. L'utilisateur est immunisé à Aveuglé et l'utilisateur ignore tout MdS d'Esquive de ses adversaires.",
+        "set": "La Précision de l'utilisateur ne peut pas être baissé, ses Capacités ne peuvent pas avoir de pénalité de Précision. L'utilisateur est immunisé à Aveuglé et l'utilisateur ignore tout MdS d'Évasion (ÉVA) de ses adversaires."
+      }
+    ]
+  }
+]

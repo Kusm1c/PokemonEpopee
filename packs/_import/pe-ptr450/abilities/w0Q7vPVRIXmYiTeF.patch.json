@@ -1,0 +1,34 @@
+{
+  "_id": "w0Q7vPVRIXmYiTeF",
+  "_key": "!items!w0Q7vPVRIXmYiTeF",
+  "name": "Psychic Surge",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvChampPsy001"
+    },
+    {
+      "path": "system.effect",
+      "expect": "The Field becomes Weird, as if affected by the Move Psychic Terrain for one full round.",
+      "set": "<p>The Terrain becomes @UUID[Compendium.pe.effects.Item.peEnvChampPsy001]{Psychic} for 5 rounds, or 8 if the Pokémon holds a Terrain Extender. It replaces the Terrain in play.</p><p>Psychic Terrain: on the ground, Interrupt and Reaction Moves cannot be used; Psychic-type Moves used from the ground +2 damage Combat Stages. (On the ground: not Flying-type, without the Levitate Capability, and not flying.)</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Champ devient @UUID[Compendium.pe.effects.Item.peEnvChampPsy001]{Psychique} pendant 5 tours, 8 si le Pokémon tient un Champ’Duit. Il remplace le Champ en jeu.</p><p>Champ Psychique : au sol, les Capacités d'Interruption et de Réaction ne peuvent pas être utilisées ; Capacités Psy lancées depuis le sol +2 MdS de dégâts. (Au sol : ni de type Vol, ni avec l'Aptitude Lévitation, ni en vol.)</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

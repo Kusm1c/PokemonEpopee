@@ -1,0 +1,39 @@
+{
+  "_id": "wH58mC5l9DR8W3hF",
+  "_key": "!items!wH58mC5l9DR8W3hF",
+  "name": "Ion Deluge",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvZonePlasma1"
+    },
+    {
+      "path": "system.effect",
+      "expect": "An Ion Cloud Hazard is dispersed in the targeted area. All Normal-Type Moves targeting into or originating from the Ion Cloud become Electric-Typed Moves.",
+      "set": "<p>For 5 rounds, the area is under @UUID[Compendium.pe.effects.Item.peEnvZonePlasma1]{Ion Deluge}: Normal-type Moves become Electric-type.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Pendant 5 tours, la zone est sous @UUID[Compendium.pe.effects.Item.peEnvZonePlasma1]{Déluge Plasmique} : les Capacités de type Normal deviennent de type Électrik.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    },
+    {
+      "path": "system.range",
+      "expect": "Range 5, Blast 3",
+      "set": "Field"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_id": "oIrWMc12uVit2wIV",
+  "_key": "!items!oIrWMc12uVit2wIV",
+  "name": "Pastel Veil",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "MassApplyEffect",
+          "uuid": "Compendium.pe.effects.Item.peVoilePastel001",
+          "mode": "emanation",
+          "predicate": [],
+          "range": 3,
+          "alliance": "allies",
+          "includeSelf": true
+        }
+      ]
+    }
+  ]
+}

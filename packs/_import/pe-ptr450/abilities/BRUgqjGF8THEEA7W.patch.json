@@ -1,0 +1,34 @@
+{
+  "_id": "BRUgqjGF8THEEA7W",
+  "_key": "!items!BRUgqjGF8THEEA7W",
+  "name": "Drought",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvClimSoleil1"
+    },
+    {
+      "path": "system.effect",
+      "expect": "The Weather changes to be Sunny for 1 full round.",
+      "set": "<p>The Weather becomes @UUID[Compendium.pe.effects.Item.peEnvClimSoleil1]{Sunny} for 5 rounds, or 8 if the Pokémon holds a Heat Rock. It replaces the Weather in play.</p><p>Sunny: Fire-type Moves +2 damage Combat Stages, Water-type Moves -2 damage Combat Stages.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Climat devient @UUID[Compendium.pe.effects.Item.peEnvClimSoleil1]{Ensoleillé} pendant 5 tours, 8 si le Pokémon tient une Roche Chaude. Il remplace le Climat en jeu.</p><p>Ensoleillé : Capacités Feu +2 MdS de dégâts, Capacités Eau -2 MdS de dégâts.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

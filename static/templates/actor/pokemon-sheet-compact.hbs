@@ -753,32 +753,46 @@
                         <b>{{localize "ITEM.TypeCapabilityPlural"}}</b>
                     </div>
                     <div class="swsh-body flex-row w-100 align-items-center" style="white-space: nowrap;">
-                        {{#each actor.system.capabilities as |capability key|}}
-                                                        {{#if (and (notEqual key "Other") (notEqual key "other"))}}
-                        {{#unless (or (is key "Naturewalk") (is key "naturewalk"))}}
-                        {{#unless (is capability 0)}}
+                        {{#each epopee.aptitudes.common as |apt|}}
                         <div class="fb-35">
-                            <label class="pl-1" for="system.capabilities.{{key}}">{{localize key}}</label>
+                            <span class="pe-help pe-aptitude"><label class="pl-1" for="system.capabilities.{{apt.key}}">{{apt.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=apt.tip}}</template></span>
                         </div>
                         <div class="fb-15 p-1 center-text">
-                            <input type="number" name="system.capabilities.{{key}}" value="{{capability}}"
+                            {{#if apt.flag}}
+                            <input type="text" value="{{apt.valueLabel}}" disabled />
+                            {{else}}
+                            <input type="number" name="system.capabilities.{{apt.key}}" value="{{apt.value}}"
                                 disabled />
+                            {{/if}}
                         </div>
-                        {{/unless}}
-                        {{/unless}}
-                        {{/if}}
                         {{/each}}
-                        <div class="fb-35">
-                            <label class="pl-1" for="system.size.weightClass">{{localize "weightClass"}}</label>
-                        </div>
-                        <div class="fb-15 p-1 center-text">
-                            <input type="number" name="system.size.weightClass"
-                                value="{{actor.species.system.size.weightClass}}" disabled />
+                        {{!-- Size and weight categories of the species. The token takes its size from the size
+                              by itself (actor/pokemon/species-helpers.js tokenSize). --}}
+                        {{#with epopee.aptitudes.physique}}
+                        <div class="fb-100 d-flex flex-row align-items-center">
+                            <div class="fb-35">
+                                <span class="pe-help pe-aptitude"><label class="pl-1">{{size.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=size.tip}}</template></span>
+                            </div>
+                            <div class="fb-65 p-1">
+                                <input type="text" value="{{size.value}} · {{size.note}}" disabled />
+                            </div>
                         </div>
                         <div class="fb-100 d-flex flex-row align-items-center">
                             <div class="fb-35">
-                                <label class="pl-1" for="system.capabilities.naturewalk">{{localize
-                                    "naturewalk"}}</label>
+                                <span class="pe-help pe-aptitude"><label class="pl-1">{{weight.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=weight.tip}}</template></span>
+                            </div>
+                            <div class="fb-65 p-1">
+                                <input type="text" value="{{weight.value}}{{#if weight.note}} · {{weight.note}}{{/if}}" disabled />
+                            </div>
+                        </div>
+                        {{/with}}
+                        <div class="fb-100 d-flex flex-row align-items-center">
+                            <div class="fb-35">
+                                {{#if epopee.aptitudes.naturewalk}}
+                                <span class="pe-help pe-aptitude"><label class="pl-1" for="system.capabilities.naturewalk">{{localize "naturewalk"}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=epopee.aptitudes.naturewalk.tip}}</template></span>
+                                {{else}}
+                                <label class="pl-1" for="system.capabilities.naturewalk">{{localize "naturewalk"}}</label>
+                                {{/if}}
                             </div>
                             <div class="fb-65 p-1">
                                 <input type="text" name="system.capabilities.naturewalk"
@@ -1174,6 +1188,38 @@
                             modOrigins=(getProperty actor.origins "system.modifiers.damageReduction.special.mod")}}
                         </div>
                     </div>
+                </div>
+
+                <div class="swsh-box w-100 mb-2 pe-apt-overrides">
+                    <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <b>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Title"}}</b>
+                    </div>
+                    <div class="pe-apt-hint">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hint"}}</div>
+                    <div class="swsh-body mt-1 mb-1" style="display: block;">
+                        {{#each epopee.aptitudes.overrides.rows as |row|}}
+                        <div class="pe-apt-override-row{{#unless row.owned}} pe-apt-unowned{{/unless}}">
+                            <label for="system.modifiers.capabilities.{{row.key}}"><b>{{row.label}}</b></label>
+                            {{#if row.select}}
+                            <select name="system.modifiers.capabilities.{{row.key}}" data-dtype="Number">
+                                <option value="0" {{#if row.choiceSpecies}}selected{{/if}}>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.HumanSpeakSpecies"}}</option>
+                                <option value="1" {{#if row.choiceYes}}selected{{/if}}>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.HumanSpeakYes"}}</option>
+                                <option value="-1" {{#if row.choiceNo}}selected{{/if}}>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.HumanSpeakNo"}}</option>
+                            </select>
+                            {{else}}
+                            <input type="number" step="1" name="system.modifiers.capabilities.{{row.key}}" value="{{row.manual}}" data-dtype="Number" />
+                            {{/if}}
+                            <span class="pe-apt-total">{{#if row.rules}}<span class="pe-apt-rules">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Rules" value=row.rules}}</span> {{/if}}= <b>{{row.totalText}}</b></span>
+                            <span class="pe-apt-reset">{{#if row.hasManual}}<a class="aptitude-reset" data-key="{{row.key}}" title="{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Reset"}}"><i class="fas fa-times"></i></a>{{/if}}</span>
+                        </div>
+                        {{else}}
+                        <div class="pe-apt-hint">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.None"}}</div>
+                        {{/each}}
+                    </div>
+                    <label class="pe-apt-show-all">
+                        <input type="checkbox" class="aptitudes-show-all" {{checked epopee.aptitudes.overrides.showAll}} />
+                        {{peLocalize "PTU.Epopee.Aptitudes.Mechanics.ShowAll"}}
+                        {{#unless epopee.aptitudes.overrides.showAll}}{{#if epopee.aptitudes.overrides.hidden}}<span class="pe-apt-rules">({{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hidden" count=epopee.aptitudes.overrides.hidden}})</span>{{/if}}{{/unless}}
+                    </label>
                 </div>
 
                 {{#if (isGm)}}

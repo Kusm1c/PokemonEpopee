@@ -1,6 +1,8 @@
 import { natureData } from "../../../scripts/config/data/nature.js";
 import { levelProgression } from "../../../scripts/config/data/level-progression.js";
 import { PTUSpecies } from "../../item/index.js";
+import { learnableGuaranteedMoves, withGuaranteedMoves } from "./guaranteed-moves.js";
+import { canGenerateAt, restrictedByGender } from "./evolution.js";
 
 /**
  * Answers for an ability's ChoiceSet questions, so a generated Pokemon carries none left
@@ -54,6 +56,8 @@ export class PokemonGenerator {
         this.x = x;
         this.y = y;
         this.prepared = false;
+        /** Epopee: a wild Pokémon knows its species' guaranteed moves; set false for a Trainer's. */
+        this.wild = true;
     }
 
     async prepare(
@@ -207,6 +211,11 @@ export class PokemonGenerator {
             moveData.flags.core = {
                 sourceId: speciesMove.uuid,
             }
+            // Origine de Capacité: a move picked from the level list; a guaranteed move from another
+            // list (level 0) is left to PTUMove#learnedFrom, which reads the species' lists.
+            if (speciesMove.level === "Evo" || Number(speciesMove.level) > 0) {
+                moveData.flags.pe = { ...moveData.flags.pe, learnedFrom: "level" };
+            }
 
             itemsData.push(moveData);
         }
@@ -272,10 +281,11 @@ export class PokemonGenerator {
         this.evolution = null;
 
         const stages = this.species.system.evolutions;
+        // Level, "Male"/"Female" restriction, and the level/gender statements of the stage's
+        // predicate (evolution.js); an item or party condition does not stop a generated evolution.
+        const reachable = (stage) => canGenerateAt(stage, { level: this.level, gender: this.gender });
         for (let i = stages.length - 1; i >= 0; i--) {
-            if (stages[i].other?.restrictions) {
-                if (PokemonGenerator.isEvolutionRestricted(stages[i], { gender: this.gender })) continue;
-            }
+            if (!reachable(stages[i])) continue;
 
             if (stages[i].level <= this.level) {
                 const sameLevelStages = stages.filter(s => s.level == stages[i].level);
@@ -286,9 +296,7 @@ export class PokemonGenerator {
                             options.push(stage);
                             continue;
                         }
-                        if (stage.other?.restrictions) {
-                            if (PokemonGenerator.isEvolutionRestricted(stage, { gender: this.gender })) continue;
-                        }
+                        if (!reachable(stage)) continue;
                         options.push(stage);
                     }
 
@@ -354,7 +362,10 @@ export class PokemonGenerator {
             if (moves.length >= 4) break;
         }
 
-        return this.moves = moves.sort((a, b) => a.level === "Evo" ? -1 : b.level === "Evo" ? 1 : a.level - b.level);
+        const sorted = moves.sort((a, b) => a.level === "Evo" ? -1 : b.level === "Evo" ? 1 : a.level - b.level);
+        // Epopee: what every wild one of the species knows, when it can learn it.
+        if (!this.wild) return this.moves = sorted;
+        return this.moves = withGuaranteedMoves(sorted, learnableGuaranteedMoves(this.species, this.level));
     }
 
     prepareAbilities() {
@@ -408,14 +419,9 @@ export class PokemonGenerator {
         return this.form = this.species?.system?.form;
     }
 
+    /** A "Male" / "Female" restriction rules this gender out (evolution.js). */
     static isEvolutionRestricted(stage, { gender } = {}) {
-        for (const restriction of stage.other.restrictions) {
-            if (["male", "female"].includes(restriction.toLowerCase())) {
-                if (gender && gender != game.i18n.localize(`PTU.${Handlebars.helpers.capitalizeFirst(restriction)}`)) {
-                    return true;
-                }
-            }
-        }
+        return restrictedByGender(stage, gender);
     }
 
     static async getImage(species, { gender = game.i18n.localize("PTU.Male"), shiny = false, extension = game.settings.get("pe", "generation.defaultImageExtension"), suffix = "" } = {}) {

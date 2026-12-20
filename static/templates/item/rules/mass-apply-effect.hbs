@@ -1,0 +1,71 @@
+<div class="form-group">
+    <label class="short">{{localize "PTU.RuleEditor.General.UUID"}}</label>
+    <div class="d-flex flex-row">
+        <input type="text" name="system.rules.{{index}}.uuid" value="{{rule.uuid}}" />
+        {{#if granted}}
+            <a class="granted content-link ml-1" data-uuid="{{granted.uuid}}">
+                <img src="{{granted.img}}"/>
+                {{granted.name}}
+            </a>
+        {{/if}}
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.Rules.MassApply.Mode"}}</label>
+    <select name="system.rules.{{index}}.mode">
+        {{#each modes as |mode|}}
+            <option value="{{mode}}" {{#if (is ../rule.mode mode)}}selected{{/if}}>{{peLocalize (concat "PTU.Epopee.Rules.MassApply.Modes." mode)}}</option>
+        {{/each}}
+    </select>
+</div>
+
+{{#if isEmanation}}
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.Rules.MassApply.Range"}}</label>
+    <input type="text" name="system.rules.{{index}}.range" value="{{rule.range}}" placeholder="5" />
+</div>
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.Rules.MassApply.Alliance"}}</label>
+    <select name="system.rules.{{index}}.alliance">
+        {{#each alliances as |alliance|}}
+            <option value="{{alliance}}" {{#if (is (or ../rule.alliance "all") alliance)}}selected{{/if}}>{{peLocalize (concat "PTU.Epopee.Rules.MassApply.Alliances." alliance)}}</option>
+        {{/each}}
+    </select>
+</div>
+{{/if}}
+
+<div class="d-flex flex-row justify-content-between">
+    <label class="fill">
+        {{peLocalize "PTU.Epopee.Rules.MassApply.IncludeSelf"}}
+        <input type="checkbox" name="system.rules.{{index}}.includeSelf" {{#if rule.includeSelf}}checked{{/if}}>
+    </label>
+</div>
+
+<div class="form-group">
+    <label class="short">{{localize "PTU.RuleEditor.General.Predicate"}}</label>
+    <div class="attached-input">
+        <button type="button" class="attachment" data-action="toggle-predicate">
+            {{#if predicationIsMultiple}}{{peLocalize "PTU.Epopee.Rules.Multiple"}}{{else}}{{peLocalize "PTU.Epopee.Rules.Complex"}}{{/if}}
+        </button>
+        {{#if predicationIsMultiple}}
+            <input type="text" class="pe-tagify predicate-list" name="system.rules.{{index}}.predicate" value="{{json rule.predicate}}" data-dtype="JSON"/>
+        {{else}}
+            <input type="text" name="system.rules.{{index}}.predicate" value="{{json rule.predicate}}" />
+        {{/if}}
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.Rules.MassApply.TargetPredicateHint"}}">{{peLocalize "PTU.Epopee.Rules.MassApply.TargetPredicate"}}</label>
+    <div class="attached-input">
+        <button type="button" class="attachment" data-action="toggle-target-predicate">
+            {{#if targetPredicationIsMultiple}}{{peLocalize "PTU.Epopee.Rules.Multiple"}}{{else}}{{peLocalize "PTU.Epopee.Rules.Complex"}}{{/if}}
+        </button>
+        {{#if targetPredicationIsMultiple}}
+            <input type="text" class="pe-tagify target-predicate-list" name="system.rules.{{index}}.targetPredicate" value="{{json rule.targetPredicate}}" data-dtype="JSON"/>
+        {{else}}
+            <input type="text" name="system.rules.{{index}}.targetPredicate" value="{{json rule.targetPredicate}}" />
+        {{/if}}
+    </div>
+</div>

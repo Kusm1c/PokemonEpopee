@@ -132,7 +132,7 @@ function convertItemToD100(source) {
         }
     });
 
-    // Ordre : Résilience: +5 to the Évasion (ÉVA) Épopée rolls, not to PTR's evasions.
+    // Ordre : Résilience: +5 to the Esquive (ESQ) Épopée rolls, not to PTR's evasions.
     if (isOne(identity, new Set([ORDRE_RESILIENCE]))) {
         const evasionRule = (r) => r?.key === "ActiveEffectLike" && /^system\.modifiers\.evasion\.(physical|special|speed)\.mod$/.test(String(r.path ?? ""));
         const old = rules.filter(evasionRule);
@@ -169,12 +169,12 @@ function convertActorToD100(source) {
 }
 
 /**
- * Epopee (schema 0.117): PTR's three evasions -> the one Évasion (ÉVA) of Épopée.
+ * Epopee (schema 0.117): PTR's three evasions -> the one Esquive (ESQ) of Épopée.
  *
  * The d100 accuracy check only reads `system.secondaryStats.esquive` (base + mod + stages)
  * and the "evasion" FlatModifiers; PTR's Physical / Special / Speed Evasion modifiers
  * were left on the sheet and changed nothing. An effect that raised several of them now
- * raises the Évasion (ÉVA) once, by the highest of the values it applied - not by their
+ * raises the Esquive (ESQ) once, by the highest of the values it applied - not by their
  * sum - and on the d100: +1 becomes +5 (a d20 face). 5 and more are already d100 values
  * (Focus (Evasion)).
  */
@@ -247,7 +247,7 @@ function convertItemEvasionToEsquive(source) {
 
 /**
  * The evasion modifiers typed on an actor's sheet: the highest of the three, on the d100,
- * moves to the Évasion (ÉVA) modifier; the three are cleared.
+ * moves to the Esquive (ESQ) modifier; the three are cleared.
  * @param {object} source actor source
  */
 function convertActorEvasionToEsquive(source) {

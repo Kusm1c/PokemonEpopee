@@ -32,11 +32,13 @@ function calculateTrainerCapabilities(trainerSkills, items, speedCombatStages, m
         return Math.trunc(trainerSkills.acrobatics.value.total / 2)
     }
 
+    // Epopee: Power starts at 4 (see `capabilities`) and gains +1 for each Athletics rank from 3 up
+    // (rank 3 = +1, rank 4 = +2...; Survival with Traveler), then the Combat bonus as before.
     let calcPower = function () {
-        if (trainerSkills.survival.value.total > trainerSkills.athletics.value.total && mods["Traveler"]) {
-            return (trainerSkills.survival.value.total >= 3 ? 1 : 0) + (trainerSkills.combat.value.total >= 4 ? 1 : 0);
-        }
-        return (trainerSkills.athletics.value.total >= 3 ? 1 : 0) + (trainerSkills.combat.value.total >= 4 ? 1 : 0);
+        const rank = (trainerSkills.survival.value.total > trainerSkills.athletics.value.total && mods["Traveler"])
+            ? trainerSkills.survival.value.total
+            : trainerSkills.athletics.value.total;
+        return Math.max(0, rank - 2) + (trainerSkills.combat.value.total >= 4 ? 1 : 0);
     }
 
     for (let item of items.values()) {
@@ -85,10 +87,7 @@ function calculateTrainerCapabilities(trainerSkills, items, speedCombatStages, m
             mods["Swim"] += 3;
             continue;
         }
-        if (item.name == "Strength" && item.type == "move") {
-            mods["Power"] += 1;
-            continue;
-        }
+        // Epopee: the move Strength no longer gives +1 Power.
     }
 
     let capabilities = {
@@ -96,7 +95,10 @@ function calculateTrainerCapabilities(trainerSkills, items, speedCombatStages, m
         "throwingRange": trainerSkills.athletics.value.total + 4 + mods["Throwing Range"],
         "highJump": calcHighJump() + mods["High Jump"],
         "longJump": calcLongJump() + mods["Long Jump"],
-        "power": calcPower() + 4 + mods["Power"]
+        "power": calcPower() + 4 + mods["Power"],
+        // Epopee: Intelligence 7 = "Supérieur - moyen, intelligence humaine" (scale of 10, table of the
+        // Intelligence aptitude, actor/aptitudes.js). Nothing raises it by rule yet: use the manual modifier.
+        "intelligence": 7
     }
 
     let spcsChanges = speedCombatStages > 0 ? Math.floor(speedCombatStages / 2) : speedCombatStages < 0 ? Math.ceil(speedCombatStages / 2) : 0;
@@ -116,6 +118,9 @@ function calculateTrainerCapabilities(trainerSkills, items, speedCombatStages, m
         if(key === "all") continue;
         if(capabilities[key] === 0 || capabilities[key] === undefined) capabilities[key] = modifiers[key] + Number(modifiers["all"] ?? 0);
     }
+    // Epopee: Saut. One aptitude for the height and the length: the higher of the two (each with its own
+    // modifiers), plus the modifier of the Saut itself.
+    capabilities["jump"] = Math.max(1, Math.max(capabilities["highJump"] ?? 0, capabilities["longJump"] ?? 0) + (Number(modifiers["jump"]) || 0));
     if(isSlowed) {
         for(const key of Object.keys(capabilities)) {
             if(CONFIG.PTU.Capabilities.numericNonMovement.includes(key)) continue;

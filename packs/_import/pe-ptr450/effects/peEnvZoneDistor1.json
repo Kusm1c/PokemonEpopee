@@ -1,0 +1,86 @@
+{
+  "_id": "peEnvZoneDistor1",
+  "_key": "!items!peEnvZoneDistor1",
+  "name": "Distorsion",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/PsychicIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Zone.</strong> Les Zones se cumulent. Lancée par une Capacité, elle dure 5 tours.</p><ul><li>L'ordre d'Initiative est inversé, dès la manche en cours : le combattant qui joue finit son tour, puis le jeu reprend par le dernier de la liste qui n'a pas encore joué.</li><li>Les placements « en premier », « en dernier » et « juste après » (Talents, Après Vous) ne sont pas inversés.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:zone:trick-room"
+      }
+    ],
+    "enabled": true,
+    "slug": "distorsion",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "zone",
+        "key": "trick-room",
+        "duration": 5,
+        "trickRoom": true
+      },
+      "i18n": {
+        "fr": {
+          "name": "Distorsion"
+        },
+        "en": {
+          "name": "Trick Room",
+          "system": {
+            "effect": "<p><strong>Zone.</strong> Zones stack. When a Move starts one, it lasts 5 rounds.</p><ul><li>The Initiative order is reversed, from the current round: the combatant whose turn it is finishes it, then play resumes with the last one in the order who has not acted yet.</li><li>“First”, “last” and “right after” placements (Abilities, After You) are not reversed.</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

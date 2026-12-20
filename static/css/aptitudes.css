@@ -1,0 +1,131 @@
+/* Epopee: the Aptitudes. Tooltip shared by all of them (partials/aptitude-tip.hbs), snippet tooltip of
+   the other Aptitudes, and the Aptitudes box of the Mechanics tab. */
+
+.pe-help.pe-aptitude,
+.pe-help.pe-aptitude > label {
+    cursor: help;
+}
+
+/* The tooltip is wider than a tag's (item/move/tooltips.js gives it 320px at most). */
+.pe-tag-tooltip .pe-aptitude-tip {
+    min-width: 260px;
+    max-width: 320px;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: left;
+}
+.pe-aptitude-tip .pe-apt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.45);
+}
+.pe-aptitude-tip .pe-apt-title {
+    font-weight: bold;
+    font-size: 13px;
+}
+.pe-aptitude-tip .pe-apt-value {
+    font-weight: bold;
+}
+.pe-aptitude-tip .pe-apt-desc,
+.pe-aptitude-tip .pe-apt-rule,
+.pe-aptitude-tip .pe-apt-note {
+    margin: 3px 0;
+}
+.pe-aptitude-tip .pe-apt-note,
+.pe-aptitude-tip .pe-apt-rule {
+    font-size: 11px;
+    opacity: 0.85;
+}
+.pe-aptitude-tip .pe-apt-subtitle {
+    margin-top: 5px;
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+.pe-aptitude-tip .pe-apt-row {
+    display: flex;
+    gap: 8px;
+    padding: 1px 3px;
+    border-radius: 3px;
+}
+.pe-aptitude-tip .pe-apt-row .pe-apt-label {
+    flex: 0 0 auto;
+    min-width: 88px;
+    opacity: 0.8;
+}
+.pe-aptitude-tip .pe-apt-row.pe-apt-current {
+    background: rgba(128, 128, 128, 0.3);
+    font-weight: bold;
+}
+.pe-aptitude-tip .pe-apt-row.pe-apt-current .pe-apt-label {
+    opacity: 1;
+}
+.pe-aptitude-tip ul {
+    margin: 2px 0 0;
+    padding-left: 16px;
+}
+.pe-aptitude-tip li {
+    margin: 1px 0;
+}
+
+/* Snippet of an Aptitude that is an item (the "other" Aptitudes). */
+.pe-aptitude-tip .pe-apt-snippet {
+    white-space: pre-line;
+}
+
+/* Size and weight of a Pokémon, under the common Aptitudes. */
+.pe-apt-physique-note {
+    opacity: 0.7;
+    font-size: 0.85em;
+}
+
+/* Aptitudes box of the Mechanics tab. */
+.pe-apt-overrides .pe-apt-override-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 6px;
+}
+.pe-apt-overrides .pe-apt-override-row.pe-apt-unowned {
+    opacity: 0.6;
+}
+.pe-apt-overrides .pe-apt-override-row > label {
+    flex: 1 1 auto;
+}
+.pe-apt-overrides .pe-apt-override-row input[type="number"] {
+    width: 54px;
+    text-align: center;
+}
+.pe-apt-overrides .pe-apt-total {
+    flex: 0 0 74px;
+    text-align: right;
+    white-space: nowrap;
+}
+.pe-apt-overrides .pe-apt-rules {
+    opacity: 0.7;
+    font-size: 0.85em;
+}
+.pe-apt-overrides .pe-apt-reset {
+    flex: 0 0 14px;
+    text-align: center;
+}
+.pe-apt-overrides .pe-apt-hint {
+    padding: 2px 8px;
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+.pe-apt-overrides .pe-apt-show-all {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px 4px;
+    font-size: 0.9em;
+}
+.pe-apt-overrides .pe-apt-override-row select {
+    width: 110px;
+}

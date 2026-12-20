@@ -1,0 +1,18 @@
+{
+  "_id": "kJUJ6OR0e4VruBIQ",
+  "_key": "!items!kJUJ6OR0e4VruBIQ",
+  "name": "Climate Control",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "environment:climate-control"
+        }
+      ]
+    }
+  ]
+}

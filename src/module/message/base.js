@@ -10,10 +10,9 @@ class ChatMessagePTU extends ChatMessage {
         const actorUUID = "actor" in attack ? attack.actor : null;
         if (!actorUUID) return null;
 
-        const match = /^Actor\.(\w+)$/.exec(actorUUID ?? "") ?? [];
-        const actor = game.actors.get(match[1] ?? "");
-
-        return actor ?? null;
+        // PTR 4.5.0 (cbbda2989): an unlinked token's actor is "Scene.x.Token.y.Actor.z", which the old
+        // /^Actor\.(\w+)$/ match missed.
+        return fromUuidSync(actorUUID, { strict: false }) ?? null;
     }
 
     get target() {
@@ -42,7 +41,10 @@ class ChatMessagePTU extends ChatMessage {
             const token = scene?.tokens.get(match[2] ?? "");
             const actor = token?.actor;
 
-            const outcome = target.outcome ? target.outcome : this.outcomes?.[actor?.id ?? ""] ?? null;
+            // Outcomes are keyed by token id: two unlinked tokens of one actor share its id but not
+            // their outcome. A hit/miss toggled on the card (outcomes) beats the one rolled (target).
+            // Older messages keyed them by actor id.
+            const outcome = this.outcomes?.[token?.id ?? ""] ?? target.outcome ?? this.outcomes?.[actor?.id ?? ""] ?? null;
 
             return actor && token ? { actor, token, dc: target.dc, outcome } : null;
         }).filter(t => t);
@@ -51,6 +53,17 @@ class ChatMessagePTU extends ChatMessage {
     get context() {
         const context = this.flags.pe.context;
         return context ?? null;
+    }
+
+    get isRoll() {
+        const type = this.flags.pe?.context?.type;
+        if (type) return true;
+        return this.rolls?.length > 0;
+    }
+
+    get isDamageRoll() {
+        const type = this.flags.pe?.context?.type;
+        return type === "damage-roll";
     }
 
     get isCheckRoll() {
@@ -63,10 +76,7 @@ class ChatMessagePTU extends ChatMessage {
 
         const context = this.context;
         if (context?.item) {
-            const match = /^Actor\.(\w+)\.Item\.(\w+)$/.exec(context.item) ?? [];
-            const actor = game.actors.get(match[1] ?? "");
-            const item = actor?.items.get(match[2] ?? "");
-            return item ?? null;
+            return fromUuidSync(context.item, { strict: false }) ?? null;
         }
 
         return null;
@@ -85,6 +95,11 @@ class ChatMessagePTU extends ChatMessage {
         const sceneId = this.speaker.scene ?? "";
         const tokenId = this.speaker.token ?? "";
         return game.scenes.get(sceneId)?.tokens.get(tokenId) ?? null;
+    }
+
+    /** @returns {User | undefined} */
+    get user() {
+        return this.author;
     }
 
     get outcome() {
@@ -190,7 +205,7 @@ class ChatMessagePTU extends ChatMessage {
                                     const outcome = total > contestedTotal ? "hit" : "miss";
 
                                     this.rolls[0].options.outcomes = {
-                                        [target.actor.uuid]: outcome
+                                        [target.token.id]: outcome
                                     };
                                     this.rolls[0].options.targets = [
                                         {
@@ -206,7 +221,7 @@ class ChatMessagePTU extends ChatMessage {
 
                                     await this.update({
                                         "flags.pe.context.outcomes": {
-                                            [target.actor.uuid]: outcome
+                                            [target.token.id]: outcome
                                         },
                                         "rolls": [JSON.stringify(this.rolls[0])]
                                     })

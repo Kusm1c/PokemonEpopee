@@ -159,7 +159,7 @@ async function setupConditions(log) {
     try {
         const index = await pack.getIndex();
         const folder = pack.folders?.find(f => f.name === "Conditions") ?? null;
-        const byName = (n) => index.find(i => i.name === n);
+        const byName = (n) => index.find(i => (i.peBaseName ?? i.name) === n || i.name === n);
 
         for (const { name, value } of VALUED_CONDITIONS) {
             const entry = byName(name);

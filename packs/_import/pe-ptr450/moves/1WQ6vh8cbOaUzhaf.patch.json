@@ -1,0 +1,34 @@
+{
+  "_id": "1WQ6vh8cbOaUzhaf",
+  "_key": "!items!1WQ6vh8cbOaUzhaf",
+  "name": "Tailwind",
+  "_ops": [
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvZoneVentAr1"
+    },
+    {
+      "path": "system.referenceEffect",
+      "expect": "Compendium.pe.effects.Item.kQdPof3rxBVN6BiS",
+      "set": ""
+    },
+    {
+      "path": "system.effect",
+      "expect": "<p>Jusqu'à la fin du combat, tous les Dresseurs et Pokémon alliés gagnent +5 en Initiative. Vent Arrière ne se cumule pas.</p><p>Octroie : Guster.</p><p>Autre méthode (-5 aux adversaires) : @UUID[Compendium.pe.effects.Item.9uDrqDIX9OxOn7th]</p>",
+      "set": "<p>Pendant 5 manches, la Vitesse des Pokémon alliés du lanceur est doublée (et leur Initiative avec elle). Vent Arrière ne se cumule pas : relancé du même côté, il remplace le précédent. La Zone se suit dans la fenêtre Météo.</p><p>Octroie : Guster.</p><p>Autre méthode (-5 aux adversaires) : @UUID[Compendium.pe.effects.Item.9uDrqDIX9OxOn7th]</p>"
+    },
+    {
+      "path": "flags.pe.i18n.en.system.effect",
+      "expect": null,
+      "set": "<p>For 5 rounds, the Speed of the user's allied Pokémon is doubled (and their Initiative with it). Tailwind does not stack: started again on the same side, it replaces the previous one. The Zone is tracked in the Weather window.</p><p>Grants: Guster.</p><p>Alternative method (-5 to opponents): @UUID[Compendium.pe.effects.Item.9uDrqDIX9OxOn7th]</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

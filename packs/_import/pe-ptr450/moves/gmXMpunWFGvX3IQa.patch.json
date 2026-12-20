@@ -1,0 +1,34 @@
+{
+  "_id": "gmXMpunWFGvX3IQa",
+  "_key": "!items!gmXMpunWFGvX3IQa",
+  "name": "Snowscape",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvClimNeige01"
+    },
+    {
+      "path": "system.effect",
+      "expect": "Snowscape turns the field into a Flurry of snow. This counts as Hail for all Hail abilities while not dealing damage every turn.",
+      "set": "<p>The Weather becomes a @UUID[Compendium.pe.effects.Item.peEnvClimNeige01]{Snowstorm} for 5 rounds, or 8 if the user holds an Icy Rock. It replaces the Weather in play.</p><p>Snowstorm: those that are not Ice-type: -2 Speed Combat Stages; Ice-types: +2 Special Defense Combat Stages.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Climat devient une @UUID[Compendium.pe.effects.Item.peEnvClimNeige01]{Tempête de Neige} pendant 5 tours, 8 si le lanceur tient une Roche Glace. Il remplace le Climat en jeu.</p><p>Tempête de Neige : ceux qui ne sont pas de type Glace : -2 MdS de Vitesse ; type Glace : +2 MdS de Défense Spéciale.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

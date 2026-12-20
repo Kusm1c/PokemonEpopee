@@ -47,6 +47,7 @@
     "DamageBase": "Base De Dégâts",
     "DamageBonus": "Bonus de dégâts",
     "ContestType": "Type de Concours",
+    "LearnedFrom": "Origine",
     "Quantity": "Quantité",
     "Cost": "Coût",
     "Notes": "Notes",
@@ -105,6 +106,8 @@
   "SPECIES.HighJump": "Saut en hauteur",
   "SPECIES.LongJump": "Saut en longueur",
   "SPECIES.Power": "Puissance",
+  "SPECIES.Intelligence": "Intelligence (1-10, 0 = Normal)",
+  "SPECIES.HumanSpeak": "Parole humaine (1 = oui)",
   "SPECIES.Teleporter": "Téléportation",
   "SPECIES.Naturewalk": "Aisance",
   "SPECIES.Other": "Autres Aptitudes",
@@ -159,6 +162,181 @@
   },
   "PTU": {
     "Epopee": {
+      "Evolution": {
+        "Predicate": "Conditions",
+        "PredicateHint": "Prédicat facultatif, en plus du niveau et de la restriction : énoncés séparés par des virgules (self:gender:female, item:pierre-lune, party:species:<slug>, self:level:30+) ou un prédicat JSON. Le générateur ne lit que les énoncés de niveau et de genre.",
+        "Complex": "condition composée",
+        "Level": "niv. {level}+",
+        "Gender": {
+          "male": "mâle",
+          "female": "femelle",
+          "genderless": "asexué"
+        },
+        "Item": "objet : {item}",
+        "Party": "avec {species} dans l'équipe",
+        "InvalidPredicate": "Condition d'évolution invalide, non enregistrée : {text}"
+      },
+        "Aptitudes": {
+          "Title": "Aptitudes",
+          "NoRoll": "Une Aptitude est acquise : elle s'applique sans jet et ne se négocie pas.",
+          "ExertTitle": "Aller au-delà",
+          "ExertRoll": "Jet de {skills}",
+          "ExertRule": "Faire plus que son Aptitude sort de l'ordinaire : le MJ demande un jet de Compétence (un d20 par rang, +10 par rang) et fixe le DD d'après l'écart avec la valeur ci-dessus. La réussite n'est jamais acquise.",
+          "Scale": "Échelle de 1 à {max}",
+          "Yes": "Oui",
+          "No": "Non",
+          "Mechanics": {
+            "Title": "Aptitudes : modificateurs permanents",
+            "Hint": "Le modificateur s'ajoute à l'Aptitude de façon permanente (positif ou négatif), en plus des règles des objets, Effets et Traits. Laissez vide ou à 0 pour ne rien changer.",
+            "ShowAll": "Afficher toutes les Aptitudes",
+            "Hidden": "{count} Aptitude(s) non possédée(s) masquée(s).",
+            "Reset": "Retirer le modificateur manuel",
+            "Rules": "règles {value}",
+            "None": "Aucune Aptitude possédée.",
+            "HumanSpeakSpecies": "Selon l'espèce",
+            "HumanSpeakYes": "Oui",
+            "HumanSpeakNo": "Non"
+          },
+          "Size": {
+            "Title": "Taille",
+            "Tiny": "Minuscule",
+            "Small": "Petite",
+            "Medium": "Moyenne",
+            "Large": "Grande",
+            "Huge": "Énorme",
+            "Gigantic": "Gigantesque",
+            "Token": "jeton {size}",
+            "Desc": "Catégorie de taille de l'espèce. Elle fixe d'elle-même la taille du jeton : aucun réglage à faire.",
+            "Real": "Taille réelle : {height}."
+          },
+          "Weight": {
+            "Title": "Poids",
+            "Class": "Classe {n}",
+            "Desc": "Catégorie de poids de l'espèce, propre à l'espèce (un modificateur ne la change pas).",
+            "Real": "Poids réel : {weight}."
+          },
+          "Table": {
+            "power": {
+              "Title": "Charge portée en moyenne",
+              "Beyond": "Au-delà de l'échelle (Puissance {max} = {kg} kg) : charge à fixer par le MJ."
+            },
+            "intelligence": {
+              "Title": "Niveaux d'Intelligence",
+              "Beyond": "Au-delà de l'échelle (Intelligence {max}) : à fixer par le MJ.",
+              "1": {
+                "Name": "Pas le Couaneton qui nage le plus loin",
+                "Text": "temps de réaction long, incapable des plus simples tâches"
+              },
+              "2": {
+                "Name": "Simple d'esprit",
+                "Text": "enchaîne difficilement deux idées, ne réagit qu'à ce qu'il a sous les yeux"
+              },
+              "3": {
+                "Name": "Plutôt con-con",
+                "Text": "conscient de lui-même"
+              },
+              "4": {
+                "Name": "Pas très malin",
+                "Text": "ne peut pas faire une tâche par lui-même mais peut suivre les ordres des autres"
+              },
+              "5": {
+                "Name": "Débrouillard",
+                "Text": "se débrouille seul pour les tâches simples : se nourrir, fuir, s'abriter"
+              },
+              "6": {
+                "Name": "Normal",
+                "Text": "peut fabriquer et construire des outils"
+              },
+              "7": {
+                "Name": "Supérieur",
+                "Text": "moyen, intelligence humaine"
+              },
+              "8": {
+                "Name": "Brillant",
+                "Text": "raisonne et anticipe comme un humain cultivé, prépare ses coups à l'avance"
+              },
+              "9": {
+                "Name": "Grandement supérieur",
+                "Text": "peut fonctionner comme un chef et agir par lui-même"
+              },
+              "10": {
+                "Name": "Génie",
+                "Text": "pensée de super-ordinateur, comprend parfaitement la langue humaine"
+              }
+            },
+            "size": {
+              "Title": "Catégories de taille"
+            },
+            "weight": {
+              "Title": "Catégories de poids",
+              "1": "moins de 11 kg",
+              "2": "11 à 25 kg",
+              "3": "26 à 50 kg",
+              "4": "51 à 100 kg",
+              "5": "101 à 200 kg",
+              "6": "plus de 200 kg"
+            }
+          },
+          "Common": {
+            "overland": {
+              "Desc": "Distance que le personnage parcourt à pied en une action de déplacement.",
+              "Ex1": "Parcourir plus de {value} m en une seule action de déplacement (course lancée, sprint) : jet d'Acrobaties.",
+              "Ex2": "Tenir cette allure sur un sol glissant ou encombré sans perdre de distance : jet d'Acrobaties."
+            },
+            "swim": {
+              "Desc": "Distance que le personnage parcourt à la nage en une action de déplacement.",
+              "Ex1": "Nager plus loin que {value} m en une action de déplacement, ou contre un fort courant : jet d'Athlétisme.",
+              "Ex2": "Remonter une chute d'eau ou des rapides : jet d'Athlétisme."
+            },
+            "sky": {
+              "Desc": "Distance que le personnage parcourt en vol en une action de déplacement.",
+              "Ex1": "Voler plus loin que {value} m en une action de déplacement (piqué, vent arrière) : jet d'Acrobaties.",
+              "Ex2": "Virer serré ou tenir sa trajectoire par grand vent : jet d'Acrobaties."
+            },
+            "levitate": {
+              "Desc": "Distance que le personnage parcourt en flottant au-dessus du sol, sans voler, en une action de déplacement.",
+              "Ex1": "Flotter plus loin que {value} m en une action de déplacement : jet d'Acrobaties.",
+              "Ex2": "Rester en lévitation au-dessus d'un sol instable ou dans un courant d'air fort : jet d'Acrobaties."
+            },
+            "burrow": {
+              "Desc": "Distance que le personnage creuse sous terre en une action de déplacement.",
+              "Ex1": "Creuser plus loin que {value} m en une action de déplacement : jet d'Athlétisme.",
+              "Ex2": "Creuser dans un sol très dur (roche, glace) : jet d'Athlétisme."
+            },
+            "jump": {
+              "Desc": "Hauteur ou longueur maximale d'un saut. Une seule valeur : la plus haute des deux de l'espèce, sans distinguer le saut en hauteur du saut en longueur.",
+              "Ex1": "Sauter plus haut ou plus loin que {value} m : jet d'Acrobaties.",
+              "Ex2": "S'élancer d'un appui instable ou sans élan : jet d'Acrobaties."
+            },
+            "teleporter": {
+              "Desc": "Distance maximale d'une téléportation.",
+              "Ex1": "Se téléporter au-delà de {value} m, ou vers un endroit hors de vue : jet de Concentration."
+            },
+            "throwingRange": {
+              "Desc": "Distance à laquelle le personnage lance un objet.",
+              "Ex1": "Lancer un objet au-delà de {value} m : jet d'Athlétisme.",
+              "Ex2": "Lancer un objet lourd à la distance habituelle : jet d'Athlétisme."
+            },
+            "power": {
+              "Desc": "Force brute, mesurée par la charge moyenne que le personnage peut porter (un peu plus s'il est bien entraîné). C'est le repère du MJ pour ce qu'il peut pousser ou la force qu'il met dans ses coups. Un entraînement adapté peut la faire monter, avec l'accord du MJ.",
+              "Ex1": "Soulever, porter ou arracher plus de {kg} kg : jet d'Athlétisme, DD d'après l'écart avec la charge.",
+              "Ex2": "Pousser ou tirer une masse trop lourde pour sa charge portable : jet d'Athlétisme."
+            },
+            "intelligence": {
+              "Desc": "Aptitude à former une simple pensée : la moyenne attendue pour tous les membres de l'espèce. Plus elle est haute, plus le personnage agit de lui-même, sans attendre une commande de son Dresseur, et plus l'espèce est une menace pour un Dresseur moyen.",
+              "Ex1": "Mener une tâche qui demande plus de réflexion que son niveau ne le permet (suivre un plan, comprendre un mécanisme) : jet de Concentration.",
+              "Ex2": "Improviser une ruse ou une stratégie hors de portée d'un esprit de ce niveau : jet de Ruse."
+            },
+            "humanSpeak": {
+              "Desc": "Le personnage parle la langue humaine : il tient une vraie conversation, sans télépathie ni traducteur. Une espèce n'en dispose que si son histoire le justifie (créatures des mythes de la création, esprits psychiques ou souhaiteurs) ; le MJ peut l'accorder ou la retirer à un individu dans l'onglet Mécanique.",
+              "Ex1": "Se faire passer pour un humain au téléphone ou dans une foule, ou mentir de façon convaincante : jet de Ruse.",
+              "Ex2": "Imiter la voix d'une personne précise, ou s'exprimer dans une langue que le personnage n'a jamais entendue : jet de Ruse."
+            },
+            "naturewalk": {
+              "Desc": "Les terrains listés sont traités comme des terrains normaux : ils ne ralentissent ni ne gênent le personnage."
+            }
+          }
+        },
         "TagHelp": {
           "Range": {
             "melee": "Vise une cible adjacente au lanceur.",
@@ -184,7 +362,7 @@
           "Target": "La Capacité vise {n} cible.",
           "Targets": "La Capacité vise jusqu'à {n} cibles.",
           "Keyword": {
-            "ally": "Une cible qui n'est pas ennemie du lanceur n'oppose pas son Évasion (ÉVA).",
+            "ally": "Une cible qui n'est pas ennemie du lanceur n'oppose pas son Esquive (ESQ).",
             "aura": "Manipule l'Aura ; certains Talents et effets la renforcent ou y réagissent.",
             "berry": "Le type et la BDD dépendent de la Baie tenue.",
             "blessing": "Protection partagée par l'équipe, que chaque allié peut activer jusqu'à épuisement ; elle reste même si le lanceur est K.O.",
@@ -267,7 +445,7 @@
           },
           "Db": "Lance {dice}, avant le STAB, l'Attaque et les MdS du lanceur.",
           "DbUnknown": "Voir l'effet de la Capacité.",
-          "Accuracy": "Le jet de précision (d100) doit atteindre {ac} + l'Évasion (ÉVA) de la cible. Plus le nombre est bas, plus la Capacité est précise ; 01 à 05 rate toujours.",
+          "Accuracy": "Le jet de précision (d100) doit atteindre {ac} + l'Esquive (ESQ) de la cible. Plus le nombre est bas, plus la Capacité est précise ; 01 à 05 rate toujours.",
           "Contest": {
             "cool": "Style de concours lié à l'Attaque ; ses dés viennent de Commandement.",
             "tough": "Style de concours lié à la Défense ; ses dés viennent d'Intimidation.",
@@ -405,7 +583,7 @@
           "AccuracyTitle": "Précision — {move}",
           "DamageTitle": "Dégâts — {move}",
           "CannotMiss": "Aucun jet : ne peut pas rater",
-          "Against": "Touche si le total atteint {abbr} {ac} + Évasion (ÉVA) de la cible",
+          "Against": "Touche si le total atteint {abbr} {ac} + Esquive (ESQ) de la cible",
           "RollBonus": "Bonus au jet",
           "None": "Aucun bonus",
           "PrecisionStat": "Statistique de Précision",
@@ -486,7 +664,7 @@
       "Precision": "Précision",
       "PrecisionAbbr": "PRÉ",
       "Esquive": "Esquive",
-      "EsquiveAbbr": "ÉVA",
+      "EsquiveAbbr": "ESQ",
       "Fragment": "Fragment : 25 % de la statistique, arrondi au supérieur. Les PV font exception : leur Fragment est de 5 %, affiché à côté de la barre de PV.",
       "CombatStages": "Modification de Stats",
       "JirachiWish": "Vœu de Jirachi",
@@ -678,6 +856,41 @@
         }
       },
       "Environment": {
+        "Speaker": "Météo",
+        "RoundsLeft": "{n} tour(s)",
+        "Forever": "jusqu'à retrait",
+        "Kind": {
+          "weather": "Climat",
+          "weatherPlural": "Climats",
+          "field": "Champ",
+          "zone": "Zone",
+          "fieldsAndZones": "Champs et Zones",
+          "other": "Effet global"
+        },
+        "Prompt": {
+          "Source": "Lancé par {source}",
+          "Duration": "Durée",
+          "Forever": "Jusqu'à retrait",
+          "Rounds": "tours",
+          "DurationHint": "{base} tours quand une Capacité ou un Talent le lance, {extended} si son porteur possède l'objet associé (Roche, Champ’Duit).",
+          "Mode": "S'applique à",
+          "Apply": "Appliquer",
+          "Refresh": "Déjà en jeu (coché : remplacé par le nouveau)",
+          "Replace": {
+            "weather": "Climats en jeu ({limit} au plus) : cochez ceux à retirer",
+            "field": "Champs en jeu ({limit} au plus) : cochez ceux à retirer",
+            "zone": "Zones en jeu",
+            "null": "En jeu"
+          }
+        },
+        "Notify": {
+          "Missing": "Effet d'environnement introuvable : {uuid}",
+          "NoGm": "Aucun MJ connecté : la météo ne peut pas changer.",
+          "Sent": "Demande envoyée au MJ.",
+          "NotAnEffect": "Seul un Effet peut aller dans la fenêtre Météo.",
+          "BlockedMove": "{name} : le Champ Psychique empêche les Capacités d'Interruption et de Réaction au sol.",
+          "StatusRefused": "{name} n'affecte pas {actor} (Champ)."
+        },
         "Weather": {
           "sunny": "Soleil",
           "rainy": "Pluie",
@@ -700,6 +913,10 @@
           "tailwind": "Vent Arrière"
         },
         "Chat": {
+          "Start": "{name} entre en jeu ({duration}){source}.",
+          "End": "{name} prend fin.",
+          "Heal": "{name} récupère {amount} PV ({effect}).",
+          "Hurt": "{name} perd {amount} PV ({effect}).",
           "WeatherStart": "La météo devient {name}.",
           "WeatherEnd": "La météo {name} se dissipe.",
           "FieldStart": "{name} se répand sur le terrain.",
@@ -1258,6 +1475,7 @@
         }
       },
       "Notify": {
+        "AppliedByRule": "{name} vient d'une règle ou de la fenêtre Météo : retirez-le à sa source.",
         "RestHealedRefilled": "{name} : {heal} PV soignés, {n} utilisation(s) par jour/scène rechargée(s).",
         "RestHealed": "{name} : {heal} PV soignés. Rien à recharger.",
         "SceneRefilled": "{name} : {n} utilisation(s) par scène rechargée(s) - {list}.",
@@ -1445,6 +1663,8 @@
         "CommonLoyaltyHint": "Un Pokémon sous cette Loyauté la voit verrouillée. Les Dresseurs l'ont toujours."
       },
       "ItemList": {
+        "MassApplied": "Posé par une règle d'un autre acteur (MassApplyEffect)",
+        "GlobalEffect": "Posé par la fenêtre Météo",
         "AddByName": "Ajouter par nom…",
         "NameNotFound": "Rien ne s’appelle « {name} ».",
         "AddSelfStage": "Ajouter cette espèce à sa lignée",
@@ -1474,6 +1694,25 @@
         "DeleteEvolutionItem": "Supprimer l'objet d'évolution"
       },
       "Rules": {
+        "MassApply": {
+          "Mode": "Cibles",
+          "Range": "Portée (m)",
+          "Alliance": "Camp",
+          "IncludeSelf": "Aussi sur la source",
+          "TargetPredicate": "Prédicat de cible",
+          "TargetPredicateHint": "Testé contre les options de jet de chaque cible.",
+          "Modes": {
+            "party": "Équipe du Dresseur",
+            "allies": "Alliés sur la scène",
+            "enemies": "Ennemis sur la scène",
+            "emanation": "Aura (portée)"
+          },
+          "Alliances": {
+            "all": "Tout le monde",
+            "allies": "Alliés",
+            "enemies": "Ennemis"
+          }
+        },
         "Multiple": "Multiple",
         "Complex": "Complexe",
         "Single": "Unique",
@@ -1528,7 +1767,7 @@
         "SunnyWeather": "Zénith",
         "ColdWeather": "Temps froid",
         "CombatStage": "MdS {stat} ({stages})",
-        "EsquiveStages": "MdS Esquive (ÉVA) {dice} : {total}",
+        "EsquiveStages": "MdS Esquive (ESQ) {dice} : {total}",
         "SaveCheck": "Modificateur de test de sauvegarde"
       },
       "Chat": {
@@ -1584,6 +1823,131 @@
         "DamageBase": "Cette capacité a une base de dégâts de {db} ({dice}).",
         "Priority": "Cette capacité est prioritaire"
       },
+      "SpeciesSheet": {
+        "Tab": {
+          "Overview": "Aperçu",
+          "Innate": "Inné",
+          "Progression": "Progression"
+        },
+        "Category": "Pokémon « {category} »",
+        "NoDescription": "Aucune description pour l'instant.",
+        "Credit": "Notes de recherche :",
+        "Section": {
+          "description": "Description",
+          "notes": "Notes de recherche",
+          "behavior": "Comportement",
+          "diet": "Alimentation",
+          "care": "Soins",
+          "caution": "Précautions",
+          "didYouKnow": "Le saviez-vous ?",
+          "scientific": "Nom scientifique",
+          "general": "Informations générales",
+          "stats": "Statistiques",
+          "skills": "Compétences",
+          "capabilities": "Aptitudes"
+        },
+        "Genderless": "Asexué",
+        "Days": "{days} jours",
+        "Custom": "Personnalisation",
+        "Icon": "Icône",
+        "EditTexts": "Modifier les textes",
+        "EditTextsHint": "Une ligne vide sépare deux paragraphes. Un paragraphe de description doit éviter de dépasser 350 caractères.",
+        "Snippet": "Résumé (250 caractères au plus)",
+        "Gameplay": "Gameplay",
+        "GmOnly": "(MJ)",
+        "Guaranteed": "Capacité garantie (sauvage)",
+        "GuaranteedNone": "Aucune.",
+        "GuaranteedHint": "Un Pokémon sauvage de cette espèce la connaît forcément s'il peut l'apprendre. Dépose une Capacité ici pour l'ajouter.",
+        "GameplayEmpty": "Pas encore de comportement.",
+        "EditGameplay": "Modifier le comportement (HTML)",
+        "Behavior": {
+          "gentle": "Doux : craintif mais amical envers les humains.",
+          "wary": "Méfiant : craintif et indifférent aux humains, il réagit au moindre imprévu.",
+          "distrustful": "Farouche : craintif et hostile aux humains, il les fuit autant que possible.",
+          "amicable": "Sociable : placide et amical envers les humains, sans les rechercher.",
+          "aloof": "Indifférent : placide, la présence humaine ne le fait guère réagir.",
+          "watchful": "Vigilant : placide mais hostile aux intrus, qu'il surveille de près.",
+          "friendly": "Amical : hardi et amical, il aime la compagnie des humains.",
+          "curious": "Curieux : hardi, il s'approche des voyageurs pour les examiner.",
+          "territorial": "Territorial : hardi et hostile, il s'en prend aux intrus."
+        },
+        "Response": {
+          "-2": "Fuit toujours le danger.",
+          "-1": "Fuit plutôt le danger.",
+          "0": "Fuit ou combat selon la situation.",
+          "1": "Combat plutôt qu'il ne fuit.",
+          "2": "Combat presque toujours."
+        },
+        "BehaviorScores": "(tempérament {temperament} · disposition {disposition} · réaction {response})"
+      },
+      "SpeciesVisibility": {
+        "Name": "Fiches d'espèce non scannées",
+        "Label": "Configurer",
+        "MenuHint": "Ce que les joueurs voient d'une fiche d'espèce tant qu'ils ne l'ont pas scannée ou capturée dans le Pokédex. Le MJ voit tout.",
+        "Intro": "Pour chaque élément d'une fiche d'espèce, à partir de quand les joueurs le voient. « Vu » : l'espèce a été scannée dans le Pokédex. « Capturé » : elle a été capturée. Les permissions du Pokédex (Métajeu) décident toujours si les onglets Inné et Progression existent.",
+        "Unknown": "???",
+        "Locked": "Pas encore enregistré dans le Pokédex.",
+        "Level": {
+          "always": "Toujours",
+          "seen": "Vu (scanné)",
+          "owned": "Capturé",
+          "gm": "MJ seulement"
+        },
+        "Group": {
+          "identity": "Identité",
+          "texts": "Descriptions",
+          "facts": "Informations générales",
+          "game": "Données de jeu"
+        },
+        "Element": {
+          "name": "Nom (et autres noms)",
+          "sprite": "Sprite",
+          "types": "Types",
+          "snippet": "Résumé",
+          "description": "Description du Pokédex et catégorie",
+          "notes": "Notes de recherche",
+          "behavior": "Comportement",
+          "diet": "Régime alimentaire",
+          "care": "Soins",
+          "caution": "Précautions",
+          "didYouKnow": "Le saviez-vous ?",
+          "scientific": "Nom scientifique et étymologie",
+          "habitat": "Habitats",
+          "physical": "Taille et poids",
+          "breeding": "Reproduction (groupes d'œufs, sexe, éclosion)",
+          "stats": "Statistiques",
+          "skills": "Compétences",
+          "capabilities": "Aptitudes",
+          "abilities": "Talents",
+          "moves": "Capacités",
+          "evolutions": "Évolutions",
+          "evolutionNames": "Noms des évolutions non scannées"
+        },
+        "Hint": {
+          "name": "Remplacé par « ??? », dans la fenêtre comme dans les infobulles.",
+          "sprite": "Remplacé par une silhouette.",
+          "types": "",
+          "snippet": "Le texte court des infobulles.",
+          "description": "",
+          "notes": "Issues de The World of Pokémon.",
+          "behavior": "",
+          "diet": "",
+          "care": "",
+          "caution": "",
+          "didYouKnow": "",
+          "scientific": "",
+          "habitat": "",
+          "physical": "",
+          "breeding": "",
+          "stats": "",
+          "skills": "",
+          "capabilities": "",
+          "abilities": "",
+          "moves": "",
+          "evolutions": "La lignée entière.",
+          "evolutionNames": "Un stade de la lignée garde « ??? » tant qu'il n'a pas lui-même atteint ce seuil."
+        }
+      },
       "Apps": {
         "JsonFiles": "Fichiers JSON",
         "Dex": {
@@ -1591,8 +1955,14 @@
           "HideUnknown": "Masquer les inconnus",
           "HideSeen": "Masquer les vus",
           "HideOwned": "Masquer les capturés",
-          "LeftClickHelp": "Clic gauche sur un Pokémon : Inconnu → Vu, ou Vu → Capturé",
-          "RightClickHelp": "Clic droit sur un Pokémon : Capturé → Vu, ou Vu → Inconnu",
+          "LeftClickHelp": "Clic gauche sur un Pokémon : ouvrir la fiche de son espèce",
+          "RightClickHelp": "Clic droit : Inconnu → Vu → Capturé → Inconnu (Pokédex commun à toute la table)",
+          "Seen": "Vus",
+          "Owned": "Capturés",
+          "NoGm": "Aucun MJ connecté : le Pokédex commun ne peut pas être modifié pour l'instant.",
+          "UnknownSpecies": "Espèce encore inconnue : il faut d'abord l'avoir vue.",
+          "GmOnly": "Réservé au MJ.",
+          "Migrated": "Pokédex commun : {n} espèce(s) reprise(s) des Pokédex des Dresseurs.",
           "NoResults": "Aucun résultat pour « {search} »",
           "Loading": "Chargement du Pokédex..."
         },
@@ -1655,6 +2025,16 @@
           "DeleteConfirm": "Veux-tu vraiment supprimer {name} ?"
         },
         "Weather": {
+          "Hint": "Glissez ici un climat, un champ ou une zone (ou tout Effet). Seuls les acteurs du combat en cours le reçoivent, et ceux qui le rejoignent.",
+          "InCombat": "Appliqué aux {n} acteur(s) du combat en cours.",
+          "NoCombat": "Aucun combat en cours : rien n'est appliqué pour l'instant.",
+          "OpenSheet": "Ouvrir la fiche",
+          "Add": "Mettre en jeu",
+          "EmptyLibrary": "Aucun Effet météo dans le compendium (importer le lot pe-ptr450).",
+          "Reload": "Recharger les listes",
+          "ReloadShort": "Recharger",
+          "RoundsHint": "Tours restants ; vide = jusqu'à retrait. Décompté à chaque nouveau tour du combat.",
+          "DropHere": "Déposez ici un climat, un champ ou une zone.",
           "Title": "Météo",
           "SendToChat": "Envoyer l'effet dans le chat",
           "Delete": "Supprimer l'effet"
@@ -1974,6 +2354,7 @@
           "Question": "Le jet d'Acrobaties en opposition est-il gagné ?"
         },
         "Refused": {
+          "NoEnvironment": "Cet objet ne désigne aucun Effet de climat, de champ ou de zone (flags.pe.environmentEffect).",
           "NoCombat": "Aucun combat en cours.",
           "NoTarget": "Ciblez un combattant du combat en cours.",
           "OneTarget": "Ciblez un seul autre combattant du combat en cours.",
@@ -1989,6 +2370,7 @@
           "RoundStarted": "Un combattant a déjà terminé son tour dans cette manche."
         },
         "Tracker": {
+          "TrickRoomOpen": "Distorsion : depuis la manche {from}, jusqu'à retrait",
           "Value": "Initiative {value}",
           "After": "Juste après {name}",
           "First": "En premier",
@@ -2074,6 +2456,16 @@
         "Status": "Statut",
         "Physical": "Physique",
         "Special": "Spécial"
+      },
+      "LearnedFrom": {
+        "Auto": "Auto : ",
+        "Level": { "Label": "Niveau", "Hint": "Apprise par niveau" },
+        "TM": { "Label": "CT/CS", "Hint": "Apprise par CT ou CS" },
+        "Egg": { "Label": "Œuf", "Hint": "Capacité Œuf" },
+        "Tutor": { "Label": "Maîtrise", "Hint": "Apprise par Maîtrise (tuteur)" },
+        "Grant": { "Label": "Donnée", "Hint": "Donnée par un autre objet" },
+        "Alpha": { "Label": "Alpha", "Hint": "Capacité d'Alpha" },
+        "Unknown": { "Label": "Inconnue", "Hint": "Absente des listes de Capacités de l'espèce" }
       }
     },
     "CapabilityNaturewalk": "Aisances",
@@ -2091,7 +2483,7 @@
     "IgnoringInjuries": "Ignore les blessures",
     "HardenedEffect0": "Les blessures au-delà de la 5e ne réduisent pas les PV maximum.",
     "HardenedEffect1": "+5 à la plage de Critique et à la Plage d'effet",
-    "HardenedEffect2": "+5 Esquive (ÉVA) et +5 Initiative",
+    "HardenedEffect2": "+5 Esquive (ESQ) et +5 Initiative",
     "HardenedEffect3": "+5 Réduction des dégâts",
     "HardenedEffect4": "Immunisé à la perte de PV (mais pas aux dégâts) provenant de tous les effets.",
     "HardenedEffect5": "Résistance Tous Dégâts un peu plus",
@@ -2138,7 +2530,7 @@
     "Physical": "Physique",
     "Special": "Spécial",
     "Status": "Statut",
-    "EsquiveShort": "Eva",
+    "EsquiveShort": "Esq",
     "EsquivePhysicalShort": "Phys",
     "EsquiveSpecialShort": "Spec",
     "EsquiveSpeedShort": "Spd",
@@ -3056,6 +3448,9 @@
   "longJump": "Saut en longueur",
   "teleporter": "Téléportation",
   "power": "Puissance",
+  "intelligence": "Intelligence",
+  "jump": "Saut",
+  "humanSpeak": "Parole humaine",
   "naturewalk": "Aisance",
   "weightClass": "Classe de poids",
   "throwingRange": "Portée de Lancer",

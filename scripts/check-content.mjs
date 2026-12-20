@@ -234,7 +234,7 @@ for (const e of checked) {
         if (r.key === "ActiveEffectLike") {
             if (!PATH_PREFIXES.some((p) => String(r.path).startsWith(p))) warn(e, `${at} : chemin inhabituel « ${r.path} »`);
             if (String(r.path).includes("critRange") && Number.isFinite(Number(r.value)) && Math.abs(Number(r.value)) < 5) warn(e, `${at} : critRange ${r.value} : valeur d20 ? (unités d100 : +10 = critique sur 85+)`);
-            if (/^system\.modifiers\.evasion\./.test(String(r.path))) warn(e, `${at} : évasion de PTR « ${r.path} » : le d100 ne lit que l'Évasion (ÉVA), system.secondaryStats.esquive (Migration117 la convertirait)`);
+            if (/^system\.modifiers\.evasion\./.test(String(r.path))) warn(e, `${at} : évasion de PTR « ${r.path} » : le d100 ne lit que l'Esquive (ESQ), system.secondaryStats.esquive (Migration117 la convertirait)`);
         }
         if (r.key === "TempHP" && r.value === undefined) error(e, `${at} : value absente`);
     }
@@ -311,7 +311,7 @@ const TEXT_RULES = [
     [/\b(?:prendre partie|tout les|tu est|fait parti\b|boulvers)/gi, "faute d'orthographe connue"],
     [/[^\s(«][!?;:](?=\s|$)/gu, "espace manquante avant « ! ? ; : »", "warning", /https?:|@UUID|\[\[|\d:\d/],
     [/ \/ /g, "barre oblique entourée d'espaces"],
-    [/\bEsquive\b/g, "« Esquive » → « Évasion (ÉVA) »"],
+    [/\bÉVA\b|\bÉvasion\b/g, "« Évasion (ÉVA) » → « Esquive (ESQ) »"],
     [/\b(?:recentrer|refocus)\b/gi, "« recentrer » / « refocus » → « concentrer »"],
 ];
 

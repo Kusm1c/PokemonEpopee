@@ -1,0 +1,51 @@
+{
+  "_id": "meLoW2lriB0Pz6fo",
+  "_key": "!items!meLoW2lriB0Pz6fo",
+  "name": "Hadron Engine",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvChampElec01"
+    },
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "ActiveEffectLike",
+          "path": "system.stats.spatk.stage.mod",
+          "mode": "add",
+          "value": 2,
+          "predicate": [
+            "environment:field:electric"
+          ],
+          "phase": "applyAEs",
+          "priority": null
+        }
+      ]
+    },
+    {
+      "path": "system.effect",
+      "expect": "Connection - Electric Terrain. The user uses Electric Terrain as Trainer or Pokémon Action, ignoring Frequency and as if the Move was on its Movelist.\nBonus: While this Pokemon is in Electric Terrain, the user gains +2 Special Attack Combat Stages.",
+      "set": "<p><strong>Connection:</strong> Electric Terrain. As a Trainer or Pokémon Action, the Pokémon uses Electric Terrain, ignoring its Frequency, as if the Move were on its Movelist.</p><p>The Terrain becomes @UUID[Compendium.pe.effects.Item.peEnvChampElec01]{Electric} for 5 rounds, or 8 if it holds a Terrain Extender. It replaces the Terrain in play.</p><p>Electric Terrain: on the ground, immune to Sleep; Electric-type Moves used from the ground +2 damage Combat Stages. (On the ground: not Flying-type, without the Levitate Capability, and not flying.)</p><p><strong>Bonus:</strong> while it is in Electric Terrain, the Pokémon gains +2 Special Attack Combat Stages.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p><strong>Connexion :</strong> Champ Électrifié. Par une Action de Dresseur ou de Pokémon, le Pokémon lance Champ Électrifié sans tenir compte de sa fréquence, comme s'il connaissait la Capacité.</p><p>Le Champ devient @UUID[Compendium.pe.effects.Item.peEnvChampElec01]{Électrifié} pendant 5 tours, 8 s'il tient un Champ’Duit. Il remplace le Champ en jeu.</p><p>Champ Électrifié : au sol, immunisé au Sommeil ; Capacités Électrik lancées depuis le sol +2 MdS de dégâts. (Au sol : ni de type Vol, ni avec l'Aptitude Lévitation, ni en vol.)</p><p><strong>Bonus :</strong> tant qu'il est sur un Champ Électrifié, le Pokémon gagne +2 MdS d'Attaque Spéciale.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

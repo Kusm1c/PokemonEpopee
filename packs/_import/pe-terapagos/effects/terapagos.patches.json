@@ -1,0 +1,60 @@
+[
+  {
+    "_id": "3w7uQfBvzzxATXis",
+    "_key": "!items!3w7uQfBvzzxATXis",
+    "name": "Terapagos: Normal Forme",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "TokenImage",
+            "predicate": [
+              "self:pokemon:shiny"
+            ],
+            "value": "/systems/pe/static/images/sprites/1025s_1.webp"
+          },
+          {
+            "key": "TokenImage",
+            "predicate": {
+              "and": [
+                {
+                  "not": "self:pokemon:shiny"
+                }
+              ]
+            },
+            "value": "/systems/pe/static/images/sprites/1025_1.webp"
+          },
+          {
+            "key": "TemporarySpecies",
+            "uuid": "Compendium.pe.species.Item.uTLNgrPjP79HCmkW"
+          }
+        ],
+        "set": [
+          {
+            "key": "TokenImage",
+            "predicate": [
+              "self:pokemon:shiny"
+            ],
+            "value": "/systems/pe/static/images/sprites/1025s_1.webp"
+          },
+          {
+            "key": "TokenImage",
+            "predicate": {
+              "and": [
+                {
+                  "not": "self:pokemon:shiny"
+                }
+              ]
+            },
+            "value": "/systems/pe/static/images/sprites/1025_1.webp"
+          },
+          {
+            "key": "TemporarySpecies",
+            "uuid": "Compendium.pe.species.Item.6N4UOMctgbee5k3j"
+          }
+        ]
+      }
+    ]
+  }
+]

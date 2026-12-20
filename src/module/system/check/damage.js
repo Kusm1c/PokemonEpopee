@@ -111,6 +111,17 @@ class PTUDamageCheck extends PTUDiceCheck {
         // See CHECKLIST.md 11.1 and src/module/combat-math/formula.js
         const epopeeLevel = this.actor.system.level?.current ?? 1;
         const epopeeModerate = isModerate(this.item.system.keywords ?? [], this.item.isDamaging);
+        // MdS of damage (Climats, Champs: "Capacités Feu +2 MdS de dégâts"): FlatModifier on
+        // `damage-stages`, `<type>-damage-stages`..., added to the user's own MdS.
+        const extraStages = extractModifiers(this.actor.synthetics, [
+            "damage-stages",
+            `${this.item.id}-damage-stages`,
+            `${this.item.slug}-damage-stages`,
+            `${sluggify(this.item.system.category)}-damage-stages`,
+            `${sluggify(this.item.system.type)}-damage-stages`
+        ], { injectables: { move: this.item, item: this.item, actor: this.actor }, test: this.targetOptions })
+            .filter((m) => !m.ignored)
+            .reduce((total, m) => total + (Number(m.modifier) || 0), 0);
 
         // Same Type Attack Bonus: only a move sharing one of the user's types gets it.
         // `damageBase.isStab` is PTR's own type match (move type among the actor's
@@ -154,7 +165,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                     label: attackStatLabel("atk", statForFormula(this.actor, "atk"), epopeeModerate),
                     modifier: attackTerm(statForFormula(this.actor, "atk"), epopeeModerate),
                 }));
-                diceModifiers.push(stageDiceModifier(this.actor, "atk", epopeeLevel));
+                diceModifiers.push(stageDiceModifier(this.actor, "atk", epopeeLevel, extraStages));
                 if (this.actor.system.modifiers.damageBonus.physical?.total != 0) {
                     modifiers.push(new PTUModifier({
                         slug: "physical-damage-bonus",
@@ -169,7 +180,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                     label: attackStatLabel("spatk", statForFormula(this.actor, "spatk"), epopeeModerate),
                     modifier: attackTerm(statForFormula(this.actor, "spatk"), epopeeModerate),
                 }));
-                diceModifiers.push(stageDiceModifier(this.actor, "spatk", epopeeLevel));
+                diceModifiers.push(stageDiceModifier(this.actor, "spatk", epopeeLevel, extraStages));
                 if (this.actor.system.modifiers.damageBonus.special?.total != 0) {
                     modifiers.push(new PTUModifier({
                         slug: "special-damage-bonus",
@@ -340,7 +351,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                 targets: contexts.map(context => ({
                     actor: context.actor.uuid,
                     token: context.token.uuid,
-                    outcome: outcomes[context.actor.uuid] ?? null,
+                    outcome: outcomes[context.token?.id ?? ""] ?? outcomes[context.actor.id] ?? null,
                 })),
                 outcomes
             }

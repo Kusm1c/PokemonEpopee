@@ -1,0 +1,85 @@
+{
+  "_id": "peEnvZonePlasma1",
+  "_key": "!items!peEnvZonePlasma1",
+  "name": "Déluge Plasmique",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/ElectricIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Zone.</strong> Les Zones se cumulent. Lancée par une Capacité, elle dure 5 tours.</p><ul><li>Les Capacités Normal deviennent de type Électrik (à appliquer à la main).</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:zone:ion-deluge"
+      }
+    ],
+    "enabled": true,
+    "slug": "déluge-plasmique",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "zone",
+        "key": "ion-deluge",
+        "duration": 5
+      },
+      "i18n": {
+        "fr": {
+          "name": "Déluge Plasmique"
+        },
+        "en": {
+          "name": "Ion Deluge",
+          "system": {
+            "effect": "<p><strong>Zone.</strong> Zones stack. When a Move starts one, it lasts 5 rounds.</p><ul><li>Normal-type Moves become Electric-type (to apply by hand).</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

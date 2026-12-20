@@ -4,7 +4,9 @@
  * an owned item against a species' ability / capability / move entry.
  */
 import { PokemonGenerator } from "./generator.js";
+import { namesForUuid } from "../../system/content-i18n.js";
 import { formatSlug, sluggify } from "../../../util/misc.js";
+import { describePredicate, stagePredicate } from "./evolution.js";
 
 /** The name of a compendium document, read from the index already in memory. */
 function compendiumName(uuid) {
@@ -35,6 +37,7 @@ function stageLabel(stage) {
     for (const restriction of stage.other?.restrictions ?? []) {
         if (restriction && restriction !== "Null") requirements.push(restriction);
     }
+    requirements.push(...describePredicate(stagePredicate(stage), (key, data) => game.i18n.format(key, data)));
     const name = entryName(stage);
     return requirements.length ? `${name} (${requirements.join(", ")})` : name;
 }
@@ -74,8 +77,14 @@ function matchesEntry(item, entry) {
     const sources = [item._stats?.compendiumSource, item.flags?.core?.sourceId].filter(Boolean);
     if (entry.uuid && sources.includes(entry.uuid)) return true;
     if (entry.slug && item.slug === entry.slug) return true;
-    const name = compendiumName(entry.uuid);
-    return !!name && sluggify(name) === sluggify(item.name ?? "");
+    // Every name of the entry counts (stored, French, English: see content-i18n.js).
+    const names = namesForUuid(entry.uuid);
+    if (!names.length) {
+        const name = compendiumName(entry.uuid);
+        if (name) names.push(name);
+    }
+    const own = new Set([item.name, item._source?.name].filter(Boolean).map((n) => sluggify(n)));
+    return names.some((name) => own.has(sluggify(name)));
 }
 
 export { compendiumName, entryName, speciesStages, stageLabel, getSpeciesImages, tokenSize, matchesEntry };

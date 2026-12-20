@@ -1,0 +1,22 @@
+{
+  "_id": "rBM2fYvxuRWx8tdL",
+  "_key": "!items!rBM2fYvxuRWx8tdL",
+  "name": "Type Aura (Steel)",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "MassApplyEffect",
+          "uuid": "Compendium.pe.effects.Item.peAuraTypeSteel1",
+          "mode": "emanation",
+          "predicate": [],
+          "range": 3,
+          "alliance": "allies",
+          "includeSelf": true
+        }
+      ]
+    }
+  ]
+}

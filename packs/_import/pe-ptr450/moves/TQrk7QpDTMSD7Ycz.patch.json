@@ -1,0 +1,34 @@
+{
+  "_id": "TQrk7QpDTMSD7Ycz",
+  "_key": "!items!TQrk7QpDTMSD7Ycz",
+  "name": "Rain Dance",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvClimPluie01"
+    },
+    {
+      "path": "system.effect",
+      "expect": "The weather becomes Rainy for 5 rounds. While Rainy, Water-Type Attacks gain a +5 bonus to Damage Rolls, and Fire-Type Attacks suffer a -5 Damage penalty.",
+      "set": "<p>The Weather becomes @UUID[Compendium.pe.effects.Item.peEnvClimPluie01]{Rainy} for 5 rounds, or 8 if the user holds a Damp Rock. It replaces the Weather in play.</p><p>Rainy: Water-type Moves +2 damage Combat Stages, Fire-type Moves -2 damage Combat Stages.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Climat devient @UUID[Compendium.pe.effects.Item.peEnvClimPluie01]{Pluvieux} pendant 5 tours, 8 si le lanceur tient une Roche Humide. Il remplace le Climat en jeu.</p><p>Pluvieux : Capacités Eau +2 MdS de dégâts, Capacités Feu -2 MdS de dégâts.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

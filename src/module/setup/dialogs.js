@@ -12,11 +12,7 @@
 import { refreshItems } from "./compendium-refresh.js";
 import { MigrationRunner } from "../migration/runner/index.js";
 import { ballEffectHtml } from "../system/ball-bonus.js";
-import {
-    WEATHER_DEFINITIONS, FIELD_DEFINITIONS, ZONE_DEFINITIONS,
-    HAZARD_DEFINITIONS, WALL_DEFINITIONS
-} from "../environment/definitions.js";
-import { startWeather, startField, clearWeather, clearField, toggleZone } from "../environment/engine.js";
+import { HAZARD_DEFINITIONS, WALL_DEFINITIONS } from "../environment/definitions.js";
 import { placeHazard } from "../environment/hazards.js";
 import { placeWall, wallDuration, wallNote } from "../environment/walls.js";
 import { advanceProgression } from "../travel/engine.js";
@@ -54,43 +50,9 @@ async function prompt({ title, content, label, width = 420, render }, read) {
 /* Weather / Field / Zones                                             */
 /* ------------------------------------------------------------------ */
 
+/** Weather, fields and zones: the weather window (apps/weather.js) does it all now. */
 async function environment() {
-    if (!game.combat) return ui.notifications.warn(localize("PTU.Epopee.Notify.NoCombat"));
-
-    const active = game.combat.flags.pe?.zones ?? {};
-    const zoneRows = Object.keys(ZONE_DEFINITIONS).map(z =>
-        `<div class="form-group"><label><input type="checkbox" class="pe-zone" value="${z}"`
-        + `${z in active ? " checked" : ""}/> ${ZONE_DEFINITIONS[z].label}</label></div>`
-    ).join("");
-
-    const result = await prompt({
-        title: localize("PTU.Epopee.Setup.Environment.Title"),
-        content:
-            field(localize("PTU.Epopee.Setup.Environment.Weather"), `<select id="pe-weather"><option value="">${localize("PTU.Epopee.Setup.NoneM")}</option>${opts(WEATHER_DEFINITIONS)}</select>`)
-            + field(localize("PTU.Epopee.Setup.Environment.Field"), `<select id="pe-field"><option value="">${localize("PTU.Epopee.Setup.NoneM")}</option>${opts(FIELD_DEFINITIONS)}</select>`)
-            + field(localize("PTU.Epopee.Setup.Extended"), `<input type="checkbox" id="pe-extended"/> <span style="font-size:11px;opacity:.7;">${localize("PTU.Epopee.Setup.Environment.ExtendedHint")}</span>`)
-            + `<hr/><p>${localize("PTU.Epopee.Setup.Environment.Zones")}</p>${zoneRows}`,
-        label: localize("PTU.Epopee.Setup.Apply")
-    }, (html) => ({
-        weather: html.find("#pe-weather").val(),
-        fieldSlug: html.find("#pe-field").val(),
-        extended: html.find("#pe-extended").is(":checked"),
-        zones: html.find(".pe-zone:checked").map((i, e) => e.value).get()
-    }));
-
-    if (!result) return;
-
-    if (result.weather) await startWeather(game.combat, result.weather, result.extended);
-    else await clearWeather(game.combat);
-
-    if (result.fieldSlug) await startField(game.combat, result.fieldSlug, result.extended);
-    else await clearField(game.combat);
-
-    // toggleZone flips state, so only act where the checkbox differs from what's active.
-    for (const slug of Object.keys(ZONE_DEFINITIONS)) {
-        const wanted = result.zones.includes(slug);
-        if (wanted !== (slug in active)) await toggleZone(game.combat, slug);
-    }
+    return game.pe.weather.openWeatherMenu();
 }
 
 /* ------------------------------------------------------------------ */

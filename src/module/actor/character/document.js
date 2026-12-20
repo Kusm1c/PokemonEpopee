@@ -7,6 +7,7 @@ import { localize } from "../../i18n.js";
 import { TRAINER_INITIATIVE_BONUS } from "../../combat-math/config.js";
 import { stabValue } from "../../combat-math/formula.js";
 import { applyFatiguePenalty } from "../fatigue.js";
+import { sharedDex } from "../../apps/dex/shared-dex.js";
 
 class PTUTrainerActor extends PTUActor {
 
@@ -31,7 +32,7 @@ class PTUTrainerActor extends PTUActor {
         };
         
         const dexexp = game.settings.get("pe", "variant.useDexExp") == true
-            ? (this.system.dex?.owned?.length || 0)
+            ? sharedDex().owned.size
             : 0;
         
         const level = Math.clamp(
@@ -76,7 +77,7 @@ class PTUTrainerActor extends PTUActor {
         }
 
         system.level.dexexp = game.settings.get("pe", "variant.useDexExp") == true
-            ? (this.system.dex?.owned?.length || 0)
+            ? sharedDex().owned.size
             : 0
 
         const levelUpRequirement = game.settings.get("pe", "variant.trainerAdvancement") === "short-track" ? 20 : 10;

@@ -10,8 +10,10 @@ import { tierOccupants } from "./ability-tiers.js";
 import { PTUModifier } from "../modifiers.js";
 import { stabValue } from "../../combat-math/formula.js";
 import { resolvePartyTrainer } from "./party.js";
+import { genderKey } from "./evolution.js";
 import { applyFatiguePenalty } from "../fatigue.js";
 import { ignoresParalysisInitiative } from "../../combat/turn-order.js";
+import { DEFAULT_INTELLIGENCE } from "./species-aptitudes.js";
 
 class PTUPokemonActor extends PTUActor {
 
@@ -114,8 +116,11 @@ class PTUPokemonActor extends PTUActor {
      * Force refresh of level caps when trainer data changes
      */
     refreshPreparedData() {
-        // Force a full data preparation cycle
-        this.prepareData();
+        // Use reset() instead of prepareData() so that _initialize() runs first,
+        // properly clearing this.synthetics and reinitialising system from _source.
+        // Calling prepareData() directly skips that reset, doubling of certain
+        // changes.
+        this.reset();
         
         // Update any rendered sheets
         if (this.sheet?.rendered) {
@@ -293,6 +298,7 @@ class PTUPokemonActor extends PTUActor {
             isTrainer: false,
             twistedPower: this.rollOptions.all["self:ability:twisted-power"],
             hybridArmor: this.rollOptions.all["self:ability:hybrid-armor"],
+            wonderRoom: !!this.rollOptions.all["environment:zone:wonder-room"],
         })
 
         system.stats = result.stats;
@@ -314,6 +320,9 @@ class PTUPokemonActor extends PTUActor {
         //     this.flags.pe.rollOptions.all["self:types:" + type.toLowerCase()] = true;
         // }
         if (system.shiny) this.flags.pe.rollOptions.all["self:pokemon:shiny"] = true;
+        // PTR 4.5.0 (fd21c42d4, 155345024): gender and level, for predicates (evolutions among them).
+        this.flags.pe.rollOptions.all[`self:gender:${genderKey(system.gender)}`] = true;
+        this.flags.pe.rollOptions.all[`self:level:${system.level.current}`] = true;
 
         system.health.total = 10 + system.level.current + (system.stats.hp.total * 3);
         // Epopee drops Injuries, so max HP is simply the computed total - PTR shaved 10%
@@ -508,7 +517,9 @@ class PTUPokemonActor extends PTUActor {
         const finalCapabilities = {}
         // Anything that is not a part of CONFIG.PTU.Capabilities.numericNonMovement or CONFIG.PTU.Capabilities.stringArray is considered movement, without explicitly listing them hardcoded.
         const capsFromSpeciesOrModifiers = [...Object.keys(this.system.modifiers.capabilities), ...Object.keys(speciesCapabilities)].filter(cap => cap !== "all")
-        const movementCapabilities = capsFromSpeciesOrModifiers.filter(cap => !CONFIG.PTU.Capabilities.stringArray.includes(cap) || !CONFIG.PTU.Capabilities.numericNonMovement.includes(cap))
+        // Epopee: `&&` (it was `||`, which let every capability through): a numeric non-movement capability
+        // (Puissance, Intelligence, Saut...) or an array one is not a movement and does not take the speed stages.
+        const movementCapabilities = capsFromSpeciesOrModifiers.filter(cap => !CONFIG.PTU.Capabilities.stringArray.includes(cap) && !CONFIG.PTU.Capabilities.numericNonMovement.includes(cap))
 
         const speedCombatStages = this.system.stats.spd.stage.value + this.system.stats.spd.stage.mod;
         const spdCsChanges = speedCombatStages > 0 ? Math.floor(speedCombatStages / 2) : speedCombatStages < 0 ? Math.ceil(speedCombatStages / 2) : 0;
@@ -531,8 +542,27 @@ class PTUPokemonActor extends PTUActor {
             // If the species got the capability naturally or through explicit modifiers
             if (this.system.modifiers.capabilities[nonMoveCap] || speciesCapabilities[nonMoveCap]) {
                 const mod = this.system.modifiers?.capabilities[nonMoveCap] ? this.system.modifiers?.capabilities[nonMoveCap] : 0
-                finalCapabilities[nonMoveCap] = Math.max(1, mod + speciesCapabilities[nonMoveCap])
+                // Epopee: `|| 0` - an aptitude the species does not list (Intelligence, until the
+                // compendium carries it) gave `mod + undefined` = NaN with a manual modifier.
+                finalCapabilities[nonMoveCap] = Math.max(1, mod + (Number(speciesCapabilities[nonMoveCap]) || 0))
             }
+        }
+
+        // Epopee: Saut. One aptitude for the height and the length: the higher of the two values of the
+        // species (each with its own modifiers), plus the modifier of the Saut itself.
+        {
+            const jumpMod = Number(this.system.modifiers?.capabilities?.jump) || 0;
+            const jumpBase = Math.max(Number(finalCapabilities.highJump) || 0, Number(finalCapabilities.longJump) || 0);
+            if (jumpBase > 0 || jumpMod !== 0) finalCapabilities.jump = Math.max(1, jumpBase + jumpMod);
+            else delete finalCapabilities.jump;
+        }
+
+        // Epopee: Intelligence (1-10), from the species sheet (`system.capabilities.intelligence`); a species
+        // that leaves it at 0 is "Normal". Plus the modifier.
+        {
+            const own = Number(speciesCapabilities.intelligence) || 0;
+            const base = own > 0 ? own : DEFAULT_INTELLIGENCE;
+            finalCapabilities.intelligence = Math.max(1, base + (Number(this.system.modifiers?.capabilities?.intelligence) || 0));
         }
 
         // TODO allow to add more naturewalks to an actor.
@@ -542,9 +572,18 @@ class PTUPokemonActor extends PTUActor {
 
         // Add any capability to the final capabilities not yet handled
         for (const cap of Object.keys(speciesCapabilities)) {
-            if (!speciesCapabilities[cap] || cap in finalCapabilities) continue;
+            if (!speciesCapabilities[cap] || cap in finalCapabilities || cap === "humanSpeak") continue;
             console.warn(`Actor ${this.uuid} had unexpected Capability ${cap} of ${speciesCapabilities[cap]}`)
             finalCapabilities[cap] = speciesCapabilities[cap]
+        }
+
+        // Epopee: Human Speak. Set on the species sheet (`system.capabilities.humanSpeak`); the Mechanics
+        // tab sets it (modifier 1) or removes it (-1) for one Pokémon.
+        {
+            const choice = Math.sign(Number(this.system.modifiers?.capabilities?.humanSpeak) || 0);
+            const speaks = choice > 0 || (choice === 0 && Number(speciesCapabilities.humanSpeak) > 0);
+            if (speaks) finalCapabilities.humanSpeak = 1;
+            else delete finalCapabilities.humanSpeak;
         }
 
         if(finalCapabilities["levitate"] === undefined) finalCapabilities["levitate"] = 0;
@@ -720,7 +759,7 @@ class PTUPokemonActor extends PTUActor {
             tokenUpdate["texture.src"] = after.tokenImg;
         }
 
-        if (sluggify(this.name) == previous.dexSlug) {
+        if (sluggify(this.name) == previous.dexSlug || sluggify(this.name) == sluggify(previous.name)) {
             actorUpdate.name = Handlebars.helpers.capitalizeFirst(evolution.name);
             tokenUpdate.name = actorUpdate.name;
         }

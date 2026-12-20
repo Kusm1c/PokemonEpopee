@@ -35,7 +35,7 @@ en jeu, tape `game.actors.getName("Nom").system` dans la console (F12).
 | Stat de base | `system.modifiers.baseStats.<stat>.mod` |
 | Mod de stat | `system.stats.<stat>.mod.mod` |
 | Paliers (MdS) | `system.stats.<stat>.stage.mod` |
-| Évasion (ÉVA) | `system.secondaryStats.esquive.mod.mod`, en points de d100 (+5 = un ancien +1). Les évasions de PTR `system.modifiers.evasion.*` ne sont lues par aucun jet de l'Épopée : la migration 0.117 les convertit, le vérificateur les signale |
+| Esquive (ESQ) | `system.secondaryStats.esquive.mod.mod`, en points de d100 (+5 = un ancien +1). Les évasions de PTR `system.modifiers.evasion.*` ne sont lues par aucun jet de l'Épopée : la migration 0.117 les convertit, le vérificateur les signale |
 | Précision (PRE) | `system.secondaryStats.precision.mod.mod` (bonus fixe, points de d100) ; ses MdS : `system.secondaryStats.precision.stage.mod` (un dé par MdS selon le niveau, ajouté au jet de précision ; même chose pour `esquive`) |
 | Réduction de dégâts | `system.modifiers.damageReduction.physical.mod` (ou `special`) |
 | Bonus de CA | `system.modifiers.acBonus.mod` (hérité de PTR, plus utilisé par les données : écrire Précision (PRE) ci-dessus) |

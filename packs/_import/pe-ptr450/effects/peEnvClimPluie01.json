@@ -1,0 +1,116 @@
+{
+  "_id": "peEnvClimPluie01",
+  "_key": "!items!peEnvClimPluie01",
+  "name": "Climat : Pluvieux",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/WaterIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Climat.</strong> Un seul Climat à la fois (deux avec Climate Control) ; il affecte toute la scène. Lancé par une Capacité ou un Talent, il dure 5 tours, 8 si le lanceur tient une Roche Humide.</p><ul><li>Capacités Eau : +2 MdS de dégâts.</li><li>Capacités Feu : -2 MdS de dégâts.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:weather:rainy"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "effect:rainy"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "water-damage-stages"
+        ],
+        "value": 2,
+        "predicate": [],
+        "hideIfDisabled": false,
+        "label": "Pluvieux"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "fire-damage-stages"
+        ],
+        "value": -2,
+        "predicate": [],
+        "hideIfDisabled": false,
+        "label": "Pluvieux"
+      }
+    ],
+    "enabled": true,
+    "slug": "climat-pluvieux",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "weather",
+        "key": "rainy",
+        "duration": 5,
+        "extendedDuration": 8,
+        "extenders": [
+          "roche-humide"
+        ]
+      },
+      "i18n": {
+        "fr": {
+          "name": "Climat : Pluvieux"
+        },
+        "en": {
+          "name": "Weather: Rainy",
+          "system": {
+            "effect": "<p><strong>Weather.</strong> Only one Weather at a time (two with Climate Control); it affects the whole scene. When a Move or an Ability starts it, it lasts 5 rounds, or 8 if the user holds a Damp Rock.</p><ul><li>Water-type Moves: +2 damage Combat Stages.</li><li>Fire-type Moves: -2 damage Combat Stages.</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [
+          "en"
+        ],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "_id": "mMKZsoPpjSxInDZQ",
+  "_key": "!items!mMKZsoPpjSxInDZQ",
+  "name": "Grass Cloak",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "ActiveEffectLike",
+          "path": "system.secondaryStats.esquive.mod.mod",
+          "mode": "add",
+          "value": 10,
+          "predicate": [
+            "environment:field:grassy"
+          ],
+          "phase": "applyAEs",
+          "priority": null
+        }
+      ]
+    }
+  ]
+}

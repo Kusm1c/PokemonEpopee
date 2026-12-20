@@ -1,0 +1,273 @@
+{
+  "_comment": "Espèces de Teleta : textes écrits à partir des documents de campagne (Teleta_Variantes_Regionales.md, fiches 13-1 et 13-2, wiki Vol). Lu par build-species-lot.mjs. Anti-spoiler : les textes vus par les joueurs ne nomment jamais l'espèce d'origine ni les secrets d'un hex ; la partie gm (Gameplay, MJ seulement) le peut.",
+  "26001": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": -1,
+      "category": "watchful"
+    },
+    "fr": {
+      "dexentry": "Ce bernacle vit accroché à un petit radeau qu'il tresse lui-même avec des algues, des débris végétaux et de la matière organique. Il ne s'en sépare presque jamais.\n\nMéfiant, il attaque la main qui touche son flotteur mais ne poursuit personne sur la terre ferme. Une fois détaché, il se laisse porter par le courant jusqu'à trouver un nouveau point d'ancrage.",
+      "category": "Bernacle Radeau",
+      "notes": "Son corps s'organise autour d'un capitulum pâle, protégé par des plaques, porté par un pédoncule charnu et terminé par des griffes d'ancrage. Le pédoncule se rétracte d'un coup quand on approche, puis se déploie pour défendre le radeau.\n\nLe radeau n'est pas un nid : c'est un flotteur. L'Opermine y ajoute chaque jour des brins d'algue et de bois flotté, et le répare dès qu'il prend l'eau.",
+      "diet": "Herbivore. Il filtre l'eau et broute les algues qui poussent sur son propre radeau, puis revient aux mêmes points d'eau pour se ravitailler.",
+      "care": "Il lui faut une eau calme et un flotteur qu'il a construit lui-même : un radeau neuf offert par un Dresseur est souvent démonté puis retressé. Le détacher de son support sans le déchirer suffit à l'apaiser.",
+      "caution": "Ses griffes pincent fort et ne lâchent pas. Ne jamais saisir le radeau à pleine main : l'Opermine vise toujours la main qui le touche. Les radeaux abandonnés peuvent transporter des plantes envahissantes d'une rive à l'autre.",
+      "didYouKnow": "Un Opermine libéré ne cherche pas à se venger : il dérive vers l'aval et ignore celui qui l'a détaché."
+    },
+    "en": {
+      "dexentry": "This barnacle lives clinging to a small raft that it weaves itself from seaweed, plant debris and organic matter. It almost never leaves it.\n\nWary, it attacks the hand that touches its float but does not chase anyone onto dry land. Once detached, it lets the current carry it until it finds a new anchoring point.",
+      "category": "Raft Barnacle",
+      "notes": "Its body is built around a pale capitulum, shielded by plates, carried on a fleshy stalk and tipped with anchoring claws. The stalk snaps back the moment someone comes near, then unfolds to defend the raft.\n\nThe raft is not a nest: it is a float. The Binacle adds strands of seaweed and driftwood to it every day, and mends it as soon as it starts to take on water.",
+      "diet": "Herbivore. It filters the water and grazes the algae growing on its own raft, then returns to the same watering spots to feed.",
+      "care": "It needs calm water and a float it built itself: a new raft offered by a Trainer is often taken apart and rewoven. Freeing it from its support without tearing it is enough to calm it.",
+      "caution": "Its claws pinch hard and do not let go. Never grab the raft with a bare hand: the Binacle always targets the hand that touches it. Abandoned rafts can carry invasive plants from one shore to another.",
+      "didYouKnow": "A freed Binacle does not seek revenge: it drifts downstream and ignores whoever detached it."
+    },
+    "gm": {
+      "fr": "Variante de Binacle (Eau/Plante au lieu de Roche/Eau), inspirée de Dosima fascicularis. Hex 13,1 (Bosquet Côtier Envahi) : ses radeaux servent de relais à la mousse dévoreuse, ce ne sont pas des nids de Pokémon Poison. Suit les mouvements du Golgopathe et cesse de menacer si celui-ci est libéré.",
+      "en": "Variant of Binacle (Water/Grass instead of Rock/Water), inspired by Dosima fascicularis. Hex 13,1 (Overgrown Coastal Grove): its rafts relay the devouring moss; they are not Poison-type nests. It follows the Golgopathe and stops threatening once the latter is freed."
+    }
+  },
+  "26002": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "dexentry": "Organisme composite : plusieurs têtes aux longues griffes partagent un même flotteur massif, fait d'algues agglomérées et de bois flotté. Chaque tête garde un œil sur sa propre direction.\n\nTerritorial, il ancre son radeau dans une eau qu'il considère comme la sienne et la défend avec acharnement, sans pour autant commander aux autres Pokémon des environs.",
+      "category": "Bernacle Colonie",
+      "notes": "Plusieurs capitulums s'agrègent sur un même flotteur, reliés par des pédoncules tendus comme des cordages. Les têtes n'agissent pas toujours ensemble : l'une peut attaquer pendant qu'une autre répare le radeau.\n\nUne fois ancré, il ne bouge presque plus. Racines, algues et mousses finissent par s'accrocher à son flotteur, au point que certains Golgopathe ressemblent davantage à un îlot qu'à un Pokémon.",
+      "diet": "Herbivore. Il filtre l'eau autour de son ancrage et broute la végétation qui pousse sur son flotteur.",
+      "care": "Il a besoin d'un plan d'eau à lui, assez grand pour son radeau, et d'un point d'ancrage stable : racine, rocher ou épave. Le déplacer exige de démonter puis de reconstruire son flotteur avec lui.",
+      "caution": "Il attaque tout ce qui approche de son radeau, sans sommation. Plusieurs têtes signifient plusieurs attaques : ne jamais l'aborder seul. Un Golgopathe blessé ou entravé devient plus agressif encore.",
+      "didYouKnow": "Un Golgopathe peut garder la même eau pendant des années, et revient toujours vers elle quand on l'en éloigne."
+    },
+    "en": {
+      "dexentry": "A composite organism: several long-clawed heads share one massive float made of clumped seaweed and driftwood. Each head keeps watch in its own direction.\n\nTerritorial, it anchors its raft in water it considers its own and defends it fiercely, without ever commanding the other Pokémon around it.",
+      "category": "Colony Barnacle",
+      "notes": "Several capitula gather on a single float, joined by stalks stretched like rigging. The heads do not always act together: one may attack while another repairs the raft.\n\nOnce anchored, it hardly moves at all. Roots, seaweed and moss end up clinging to its float, so much so that some Barbaracle look more like an islet than a Pokémon.",
+      "diet": "Herbivore. It filters the water around its anchorage and grazes the plants growing on its float.",
+      "care": "It needs a body of water of its own, large enough for its raft, and a stable anchoring point: a root, a rock or a wreck. Moving it means taking its float apart and rebuilding it together.",
+      "caution": "It attacks anything that approaches its raft, without warning. Several heads mean several attacks: never approach it alone. A wounded or entangled Barbaracle becomes even more aggressive.",
+      "didYouKnow": "A Barbaracle can guard the same water for years, and always returns to it when taken away."
+    },
+    "gm": {
+      "fr": "Variante de Barbaracle. Boss unique du hex 13,1, ancré dans la mare méridionale au pied de l'arbre ancien : des racines traversent son flotteur et ses membres et l'entravent (douloureux, furieux). Il protège instinctivement la mare et l'arbre, sans contrôler les autres envahisseurs. Il peut être désentravé plutôt que vaincu ; couper deux racines maîtresses réduit sa régénération et sa mobilité. L'espèce n'est pas unique et peut exister ailleurs.",
+      "en": "Variant of Barbaracle. Unique boss of hex 13,1, anchored in the southern pond at the foot of the ancient tree: roots pierce its float and limbs and hold it back (in pain, furious). It instinctively protects the pond and the tree without controlling the other invaders. It can be freed rather than defeated; cutting two master roots reduces its regeneration and mobility. The species is not unique and may exist elsewhere."
+    }
+  },
+  "26003": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": -1,
+      "response": -1,
+      "category": "amicable"
+    },
+    "fr": {
+      "dexentry": "Un amas de mousse compacte hanté, qui ressemble à une petite construction. Au bout de ses filaments poussent des excroissances charnues semblables à des Baies.\n\nCertains les offrent généreusement aux visiteurs. D'autres s'en servent d'appât : des Pokémon installés près d'eux n'ont jamais été revus.",
+      "category": "Monticule",
+      "notes": "Le corps est une mousse dense et humide, tassée en monticule, que quelque chose habite. Des filaments en sortent comme des tentacules et portent des fruits charnus qui attirent les Pokémon des environs.\n\nTous les individus ne se ressemblent pas : certains nourrissent leurs voisins, d'autres les installent en colonie autour d'eux, d'autres encore les dévorent. Rien, de l'extérieur, ne permet de les distinguer.",
+      "diet": "Il ne mange pas au sens habituel. On le soupçonne de se nourrir de l'énergie des lieux, et parfois de celle des Pokémon qui s'attardent près de lui.",
+      "care": "Il lui faut de l'ombre et de l'humidité : une mousse qui sèche s'effrite. Il reste longtemps au même endroit et creuse des terriers sous lui ; un Dresseur doit accepter qu'il garde un coin à lui.",
+      "caution": "Ne jamais présumer qu'un individu est pacifique parce qu'il offre une Baie. Surveiller les Pokémon qui s'installent près de lui, et ne pas laisser un Pokémon affaibli dormir à sa portée.",
+      "didYouKnow": "Ses fruits ont bon goût et ne sont pas toxiques : c'est ce qui rend ses appâts si efficaces."
+    },
+    "en": {
+      "dexentry": "A haunted mound of compact moss that looks like a small building. Fleshy growths resembling Berries grow at the tips of its filaments.\n\nSome generously offer them to visitors. Others use them as bait: Pokémon that settled near them have never been seen again.",
+      "category": "Mound",
+      "notes": "Its body is dense, damp moss packed into a mound that something inhabits. Filaments grow out of it like tentacles and bear fleshy fruit that draws in nearby Pokémon.\n\nNot all individuals are alike: some feed their neighbours, others gather them into a colony around themselves, others devour them. Nothing on the outside tells them apart.",
+      "diet": "It does not eat in the usual sense. It is suspected of feeding on the energy of the place, and sometimes on that of Pokémon that linger near it.",
+      "care": "It needs shade and moisture: moss that dries out crumbles. It stays in the same spot for a long time and digs burrows beneath itself; a Trainer must accept that it keeps a corner of its own.",
+      "caution": "Never assume an individual is peaceful because it offers a Berry. Keep an eye on Pokémon that settle near it, and do not let a weakened Pokémon sleep within its reach.",
+      "didYouKnow": "Its fruit tastes good and is not toxic: that is what makes its bait so effective."
+    },
+    "gm": {
+      "fr": "Variante de Sandygast (Spectre/Plante pour les deux stades). Hex 13,2 (Grotte Deux-Fils). Non agressif par défaut : il observe et peut offrir une baie (Baies Sitrus-like). Tempérament variable selon l'individu : décider avant la rencontre s'il nourrit, colonise ou dévore.",
+      "en": "Variant of Sandygast (Ghost/Grass for both stages). Hex 13,2 (Two-Threads Cave). Not aggressive by default: it watches and may offer a berry (Sitrus-like Berries). Temperament varies by individual: decide before the encounter whether it feeds, colonises or devours."
+    }
+  },
+  "26004": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "dexentry": "Ses tentacules de mousse se dressent comme des tours, couronnés de fruits charnus qui attirent les Pokémon à bonne distance.\n\nHôte attentionné ou prédateur patient selon son tempérament, il aime rassembler autour de lui une petite colonie. Ceux qui y vivent ne savent pas toujours à quoi ils ont affaire.",
+      "category": "Bastion",
+      "notes": "En grandissant, le monticule devient une butte de mousse percée de galeries, d'où montent des tentacules dressés comme des tours. Les fruits qui les couronnent se voient de loin et attirent toute une petite faune.\n\nUne colonie se forme presque toujours autour de lui. Selon l'individu, elle prospère sous sa protection ou fond lentement, sans que ses membres comprennent pourquoi.",
+      "diet": "Il ne mange pas au sens habituel. Il tire l'essentiel de son énergie des lieux où il s'enracine, et certains individus prélèvent celle des Pokémon de leur colonie.",
+      "care": "Il a besoin d'un territoire humide et ombragé où s'installer durablement, et tolère mal d'être déplacé. Un Dresseur gagne sa confiance en respectant sa colonie.",
+      "caution": "Il défend son territoire et sa colonie avec ses tentacules. Avant d'entrer dans une colonie, observer si les Pokémon qui y vivent sont en bonne santé.",
+      "didYouKnow": "Les petits individus de cette espèce vivent en petites colonies, chacun entouré de ses propres protégés."
+    },
+    "en": {
+      "dexentry": "Its moss tentacles rise like towers, crowned with fleshy fruit that draws Pokémon from far away.\n\nA caring host or a patient predator depending on its temperament, it likes to gather a small colony around itself. Those who live there do not always know what they are dealing with.",
+      "category": "Bastion",
+      "notes": "As it grows, the mound becomes a hillock of moss riddled with tunnels, from which tentacles rise like towers. The fruit crowning them can be seen from afar and draws in a whole small fauna.\n\nA colony almost always forms around it. Depending on the individual, it thrives under its protection or slowly dwindles, without its members understanding why.",
+      "diet": "It does not eat in the usual sense. It draws most of its energy from the places where it takes root, and some individuals take that of the Pokémon in their colony.",
+      "care": "It needs a damp, shaded territory where it can settle for good, and it does not take well to being moved. A Trainer earns its trust by respecting its colony.",
+      "caution": "It defends its territory and its colony with its tentacles. Before entering a colony, check whether the Pokémon living there are healthy.",
+      "didYouKnow": "Small individuals of this species live in small colonies, each surrounded by its own protégés."
+    },
+    "gm": {
+      "fr": "Variante de Palossand (Spectre/Plante). Hex 13,2 : la grotte Deux-Fils est elle-même un Trépassable géant, doux et protecteur, qui se nourrissait de Pierres Plante ; affamé, sa mousse dévoreuse est un symptôme, pas une attaque. Le Cœur de Verre (salle 11) lui sert d'ancrage. Tailler la mousse ne règle rien et peut le blesser.",
+      "en": "Variant of Palossand (Ghost/Grass). Hex 13,2: the Two-Threads cave itself is a giant one, gentle and protective, that fed on Leaf Stones; starving, its devouring moss is a symptom, not an attack. The Glass Heart (room 11) anchors it. Cutting the moss solves nothing and may hurt it."
+    }
+  },
+  "26005": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": -1,
+      "category": "curious"
+    },
+    "fr": {
+      "dexentry": "Ce poisson a quitté la mer pour les courants aériens. Ses nageoires déployées lui servent d'ailes et ses yeux saillants jaugent les distances avec une précision redoutable.\n\nIl crache des traits d'air et de lumière sur ses proies sans ralentir son vol. Il communique avec les siens en allumant et en éteignant ses appendices lumineux.",
+      "category": "Poisson-Vent",
+      "notes": "Il nage dans l'air comme d'autres dans l'eau : il remonte les courants, se laisse porter par les rafales et se regroupe en bancs dans les zones de vent régulier. Ses branchies filtrent l'air humide des hauteurs.\n\nLes bancs échangent des signaux lumineux en vol. Un observateur patient remarque que les séquences se répètent, comme un langage.",
+      "diet": "Carnivore. Il chasse au vol les petits Pokémon Insecte et Vol qui dérivent dans les courants.",
+      "care": "Il lui faut de l'espace et du vent : enfermé, il tourne en rond et s'affaiblit. Il apprend vite à répondre aux signaux lumineux d'un Dresseur.",
+      "caution": "Ses tirs sont précis à grande distance. Ne pas se placer entre un banc et ses proies.",
+      "didYouKnow": "Un banc entier peut changer de direction à l'instant, sur un seul signal lumineux."
+    },
+    "en": {
+      "dexentry": "This fish left the sea for the air currents. Its spread fins serve as wings, and its bulging eyes judge distances with fearsome precision.\n\nIt spits bolts of air and light at its prey without slowing its flight. It communicates with its kin by switching its glowing appendages on and off.",
+      "category": "Windfish",
+      "notes": "It swims through the air as others swim through water: it rides up the currents, lets the gusts carry it and gathers in schools where the wind blows steadily. Its gills filter the damp air of the heights.\n\nSchools exchange light signals in flight. A patient observer notices that the sequences repeat, like a language.",
+      "diet": "Carnivore. It hunts small Bug- and Flying-type Pokémon drifting in the currents, on the wing.",
+      "care": "It needs space and wind: kept enclosed, it circles and weakens. It quickly learns to answer a Trainer's light signals.",
+      "caution": "Its shots are accurate at long range. Do not stand between a school and its prey.",
+      "didYouKnow": "A whole school can change direction in an instant, on a single light signal."
+    },
+    "gm": {
+      "fr": "Variante de Rémoraid (Vol pur), première lignée des Amiraux de la région Vol (voir la page wiki Vol). Hex d'ancrage à fixer.",
+      "en": "Variant of Remoraid (pure Flying), first line of the Admirals of the Flying region (see the Flying wiki page). Anchoring hex still to be set."
+    }
+  },
+  "26006": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 0,
+      "category": "territorial"
+    },
+    "fr": {
+      "dexentry": "Les voiles tendues entre ses tentacules lui permettent de planer longtemps. Ses ventouses l'amarrent aux parois lorsque le vent forcit.\n\nIl vise depuis les hauteurs, immobile, puis lâche un jet d'encre d'une précision d'artilleur. Des signaux lumineux courent le long de ses tentacules : il les allume et les éteint pour informer les siens.",
+      "category": "Planeur",
+      "notes": "Il passe l'essentiel de son temps amarré à une falaise ou à un rocher flottant, voiles repliées, à guetter. Quand une proie passe, il se laisse tomber, déploie ses voiles et tire avant de remonter dans un courant ascendant.\n\nIl garde un poste d'observation qu'il défend contre ses semblables. Ses signaux lumineux portent loin et servent à prévenir le banc d'un danger.",
+      "diet": "Carnivore. Il tire sur les Pokémon volants depuis son poste, puis récupère sa proie en plané.",
+      "care": "Il lui faut un perchoir en hauteur où s'amarrer et un peu de vent pour planer. Il s'attache à son poste plus qu'à son Dresseur au début.",
+      "caution": "Son encre aveugle et colle aux plumes. Ne pas approcher de son perchoir par le dessous.",
+      "didYouKnow": "On peut lire la météo à ses ventouses : il s'amarre bien avant que le vent ne forcisse."
+    },
+    "en": {
+      "dexentry": "The sails stretched between its tentacles let it glide for a long time. Its suckers moor it to rock faces when the wind picks up.\n\nIt takes aim from the heights, motionless, then releases a jet of ink with an artilleryman's precision. Light signals run along its tentacles: it switches them on and off to inform its kin.",
+      "category": "Glider",
+      "notes": "It spends most of its time moored to a cliff or a floating rock, sails folded, on the lookout. When prey passes, it drops, spreads its sails and fires before climbing back on a rising current.\n\nIt keeps a lookout post that it defends against its own kind. Its light signals carry far and warn the school of danger.",
+      "diet": "Carnivore. It shoots flying Pokémon from its post, then recovers its prey in a glide.",
+      "care": "It needs a high perch to moor to and some wind to glide. At first it is more attached to its post than to its Trainer.",
+      "caution": "Its ink blinds and sticks to feathers. Do not approach its perch from below.",
+      "didYouKnow": "You can read the weather from its suckers: it moors itself well before the wind picks up."
+    },
+    "gm": {
+      "fr": "Variante d'Octillery (Vol pur). Lignée des Amiraux de la région Vol. Évolue au niveau 25 ; stade ajouté à Teleta au niveau 35.",
+      "en": "Variant of Octillery (pure Flying). Line of the Admirals of the Flying region. Evolves at level 25; stage added on Teleta at level 35."
+    }
+  },
+  "26007": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "dexentry": "Son manteau gonflé d'air chaud le porte comme un aérostat. Il dérive très haut, ses tentacules pendant sous lui.\n\nGigantesque, il transmet de nuit des messages visibles de très loin grâce à ses tentacules lumineux. Il bombarde ce qui passe en dessous avec une grande précision. Lorsqu'il est acculé, il peut faire éclater sa réserve de gaz : mieux vaut ne pas rester à proximité.",
+      "category": "Aérostat",
+      "notes": "Son manteau se remplit d'air chaud qu'il produit lui-même et le fait monter très haut, là où peu de Pokémon s'aventurent. Il dérive au gré des vents dominants, mais sait descendre ou remonter en dosant sa chaleur.\n\nLes autres membres de sa lignée se regroupent sous lui comme sous un navire amiral. De nuit, ses tentacules lumineux relaient des signaux qui se voient à des kilomètres.",
+      "diet": "Carnivore. Il bombarde les Pokémon qui passent sous lui et laisse les plus petits de sa lignée récupérer les restes.",
+      "care": "Il lui faut un ciel dégagé et beaucoup de place : il ne tient pas sous un toit. Un Dresseur doit apprendre à lire ses signaux pour communiquer avec lui.",
+      "caution": "Acculé, il peut faire éclater sa réserve de gaz. Ne jamais le coincer près du sol ni à proximité d'un camp ou d'un village.",
+      "didYouKnow": "Son ombre fait fuir les Pokémon au sol bien avant qu'il ne soit à portée de tir."
+    },
+    "en": {
+      "dexentry": "Its mantle, swollen with hot air, carries it like a balloon. It drifts very high, its tentacles hanging beneath it.\n\nGigantic, it sends messages at night that can be seen from very far away thanks to its glowing tentacles. It bombards whatever passes below with great precision. When cornered, it can burst its gas reserve: better not to stay nearby.",
+      "category": "Aerostat",
+      "notes": "Its mantle fills with hot air that it produces itself, lifting it very high, where few Pokémon venture. It drifts with the prevailing winds, but can sink or rise by regulating its heat.\n\nThe other members of its line gather beneath it as beneath a flagship. At night, its glowing tentacles relay signals visible for miles.",
+      "diet": "Carnivore. It bombards the Pokémon passing beneath it and lets the smaller members of its line collect the remains.",
+      "care": "It needs a clear sky and a great deal of room: it cannot stay under a roof. A Trainer must learn to read its signals to communicate with it.",
+      "caution": "When cornered, it can burst its gas reserve. Never trap it near the ground or close to a camp or a village.",
+      "didYouKnow": "Its shadow sends ground Pokémon fleeing long before it is within firing range."
+    },
+    "gm": {
+      "fr": "Bombarge : stade ajouté à Teleta après Octillery (niveau 35), canonisé par le MJ le 05/12/2026. Amiral de la région Vol. Peut faire éclater sa réserve de gaz (Volatile Bomb). Pas encore de sprite.",
+      "en": "Bombarge: stage added on Teleta after Octillery (level 35), canonised by the GM on 05/12/2026. Admiral of the Flying region. Can burst its gas reserve (Volatile Bomb). No sprite yet."
+    }
+  },
+  "26014": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": -1,
+      "category": "watchful"
+    },
+    "fr": {
+      "dexentry": "Cette araignée tend ses toiles là où dorment les autres Pokémon. Elle ne ferme jamais les yeux : on dit qu'elle veille sur les songes pris dans ses fils.\n\nPosée au centre de la toile, elle perçoit les rêves de ses voisins endormis. Elle reste méfiante et territoriale envers ceux qui s'approchent éveillés.",
+      "category": "Veilleuse",
+      "notes": "Elle choisit les abris où d'autres Pokémon viennent dormir et y tend des toiles fines, presque invisibles. Les fils vibrent au rythme des rêves des dormeurs, et elle les écoute sans bouger.\n\nElle ne dort jamais. Les voyageurs qui campent près d'une toile racontent des rêves plus vifs que d'habitude, et parfois l'impression d'avoir été observés.",
+      "diet": "Carnivore. Elle chasse à l'affût les petits Pokémon pris dans ses toiles, de préférence pendant leur sommeil.",
+      "care": "Il lui faut un coin calme et sombre où tendre sa toile. Elle s'habitue mieux à un Dresseur qui dort près d'elle qu'à un Dresseur qui la manipule.",
+      "caution": "Ne pas détruire sa toile : elle le prend comme une attaque. Ses morsures sont légères, mais elle vise ceux qui s'approchent éveillés de la toile.",
+      "didYouKnow": "Ses fils retiennent une rosée bleutée au matin, plus abondante après une nuit de rêves agités."
+    },
+    "en": {
+      "dexentry": "This spider spins its webs where other Pokémon sleep. It never closes its eyes: it is said to watch over the dreams caught in its threads.\n\nPerched at the centre of the web, it senses the dreams of its sleeping neighbours. It remains wary and territorial towards those who approach awake.",
+      "category": "Watcher",
+      "notes": "It picks the shelters where other Pokémon come to sleep and spins fine, almost invisible webs there. The threads tremble to the rhythm of the sleepers' dreams, and it listens to them without moving.\n\nIt never sleeps. Travellers who camp near a web report dreams more vivid than usual, and sometimes the feeling of having been watched.",
+      "diet": "Carnivore. It ambushes small Pokémon caught in its webs, preferably while they sleep.",
+      "care": "It needs a calm, dark corner to spin its web. It gets used to a Trainer who sleeps near it more easily than to one who handles it.",
+      "caution": "Do not destroy its web: it takes that as an attack. Its bites are light, but it targets those who come near the web awake.",
+      "didYouKnow": "Its threads hold a bluish dew in the morning, more abundant after a night of restless dreams."
+    },
+    "gm": {
+      "fr": "Variante de Mimigal (Insecte/Psy) liée à la Poussière de Rêve de la région Psy. Évolue au niveau 22.",
+      "en": "Variant of Spinarak (Bug/Psychic) tied to the Dream Dust of the Psychic region. Evolves at level 22."
+    }
+  },
+  "26015": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 0,
+      "category": "territorial"
+    },
+    "fr": {
+      "dexentry": "Ses toiles forment de vastes voiles où la rosée prend, au matin, des reflets bleu-violet. Elle en tire une brume que les rêveurs reconnaissent entre toutes.\n\nPatiente chasseuse à l'affût, elle garde son territoire sans sommeil. Les voyageurs qui s'assoupissent près de sa toile se réveillent souvent avec le sentiment d'avoir été observés.",
+      "category": "Tisse-Songe",
+      "notes": "Adulte, elle tend des voiles de soie entre les arbres ou dans les grottes, assez grands pour couvrir un campement. La rosée qui s'y dépose prend des reflets bleu-violet, et elle en tire une brume légère qui pousse au sommeil.\n\nElle garde son territoire jour et nuit. Les Pokémon endormis sous ses voiles rêvent longtemps ; certains ne se réveillent qu'une fois la brume dissipée.",
+      "diet": "Carnivore. Elle endort ses proies avec sa brume avant de les attraper dans ses voiles.",
+      "care": "Il lui faut de la place pour tendre ses voiles et un abri à l'écart du passage. Elle tolère mal qu'on dérange son sommeil… qu'elle n'a pas.",
+      "caution": "Sa brume endort : ne pas camper sous ses voiles. Si un compagnon ne se réveille pas, l'éloigner de la toile avant toute autre chose.",
+      "didYouKnow": "Les grands rêveurs disent reconnaître sa brume à son parfum, même à des kilomètres."
+    },
+    "en": {
+      "dexentry": "Its webs form vast veils where, in the morning, the dew takes on blue-violet glints. It draws from them a mist that dreamers recognise above all others.\n\nA patient ambush hunter, it guards its territory without sleep. Travellers who doze off near its web often wake with the feeling of having been watched.",
+      "category": "Dreamweaver",
+      "notes": "As an adult, it stretches silk veils between trees or inside caves, large enough to cover a campsite. The dew that settles on them takes on blue-violet glints, and it draws from it a light mist that brings on sleep.\n\nIt guards its territory day and night. Pokémon asleep under its veils dream for a long time; some only wake once the mist has cleared.",
+      "diet": "Carnivore. It puts its prey to sleep with its mist before catching it in its veils.",
+      "care": "It needs room to stretch its veils and a shelter away from traffic. It does not like its sleep being disturbed… a sleep it never has.",
+      "caution": "Its mist puts people to sleep: do not camp under its veils. If a companion does not wake, move them away from the web before anything else.",
+      "didYouKnow": "Great dreamers claim to recognise its mist by its scent, even miles away."
+    },
+    "gm": {
+      "fr": "Variante de Migalos (Insecte/Psy). Sa brume (Dream Mist) rappelle la Poussière de Rêve : elle attire les esprits ouverts et peut servir d'indice vers la Tour Éventrée (11,1).",
+      "en": "Variant of Ariados (Bug/Psychic). Its mist (Dream Mist) echoes Dream Dust: it draws open minds and can serve as a clue towards the Gutted Tower (11,1)."
+    }
+  }
+}

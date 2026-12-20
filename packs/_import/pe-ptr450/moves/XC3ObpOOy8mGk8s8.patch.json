@@ -1,0 +1,34 @@
+{
+  "_id": "XC3ObpOOy8mGk8s8",
+  "_key": "!items!XC3ObpOOy8mGk8s8",
+  "name": "Sandstorm",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvClimSable01"
+    },
+    {
+      "path": "system.effect",
+      "expect": "The weather changes to a Sandstorm for 5 rounds. While it is Sandstorming, all non-Ground, Rock, or Steel Type Pokémon lose a Tick of Hit Points at the beginning of their turn.",
+      "set": "<p>The Weather becomes a @UUID[Compendium.pe.effects.Item.peEnvClimSable01]{Sandstorm} for 5 rounds, or 8 if the user holds a Smooth Rock. It replaces the Weather in play.</p><p>Sandstorm: at the start of their turn, every combatant (Pokémon or Trainer) that is not Rock, Ground or Steel-type loses 2 Ticks of Hit Points; Rock-types: +2 Special Defense Combat Stages.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Climat devient une @UUID[Compendium.pe.effects.Item.peEnvClimSable01]{Tempête de Sable} pendant 5 tours, 8 si le lanceur tient une Roche Lisse. Il remplace le Climat en jeu.</p><p>Tempête de Sable : au début de son tour, chaque combattant (Pokémon ou Dresseur) qui n'est pas de type Roche, Sol ou Acier perd 2 Fragments de PV ; type Roche : +2 MdS de Défense Spéciale.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

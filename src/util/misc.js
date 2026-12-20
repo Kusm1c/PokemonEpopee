@@ -101,7 +101,7 @@ export async function findItemInCompendium({ type, name, compendium }) {
     const find = (items) => {
         const slug = sluggify(name);
         // The name comes first: a species shares its stored slug with its Mega forms.
-        return items?.find((item) => item.name === name || item.dexSlug === slug) ?? items?.find((item) => item.slug === slug);
+        return items?.find((item) => item.name === name || item._source?.name === name || item.dexSlug === slug) ?? items?.find((item) => item.slug === slug);
     }
 
     const indexed = find(pack.contents);

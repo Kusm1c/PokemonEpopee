@@ -1,0 +1,111 @@
+{
+  "_id": "peEnvChampHerb01",
+  "_key": "!items!peEnvChampHerb01",
+  "name": "Champ Herbu",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/GrassIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Champ.</strong> Un seul Champ à la fois. Lancé par une Capacité ou un Talent, il dure 5 tours, 8 si le lanceur tient un Champ’Duit. Il n'affecte que ceux qui touchent le sol : pas les Pokémon de type Vol, ceux qui ont l'Aptitude Lévitation, ni ceux qui sont en vol ou en stationnaire.</p><ul><li>Au début de son tour, chacun de ceux qui sont au sol récupère 2 Fragments de PV.</li><li>Capacités Plante lancées depuis le sol : +2 MdS de dégâts.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:field:grassy"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "effect:grassy"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "grass-damage-stages"
+        ],
+        "value": 2,
+        "predicate": [
+          "self:grounded"
+        ],
+        "hideIfDisabled": false,
+        "label": "Champ Herbu"
+      }
+    ],
+    "enabled": true,
+    "slug": "champ-herbu",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "field",
+        "key": "grassy",
+        "duration": 5,
+        "extendedDuration": 8,
+        "extenders": [
+          "champduit"
+        ],
+        "grounded": true,
+        "turnStart": {
+          "hp": 2,
+          "grounded": true
+        }
+      },
+      "i18n": {
+        "fr": {
+          "name": "Champ Herbu"
+        },
+        "en": {
+          "name": "Grassy Terrain",
+          "system": {
+            "effect": "<p><strong>Terrain.</strong> Only one Terrain at a time. When a Move or an Ability starts it, it lasts 5 rounds, or 8 if the user holds a Terrain Extender. It only affects those touching the ground: not Flying-types, Pokémon with the Levitate Capability, nor those flying or hovering.</p><ul><li>At the start of their turn, each of those on the ground recovers 2 Ticks of Hit Points.</li><li>Grass-type Moves used from the ground: +2 damage Combat Stages.</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ const SECONDARY_STAT_KEYS = ["precision", "esquive"];
  * total. Like the main stats' MdS, each one is a die rolled with the check - 1d4 per MdS
  * up to level 20, 1d6 to 40, 1d8 to 60, 1d10 to 80, 1d12 beyond (combat-math/formula.js,
  * mdsTerm), by the level of the one whose stat it is: the attacker's Précision (PRE) dice
- * on their accuracy roll, the target's Évasion (ÉVA) dice on the difficulty
+ * on their accuracy roll, the target's Esquive (ESQ) dice on the difficulty
  * (system/check/attack.js). They used to be a flat +-1 each, which on a d100 did nothing.
  *
  * @param {object} entry an entry of `system.secondaryStats`

@@ -1,0 +1,34 @@
+{
+  "_id": "N6Cj9FQBPkjc9wwt",
+  "_key": "!items!N6Cj9FQBPkjc9wwt",
+  "name": "Misty Terrain",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvChampBrum01"
+    },
+    {
+      "path": "system.effect",
+      "expect": "The area becomes Misty for 5 turns, While Misty, all Pokemon and Trainers standing on the ground ignore the first turn of all Status Afflictions, and Dragon-type attacks targeting or origination from a grounded Pokemon or Trainer take a -10 Penalty to Damage Rolls.",
+      "set": "<p>The Terrain becomes @UUID[Compendium.pe.effects.Item.peEnvChampBrum01]{Misty} for 5 rounds, or 8 if the user holds a Terrain Extender. It replaces the Terrain in play.</p><p>Misty Terrain: the Status Afflictions of those on the ground are cleared and can no longer be applied to them; Dragon-type Moves against a target on the ground -2 damage Combat Stages. (On the ground: not Flying-type, without the Levitate Capability, and not flying.)</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Champ devient @UUID[Compendium.pe.effects.Item.peEnvChampBrum01]{Brumeux} pendant 5 tours, 8 si le lanceur tient un Champ’Duit. Il remplace le Champ en jeu.</p><p>Champ Brumeux : les statuts de ceux qui sont au sol sont purgés et ne peuvent plus leur être posés ; Capacités Dragon contre une cible au sol -2 MdS de dégâts. (Au sol : ni de type Vol, ni avec l'Aptitude Lévitation, ni en vol.)</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

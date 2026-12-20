@@ -151,7 +151,7 @@ function dev(stats) {
 // }
 globalThis.dev = dev;
 
-function calculateStatTotal({ level, actorStats, nature, isTrainer, twistedPower, hybridArmor }) {
+function calculateStatTotal({ level, actorStats, nature, isTrainer, twistedPower, hybridArmor, wonderRoom = false }) {
     const stats = foundry.utils.duplicate(actorStats);
     const longShortStatDict = {
         "HP": "hp",
@@ -198,6 +198,13 @@ function calculateStatTotal({ level, actorStats, nature, isTrainer, twistedPower
         stats.spdef.total += Math.floor(defTotal / 3);
     }
 
+    // Epopee: Zone Étrange (Wonder Room) swaps Défense and Défense Spéciale; their MdS stay put.
+    if (wonderRoom && stats.def && stats.spdef) {
+        const defTotal = stats.def.total;
+        stats.def.total = stats.spdef.total;
+        stats.spdef.total = defTotal;
+    }
+
     // Only the stage curve still reads this setting; the Fox Factor is gone with PTR's curve.
     const playtestStats = game.settings.get("pe", "variant.improvedStatsRework");
 
@@ -212,6 +219,9 @@ function calculateStatTotal({ level, actorStats, nature, isTrainer, twistedPower
         // Vitesse of a status roll, the initiative.
         const halvings = Math.max(0, Math.trunc(Number(value["halved"]) || 0));
         if (halvings && sub > 0) sub = Math.max(1, Math.floor(sub / 2 ** halvings));
+        // Epopee: "<stat> doublée" (Vent Arrière: Vitesse), `system.stats.<stat>.doubled`, same way.
+        const doublings = Math.max(0, Math.trunc(Number(value["doubled"]) || 0));
+        if (doublings && sub > 0) sub = sub * 2 ** doublings;
 
         // Epopee: the damage formula applies combat stages as MdS dice, so it needs the
         // stat *before* PTR's +-10%-per-stage multiplier below. Reading `total` there

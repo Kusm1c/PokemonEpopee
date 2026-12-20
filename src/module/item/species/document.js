@@ -22,7 +22,7 @@ class PTUSpecies extends PTUItem {
      * the name so that each form keeps its own entry, unlike `slug`.
      */
     get dexSlug() {
-        return sluggify(this.name);
+        return sluggify(this._source?.name ?? this.name);
     }
 
     getImagePath({ gender = game.i18n.localize("PTU.Male"), shiny = false, extension = game.settings.get("pe", "generation.defaultImageExtension"), suffix = "" }={}) {
@@ -134,7 +134,8 @@ class PTUSpecies extends PTUItem {
         if (speciesData["TM Move List"]?.length > 0) {
             for (const tmNumber of speciesData["TM Move List"]) {
                 if(isNaN(Number(tmNumber))) continue;
-                data.system.moves.machine.push({
+                // Epopee: CT/CS and tutor moves are one list, "Capacités de Maîtrise" (moves.tutor).
+                data.system.moves.tutor.push({
                     uuid: (await findItemInCompendium({ type: 'move', name: CONFIG.PTU.data.tmData.get(tmNumber + "") }))?.uuid,
                     slug: sluggify(CONFIG.PTU.data.tmData.get(tmNumber + "")),
                 });
@@ -152,6 +153,7 @@ class PTUSpecies extends PTUItem {
 
         if (speciesData["Tutor Move List"]?.length > 0) {
             for (const move of speciesData["Tutor Move List"]) {
+                if (data.system.moves.tutor.some(m => m.slug === sluggify(move.replace("(N)", "").trim()))) continue;
                 data.system.moves.tutor.push({
                     uuid: (await findItemInCompendium({ type: 'move', name: move.replace("(N)", "").trim() }))?.uuid,
                     slug: sluggify(move),

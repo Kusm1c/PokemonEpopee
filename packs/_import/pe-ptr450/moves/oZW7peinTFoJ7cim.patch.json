@@ -1,0 +1,34 @@
+{
+  "_id": "oZW7peinTFoJ7cim",
+  "_key": "!items!oZW7peinTFoJ7cim",
+  "name": "Wonder Room",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvZoneEtrang1"
+    },
+    {
+      "path": "system.effect",
+      "expect": "For 5 rounds, the area is considered Wondered. While Wondered, each individual Pokémon's Defense and Special Defense are switched.",
+      "set": "<p>For 5 rounds, the area is under @UUID[Compendium.pe.effects.Item.peEnvZoneEtrang1]{Wonder Room}: each Pokémon's Defense and Special Defense are swapped (their Combat Stages stay put).</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Pendant 5 tours, la zone est sous @UUID[Compendium.pe.effects.Item.peEnvZoneEtrang1]{Zone Étrange} : la Défense et la Défense Spéciale de chaque Pokémon sont échangées (leurs MdS restent en place).</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

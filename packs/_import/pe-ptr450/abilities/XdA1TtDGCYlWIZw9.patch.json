@@ -1,0 +1,34 @@
+{
+  "_id": "XdA1TtDGCYlWIZw9",
+  "_key": "!items!XdA1TtDGCYlWIZw9",
+  "name": "Grassy Surge",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvChampHerb01"
+    },
+    {
+      "path": "system.effect",
+      "expect": "The Field becomes Grassy, as if affected by the Move Grassy Terrain, for one full round.",
+      "set": "<p>The Terrain becomes @UUID[Compendium.pe.effects.Item.peEnvChampHerb01]{Grassy} for 5 rounds, or 8 if the Pokémon holds a Terrain Extender. It replaces the Terrain in play.</p><p>Grassy Terrain: at the start of their turn, each of those on the ground recovers 2 Ticks of Hit Points; Grass-type Moves used from the ground +2 damage Combat Stages. (On the ground: not Flying-type, without the Levitate Capability, and not flying.)</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Champ devient @UUID[Compendium.pe.effects.Item.peEnvChampHerb01]{Herbu} pendant 5 tours, 8 si le Pokémon tient un Champ’Duit. Il remplace le Champ en jeu.</p><p>Champ Herbu : au début de son tour, chacun de ceux qui sont au sol récupère 2 Fragments de PV ; Capacités Plante lancées depuis le sol +2 MdS de dégâts. (Au sol : ni de type Vol, ni avec l'Aptitude Lévitation, ni en vol.)</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

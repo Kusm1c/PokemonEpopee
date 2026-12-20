@@ -69,6 +69,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -307,6 +308,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -525,6 +527,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -759,6 +762,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -992,6 +996,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -1209,6 +1214,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -1441,6 +1447,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -1686,6 +1693,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -1923,6 +1931,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -2174,6 +2183,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -2401,6 +2411,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -2608,6 +2619,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -2836,6 +2848,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -3071,6 +3084,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -3292,6 +3306,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -3518,6 +3533,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -3763,6 +3779,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -3997,6 +4014,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -4254,6 +4272,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":4,
             "Swim":2,
@@ -4488,6 +4507,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":6,
             "Swim":2,
@@ -4703,6 +4723,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":8,
             "Swim":3,
@@ -4937,6 +4958,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -5146,6 +5168,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -5347,6 +5370,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -5570,6 +5594,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -5806,6 +5831,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -6025,6 +6051,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":8,
             "Swim":5,
@@ -6284,6 +6311,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -6524,6 +6552,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -6741,6 +6770,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":9,
             "Sky":0,
             "Swim":5,
@@ -6976,6 +7006,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -7201,6 +7232,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":8,
             "Sky":0,
             "Swim":3,
@@ -7425,6 +7457,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":10,
             "Sky":0,
             "Swim":4,
@@ -7669,6 +7702,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -7912,6 +7946,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -8143,6 +8178,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -8381,6 +8417,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -8615,6 +8652,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -8850,6 +8888,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -9091,6 +9130,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -9320,6 +9360,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -9554,6 +9595,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -9809,6 +9851,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -10039,6 +10082,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -10256,6 +10300,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -10502,6 +10547,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -10707,6 +10753,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -10902,6 +10949,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":9,
             "Sky":0,
             "Swim":5,
@@ -11117,6 +11165,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -11359,6 +11408,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -11583,6 +11633,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":9,
@@ -11824,6 +11875,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -12079,6 +12131,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":7,
@@ -12313,6 +12366,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":8,
@@ -12556,6 +12610,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":6,
@@ -12790,6 +12845,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":6,
@@ -13013,6 +13069,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":7,
@@ -13254,6 +13311,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":6,
@@ -13484,6 +13542,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":6,
@@ -13702,6 +13761,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":10,
@@ -13942,6 +14002,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":5,
@@ -14176,6 +14237,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":7,
@@ -14392,6 +14454,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":8,
@@ -14620,6 +14683,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -14845,6 +14909,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":6,
@@ -15061,6 +15126,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":8,
@@ -15296,6 +15362,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -15523,6 +15590,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":5,
@@ -15737,6 +15805,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":7,
@@ -15965,6 +16034,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -16169,6 +16239,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":5,
@@ -16362,6 +16433,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":6,
@@ -16573,6 +16645,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -16711,6 +16784,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -16841,6 +16915,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":8,
             "Swim":2,
@@ -17074,6 +17149,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -17211,6 +17287,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -17341,6 +17418,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":8,
             "Swim":2,
@@ -17576,6 +17654,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -17720,6 +17799,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -17851,6 +17931,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":9,
             "Swim":2,
@@ -18069,6 +18150,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -18200,6 +18282,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":9,
             "Swim":2,
@@ -18417,6 +18500,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -18619,6 +18703,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -18781,6 +18866,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -18997,6 +19083,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -19210,6 +19297,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -19413,6 +19501,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -19638,6 +19727,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -19781,6 +19871,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -19916,6 +20007,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":8,
             "Swim":1,
@@ -20130,6 +20222,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -20324,6 +20417,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -20524,6 +20618,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":7,
             "Swim":3,
@@ -20735,6 +20830,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -20942,6 +21038,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -21149,6 +21246,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -21375,6 +21473,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -21608,6 +21707,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -21832,6 +21932,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -22073,6 +22174,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -22289,6 +22391,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":2,
@@ -22528,6 +22631,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -22770,6 +22874,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -23013,6 +23118,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":3,
@@ -23249,6 +23355,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -23483,6 +23590,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":5,
@@ -23726,6 +23834,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -23963,6 +24072,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -24186,6 +24296,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -24426,6 +24537,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -24655,6 +24767,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -24876,6 +24989,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -25114,6 +25228,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -25335,6 +25450,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -25536,6 +25652,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -25747,6 +25864,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":5,
@@ -25889,6 +26007,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":5,
@@ -26099,6 +26218,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":5,
@@ -26327,6 +26447,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -26551,6 +26672,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -26829,6 +26951,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -27110,6 +27233,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -27363,6 +27487,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":5,
             "Swim":3,
@@ -27620,6 +27745,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":8,
             "Swim":3,
@@ -27879,6 +28005,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -28098,6 +28225,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -28307,6 +28435,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -28522,6 +28651,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -28778,6 +28908,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -29011,6 +29142,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -29254,6 +29386,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -29493,6 +29626,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -29712,6 +29846,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -29936,6 +30071,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -30169,6 +30305,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -30388,6 +30525,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -30621,6 +30759,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":5,
             "Swim":1,
@@ -30833,6 +30972,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":7,
             "Swim":2,
@@ -31043,6 +31183,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":8,
             "Swim":2,
@@ -31264,6 +31405,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":4,
             "Swim":2,
@@ -31463,6 +31605,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":3,
             "Sky":6,
             "Swim":2,
@@ -31649,6 +31792,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":8,
             "Swim":2,
@@ -31850,6 +31994,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -32102,6 +32247,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -32338,6 +32484,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -32589,6 +32736,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -32831,6 +32979,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -33080,6 +33229,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -33327,6 +33477,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -33572,6 +33723,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -33802,6 +33954,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":4,
@@ -34042,6 +34195,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -34280,6 +34434,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -34497,6 +34652,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -34722,6 +34878,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -34954,6 +35111,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -35185,6 +35343,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -35398,6 +35557,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -35621,6 +35781,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":3,
             "Swim":2,
@@ -35870,6 +36031,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":5,
             "Swim":3,
@@ -36100,6 +36262,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":8,
             "Swim":4,
@@ -36332,6 +36495,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -36531,6 +36695,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -36751,6 +36916,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -36988,6 +37154,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -37185,6 +37352,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -37413,6 +37581,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -37644,6 +37813,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -37839,6 +38009,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -38045,6 +38216,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -38267,6 +38439,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -38521,6 +38694,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -38776,6 +38950,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -39036,6 +39211,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -39264,6 +39440,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":6,
             "Swim":3,
@@ -39489,6 +39666,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":7,
             "Swim":4,
@@ -39728,6 +39906,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -39967,6 +40146,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -40196,6 +40376,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -40440,6 +40621,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -40670,6 +40852,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -40888,6 +41071,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -41120,6 +41304,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -41350,6 +41535,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":6,
@@ -41558,6 +41744,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":7,
@@ -41777,6 +41964,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -41999,6 +42187,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -42210,6 +42399,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -42424,6 +42614,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":5,
             "Swim":2,
@@ -42641,6 +42832,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":7,
             "Swim":2,
@@ -42848,6 +43040,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":9,
             "Swim":3,
@@ -43062,6 +43255,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -43278,6 +43472,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -43548,6 +43743,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -43823,6 +44019,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -44023,6 +44220,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -44284,6 +44482,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -44547,6 +44746,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -44786,6 +44986,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -45015,6 +45216,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -45251,6 +45453,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":1,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -45476,6 +45679,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -45696,6 +45900,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -45935,6 +46140,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -46161,6 +46367,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -46390,6 +46597,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -46640,6 +46848,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":5,
             "Swim":1,
@@ -46856,6 +47065,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":7,
             "Swim":2,
@@ -47053,6 +47263,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":10,
             "Swim":3,
@@ -47259,6 +47470,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -47487,6 +47699,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -47693,6 +47906,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -47914,6 +48128,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":5,
             "Swim":1,
@@ -48139,6 +48354,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":6,
             "Swim":3,
@@ -48353,6 +48569,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":8,
             "Swim":4,
@@ -48563,6 +48780,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":5,
             "Swim":2,
@@ -48774,6 +48992,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":7,
             "Swim":3,
@@ -48978,6 +49197,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":8,
             "Swim":3,
@@ -49188,6 +49408,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -49410,6 +49631,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -49614,6 +49836,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -49861,6 +50084,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -50085,6 +50309,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -50291,6 +50516,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -50539,6 +50765,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":5,
             "Swim":1,
@@ -50778,6 +51005,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":5,
             "Swim":2,
@@ -51003,6 +51231,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":8,
             "Swim":2,
@@ -51236,6 +51465,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -51443,6 +51673,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -51689,6 +51920,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":10,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -51945,6 +52177,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -52216,6 +52449,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -52467,6 +52701,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":10,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -52731,6 +52966,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -53015,6 +53251,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -53269,6 +53506,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -53511,6 +53749,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -53757,6 +53996,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -54002,6 +54242,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -54237,6 +54478,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -54487,6 +54729,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -54684,6 +54927,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -54875,6 +55119,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -55080,6 +55325,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -55322,6 +55568,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -55551,6 +55798,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -55790,6 +56038,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -56001,6 +56250,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -56206,6 +56456,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -56415,6 +56666,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -56609,6 +56861,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -56811,6 +57064,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -57024,6 +57278,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -57269,6 +57524,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -57497,6 +57753,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -57768,6 +58025,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -57984,6 +58242,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -58197,6 +58456,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -58416,6 +58676,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -58634,6 +58895,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -58842,6 +59104,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -59066,6 +59329,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -59285,6 +59549,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":5,
@@ -59499,6 +59764,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":7,
@@ -59731,6 +59997,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":8,
@@ -59954,6 +60221,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":5,
@@ -60169,6 +60437,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":6,
@@ -60371,6 +60640,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":3,
             "Sky":0,
             "Swim":8,
@@ -60578,6 +60848,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -60799,6 +61070,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -61031,6 +61303,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":5,
@@ -61267,6 +61540,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -61489,6 +61763,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":5,
@@ -61712,6 +61987,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":7,
@@ -61942,6 +62218,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -62159,6 +62436,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -62364,6 +62642,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -62590,6 +62869,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -62816,6 +63096,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -63026,6 +63307,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -63238,6 +63520,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":6,
             "Swim":2,
@@ -63462,6 +63745,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":8,
             "Swim":4,
@@ -63694,6 +63978,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":7,
             "Swim":3,
@@ -63920,6 +64205,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":3,
             "Swim":2,
@@ -64149,6 +64435,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":6,
             "Swim":3,
@@ -64366,6 +64653,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -64602,6 +64890,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -64826,6 +65115,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":4,
             "Swim":2,
@@ -65051,6 +65341,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":7,
             "Swim":3,
@@ -65268,6 +65559,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -65491,6 +65783,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -65730,6 +66023,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -65936,6 +66230,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":5,
             "Swim":3,
@@ -66153,6 +66448,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -66351,6 +66647,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":8,
             "Swim":3,
@@ -66557,6 +66854,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":5,
             "Swim":3,
@@ -66761,6 +67059,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -66899,6 +67198,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":5,
             "Swim":4,
@@ -67126,6 +67426,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -67285,6 +67586,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -67521,6 +67823,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -67754,6 +68057,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -67991,6 +68295,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":6,
             "Swim":3,
@@ -68209,6 +68514,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":1,
             "Sky":4,
             "Swim":1,
@@ -68350,6 +68656,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":5,
             "Swim":3,
@@ -68572,6 +68879,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -68795,6 +69103,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -69005,6 +69314,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -69217,6 +69527,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":7,
             "Swim":3,
@@ -69429,6 +69740,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -69641,6 +69953,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":6,
@@ -69848,6 +70161,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -70077,6 +70391,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -70293,6 +70608,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":2,
             "Swim":2,
@@ -70499,6 +70815,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":7,
             "Swim":3,
@@ -70713,6 +71030,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":4,
             "Swim":3,
@@ -70927,6 +71245,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":6,
             "Swim":3,
@@ -71135,6 +71454,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -71285,6 +71605,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":7,
@@ -71508,6 +71829,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":6,
             "Swim":1,
@@ -71751,6 +72073,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":8,
             "Swim":2,
@@ -71981,6 +72304,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -72237,6 +72561,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -72472,6 +72797,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -72710,6 +73036,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -72936,6 +73263,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -73167,6 +73495,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -73400,6 +73729,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -73638,6 +73968,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -73868,6 +74199,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -74121,6 +74453,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -74356,6 +74689,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -74590,6 +74924,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -74825,6 +75160,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -75064,6 +75400,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -75300,6 +75637,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -75526,6 +75864,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":7,
             "Swim":2,
@@ -75752,6 +76091,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -75991,6 +76331,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -76221,6 +76562,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -76409,6 +76751,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -76601,6 +76944,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -76821,6 +77165,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":3,
@@ -77038,6 +77383,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -77257,6 +77603,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -77465,6 +77812,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -77673,6 +78021,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -77889,6 +78238,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -78100,6 +78450,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -78312,6 +78663,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -78502,6 +78854,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -78687,6 +79040,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -78840,6 +79194,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -79070,6 +79425,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -79314,6 +79670,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -79539,6 +79896,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":4,
             "Swim":2,
@@ -79763,6 +80121,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":6,
             "Swim":2,
@@ -79988,6 +80347,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -80206,6 +80566,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -80415,6 +80776,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -80601,6 +80963,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -80796,6 +81159,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -81062,6 +81426,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -81321,6 +81686,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -81500,6 +81866,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -81733,6 +82100,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -81968,6 +82336,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -82191,6 +82560,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -82433,6 +82803,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -82664,6 +83035,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -82920,6 +83292,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -83164,6 +83537,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -83390,6 +83764,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -83626,6 +84001,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -83861,6 +84237,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -84089,6 +84466,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -84327,6 +84705,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -84585,6 +84964,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -84795,6 +85175,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -85010,6 +85391,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -85254,6 +85636,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -85497,6 +85880,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -85730,6 +86114,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -85954,6 +86339,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":2,
@@ -86170,6 +86556,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":10,
             "Sky":0,
             "Swim":4,
@@ -86380,6 +86767,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -86611,6 +86999,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -86839,6 +87228,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -87066,6 +87456,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -87287,6 +87678,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -87525,6 +87917,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -87752,6 +88145,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -87984,6 +88378,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -88219,6 +88614,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -88447,6 +88843,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -88665,6 +89062,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -88885,6 +89283,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -89084,6 +89483,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -89280,6 +89680,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":5,
             "Swim":2,
@@ -89510,6 +89911,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":8,
             "Swim":3,
@@ -89744,6 +90146,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -89989,6 +90392,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -90222,6 +90626,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -90467,6 +90872,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -90707,6 +91113,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":4,
             "Swim":1,
@@ -90949,6 +91356,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":6,
             "Swim":1,
@@ -91181,6 +91589,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -91416,6 +91825,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -91639,6 +92049,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -91863,6 +92274,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -92086,6 +92498,7 @@ export const pokemonData = [
             "Beach"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -92303,6 +92716,7 @@ export const pokemonData = [
             "Beach"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -92512,6 +92926,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -92706,6 +93121,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -92912,6 +93328,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -93144,6 +93561,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -93361,6 +93779,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -93588,6 +94007,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -93829,6 +94249,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -94068,6 +94489,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -94288,6 +94710,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -94504,6 +94927,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -94716,6 +95140,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -94930,6 +95355,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -95176,6 +95602,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -95415,6 +95842,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -95623,6 +96051,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -95816,6 +96245,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -96029,6 +96459,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -96240,6 +96671,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -96478,6 +96910,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -96704,6 +97137,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -96932,6 +97366,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":7,
             "Swim":2,
@@ -97159,6 +97594,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -97380,6 +97816,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -97596,6 +98033,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -97811,6 +98249,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -98019,6 +98458,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -98243,6 +98683,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -98463,6 +98904,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -98683,6 +99125,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -98905,6 +99348,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -99105,6 +99549,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -99309,6 +99754,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -99521,6 +99967,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -99726,6 +100173,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -99916,6 +100364,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -100112,6 +100561,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -100260,6 +100710,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":6,
             "Swim":2,
@@ -100463,6 +100914,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -100673,6 +101125,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -100916,6 +101369,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -101145,6 +101599,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -101363,6 +101818,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -101580,6 +102036,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -101829,6 +102286,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -102070,6 +102528,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -102317,6 +102776,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":4,
             "Swim":2,
@@ -102561,6 +103021,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":6,
             "Swim":3,
@@ -102797,6 +103258,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -103015,6 +103477,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -103225,6 +103688,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -103471,6 +103935,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":4,
@@ -103716,6 +104181,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -103908,6 +104374,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -104096,6 +104563,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -104311,6 +104779,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -104526,6 +104995,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -104758,6 +105228,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":5,
             "Swim":3,
@@ -104995,6 +105466,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -105202,6 +105674,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -105403,6 +105876,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -105593,6 +106067,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -105784,6 +106259,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -106027,6 +106503,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -106282,6 +106759,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -106492,6 +106970,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -106708,6 +107187,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -106941,6 +107421,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -107164,6 +107645,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -107400,6 +107882,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -107614,6 +108097,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -107837,6 +108321,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -107982,6 +108467,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":7,
             "Swim":2,
@@ -108196,6 +108682,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -108423,6 +108910,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":6,
@@ -108643,6 +109131,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":5,
             "Swim":2,
@@ -108854,6 +109343,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":8,
             "Swim":3,
@@ -109056,6 +109546,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -109297,6 +109788,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -109527,6 +110019,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":2,
@@ -109747,6 +110240,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":9,
             "Sky":2,
             "Swim":4,
@@ -109962,6 +110456,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -110213,6 +110708,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -110460,6 +110956,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -110715,6 +111212,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -110966,6 +111464,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -111208,6 +111707,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -111439,6 +111939,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":4,
             "Swim":1,
@@ -111683,6 +112184,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":7,
             "Swim":2,
@@ -111908,6 +112410,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -112155,6 +112658,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -112393,6 +112897,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -112641,6 +113146,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -112861,6 +113367,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -113097,6 +113604,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -113324,6 +113832,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":6,
             "Swim":2,
@@ -113537,6 +114046,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":7,
             "Swim":2,
@@ -113739,6 +114249,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -113994,6 +114505,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -114226,6 +114738,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":5,
             "Swim":1,
@@ -114464,6 +114977,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":6,
             "Swim":2,
@@ -114705,6 +115219,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -114933,6 +115448,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -115163,6 +115679,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -115410,6 +115927,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -115641,6 +116159,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -115867,6 +116386,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -116085,6 +116605,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -116314,6 +116835,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -116552,6 +117074,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -116784,6 +117307,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -117012,6 +117536,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -117231,6 +117756,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -117448,6 +117974,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":5,
             "Swim":1,
@@ -117660,6 +118187,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":8,
             "Swim":2,
@@ -117876,6 +118404,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -118102,6 +118631,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -118340,6 +118870,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -118552,6 +119083,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -118768,6 +119300,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -118981,6 +119514,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -119192,6 +119726,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -119393,6 +119928,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -119593,6 +120129,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -119775,6 +120312,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -119963,6 +120501,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -120200,6 +120739,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -120428,6 +120968,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -120666,6 +121207,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -120902,6 +121444,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -121134,6 +121677,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -121345,6 +121889,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -121579,6 +122124,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -121812,6 +122358,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -122048,6 +122595,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -122273,6 +122821,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -122506,6 +123055,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -122729,6 +123279,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -122982,6 +123533,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -123222,6 +123774,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -123447,6 +124000,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -123664,6 +124218,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":5,
@@ -123884,6 +124439,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":6,
@@ -124102,6 +124658,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -124313,6 +124870,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":6,
@@ -124525,6 +125083,7 @@ export const pokemonData = [
             "Plains"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -124742,6 +125301,7 @@ export const pokemonData = [
             "Plains"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -124959,6 +125519,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -125219,6 +125780,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -125476,6 +126038,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -125735,6 +126298,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -125993,6 +126557,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -126240,6 +126805,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":8,
             "Swim":2,
@@ -126479,6 +127045,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -126624,6 +127191,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -126757,6 +127325,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -126995,6 +127564,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -127240,6 +127810,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -127453,6 +128024,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -127685,6 +128257,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -127928,6 +128501,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -128158,6 +128732,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":4,
             "Swim":2,
@@ -128400,6 +128975,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":1,
             "Sky":4,
             "Swim":3,
@@ -128632,6 +129208,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -128882,6 +129459,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -129128,6 +129706,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -129336,6 +129915,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -129574,6 +130154,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -129813,6 +130394,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -130079,6 +130661,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -130328,6 +130911,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -130565,6 +131149,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -130805,6 +131390,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -131026,6 +131612,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -131265,6 +131852,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":4,
@@ -131506,6 +132094,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":5,
@@ -131762,6 +132351,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -131978,6 +132568,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -132190,6 +132781,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -132411,6 +133003,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -132625,6 +133218,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -132855,6 +133449,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -133088,6 +133683,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -133299,6 +133895,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -133507,6 +134104,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -133753,6 +134351,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":6,
@@ -133986,6 +134585,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -134222,6 +134822,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":7,
@@ -134456,6 +135057,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -134706,6 +135308,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -134955,6 +135558,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":10,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -135207,6 +135811,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":5,
@@ -135443,6 +136048,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":7,
@@ -135667,6 +136273,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":3,
@@ -135895,6 +136502,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":5,
@@ -136117,6 +136725,7 @@ export const pokemonData = [
             "Beach"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -136343,6 +136952,7 @@ export const pokemonData = [
             "Beach"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -136556,6 +137166,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -136774,6 +137385,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":6,
@@ -136974,6 +137586,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":4,
             "Swim":3,
@@ -137210,6 +137823,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":6,
             "Swim":6,
@@ -137452,6 +138066,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -137582,6 +138197,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":6,
@@ -137806,6 +138422,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":5,
@@ -138037,6 +138654,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":7,
@@ -138269,6 +138887,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -138497,6 +139116,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -138716,6 +139336,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":6,
@@ -138941,6 +139562,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":6,
@@ -139161,6 +139783,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -139386,6 +140009,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":8,
             "Swim":8,
@@ -139611,6 +140235,7 @@ export const pokemonData = [
             "Beach"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":4,
             "Swim":4,
@@ -139836,6 +140461,7 @@ export const pokemonData = [
             "Beach"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":6,
             "Swim":5,
@@ -140068,6 +140694,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":6,
@@ -140291,6 +140918,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":9,
@@ -140522,6 +141150,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -140754,6 +141383,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":7,
@@ -140978,6 +141608,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":4,
@@ -141197,6 +141828,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":5,
@@ -141417,6 +142049,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -141652,6 +142285,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -141884,6 +142518,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -142055,6 +142690,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":6,
@@ -142288,6 +142924,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":4,
@@ -142465,6 +143102,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":6,
@@ -142674,6 +143312,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":6,
@@ -142886,6 +143525,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -143112,6 +143752,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":6,
@@ -143330,6 +143971,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":4,
@@ -143537,6 +144179,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":6,
@@ -143735,6 +144378,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -143961,6 +144605,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":7,
@@ -144175,6 +144820,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -144417,6 +145063,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -144648,6 +145295,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":4,
             "Swim":4,
@@ -144867,6 +145515,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":7,
             "Swim":5,
@@ -145076,6 +145725,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":4,
@@ -145302,6 +145952,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":6,
@@ -145520,6 +146171,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -145726,6 +146378,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":6,
@@ -145931,6 +146584,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -146145,6 +146799,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -146351,6 +147006,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -146529,6 +147185,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -146733,6 +147390,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":6,
@@ -146921,6 +147579,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":8,
@@ -147101,6 +147760,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":5,
@@ -147297,6 +147957,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":7,
@@ -147489,6 +148150,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -147717,6 +148379,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -147956,6 +148619,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":4,
             "Swim":3,
@@ -148186,6 +148850,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":5,
             "Swim":3,
@@ -148428,6 +149093,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":5,
             "Swim":3,
@@ -148670,6 +149336,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -148880,6 +149547,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -149156,6 +149824,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -149427,6 +150096,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -149669,6 +150339,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -149914,6 +150585,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -150159,6 +150831,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -150385,6 +151058,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":4,
             "Swim":3,
@@ -150608,6 +151282,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -150828,6 +151503,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -151054,6 +151730,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -151252,6 +151929,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -151463,6 +152141,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -151703,6 +152382,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -151920,6 +152600,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -152136,6 +152817,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":8,
             "Swim":2,
@@ -152378,6 +153060,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -152606,6 +153289,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -152805,6 +153489,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -153039,6 +153724,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -153283,6 +153969,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -153512,6 +154199,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":2,
             "Sky":0,
             "Swim":3,
@@ -153729,6 +154417,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -153956,6 +154645,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -154188,6 +154878,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":4,
             "Swim":2,
@@ -154424,6 +155115,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -154641,6 +155333,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -154870,6 +155563,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -155106,6 +155800,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":8,
             "Swim":6,
@@ -155286,6 +155981,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":5,
             "Swim":2,
@@ -155516,6 +156212,7 @@ export const pokemonData = [
             "Arctic"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -155710,6 +156407,7 @@ export const pokemonData = [
             "Arctic"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":8,
@@ -155906,6 +156604,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":7,
             "Swim":2,
@@ -156149,6 +156848,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -156400,6 +157100,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -156621,6 +157322,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -156866,6 +157568,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":2,
             "Swim":4,
@@ -157141,6 +157844,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -157380,6 +158084,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -157531,6 +158236,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -157770,6 +158476,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -158014,6 +158721,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -158273,6 +158981,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":4,
             "Swim":2,
@@ -158488,6 +159197,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -158758,6 +159468,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":5,
             "Swim":1,
@@ -158976,6 +159687,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -159235,6 +159947,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -159449,6 +160162,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -159649,6 +160363,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -159881,6 +160596,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -160084,6 +160800,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":4,
             "Swim":4,
@@ -160326,6 +161043,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -160573,6 +161291,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -160689,6 +161408,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":1,
             "Sky":7,
             "Swim":1,
@@ -160929,6 +161649,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -161126,6 +161847,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -161321,6 +162043,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -161567,6 +162290,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":2,
@@ -161814,6 +162538,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -162032,6 +162757,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":5,
             "Swim":2,
@@ -162251,6 +162977,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":7,
             "Swim":2,
@@ -162470,6 +163197,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":9,
             "Swim":3,
@@ -162702,6 +163430,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -162961,6 +163690,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -163177,6 +163907,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -163386,6 +164117,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":10,
@@ -163621,6 +164353,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":7,
@@ -163871,6 +164604,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -164122,6 +164856,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -164345,6 +165080,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -164575,6 +165311,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":7,
@@ -164799,6 +165536,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":7,
@@ -165023,6 +165761,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":7,
@@ -165248,6 +165987,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":6,
@@ -165477,6 +166217,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":5,
@@ -165685,6 +166426,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":4,
@@ -165895,6 +166637,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -166097,6 +166840,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":6,
@@ -166310,6 +167054,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":6,
             "Swim":5,
@@ -166508,6 +167253,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -166674,6 +167420,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -166898,6 +167645,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":8,
@@ -167111,6 +167859,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":10,
             "Sky":0,
             "Swim":5,
@@ -167319,6 +168068,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -167526,6 +168276,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -167744,6 +168495,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -167958,6 +168710,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -168167,6 +168920,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -168373,6 +169127,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -168572,6 +169327,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":6,
             "Swim":3,
@@ -168790,6 +169546,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -169014,6 +169771,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":6,
@@ -169234,6 +169992,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -169478,6 +170237,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -169713,6 +170473,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -169959,6 +170720,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -170202,6 +170964,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -170416,6 +171179,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -170625,6 +171389,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -170867,6 +171632,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -171107,6 +171873,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -171353,6 +172120,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -171585,6 +172353,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -171822,6 +172591,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -172067,6 +172837,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":4,
@@ -172303,6 +173074,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -172520,6 +173292,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -172730,6 +173503,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -172930,6 +173704,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":10,
             "Sky":0,
             "Swim":4,
@@ -173132,6 +173907,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":2,
             "Swim":2,
@@ -173349,6 +174125,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":2,
             "Swim":3,
@@ -173558,6 +174335,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -173788,6 +174566,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -174042,6 +174821,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -174289,6 +175069,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -174516,6 +175297,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":6,
@@ -174740,6 +175522,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -174963,6 +175746,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -175190,6 +175974,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":9,
             "Sky":0,
             "Swim":5,
@@ -175421,6 +176206,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -175644,6 +176430,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -175869,6 +176656,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":9,
             "Sky":0,
             "Swim":3,
@@ -176095,6 +176883,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -176316,6 +177105,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -176536,6 +177326,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -176765,6 +177556,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -177024,6 +177816,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":3,
             "Sky":0,
             "Swim":4,
@@ -177287,6 +178080,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":5,
@@ -177515,6 +178309,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":7,
@@ -177730,6 +178525,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -177948,6 +178744,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -178168,6 +178965,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -178394,6 +179192,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -178612,6 +179411,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -178835,6 +179635,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -179056,6 +179857,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -179280,6 +180082,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":2,
@@ -179502,6 +180305,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":2,
@@ -179724,6 +180528,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -179936,6 +180741,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":5,
@@ -180178,6 +180984,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":7,
@@ -180406,6 +181213,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":2,
@@ -180650,6 +181458,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":5,
             "Swim":3,
@@ -180882,6 +181691,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -181105,6 +181915,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -181330,6 +182141,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -181577,6 +182389,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -181815,6 +182628,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":10,
             "Swim":3,
@@ -182047,6 +182861,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":8,
             "Sky":0,
             "Swim":3,
@@ -182253,6 +183068,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":6,
             "Sky":0,
             "Swim":6,
@@ -182460,6 +183276,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -182664,6 +183481,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":4,
             "Sky":0,
             "Swim":7,
@@ -182878,6 +183696,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -183110,6 +183929,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":4,
             "Swim":6,
@@ -183327,6 +184147,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":8,
             "Swim":6,
@@ -183581,6 +184402,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -183814,6 +184636,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -184029,6 +184852,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -184285,6 +185109,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -184503,6 +185328,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -184714,6 +185540,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":9,
             "Swim":4,
@@ -184946,6 +185773,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -185075,6 +185903,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -185303,6 +186132,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":10,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -185531,6 +186361,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -185747,6 +186578,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -185954,6 +186786,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":10,
             "Sky":8,
             "Swim":5,
@@ -186173,6 +187006,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":3,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -186405,6 +187239,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -186622,6 +187457,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":7,
             "Swim":4,
@@ -186879,6 +187715,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -187082,6 +187919,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -187274,6 +188112,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -187493,6 +188332,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -187718,6 +188558,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -187948,6 +188789,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -188204,6 +189046,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":4,
             "Swim":4,
@@ -188373,6 +189216,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":3,
             "Sky":6,
             "Swim":6,
@@ -188593,6 +189437,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":8,
             "Swim":8,
@@ -188806,6 +189651,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":10,
             "Swim":5,
@@ -189028,6 +189874,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":10,
             "Swim":5,
@@ -189251,6 +190098,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":10,
             "Swim":5,
@@ -189472,6 +190320,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":8,
             "Sky":8,
             "Swim":6,
@@ -189755,6 +190605,8 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":7,
             "Sky":6,
             "Swim":4,
@@ -189922,6 +190774,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":13,
             "Sky":0,
             "Swim":6,
@@ -190134,6 +190987,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":12,
             "Sky":0,
             "Swim":6,
@@ -190348,6 +191202,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":10,
             "Sky":0,
             "Swim":10,
@@ -190567,6 +191422,8 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":5,
             "Sky":8,
             "Swim":8,
@@ -190824,6 +191681,8 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":5,
             "Sky":8,
             "Swim":3,
@@ -191069,6 +191928,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":6,
             "Swim":4,
@@ -191309,6 +192169,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -191538,6 +192399,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -191767,6 +192629,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -192004,6 +192867,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -192225,6 +193089,8 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":6,
             "Sky":8,
             "Swim":4,
@@ -192494,6 +193360,8 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":6,
             "Sky":8,
             "Swim":4,
@@ -192760,6 +193628,8 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":4,
             "Sky":0,
             "Swim":12,
@@ -192983,6 +193853,8 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":8,
             "Sky":0,
             "Swim":6,
@@ -193222,6 +194094,8 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":8,
             "Sky":10,
             "Swim":8,
@@ -193467,6 +194341,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":6,
             "Sky":7,
             "Swim":4,
@@ -193714,6 +194589,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":8,
             "Sky":7,
             "Swim":5,
@@ -193969,6 +194845,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":8,
             "Sky":7,
             "Swim":5,
@@ -194220,6 +195097,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":6,
             "Swim":4,
@@ -194480,6 +195358,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":11,
             "Sky":9,
             "Swim":6,
@@ -194733,6 +195612,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":5,
             "Sky":7,
             "Swim":4,
@@ -194960,6 +195841,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":5,
             "Sky":7,
             "Swim":4,
@@ -195185,6 +196068,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":5,
             "Sky":7,
             "Swim":4,
@@ -195414,6 +196299,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":8,
             "Sky":9,
             "Swim":8,
@@ -195637,6 +196524,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":7,
             "Sky":7,
             "Swim":7,
@@ -195867,6 +196756,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":7,
             "Sky":7,
             "Swim":7,
@@ -196101,6 +196992,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":7,
             "Sky":10,
             "Swim":7,
@@ -196334,6 +197227,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -196548,6 +197442,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":5,
             "Sky":7,
             "Swim":4,
@@ -196768,6 +197663,7 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":5,
             "Sky":8,
             "Swim":4,
@@ -196994,6 +197890,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":4,
             "Sky":0,
             "Swim":6,
@@ -197193,6 +198090,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":8,
@@ -197410,6 +198308,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -197610,6 +198509,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":10,
             "Swim":5,
@@ -197808,6 +198708,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":9,
             "Sky":4,
             "Swim":5,
@@ -198085,6 +198987,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":6,
             "Swim":4,
@@ -198324,6 +199227,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":6,
@@ -198536,6 +199440,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -198749,6 +199654,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -198962,6 +199868,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":0,
             "Swim":7,
@@ -199173,6 +200080,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":8,
             "Swim":5,
@@ -199399,6 +200307,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":10,
             "Swim":3,
@@ -199627,6 +200536,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":8,
             "Swim":5,
@@ -199859,6 +200769,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":6,
             "Sky":10,
             "Swim":3,
@@ -200093,6 +201004,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":8,
             "Swim":5,
@@ -200319,6 +201231,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":6,
             "Swim":6,
@@ -200546,6 +201459,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":7,
+            "Human Speak":1,
             "Overland":8,
             "Sky":7,
             "Swim":6,
@@ -200776,6 +201691,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":7,
+            "Human Speak":1,
             "Overland":8,
             "Sky":7,
             "Swim":6,
@@ -201008,6 +201925,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":7,
+            "Human Speak":1,
             "Overland":6,
             "Sky":6,
             "Swim":6,
@@ -201234,6 +202153,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":7,
+            "Human Speak":1,
             "Overland":6,
             "Sky":6,
             "Swim":6,
@@ -201460,6 +202381,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":7,
+            "Human Speak":1,
             "Overland":6,
             "Sky":6,
             "Swim":6,
@@ -201687,6 +202610,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -201931,6 +202855,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -202175,6 +203100,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":5,
             "Swim":5,
@@ -202413,6 +203339,8 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -202641,6 +203569,8 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":5,
             "Sky":8,
             "Swim":5,
@@ -202871,6 +203801,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":9,
             "Sky":0,
             "Swim":6,
@@ -203088,6 +204020,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -203306,6 +204240,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":8,
             "Sky":0,
             "Swim":6,
@@ -203524,6 +204460,8 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":4,
             "Sky":0,
             "Swim":4,
@@ -203756,6 +204694,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":3,
             "Sky":0,
             "Swim":1,
@@ -204012,6 +204952,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":10,
             "Sky":0,
             "Swim":6,
@@ -204270,6 +205212,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":6,
             "Swim":6,
@@ -204491,6 +205434,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -204715,6 +205659,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -204962,6 +205907,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":6,
             "Sky":10,
             "Swim":3,
@@ -205183,6 +206129,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":4,
             "Sky":8,
             "Swim":5,
@@ -205397,6 +206344,7 @@ export const pokemonData = [
             "Desert"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":6,
             "Sky":6,
             "Swim":5,
@@ -205619,6 +206567,7 @@ export const pokemonData = [
             "Cave"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":4,
             "Sky":8,
             "Swim":8,
@@ -205852,6 +206801,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -205987,6 +206937,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":1,
             "Sky":0,
             "Swim":1,
@@ -206117,6 +207068,8 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":10,
             "Sky":0,
             "Swim":5,
@@ -206352,6 +207305,8 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":4,
             "Sky":10,
             "Swim":2,
@@ -206580,6 +207535,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":6,
             "Sky":10,
             "Swim":3,
@@ -206815,6 +207771,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":10,
             "Sky":0,
             "Swim":5,
@@ -207050,6 +208007,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":4,
             "Sky":10,
             "Swim":2,
@@ -207284,6 +208242,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":5,
@@ -207510,6 +208469,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":5,
             "Swim":3,
@@ -207728,6 +208688,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":12,
             "Sky":0,
             "Swim":6,
@@ -207944,6 +208905,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -208164,6 +209126,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":10,
             "Swim":3,
@@ -208387,6 +209350,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -208596,6 +209560,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -208833,6 +209798,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -209021,6 +209987,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":7,
             "Swim":2,
@@ -209225,6 +210192,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":2,
@@ -209432,6 +210400,7 @@ export const pokemonData = [
             "Ultra Space"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":5,
@@ -209636,6 +210605,8 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -209860,6 +210831,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -210087,6 +211059,7 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":7,
             "Sky":7,
             "Swim":4,
@@ -210309,6 +211282,8 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":10,
             "Sky":0,
             "Swim":5,
@@ -210503,6 +211478,8 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":10,
             "Sky":0,
             "Swim":5,
@@ -210696,6 +211673,8 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":9,
             "Sky":0,
             "Swim":5,
@@ -210894,6 +211873,8 @@ export const pokemonData = [
             "Forest"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":9,
             "Sky":0,
             "Swim":5,
@@ -211091,6 +212072,8 @@ export const pokemonData = [
             "Space"
         ],
         "Capabilities":{
+            "Intelligence":9,
+            "Human Speak":1,
             "Overland":6,
             "Sky":12,
             "Swim":8,
@@ -211302,6 +212285,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":0,
             "Swim":1,
@@ -211471,6 +212455,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":3,
@@ -211688,6 +212673,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":4,
@@ -211899,6 +212885,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":8,
             "Sky":0,
             "Swim":6,
@@ -212127,6 +213114,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":7,
@@ -212348,6 +213336,7 @@ export const pokemonData = [
             "Rainforest"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":8,
             "Sky":0,
             "Swim":5,
@@ -212580,6 +213569,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":8,
             "Sky":0,
             "Swim":3,
@@ -212799,6 +213789,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":8,
             "Swim":3,
@@ -212987,6 +213978,7 @@ export const pokemonData = [
             "Wetland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":9,
             "Sky":0,
             "Swim":5,
@@ -213174,6 +214166,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":8,
@@ -213347,6 +214340,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -213509,6 +214503,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -213676,6 +214671,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":0,
             "Swim":3,
@@ -213834,6 +214830,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":3,
@@ -213993,6 +214990,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":7,
@@ -214162,6 +215160,7 @@ export const pokemonData = [
             "Ocean"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":8,
@@ -214332,6 +215331,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -214493,6 +215493,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":4,
@@ -214652,6 +215653,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -214832,6 +215834,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":2,
@@ -214989,6 +215992,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -215154,6 +216158,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":4,
             "Sky":8,
             "Swim":2,
@@ -215327,6 +216332,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":3,
@@ -215492,6 +216498,7 @@ export const pokemonData = [
             "Marsh"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -215657,6 +216664,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":3,
@@ -215834,6 +216842,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":8,
             "Sky":0,
             "Swim":3,
@@ -216003,6 +217012,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":7,
             "Sky":6,
             "Swim":4,
@@ -216175,6 +217185,7 @@ export const pokemonData = [
             "Wetland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":7,
             "Sky":0,
             "Swim":4,
@@ -216342,6 +217353,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":1,
             "Sky":0,
             "Swim":8,
@@ -216509,6 +217521,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":5,
             "Overland":1,
             "Sky":0,
             "Swim":8,
@@ -216668,6 +217681,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":8,
             "Sky":9,
             "Swim":8,
@@ -216890,6 +217905,8 @@ export const pokemonData = [
             "Non-Space"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":7,
             "Sky":7,
             "Swim":7,
@@ -217113,6 +218130,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":5,
             "Sky":8,
             "Swim":5,
@@ -217269,6 +218287,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":9,
             "Overland":4,
             "Sky":6,
             "Swim":6,
@@ -217426,6 +218445,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":10,
             "Swim":5,
@@ -217648,6 +218668,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":10,
             "Sky":5,
             "Swim":5,
@@ -217871,6 +218892,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":7,
             "Overland":5,
             "Sky":10,
             "Swim":5,
@@ -218098,6 +219120,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -218304,6 +219327,7 @@ export const pokemonData = [
             "Mountain"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":5,
             "Sky":0,
             "Swim":1,
@@ -218504,6 +219528,7 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":9,
             "Sky":0,
             "Swim":8,
@@ -218713,6 +219738,7 @@ export const pokemonData = [
             "Taiga"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":9,
             "Sky":0,
             "Swim":4,
@@ -218917,6 +219943,8 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":6,
             "Sky":0,
             "Swim":5,
@@ -219138,6 +220166,8 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":9,
             "Sky":0,
             "Swim":8,
@@ -219361,6 +220391,8 @@ export const pokemonData = [
             "Tundra"
         ],
         "Capabilities":{
+            "Intelligence":10,
+            "Human Speak":1,
             "Overland":9,
             "Sky":0,
             "Swim":4,
@@ -219586,6 +220618,7 @@ export const pokemonData = [
             "Freshwater"
         ],
         "Capabilities":{
+            "Intelligence":10,
             "Overland":4,
             "Sky":0,
             "Swim":3,
@@ -219858,6 +220891,7 @@ export const pokemonData = [
           "Grassland"
         ],
         "Capabilities": {
+          "Intelligence": 4,
           "Overland":4,
           "Sky":0,
           "Swim":2,
@@ -219987,6 +221021,7 @@ export const pokemonData = [
           "Grassland"
         ],
         "Capabilities": {
+          "Intelligence": 5,
           "Overland":4,
           "Sky":0,
           "Swim":2,
@@ -220158,6 +221193,7 @@ export const pokemonData = [
           "Grassland"
         ],
         "Capabilities": {
+          "Intelligence": 6,
           "Overland":5,
           "Sky":7,
           "Swim":2,
@@ -220368,6 +221404,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -220599,6 +221636,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -220830,6 +221868,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -221061,6 +222100,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":4,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -221292,6 +222332,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -221524,6 +222565,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -221756,6 +222798,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -221988,6 +223031,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":3,
             "Sky":0,
             "Swim":3,
@@ -222213,6 +223257,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":2,
@@ -222430,6 +223475,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -222646,6 +223692,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":1,
             "Sky":0,
             "Swim":6,
@@ -222862,6 +223909,7 @@ export const pokemonData = [
             "Urban"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":0,
             "Swim":1,
@@ -223078,6 +224126,7 @@ export const pokemonData = [
         "Habitat":[
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":6,
             "Swim":1,
@@ -223293,6 +224342,7 @@ export const pokemonData = [
         "Habitat":[
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":2,
             "Sky":6,
             "Swim":1,
@@ -223529,6 +224579,7 @@ export const pokemonData = [
             "Grassland"
         ],
         "Capabilities":{
+            "Intelligence":6,
             "Overland":6,
             "Sky":8,
             "Swim":4,

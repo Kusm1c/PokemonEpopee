@@ -59,7 +59,7 @@ s'arrête. Stall joue toujours en dernier.
 | Vanguard | +5 aux dégâts contre une cible plus lente qui n'a pas joué, automatique | permanent |
 | Prise de Bec, Fishious Rend | +10 aux dégâts dans le même cas, automatique | permanent |
 | Glue Cap | Effet -5 à poser sur la cible | fin du combat |
-| Spritz Spray | Effet +5 en Initiative et Évasion (ÉVA) +5 | 5 manches |
+| Spritz Spray | Effet +5 en Initiative et Esquive (ESQ) +5 | 5 manches |
 | Entrée Maîtrisée | rappel de Bluff au Dresseur quand son Pokémon change de place | — |
 
 ## 4. Arbitrages à confirmer

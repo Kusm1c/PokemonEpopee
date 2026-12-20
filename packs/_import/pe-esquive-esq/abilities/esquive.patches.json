@@ -1,0 +1,266 @@
+[
+ {
+  "_id": "11dDuaezjpl8hwNG",
+  "_key": "!items!11dDuaezjpl8hwNG",
+  "name": "Heliovolt",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user uses an Electric-Type Move\\nFor 1 full round, the user gains +5 Évasion (ÉVA) and is considered to be in Sunny Weather.",
+    "set": "Trigger - The user uses an Electric-Type Move\\nFor 1 full round, the user gains +5 Esquive (ESQ) and is considered to be in Sunny Weather."
+   }
+  ]
+ },
+ {
+  "_id": "2XQJ9ZKyx9faBLuy",
+  "_key": "!items!2XQJ9ZKyx9faBLuy",
+  "name": "Starlight",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user may activate Starlight while exposed to moonlight or starlight to become Luminous. As a Trainer or Pokémon Action, the user may expend the Luminous condition to gain +2 Special Defense CS and +10 Évasion (ÉVA) for the rest of the Scene.",
+    "set": "The user may activate Starlight while exposed to moonlight or starlight to become Luminous. As a Trainer or Pokémon Action, the user may expend the Luminous condition to gain +2 Special Defense CS and +10 Esquive (ESQ) for the rest of the Scene."
+   }
+  ]
+ },
+ {
+  "_id": "3Nfs8PnPBHaTiUfU",
+  "_key": "!items!3Nfs8PnPBHaTiUfU",
+  "name": "Illuminate",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Attacks that target the user have a -10 Accuracy Penalty against the user (+10 Évasion (ÉVA)). Does not affect attackers with the Blindsense Capability. Defensive.",
+    "set": "Attacks that target the user have a -10 Accuracy Penalty against the user (+10 Esquive (ESQ)). Does not affect attackers with the Blindsense Capability. Defensive."
+   }
+  ]
+ },
+ {
+  "_id": "DcNfimWHEweMv9YS",
+  "_key": "!items!DcNfimWHEweMv9YS",
+  "name": "Spinning Dance",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user is targeted by an attack, but is missed\nIf not Fainted, Paralyzed, or Asleep, the user gains +5 Évasion (ÉVA) and may immediately Shift 1 meter.",
+    "set": "Trigger - The user is targeted by an attack, but is missed\nIf not Fainted, Paralyzed, or Asleep, the user gains +5 Esquive (ESQ) and may immediately Shift 1 meter."
+   }
+  ]
+ },
+ {
+  "_id": "Ewr9Oh7DddMKcWLZ",
+  "_key": "!items!Ewr9Oh7DddMKcWLZ",
+  "name": "Voile Sable",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "L'utilisateur gagne +5 en Évasion (ÉVA). Cela augmente de +10 en Évasion (ÉVA) en étant dans une Tempête de sable ou un terrain sableux. Pendant une Tempête de sable, l'utilisateur et ses alliés ne perdent pas de Points de Vie due à la Tempête de Sable.",
+    "set": "L'utilisateur gagne +5 en Esquive (ESQ). Cela augmente de +10 en Esquive (ESQ) en étant dans une Tempête de sable ou un terrain sableux. Pendant une Tempête de sable, l'utilisateur et ses alliés ne perdent pas de Points de Vie due à la Tempête de Sable."
+   }
+  ]
+ },
+ {
+  "_id": "IFgjMY4bmZjv9gcP",
+  "_key": "!items!IFgjMY4bmZjv9gcP",
+  "name": "Decoy",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user uses the Move \"Follow Me\" as if it was on their Move List, and their Évasion (ÉVA) is raised by +10 until the end of their next turn.",
+    "set": "The user uses the Move \"Follow Me\" as if it was on their Move List, and their Esquive (ESQ) is raised by +10 until the end of their next turn."
+   }
+  ]
+ },
+ {
+  "_id": "KHtzAPwDaGBwCn5l",
+  "_key": "!items!KHtzAPwDaGBwCn5l",
+  "name": "Telepathy",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +5 Évasion (ÉVA). Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves.",
+    "set": "The user gains +5 Esquive (ESQ). Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves."
+   }
+  ]
+ },
+ {
+  "_id": "MqvamCP6pJ3gnEw9",
+  "_key": "!items!MqvamCP6pJ3gnEw9",
+  "name": "Tangled Feet",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "While Confused or Slowed, the user gains +15 Évasion (ÉVA). The user is immune to the Vulnerable Condition.",
+    "set": "While Confused or Slowed, the user gains +15 Esquive (ESQ). The user is immune to the Vulnerable Condition."
+   }
+  ]
+ },
+ {
+  "_id": "NPu2GzghOUmik64d",
+  "_key": "!items!NPu2GzghOUmik64d",
+  "name": "Flutter",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +15 Évasion (ÉVA) until the end of their next turn, and cannot be Flanked.",
+    "set": "The user gains +15 Esquive (ESQ) until the end of their next turn, and cannot be Flanked."
+   }
+  ]
+ },
+ {
+  "_id": "Q6PcPE8sqmueDGHe",
+  "_key": "!items!Q6PcPE8sqmueDGHe",
+  "name": "Heat Mirage",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user uses a Fire-Type Move\\nThe user's Évasion (ÉVA) is increased by +15 until the beginning of their next turn.",
+    "set": "Trigger - The user uses a Fire-Type Move\\nThe user's Esquive (ESQ) is increased by +15 until the beginning of their next turn."
+   }
+  ]
+ },
+ {
+  "_id": "UXcJSxMN0kzIHXpW",
+  "_key": "!items!UXcJSxMN0kzIHXpW",
+  "name": "Graphic Artist",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When a Shroodle is born it creates a unique patterned signature that it improves as it grows. Shroodle have similar patterns to their parents, but not identical as no marking is identical. When this mark is fully developed (when this ability is taken), it leaves marks on everything, and depending on the type of mark from the following list, this Pokemon gains that bonus permanently. This mark is chosen when the ability is taken an rolling a d6 to match the mark type.\\nRealistic Pattern - Gains +5 Base Attack and +2 Power\\nPhotorealistic Pattern - Gains +5 Base Special Attack and a +2 mod to Perception.\\nExpressionistic Pattern - Gains Anger Point or Bitter Point.\\nImpressional Pattern - Gains Hopeful.\\nAbstract Pattern - Gains Conundrum and +5 to Évasion (ÉVA).\\nSurreal Pattern - Gains Normalize.\\nCartoonistic Pattern - Gains Accuracy Expert",
+    "set": "When a Shroodle is born it creates a unique patterned signature that it improves as it grows. Shroodle have similar patterns to their parents, but not identical as no marking is identical. When this mark is fully developed (when this ability is taken), it leaves marks on everything, and depending on the type of mark from the following list, this Pokemon gains that bonus permanently. This mark is chosen when the ability is taken an rolling a d6 to match the mark type.\\nRealistic Pattern - Gains +5 Base Attack and +2 Power\\nPhotorealistic Pattern - Gains +5 Base Special Attack and a +2 mod to Perception.\\nExpressionistic Pattern - Gains Anger Point or Bitter Point.\\nImpressional Pattern - Gains Hopeful.\\nAbstract Pattern - Gains Conundrum and +5 to Esquive (ESQ).\\nSurreal Pattern - Gains Normalize.\\nCartoonistic Pattern - Gains Accuracy Expert"
+   }
+  ]
+ },
+ {
+  "_id": "WZYBAssGyy370eLf",
+  "_key": "!items!WZYBAssGyy370eLf",
+  "name": "Regard Vif",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "La Précision de l'utilisateur ne peut pas être baissé, ses Capacités ne peuvent pas avoir de pénalité de Précision. L'utilisateur est immunisé à Aveuglé et l'utilisateur ignore tout MdS d'Évasion (ÉVA) de ses adversaires.",
+    "set": "La Précision de l'utilisateur ne peut pas être baissé, ses Capacités ne peuvent pas avoir de pénalité de Précision. L'utilisateur est immunisé à Aveuglé et l'utilisateur ignore tout MdS d'Esquive (ESQ) de ses adversaires."
+   }
+  ]
+ },
+ {
+  "_id": "XGOKQvMtgXTgrckF",
+  "_key": "!items!XGOKQvMtgXTgrckF",
+  "name": "Snow Cloak",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +5 Évasion (ÉVA). This is increased to +10 Évasion (ÉVA) while in Hail or snowy terrain. While in Hail, the user and adjacent allies do not lose Hit Points due to the Hail.",
+    "set": "The user gains +5 Esquive (ESQ). This is increased to +10 Esquive (ESQ) while in Hail or snowy terrain. While in Hail, the user and adjacent allies do not lose Hit Points due to the Hail."
+   }
+  ]
+ },
+ {
+  "_id": "XOgLdxGN7qZaVhQk",
+  "_key": "!items!XOgLdxGN7qZaVhQk",
+  "name": "Covert",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "If this Pokémon is standing on a terrain related to its natural habitat, its Évasion (ÉVA) is increased by +10. For Ice types, this is generally snowy or icy terrain; Ground and Ground types are apt to feel at home in sandy terrain or craggy rocks; Grass types, Bug Types, and others likely feel at home in long grass. Some Pokémon may be at home in several types of terrain.",
+    "set": "If this Pokémon is standing on a terrain related to its natural habitat, its Esquive (ESQ) is increased by +10. For Ice types, this is generally snowy or icy terrain; Ground and Ground types are apt to feel at home in sandy terrain or craggy rocks; Grass types, Bug Types, and others likely feel at home in long grass. Some Pokémon may be at home in several types of terrain."
+   }
+  ]
+ },
+ {
+  "_id": "b3qkInE7eettfwdH",
+  "_key": "!items!b3qkInE7eettfwdH",
+  "name": "Chilling Neigh",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger - The user causes a foe to Faint with a damaging attack\nThe user’s Attack is raised by 1 Combat Stage. In addition, all foes within 3m of the user take a -10 penalty to Évasion (ÉVA) for one full round.",
+    "set": "Trigger - The user causes a foe to Faint with a damaging attack\nThe user’s Attack is raised by 1 Combat Stage. In addition, all foes within 3m of the user take a -10 penalty to Esquive (ESQ) for one full round."
+   }
+  ]
+ },
+ {
+  "_id": "bbz2GUIWzgyAbh4z",
+  "_key": "!items!bbz2GUIWzgyAbh4z",
+  "name": "Wonder Skin",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +30 Évasion (ÉVA) against Status Moves. Defensive.",
+    "set": "The user gains +30 Esquive (ESQ) against Status Moves. Defensive."
+   }
+  ]
+ },
+ {
+  "_id": "ecHI9zYQZG8UWvuz",
+  "_key": "!items!ecHI9zYQZG8UWvuz",
+  "name": "Anticipation",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Cible - Un Dresseur ou un Pokémon\n Effet: La cible révèle si une de ses Capacités est Super Efficace contre le Pokémon avec Anticipation. Vous ne pouvez pas viser un Pokémon ou un Dresseur plus d'une fois durant une rencontre avec Anticipation. Anticipation révèle seulement si l'adversaire a ou non ce type de Capacité, il ne les spécifie pas. \n\n Bonus: Tu gagnes +10 en Évasion (ÉVA) contre les Capacités Super Efficace et est immunisé aux Capacités d'Exécution.",
+    "set": "Cible - Un Dresseur ou un Pokémon\n Effet: La cible révèle si une de ses Capacités est Super Efficace contre le Pokémon avec Anticipation. Vous ne pouvez pas viser un Pokémon ou un Dresseur plus d'une fois durant une rencontre avec Anticipation. Anticipation révèle seulement si l'adversaire a ou non ce type de Capacité, il ne les spécifie pas. \n\n Bonus: Tu gagnes +10 en Esquive (ESQ) contre les Capacités Super Efficace et est immunisé aux Capacités d'Exécution."
+   }
+  ]
+ },
+ {
+  "_id": "gFpskHpwGRXfoaLL",
+  "_key": "!items!gFpskHpwGRXfoaLL",
+  "name": "Instinct",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user’s default Évasion (ÉVA) is increased by +10. Defensive. ",
+    "set": "The user’s default Esquive (ESQ) is increased by +10. Defensive. "
+   }
+  ]
+ },
+ {
+  "_id": "mMKZsoPpjSxInDZQ",
+  "_key": "!items!mMKZsoPpjSxInDZQ",
+  "name": "Grass Cloak",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The users Évasion (ÉVA) is increased by +10 while in a Grassy Terrain. The user and allies adjacent to the user gain double the health from Grassy Terrain. Defensive",
+    "set": "The users Esquive (ESQ) is increased by +10 while in a Grassy Terrain. The user and allies adjacent to the user gain double the health from Grassy Terrain. Defensive"
+   }
+  ]
+ },
+ {
+  "_id": "npbIziNlGUgPqn5M",
+  "_key": "!items!npbIziNlGUgPqn5M",
+  "name": "Perception",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +5 Évasion (ÉVA). Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves.",
+    "set": "The user gains +5 Esquive (ESQ). Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves."
+   }
+  ]
+ },
+ {
+  "_id": "r1igCFkSvO9uMY59",
+  "_key": "!items!r1igCFkSvO9uMY59",
+  "name": "Sol Veil",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains +5 Évasion (ÉVA). This is increased to +10 Évasion (ÉVA) while in Sunny Weather or on grassy terrain. While in Sunny Weather, the user gains +5 Damage Reduction.",
+    "set": "The user gains +5 Esquive (ESQ). This is increased to +10 Esquive (ESQ) while in Sunny Weather or on grassy terrain. While in Sunny Weather, the user gains +5 Damage Reduction."
+   }
+  ]
+ },
+ {
+  "_id": "wCbjMrbvzjUofU0i",
+  "_key": "!items!wCbjMrbvzjUofU0i",
+  "name": "Supersweet Syrup",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger: This Pokemon gains intiative for the first time in a Scene\nEffect: All opposed Pokemon lose 5 Évasion (ÉVA).\nBonus: When hit by a contact move, the target is Slowed for one full round.",
+    "set": "Trigger: This Pokemon gains intiative for the first time in a Scene\nEffect: All opposed Pokemon lose 5 Esquive (ESQ).\nBonus: When hit by a contact move, the target is Slowed for one full round."
+   }
+  ]
+ }
+]

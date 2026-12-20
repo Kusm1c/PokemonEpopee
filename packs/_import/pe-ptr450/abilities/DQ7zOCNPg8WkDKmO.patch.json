@@ -1,0 +1,22 @@
+{
+  "_id": "DQ7zOCNPg8WkDKmO",
+  "_key": "!items!DQ7zOCNPg8WkDKmO",
+  "name": "Type Aura (Electric)",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "MassApplyEffect",
+          "uuid": "Compendium.pe.effects.Item.peAuraTypeElec01",
+          "mode": "emanation",
+          "predicate": [],
+          "range": 3,
+          "alliance": "allies",
+          "includeSelf": true
+        }
+      ]
+    }
+  ]
+}

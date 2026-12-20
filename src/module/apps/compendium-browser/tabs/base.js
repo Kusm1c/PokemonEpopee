@@ -1,5 +1,6 @@
 import { sluggify } from '../../../../util/misc.js';
 import { fixAssetPath } from '../../../../util/asset-paths.js';
+import { namesForUuid } from '../../../system/content-i18n.js';
 
 export class CompendiumBrowserTab {
     #domParser = new DOMParser();
@@ -40,12 +41,15 @@ export class CompendiumBrowserTab {
     async init() {
         await this.loadData();
 
+        // An entry is found by any of its names (French, English, stored: content-i18n.js).
+        const fields = this.searchFields.includes("name") ? [...this.searchFields, "peAltNames"] : this.searchFields;
         this.searchEngine = new MiniSearch({
-            fields: this.searchFields,
+            fields,
             idField: "uuid",
             storeFields: this.storeFields,
             searchOptions: { combineWith: "AND", prefix: true, fuzzy: 0.3 },
             extractField: (document, fieldName) => {
+                if (fieldName === "peAltNames") return namesForUuid(document.uuid).join(" ");
                 const getValue = (document, path) => {
                     const split = path.split(".");
                     const fullValue = foundry.utils.getProperty(document, path);

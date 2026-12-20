@@ -6,7 +6,7 @@
     "minimum": "13.345",
     "verified": "14.365"
   },
-  "version": "0.1.59",
+  "version": "0.1.61",
   "templateVersion": 2,
   "authors": [
     {
@@ -42,6 +42,9 @@
     "static/css/fonts.css",
     "static/css/utils.css",
     "static/css/main.css",
+    "static/css/aptitudes.css",
+    "static/css/species.css",
+    "static/css/environment.css",
     "static/css/tooltipster.css",
     "static/css/progress-bar.css",
     "static/css/tagify.css",

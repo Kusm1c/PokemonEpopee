@@ -1,0 +1,14 @@
+[
+ {
+  "_id": "JLsJ4Jvqw9NcIZIr",
+  "_key": "!items!JLsJ4Jvqw9NcIZIr",
+  "name": "Smooth",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "You gain +20 Évasion (ÉVA) against Moves with the Social keyword, and gain a +2 Bonus on Save Checks against Rage and Infatuation.",
+    "set": "You gain +20 Esquive (ESQ) against Moves with the Social keyword, and gain a +2 Bonus on Save Checks against Rage and Infatuation."
+   }
+  ]
+ }
+]

@@ -23,6 +23,9 @@
               DELETED from the pack: always extract first)
     import  - packs/_import/<lot>/<pack>/*.json -> added to or replaced in packs/<pack>.
               Nothing else in the pack is touched, so no prior extract is needed.
+    check   - is the pack folder safe to commit? (every .ldb listed by the MANIFEST,
+              complete, nothing left over by an unfinished LevelDB merge). Pack name, or
+              "all". compile and import end with this check on their own.
 
 .PARAMETER Pack
     Pack name as it appears under packs/, e.g. moves, abilities, species.
@@ -38,13 +41,23 @@
     .\pack.ps1 import pe-classes-base
     # adds the documents of packs\_import\pe-classes-base\<pack>\ to each packs\<pack>
 
+.EXAMPLE
+    .\pack.ps1 check all
+    # before committing packs: refuses half-written or orphan .ldb files
+
 .NOTES
     Commit the pack before compiling. A bad write cannot be recovered from the pack
     itself, and the .ldb files are what the rest of the team pulls.
+
+    Never commit a pack while Foundry is open or while an import is still running: LevelDB
+    merges its files in the background, and a commit taken in the middle carries
+    half-written .ldb files that Foundry silently deletes but other tools choke on.
+    The pre-commit hook (scripts/git-hooks, enabled once with
+    `git config core.hooksPath scripts/git-hooks`) runs `check all` for you.
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("extract", "compile", "import")]
+    [ValidateSet("extract", "compile", "import", "check")]
     [string]$Command,
 
     [Parameter(Mandatory = $true)]
@@ -69,6 +82,9 @@ if ($Command -eq "import") {
     if (-not (Test-Path $lotDir)) {
         throw "Lot '$Pack' introuvable : aucun dossier packs\_import\$Pack."
     }
+}
+elseif ($Command -eq "check" -and $Pack -eq "all") {
+    # every pack folder, checked below
 }
 elseif (-not (Test-Path $packDir)) {
     $available = (Get-ChildItem (Join-Path $repo "packs") -Directory |
@@ -118,7 +134,22 @@ function Invoke-Cli([string[]]$CliArgs) {
     return $process.ExitCode
 }
 
+# Check pack folders file by file (scripts/pack-tools/check-pack.mjs). Throws on a problem.
+function Test-Packs([string[]]$Dirs) {
+    if ((Invoke-Cli (@("check") + $Dirs)) -ne 0) {
+        throw "Pack(s) incoherent(s) (voir ci-dessus) : NE PAS COMMITER. Relance l'import ou la compilation, Foundry ferme ; a defaut, ouvre puis ferme le monde dans Foundry et relance '.\pack.ps1 check all'."
+    }
+}
+
 switch ($Command) {
+    "check" {
+        $dirs = if ($Pack -eq "all") {
+            @(Get-ChildItem (Join-Path $repo "packs") -Directory | Where-Object { $_.Name -notlike "_*" } | Select-Object -ExpandProperty FullName)
+        } else { @($packDir) }
+        Test-Packs $dirs
+        Write-Host ""
+        Write-Host "Packs coherents : ils peuvent etre commites." -ForegroundColor Green
+    }
     "extract" {
         New-Item -ItemType Directory -Path $srcDir -Force | Out-Null
         if ((Invoke-Cli @("extract", $packDir, $srcDir)) -ne 0) { throw "Echec de l'extraction (voir l'erreur ci-dessus)." }
@@ -132,6 +163,7 @@ switch ($Command) {
         if ((Invoke-Cli @("compile", $srcDir, $packDir)) -ne 0) {
             throw "Echec de la compilation : le pack n'a PAS ete modifie (voir l'erreur ci-dessus)."
         }
+        Test-Packs @($packDir)
         Write-Host ""
         Write-Host "Pack mis a jour : packs\$Pack" -ForegroundColor Green
         Write-Host "Pense a commiter les fichiers .ldb pour partager tes modifications." -ForegroundColor Yellow

@@ -1,0 +1,121 @@
+{
+  "_id": "peEnvClimSable01",
+  "_key": "!items!peEnvClimSable01",
+  "name": "Climat : Tempête de Sable",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/RockIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Climat.</strong> Un seul Climat à la fois (deux avec Climate Control) ; il affecte toute la scène. Lancé par une Capacité ou un Talent, il dure 5 tours, 8 si le lanceur tient une Roche Lisse.</p><ul><li>Au début de son tour, chaque combattant (Pokémon ou Dresseur) qui n'est pas de type Roche, Sol ou Acier perd 2 Fragments de PV (pas ceux qui ont Sable Volant ou Envelocape).</li><li>Type Roche : +2 MdS de Défense Spéciale.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:weather:sandstorm"
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "effect:dusty"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spdef.stage.mod",
+        "mode": "add",
+        "value": 2,
+        "predicate": [
+          "self:types:rock"
+        ],
+        "phase": "applyAEs",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "climat-tempête-de-sable",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "weather",
+        "key": "sandstorm",
+        "duration": 5,
+        "extendedDuration": 8,
+        "extenders": [
+          "roche-lisse"
+        ],
+        "turnStart": {
+          "hp": -2,
+          "exceptTypes": [
+            "Rock",
+            "Ground",
+            "Steel"
+          ],
+          "exceptOptions": [
+            "ability:sand-stream",
+            "ability:sable-volant",
+            "ability:overcoat",
+            "ability:envelocape"
+          ]
+        }
+      },
+      "i18n": {
+        "fr": {
+          "name": "Climat : Tempête de Sable"
+        },
+        "en": {
+          "name": "Weather: Sandstorm",
+          "system": {
+            "effect": "<p><strong>Weather.</strong> Only one Weather at a time (two with Climate Control); it affects the whole scene. When a Move or an Ability starts it, it lasts 5 rounds, or 8 if the user holds a Smooth Rock.</p><ul><li>At the start of their turn, every combatant (Pokémon or Trainer) that is not Rock, Ground or Steel-type loses 2 Ticks of Hit Points (not those with Sand Stream or Overcoat).</li><li>Rock-types: +2 Special Defense Combat Stages.</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [
+          "en"
+        ],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

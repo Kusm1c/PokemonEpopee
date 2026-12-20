@@ -1,0 +1,62 @@
+[
+ {
+  "_id": "77fEVlIy87KrANwC",
+  "_key": "!items!77fEVlIy87KrANwC",
+  "name": "Caméléon",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Pokémon with Blender are capable of changing their color to match their surroundings. As a Movement Action, they may increase their Évasion (ÉVA) by +10 against Melee attacks and by +20 against Ranged attacks until the end of their next turn. This Capability may be performed At-Will.",
+    "set": "Pokémon with Blender are capable of changing their color to match their surroundings. As a Movement Action, they may increase their Esquive (ESQ) by +10 against Melee attacks and by +20 against Ranged attacks until the end of their next turn. This Capability may be performed At-Will."
+   }
+  ]
+ },
+ {
+  "_id": "TWMWSGsosGFwe02z",
+  "_key": "!items!TWMWSGsosGFwe02z",
+  "name": "Arme Vivante",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "En plus d'être un Pokémon, Monorpale et ses évolutions peuvent compter comme des équipement et être utilisé comme tel si le Pokémon est volontaire. \\n\\ Monorpale peut être utilisé comme une Arme Mêlée à 1 main Basique. Dimoclès peut être utilisé comme deux Arme Mêlée à 2 main de Qualité, l'utilisateur gagne +10 en Évasion (ÉVA). Exagide peut être deux Armes de Mêlée à 1 main Complexe. Quand le Pokémon est K.O, il peut toujours être utilisé comme arme inanimée, mais les jets ont -10 pour tout les jets réalisés avec lui.\\n\\\\n\\Si l'Arme Vivante est utilisée comme un Pokémon actif son déplacement utilise l'aptitude de déplacement de son Porteur. Quand l'Arme Vivante se déplace en étant portée, elle se déplace forcément avec son Porteur. Le déplacement total réalisé avec des Actions de Mouvement du Porteur et de l'Arme Vivante fait durant la manche ne peut pas dépasser le déplacement du Porteur.\\n\\\\n\\Quand l'Arme Vivante est Portée, le Porteur peut utiliser certaines Capacités apprises par l'Arme Vivante :\\n\\- À l'acquisition d'un Monorpale, il est nécessaire de définir une de ses Capacités naturelle comme étant la Capacité qui peut être utilisée, qui sera utilisée comme Capacité de Base en tant qu'Arme.\\n\\- Pour un Dimoclès, deux de ses Capacités naturelles deviennent sa Capacité de Base et sa Capacité de Qualité.\\n\\- Pour un Exagide, trois de ses Capacités naturelles deviennent sa Capacité de Base, sa Capacité de Qualité et sa Capacité Complexe.\\n\\Si le Pokémon perd l'accès à cette Capacité, il faut remplacer immédiatement par une autre.\\n\\\\n\\L'Arme Vivante ou le Porteur peuvent se séparer l'un de l'autre à tout moment durant leur tour. S'associer à nouveau demande une Action de Dresseur ou de Capacité. Quand elle est Portée, l'Arme Vivante ne peut pas bénéficier du Talent Annule Garde, et Exagide est automatiquement en forme Assaut.",
+    "set": "En plus d'être un Pokémon, Monorpale et ses évolutions peuvent compter comme des équipement et être utilisé comme tel si le Pokémon est volontaire. \\n\\ Monorpale peut être utilisé comme une Arme Mêlée à 1 main Basique. Dimoclès peut être utilisé comme deux Arme Mêlée à 2 main de Qualité, l'utilisateur gagne +10 en Esquive (ESQ). Exagide peut être deux Armes de Mêlée à 1 main Complexe. Quand le Pokémon est K.O, il peut toujours être utilisé comme arme inanimée, mais les jets ont -10 pour tout les jets réalisés avec lui.\\n\\\\n\\Si l'Arme Vivante est utilisée comme un Pokémon actif son déplacement utilise l'aptitude de déplacement de son Porteur. Quand l'Arme Vivante se déplace en étant portée, elle se déplace forcément avec son Porteur. Le déplacement total réalisé avec des Actions de Mouvement du Porteur et de l'Arme Vivante fait durant la manche ne peut pas dépasser le déplacement du Porteur.\\n\\\\n\\Quand l'Arme Vivante est Portée, le Porteur peut utiliser certaines Capacités apprises par l'Arme Vivante :\\n\\- À l'acquisition d'un Monorpale, il est nécessaire de définir une de ses Capacités naturelle comme étant la Capacité qui peut être utilisée, qui sera utilisée comme Capacité de Base en tant qu'Arme.\\n\\- Pour un Dimoclès, deux de ses Capacités naturelles deviennent sa Capacité de Base et sa Capacité de Qualité.\\n\\- Pour un Exagide, trois de ses Capacités naturelles deviennent sa Capacité de Base, sa Capacité de Qualité et sa Capacité Complexe.\\n\\Si le Pokémon perd l'accès à cette Capacité, il faut remplacer immédiatement par une autre.\\n\\\\n\\L'Arme Vivante ou le Porteur peuvent se séparer l'un de l'autre à tout moment durant leur tour. S'associer à nouveau demande une Action de Dresseur ou de Capacité. Quand elle est Portée, l'Arme Vivante ne peut pas bénéficier du Talent Annule Garde, et Exagide est automatiquement en forme Assaut."
+   }
+  ]
+ },
+ {
+  "_id": "ZRme14ZKXtdxknem",
+  "_key": "!items!ZRme14ZKXtdxknem",
+  "name": "Gonflement",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Un Pokémon avec Gonflement peut s'étendre jusqu'à 125% de sa taille normale pour une Action de Dresseur ou de Capacité. En étant Gonflé, il ne change pas de poids. Quand il est Gonflé, le Pokémon gagne -5 de pénalité d'Évasion (ÉVA), mais devient un Terrain Bloquant; tu ne peux pas viser à travers un Pokémon Gonflé. Retourner à sa taille normale est une Action de Mouvement. Un Pokémon sous les effets de Lilliput ne peut pas lancer Gonflement, et un Pokémon Gonflé ne peut pas utiliser Lilliput.",
+    "set": "Un Pokémon avec Gonflement peut s'étendre jusqu'à 125% de sa taille normale pour une Action de Dresseur ou de Capacité. En étant Gonflé, il ne change pas de poids. Quand il est Gonflé, le Pokémon gagne -5 de pénalité d'Esquive (ESQ), mais devient un Terrain Bloquant; tu ne peux pas viser à travers un Pokémon Gonflé. Retourner à sa taille normale est une Action de Mouvement. Un Pokémon sous les effets de Lilliput ne peut pas lancer Gonflement, et un Pokémon Gonflé ne peut pas utiliser Lilliput."
+   }
+  ]
+ },
+ {
+  "_id": "eNlTKVakIiBf5xXg",
+  "_key": "!items!eNlTKVakIiBf5xXg",
+  "name": "Shadow Meld",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Gengar can melt into shadows to remain unseen as a Trainer or Pokémon Action. While doing so, Gengar receives a +4 bonus to Stealth rolls, gains +5 to its Évasion (ÉVA), and can travel along a surface as if completely flat. Gengar may also “ride” along on a living creature’s shadow, moving along with it as the creature moves. Gengar may not use Trainer or Pokémon Actions while melded into shadow. Reforming is a Movement Action.",
+    "set": "Gengar can melt into shadows to remain unseen as a Trainer or Pokémon Action. While doing so, Gengar receives a +4 bonus to Stealth rolls, gains +5 to its Esquive (ESQ), and can travel along a surface as if completely flat. Gengar may also “ride” along on a living creature’s shadow, moving along with it as the creature moves. Gengar may not use Trainer or Pokémon Actions while melded into shadow. Reforming is a Movement Action."
+   }
+  ]
+ },
+ {
+  "_id": "fMjX7EV6NN5Iu5a5",
+  "_key": "!items!fMjX7EV6NN5Iu5a5",
+  "name": "Rétractable",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Un Pokémon avec cette Aptitude peut se rétrécir à 25% de sa taille normale en utilisant une Action de Dresseur ou de Capacité. Il ne change pas de poids. En étant Rétréci, un Pokémon ne peut pas performer d'action de Dresseur ou de Capacité à moins de reprendre sa taille normale. Un Pokémon Rétréci gagne +20 à ses bonus d'Évasion (ÉVA). Utiliser Rétractable n'est pas la même chose qu'utiliser la capacité Lilliputh.",
+    "set": "Un Pokémon avec cette Aptitude peut se rétrécir à 25% de sa taille normale en utilisant une Action de Dresseur ou de Capacité. Il ne change pas de poids. En étant Rétréci, un Pokémon ne peut pas performer d'action de Dresseur ou de Capacité à moins de reprendre sa taille normale. Un Pokémon Rétréci gagne +20 à ses bonus d'Esquive (ESQ). Utiliser Rétractable n'est pas la même chose qu'utiliser la capacité Lilliputh."
+   }
+  ]
+ }
+]

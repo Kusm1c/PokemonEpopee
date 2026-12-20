@@ -45,9 +45,27 @@ class PTUPredicate extends Array {
     _isTrue(statement, domain) {
         return (
             (typeof statement === "string" && domain.has(statement)) ||
+            (StatementValidator.isOffsetOp(statement) && this._testOffsetOp(statement, domain)) ||
             (StatementValidator.isBinaryOp(statement) && this._testBinaryOp(statement, domain)) ||
             (StatementValidator.isCompound(statement) && this._testCompound(statement, domain)) 
         )
+    }
+
+    /**
+     * PTR 4.5.0 (8f01392bc): "self:level:10+" holds when an option "self:level:<n>" has n >= 10;
+     * "...:10-" when n <= 10. Only the number after the last ":" is read.
+     */
+    _testOffsetOp(statement, domain) {
+        const cut = statement.lastIndexOf(":") + 1;
+        const base = statement.slice(cut);
+        const num = parseInt(base.slice(0, -1));
+        const offset = base.at(-1);
+        const prefix = statement.slice(0, cut);
+        const values = Array.from(domain)
+            .filter((s) => typeof s === "string" && s.startsWith(prefix) && !s.slice(prefix.length).includes(":"))
+            .map((s) => Number(s.slice(prefix.length)))
+            .filter((v) => Number.isFinite(v));
+        return offset === "+" ? values.some((v) => v >= num) : values.some((v) => v <= num);
     }
 
     _testBinaryOp(statement, domain) {
@@ -97,6 +115,12 @@ class StatementValidator {
             : typeof statement === "string"
             ? this.isAtomic(statement)
             : false;
+    }
+
+    /** "<option>:<n>+" or "<option>:<n>-" (PTR 8f01392bc). */
+    static isOffsetOp(statement) {
+        if (typeof statement !== "string") return false;
+        return /:-?\d+[+-]$/.test(statement);
     }
 
     static isAtomic(statement) {

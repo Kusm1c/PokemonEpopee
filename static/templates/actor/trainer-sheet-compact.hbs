@@ -709,17 +709,13 @@
                         <b>{{localize "ITEM.TypeCapabilityPlural"}}</b>
                     </div>
                     <div class="swsh-body flex-row w-100 align-items-center" style="white-space: nowrap;">
-                        {{#each actor.system.capabilities as |capability key|}}
-                            {{#if (notEqual key "Other")}}
-                            {{#unless (is capability 0)}}
-                                <div class="fb-35">
-                                    <label class="pl-1" for="system.capabilities.{{key}}">{{localize key}}</label>
-                                </div>
-                                <div class="fb-15 p-1 center-text">
-                                    <input type="number" name="system.capabilities.{{key}}" value="{{capability}}" disabled />
-                                </div>
-                            {{/unless}}
-                            {{/if}}
+                        {{#each epopee.aptitudes.common as |apt|}}
+                            <div class="fb-35">
+                                <span class="pe-help pe-aptitude"><label class="pl-1" for="system.capabilities.{{apt.key}}">{{apt.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=apt.tip}}</template></span>
+                            </div>
+                            <div class="fb-15 p-1 center-text">
+                                <input type="number" name="system.capabilities.{{apt.key}}" value="{{apt.value}}" disabled />
+                            </div>
                         {{/each}}
                     </div>
 
@@ -1041,6 +1037,30 @@
                                 modOrigins=(getProperty actor.origins "system.modifiers.damageReduction.special.mod")}}
                         </div>
                     </div>
+                </div>
+
+                <div class="swsh-box w-100 mb-2 pe-apt-overrides">
+                    <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
+                        <b>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Title"}}</b>
+                    </div>
+                    <div class="pe-apt-hint">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hint"}}</div>
+                    <div class="swsh-body mt-1 mb-1" style="display: block;">
+                        {{#each epopee.aptitudes.overrides.rows as |row|}}
+                        <div class="pe-apt-override-row{{#unless row.owned}} pe-apt-unowned{{/unless}}">
+                            <label for="system.modifiers.capabilities.{{row.key}}"><b>{{row.label}}</b></label>
+                            <input type="number" step="1" name="system.modifiers.capabilities.{{row.key}}" value="{{row.manual}}" data-dtype="Number" />
+                            <span class="pe-apt-total">{{#if row.rules}}<span class="pe-apt-rules">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Rules" value=row.rules}}</span> {{/if}}= <b>{{row.totalText}}</b></span>
+                            <span class="pe-apt-reset">{{#if row.hasManual}}<a class="aptitude-reset" data-key="{{row.key}}" title="{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Reset"}}"><i class="fas fa-times"></i></a>{{/if}}</span>
+                        </div>
+                        {{else}}
+                        <div class="pe-apt-hint">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.None"}}</div>
+                        {{/each}}
+                    </div>
+                    <label class="pe-apt-show-all">
+                        <input type="checkbox" class="aptitudes-show-all" {{checked epopee.aptitudes.overrides.showAll}} />
+                        {{peLocalize "PTU.Epopee.Aptitudes.Mechanics.ShowAll"}}
+                        {{#unless epopee.aptitudes.overrides.showAll}}{{#if epopee.aptitudes.overrides.hidden}}<span class="pe-apt-rules">({{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hidden" count=epopee.aptitudes.overrides.hidden}})</span>{{/if}}{{/unless}}
+                    </label>
                 </div>
 
                 <div data-sheet-block="extra.options" class="swsh-box">

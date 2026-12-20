@@ -28,10 +28,10 @@ Classé du plus coûteux au moins coûteux à comprendre.
    agissent à la création, ne se propagent pas : pour eux, un Effet posé sur le Pokémon.
 3. **La double couche PTR / Épopée.** Le système est un fork de PTR : une partie du code suit
    encore PTR (évasions physique/spéciale/vitesse, STAB sur la base de dégâts), une autre la
-   remplace (d100, Évasion (ÉVA) unique, STAB en valeur fixe, compétences en d20+10). Les
+   remplace (d100, Esquive (ESQ) unique, STAB en valeur fixe, compétences en d20+10). Les
    commentaires `Epopee:` marquent les remplacements. Depuis le schéma 0.116, les seuils, CA, taux
    de critique et portées d'effet des données sont en points de d100 (`migration/d100.js`) ; depuis
-   0.117, les évasions de PTR des données sont devenues l'Évasion (ÉVA) ; depuis 0.118, leurs bonus
+   0.117, les évasions de PTR des données sont devenues l'Esquive (ESQ) ; depuis 0.118, leurs bonus
    de précision sont des MdS de Précision (un dé par MdS) ou des valeurs d100 (rapport §10) ; 0.119
    donne ses règles à Frost Slash (rapport §11) ; 0.120 celles de Motivation Solaire et d'Atout
    (rapport §12) ; 0.121 les compteurs et les choix de Base de Dégâts (rapport §13).
@@ -45,7 +45,15 @@ Classé du plus coûteux au moins coûteux à comprendre.
    (cascade / détachement / restriction).
 6. **Les packs LevelDB.** La base est la source de vérité, le JSON extrait n'est qu'une copie de
    travail ; `compile` supprime les entrées absentes du dossier. D'où l'import additif
-   (`pack.ps1 import`).
+   (`pack.ps1 import`). **Ne jamais commiter un pack pendant que LevelDB fusionne ses
+   fichiers** (Foundry ouvert, ou import pas encore terminé) : le commit emporte des `.ldb` à
+   moitié écrits ou orphelins. Foundry les efface sans rien dire au démarrage, mais l'outil
+   de gestion des compendiums de l'équipe casse dessus (incident du 12/2026). Depuis le
+   20/12/2026, `import` et `compile` compactent puis vérifient le pack (`check-pack.mjs`) et
+   échouent bruyamment ; `.\pack.ps1 check all` le vérifie à la main ; le hook
+   `scripts/git-hooks/pre-commit` refuse le commit (à activer une fois :
+   `git config core.hooksPath scripts/git-hooks`). Un import fait hors de `pack.ps1` (script
+   ClassicLevel maison) doit finir par `compactAndClose` d'`import-docs.mjs`.
 7. **Le texte libre.** Fréquences, portées, mots-clés et prérequis sont des chaînes que le code
    analyse à sa façon (premier entier d'une portée, jetons anglais avant le premier `-` d'une
    fréquence, mots-clés traduits via une table d'alias).
@@ -55,6 +63,14 @@ Classé du plus coûteux au moins coûteux à comprendre.
    compte (`calculateTotal`), l'autre reste affiché « non cumulable ».
 9. **Créer chez quelqu'un d'autre.** Un client ne crée d'objet que dans un acteur qu'il possède ;
    pour la cible d'un joueur, passer par `createItemsOn` (relais MJ, `system/gm-relay.js`).
+10. **Deux langues, un seul nom stocké.** Tout ce qu'un joueur voit existe en français et en
+   anglais (règle du 20/12/2026). Le contenu garde son nom stocké (`_source.name`, d'où le slug et
+   la clé du Pokédex) et porte ses traductions dans `flags.pe.i18n.<fr|en>` ; `PTUItem#prepareBaseData`
+   affiche celle du client (`system/content-i18n.js`). Conséquences : comparer des noms avec
+   `item.baseName` / `_source.name` ou un slug, jamais avec `item.name` seul ; dans un index de
+   compendium, `entry.name` est localisé et `entry.peBaseName` garde le nom stocké. La recherche
+   par l'autre nom est branchée sur la barre latérale, Quick Insert et le navigateur de compendiums.
+   Détail : [guide-redaction-effets.md](guide-redaction-effets.md) §5.1.
 
 ---
 
@@ -68,9 +84,15 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Liste des compendiums, dossiers | `system.json` (`packs`, `packFolders`) |
 | Extraire, compiler, importer un lot | `scripts/pack-tools/pack.ps1`, `run-cli.mjs`, `import-docs.mjs` (documents, marqueurs `_delete`, correctifs `_ops`) ; `docs/guide-capacites.md` §5 |
 | Passage au d100 (conversion, migration) | `src/module/migration/d100.js`, `migration/migrations/116-d100.js` ; lot `packs/_import/pe-d100` |
-| Évasion (ÉVA) au lieu des évasions de PTR, textes au d100, règles fausses, bonus de précision | `migration/migrations/117-esquive.js`, `118-accuracy.js` (table `migration/data/accuracy-118.js`), `119-rules.js` (table `migration/data/rules-119.js`), `120-rules.js` (table `migration/data/rules-120.js`), `121-rules.js` (table `migration/data/rules-121.js`), `126-rules.js` (table `migration/data/rules-126.js`, effets secondaires, lot `pe-effets-secondaires`), `127-rules.js` (table `migration/data/rules-127.js`, critiques et portées d'effet, lot `pe-critique-portee`), tables générées avec le lot ; lots `packs/_import/pe-v3` (son README liste les valeurs et les Capacités), `pe-motivation-atout` et `pe-bdd-choix` |
+| Esquive (ESQ) au lieu des évasions de PTR, textes au d100, règles fausses, bonus de précision | `migration/migrations/117-esquive.js`, `118-accuracy.js` (table `migration/data/accuracy-118.js`), `119-rules.js` (table `migration/data/rules-119.js`), `120-rules.js` (table `migration/data/rules-120.js`), `121-rules.js` (table `migration/data/rules-121.js`), `126-rules.js` (table `migration/data/rules-126.js`, effets secondaires, lot `pe-effets-secondaires`), `127-rules.js` (table `migration/data/rules-127.js`, critiques et portées d'effet, lot `pe-critique-portee`), tables générées avec le lot ; lots `packs/_import/pe-v3` (son README liste les valeurs et les Capacités), `pe-motivation-atout` et `pe-bdd-choix` |
 | Capacités à précision 20 après le d100 | `docs/integration/d100-precision-20.md` |
 | Lots de contenu à importer | `packs/_import/<lot>/<pack>/` |
+| Pack sûr à commiter ? (MANIFEST, `.ldb` orphelins ou tronqués) | `scripts/pack-tools/check-pack.mjs` ; `.\pack.ps1 check <pack\|all>` ; hook `scripts/git-hooks/pre-commit` ; compaction après import : `compactAndClose` (`import-docs.mjs`) |
+| Données The World of Pokémon (notes de recherche, alimentation, soins, précautions, comportement) | `scripts/twop/crawl-twop.mjs` (télécharge les 7 scripts de données du site, sortie `packs/_source/twop/twop.json`) ; lot `scripts/twop/build-species-lot.mjs` → `packs/_import/pe-recherche` (son README donne les règles) ; paragraphes ≤ 350 car. et résumés ≤ 250 : `scripts/twop/text.mjs`, tests `scripts/test-twop-text.mjs` |
+| Noms et textes en français et en anglais (contenu) | `src/module/system/content-i18n.js` (affichage, index, recherche) ; table `scripts/i18n/names.json` → lot `pe-noms` (`scripts/i18n/build-names-lot.mjs`) ; textes d'espèces → lot `pe-recherche` ; mode d'emploi `scripts/i18n/README.md` |
+| Textes écrits pour Pokémon Épopée (Teleta, légendaires) | `scripts/twop/authored/*.json` (lus par `build-species-lot.mjs`) |
+| Ce que les joueurs voient d'une espèce non scannée | réglage monde `pe.speciesVisibility`, menu « Fiches d'espèce non scannées » : `src/module/apps/species-visibility/` |
+| Fusion CT/CS → Capacités de Maîtrise (données) | `scripts/species/build-mastery-lot.mjs` → lot `pe-maitrise` |
 | Vérifier un lot (structure + lexique) | `node scripts/check-content.mjs <dossier> --existing packs/_source/<pack>` |
 | Capacités communes (Lutte, Garde, Réaction) | `src/module/moves/common.js` |
 | Rattachement Trait ↔ Classe | `src/module/item/feat/document.js:20` (`_preCreate`, par `sluggify(system.class)`) |
@@ -106,16 +128,16 @@ Classé du plus coûteux au moins coûteux à comprendre.
 |---|---|
 | Selectors d'une Capacité (précision) | `src/module/actor/base.js:1125` (`prepareAttack`) : `<id>-attack`, `<slug>-attack`, catégorie, type, fréquence, `attack-roll`, `attack`, `all`, `melee/ranged/self-attack` |
 | Selectors d'un jet de compétence | `src/module/actor/base.js:1301` (`prepareSkill`) : `all`, `check`, `skill-check`, `skill-<clé>` |
-| Jet de précision (d100, Évasion, critiques) | `src/module/system/check/attack.js` (mot-clé Soutien `isSupportFor` :23, Évasion et ses dés de MdS dans `execute`, dés de MdS de Précision `extraDice` dans `prepareModifiers`) ; formule `system/check/check.js` (`withExtraDice`) ; CA lue par `src/module/item/move/accuracy.js` (`moveAc` : `--`, `None`, vide = pas de jet) |
+| Jet de précision (d100, Esquive, critiques) | `src/module/system/check/attack.js` (mot-clé Soutien `isSupportFor` :23, Esquive et ses dés de MdS dans `execute`, dés de MdS de Précision `extraDice` dans `prepareModifiers`) ; formule `system/check/check.js` (`withExtraDice`) ; CA lue par `src/module/item/move/accuracy.js` (`moveAc` : `--`, `None`, vide = pas de jet) |
 | Jet de dégâts (formule Épopée, STAB) | `src/module/system/check/damage.js` (`prepareModifiers` :72, `epopee-stab` :99, `system.stab` ; Base de Dégâts : une valeur par clé de cumul dans `prepareStatistic`) |
 | Attaque résolue (domaines `<id>-resolved` et, si personne n'est touché, `<id>-missed` ; Atout, compteurs de Base de Dégâts) | `src/module/item/move/document.js` (`resolveUse` : `RemoveEffect` puis `ApplyEffect` d'origine) ; règle `rules/rule-element/remove-effect.js` (`RemoveEffect`), `rules/helpers.js` (`extractRemoveEffects`), `actor/base.js` (`synthetics.removeEffects`) ; appelé par `PTUDamageCheck#afterRoll` et `PTUAttackCheck#afterRoll` (aucune cible touchée, ou Capacité sans dégâts) |
 | Jet de compétence (dés d20 + 10/rang) | `src/module/system/check/skill.js` ; `src/module/skills/config.js` ; options de jet de l'appelant : `actor/base.js` (`prepareSkill`, `extraRollOptions`) |
 | Modificateurs : cumul, choix du joueur, valeur saisie | `src/module/actor/modifiers.js` (`StatisticModifier` :210, `calculateTotal` :269, `pickStackingModifiers`) ; `src/module/system/check/dialogs/modifier-rows.js`, `dialog.js` ; `static/templates/chat/check/check-modifiers-dialog.hbs`, `chat/damage/damage-modifiers-dialog.hbs` |
 | Constantes de combat (STAB, d100, critiques en points de d100, MdS) | `src/module/combat-math/config.js` (`critFaces`), `formula.js` |
 | Options de jet d'une Capacité (`move:contest:<style>`…) | `src/module/item/move/document.js` (`prepareBaseData`) |
-| Lancer de Poké Ball (PRE et ses dés contre CA 15 + Évasion (ÉVA) et ses dés) | `src/module/item/item/pokeball.js` (`POKEBALL_THROW_AC`, `throwDifficulty`, `_createAction`) ; dés ajoutés au d100 : `system/check/check.js` (`PTUCheck.roll`, `context.extraDice`) |
+| Lancer de Poké Ball (PRE et ses dés contre CA 15 + Esquive (ESQ) et ses dés) | `src/module/item/item/pokeball.js` (`POKEBALL_THROW_AC`, `throwDifficulty`, `_createAction`) ; dés ajoutés au d100 : `system/check/check.js` (`PTUCheck.roll`, `context.extraDice`) |
 | Jet de capture (1d100 + bonus ≥ difficulté) | `src/module/system/capture.js` (pur), `item/item/pokeball.js` (`action.capture`), schéma 0.124 (`migration/capture-124.js`), tests `scripts/test-capture.mjs` |
-| Précision (PRE) / Évasion (ÉVA) | `src/module/stats/secondary.js` (clé interne `esquive` ; total = base + mod, MdS à part : `secondaryStages`) ; dés de MdS `combat-math/formula.js` (`mdsTerm`, `MDS_DIE_BY_LEVEL`) |
+| Précision (PRE) / Esquive (ESQ) | `src/module/stats/secondary.js` (clé interne `esquive` ; total = base + mod, MdS à part : `secondaryStages`) ; dés de MdS `combat-math/formula.js` (`mdsTerm`, `MDS_DIE_BY_LEVEL`) |
 | Total d'une statistique | `src/module/actor/helpers.js:154` (`calculateStatTotal`) |
 
 ### 2.4 Usages, effets, statuts
@@ -138,7 +160,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Entraînement | Règles `src/module/actor/pokemon/training.js` (types, DD, bonus spontanés, `hasExtraTrainingRoll`) ; jet `src/module/system/check/training.js` (`runTraining`, selectors `training-check` et `training-<type>-check`, rappel de Motivation Solaire dans `resultHtml`) |
 | Message Finis-le ! | `src/module/message/damage.js` (`notifyFinishThem`, Dresseur = `partyTrainer`) |
 | Carte d'un objet dans le chat (texte HTML, bouton « Utiliser ») | `src/module/item/base.js` (`sendToChat`) ; `static/templates/chat/chat-items.hbs` ; couleurs claires / sombres `static/css/main.less` (bloc « chat card colours », variables `--pe-chat-*`, recopié dans `main.css`) ; icône d'une Capacité sans CA ni DB → carte : `actor/base.js` (`prepareAttack`) |
-| Migrations d100 / Évasion (ÉVA) / règles | `src/module/migration/d100.js` (`convertItemToD100`, `convertItemEvasionToEsquive`), `migrations/116-d100.js`, `migrations/117-esquive.js`, `118-accuracy.js`, `119-rules.js`, `120-rules.js`, `121-rules.js` ; tests `scripts/test-d100.mjs` |
+| Migrations d100 / Esquive (ESQ) / règles | `src/module/migration/d100.js` (`convertItemToD100`, `convertItemEvasionToEsquive`), `migrations/116-d100.js`, `migrations/117-esquive.js`, `118-accuracy.js`, `119-rules.js`, `120-rules.js`, `121-rules.js` ; tests `scripts/test-d100.mjs` |
 | Déplacements du Dresseur | `src/module/actor/character/capabilities.js` (`modifiers.capabilities.all`) |
 | Navigation / voyage | `src/module/travel/navigation.js` (`performNavigationRoll`, options `travel:*`) |
 | Socket du système | `src/module/travel/socket.js` (`onSocket`, `emitSocket`) ; relais MJ `src/module/system/gm-relay.js` |
@@ -151,6 +173,10 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Fiche de Capacité | `static/templates/item/move-sheet.hbs` (fréquence et portée en texte libre) |
 | Données de fiche commune | `src/module/item/sheet/sheet.js` |
 | Fiche Dresseur : Traits, points | `src/module/actor/character/sheet.js` (Traits non `free` décomptés ; les Classes sont `free`) |
+| Fiche d'espèce (Aperçu / Inné / Progression, colonne Gameplay MJ sur tous les onglets, CT/CS + Maîtrise fusionnées) | `static/templates/item/species-sheet.hbs`, `src/module/item/species/sheet.js` ; libellés et paragraphes `src/module/item/species/labels.js` ; style `static/css/species.css` ; champs `snippet`, `research`, `gameplay` dans `template.json` |
+| Capacité garantie d'un Pokémon sauvage | `system.gameplay.guaranteedMoves` ; `src/module/actor/pokemon/guaranteed-moves.js` (appelé par `generator.js`, `wild = false` pour l'équipe d'un PNJ) ; tests `scripts/test-guaranteed-moves.mjs` |
+| Pokédex commun à la table | `src/module/apps/dex/shared-dex.js` (réglage monde `pe.pokedex`, relais MJ par socket `dex.set`, fusion des anciens Pokédex de Dresseur au premier lancement) ; fenêtre `src/module/apps/dex/sheet.js`, `static/templates/apps/dex-sheet.hbs` ; tests `scripts/test-shared-dex.mjs` |
+| Info-bulle du résumé d'un objet référencé (liens @UUID, listes d'espèce, Pokédex) | `src/scripts/hooks/snippet-tooltips.js` ; info-bulles construites au survol : `registerLazyTooltip` dans `src/module/item/move/tooltips.js` |
 
 ---
 
@@ -168,4 +194,5 @@ Classé du plus coûteux au moins coûteux à comprendre.
   le lot (un fichier par document, ou un tableau de documents dans un fichier) ; retirer un
   document : `{"_key", "_id", "_delete": true}`.
 - **Livraison** : JSON dans `packs/_import/<lot>/<pack>/`, `node scripts/check-content.mjs`,
-  Foundry fermé, `.\scripts\pack-tools\pack.ps1 import <lot>`, commit des `.ldb`.
+  Foundry fermé, `.\scripts\pack-tools\pack.ps1 import <lot>` (compacte et vérifie le pack),
+  `.\scripts\pack-tools\pack.ps1 check all`, puis commit des `.ldb` — jamais Foundry ouvert.

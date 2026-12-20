@@ -20,6 +20,8 @@
  *     still holds `expect` (compare-and-set): a field edited in Foundry since the lot was
  *     built is reported as a conflict and left alone. An operation without `expect`
  *     always applies. A field already holding `set` counts as done, so re-running is safe.
+ *     `"expect": null` means "still absent": it also matches a field that does not exist,
+ *     which is how a lot adds a new field without overwriting one filled in Foundry since.
  *
  * A journal page ("!journal.pages!<journal id>.<page id>", `_id` the page's) is accepted as a
  * patch only.
@@ -33,11 +35,16 @@
  *
  * Invoked through run-cli.mjs ("import"), itself called by pack.ps1. FOUNDRY MUST BE
  * CLOSED: LevelDB allows a single writer.
+ *
+ * The pack is left fully compacted and checked before this returns (see compactAndClose):
+ * a batch alone leaves its data in the .log and lets LevelDB merge files in the background,
+ * and a commit taken while that merge runs carries half-written .ldb files.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { checkPack } from "./check-pack.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // classic-level lives with the vendored CLI, not next to this file.
@@ -90,8 +97,10 @@ function setPath(object, dotted, value) {
     current[keys.at(-1)] = value;
 }
 
-/** Order-insensitive for object keys, order-sensitive for arrays. */
+/** Order-insensitive for object keys, order-sensitive for arrays. A missing field equals null. */
 function sameValue(a, b) {
+    if (a === undefined) a = null;
+    if (b === undefined) b = null;
     if (a === b) return true;
     if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
     if (Array.isArray(a) !== Array.isArray(b)) return false;
@@ -125,6 +134,38 @@ function applyOps(stored, ops, label) {
         applied++;
     }
     return { changed, applied, done, conflicts };
+}
+
+/**
+ * Leave the pack in a state that is safe to commit: every write flushed into .ldb tables,
+ * every merge finished, no file the MANIFEST does not know.
+ *
+ * - `compactRange` over the whole key space flushes the memtable and merges every level,
+ *   and resolves only once that is done - unlike background compaction, which `close()`
+ *   may cut short, leaving a half-written table behind;
+ * - reopening runs LevelDB's own clean-up (obsolete tables, logs and manifests deleted);
+ * - then the folder is checked file by file (check-pack.mjs), and any problem fails the
+ *   import loudly instead of reaching git.
+ */
+export async function compactAndClose(db, pack) {
+    // Same calls as the official CLI's compactClassicLevel, after `compile`.
+    const forward = db.keys({ limit: 1, fillCache: false });
+    const first = await forward.next();
+    await forward.close();
+    const backward = db.keys({ limit: 1, reverse: true, fillCache: false });
+    const last = await backward.next();
+    await backward.close();
+    if (first && last) await db.compactRange(first, last, { keyEncoding: "utf8" });
+    await db.close();
+
+    const again = new ClassicLevel(pack, { keyEncoding: "utf8", valueEncoding: "json" });
+    await again.open();
+    await again.close();
+
+    const { errors } = checkPack(pack);
+    if (errors.length) {
+        throw new Error(`pack ${path.basename(pack)} incohérent après l'import, NE PAS COMMITER :\n  - ${errors.join("\n  - ")}`);
+    }
 }
 
 /**
@@ -208,9 +249,13 @@ export async function importDocs(source, pack, { log = true, dryRun = false } = 
         }
         if (dryRun) await batch.close();
         else await batch.write();
-    } finally {
+    } catch (error) {
         await db.close();
+        throw error;
     }
+    const changed = created.length + updated.length + patched.length + deleted.length > 0;
+    if (dryRun || !changed) await db.close();
+    else await compactAndClose(db, pack);
 
     if (log) {
         for (const line of created) console.log(`  + ${line}`);

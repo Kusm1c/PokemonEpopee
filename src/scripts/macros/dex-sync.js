@@ -1,20 +1,13 @@
 import { localize } from "../../module/i18n.js";
-export function dexSync() {
+import { migrateTrainerDexes } from "../../module/apps/dex/shared-dex.js";
+
+/**
+ * The Pokédex is shared by the whole table now (shared-dex.js). This macro folds the old
+ * per-Trainer lists into it again, for a Trainer imported from another world.
+ */
+export async function dexSync() {
+    if (!game.user.isGM) return ui.notifications.warn(localize("PTU.Epopee.Apps.Dex.GmOnly"));
     ui.notifications.info(localize("PTU.Epopee.Notify.DexSyncing"));
-    let owned = new Set();
-    let seen = new Set();
-    let updates = [];
-    for (const user of game.users.values()) {
-        const character = user.character;
-        if (!character) continue;
-        if (character.type != "character") continue;
-
-        owned = new Set([...owned, ...character.system.dex.owned]);
-        seen = new Set([...seen, ...character.system.dex.seen]);
-        updates.push({ _id: character.id });
-    }
-    seen = seen.filter(s => !owned.has(s));
-
-    if(updates.length > 0) Actor.updateDocuments(updates.map(({ _id }) => ({ _id, "system.dex.seen": [...seen], "system.dex.owned": [...owned] })));
+    await migrateTrainerDexes({ force: true });
     ui.notifications.info(localize("PTU.Epopee.Notify.DexSynced"));
 }

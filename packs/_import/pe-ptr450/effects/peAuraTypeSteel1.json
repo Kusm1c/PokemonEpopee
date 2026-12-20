@@ -1,0 +1,86 @@
+{
+  "_id": "peAuraTypeSteel1",
+  "_key": "!items!peAuraTypeSteel1",
+  "name": "Effet : Aura de Type (Acier)",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/SteelIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p>+5 aux jets de dégâts des Capacités Acier (Talent Type Aura d'un allié à 3 m ou moins). Posé et retiré automatiquement.</p>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "steel-damage"
+        ],
+        "value": 5,
+        "label": "Aura de Type (Acier)",
+        "slug": "aura-de-type-steel",
+        "predicate": [],
+        "hideIfDisabled": false
+      }
+    ],
+    "enabled": true,
+    "slug": "effet-aura-de-type-acier",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "HTNFGIxy9zsCONjI",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "i18n": {
+        "fr": {
+          "name": "Effet : Aura de Type (Acier)"
+        },
+        "en": {
+          "name": "Effect: Type Aura (Steel)",
+          "system": {
+            "effect": "<p>+5 to damage rolls of Steel-type Moves (Type Aura Ability of an ally within 3 m). Applied and removed automatically.</p>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

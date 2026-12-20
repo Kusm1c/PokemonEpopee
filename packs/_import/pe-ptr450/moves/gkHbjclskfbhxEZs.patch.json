@@ -1,0 +1,34 @@
+{
+  "_id": "gkHbjclskfbhxEZs",
+  "_key": "!items!gkHbjclskfbhxEZs",
+  "name": "Magic Room",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvZoneMagiq01"
+    },
+    {
+      "path": "system.effect",
+      "expect": "The area becomes Useless for 5 rounds. While Useless, Pokémon may not benefit from the effect of any Held Items, and Trainers cannot benefit from any Accessory-Slot equipment. This does not affect consumable or activated items, only Items with Static effect or Triggers.",
+      "set": "<p>For 5 rounds, the area is under @UUID[Compendium.pe.effects.Item.peEnvZoneMagiq01]{Magic Room}: Pokémon do not benefit from their Held Items, nor Trainers from their Accessory-Slot equipment. Consumable or activated items are not affected, only Static effects and Triggers.</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Pendant 5 tours, la zone est sous @UUID[Compendium.pe.effects.Item.peEnvZoneMagiq01]{Zone Magique} : les Pokémon ne profitent plus de leurs objets tenus, ni les Dresseurs de leur équipement d'accessoire. Les objets consommables ou à activer ne sont pas concernés, seulement les effets passifs et les déclencheurs.</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@ Un Trait (objet `feat`) se rédige en quatre parties :
 
 Autres champs : `system.class` = nom exact de la Classe ; `system.source.value` = `PE` ;
 `system.slug` = slug unique (section 5) ; `system.schema.version` = `0.120` (valeurs sur le d100,
-Évasion (ÉVA) au lieu des évasions de PTR, voir 6.6 ; 0.116 reste valable pour un objet sans
+Esquive (ESQ) au lieu des évasions de PTR, voir 6.6 ; 0.116 reste valable pour un objet sans
 évasion de PTR ni bonus de précision d20) ; `system.frequency` = `Static` pour un passif **et pour un Trait qui donne une
 Capacité** (c'est la Capacité qui porte la fréquence et le compteur) ; sinon la fréquence au
 format code (section 4), et le Trait porte lui-même son compteur.
@@ -115,7 +115,7 @@ sans lui (`item/feat/numbering.js`, `stripTraitNumber`).
 | Risky (mot-clé) | Contrecoup, Téméraire (le Talent, lui, reste Reckless) | `Reckless` |
 | jet de précision | jet d'attaque, jet de PRÉ | domaine `attack-roll` |
 | Précision (PRÉ) | PRÉ seule en début de phrase | `system.secondaryStats.precision` |
-| Évasion (ÉVA) | Esquive, ESQ | `system.secondaryStats.esquive` (clé interne inchangée) |
+| Esquive (ESQ) | Évasion, ÉVA | `system.secondaryStats.esquive` (clé interne inchangée) |
 | Modification de Statistique (MdS) | Combat Stage, Modificateur de Statistique, Modification de Stat | `system.stats.<stat>.stage` |
 | taux de critique | plage de critique, crit range | `critRange`, en points de d100 (voir 6.6) |
 | Coup Critique | crit, critique | issue `crit-hit` |
@@ -133,7 +133,7 @@ sans lui (`item/feat/numbering.js`, `stripTraitNumber`).
 | Vœu de Jirachi | voeu de Jirachi | `system.epopee.jirachiWish` |
 | super efficace | — | — |
 
-L'interface française (`static/lang/fr.json`) affiche « Évasion », « Moments d'Éclat » et
+L'interface française (`static/lang/fr.json`) affiche « Esquive », « Moments d'Éclat » et
 « Habileté » : les textes de règles emploient les mêmes termes.
 
 ### 3.1 Compétences (libellés `PTU.Skills`)
@@ -239,6 +239,26 @@ signale dans la discussion à l'application des dégâts.
   l'étiquette des modificateurs). Son option de jet est `effect:<nom>` : les préfixes `effect-` et
   `effet-` sont retirés (`BaseEffectPTU.rollOptionSlug`).
 
+### 5.1 Localisation : français et anglais
+
+**Règle (20/12/2026) : tout ce qu'un joueur voit dans Foundry existe en français et en anglais.**
+Interface : `static/lang/fr.json` et `static/lang/en.json`, toujours les deux, jamais de texte en
+dur dans un template ou un script. Contenu des compendiums (noms, descriptions, résumés) :
+
+- Les champs stockés (`name`, `system.*`) ne changent pas de langue : le slug, le Pokédex et les
+  liens en dépendent. Les deux langues vont dans `flags.pe.i18n.fr` et `flags.pe.i18n.en`, avec la
+  même forme que le document (`{ "name": …, "system": { "effect": …, "snippet": … } }`).
+- Chaque nouvel objet porte **au moins** `flags.pe.i18n.fr.name` et `flags.pe.i18n.en.name`. Noms
+  officiels : ceux des jeux (Poképédia / Bulbapedia) ; sinon une traduction fidèle au lexique
+  (section 3).
+- Une traduction automatique est signalée dans `flags.pe.i18nMachine` (`{ "names": ["en"],
+  "texts": ["fr.system.research.notes"] }`) ; retirer l'entrée une fois relue.
+- La langue affichée est celle du client (repli anglais pour une autre langue) :
+  `src/module/system/content-i18n.js`. Une modification faite dans une fiche va dans la langue
+  affichée. Les recherches (compendiums, objets, Quick Insert, navigateur de compendiums) trouvent
+  un objet par chacun de ses noms.
+- Table des noms de tous les packs : `scripts/i18n/names.json` (voir `scripts/i18n/README.md`).
+
 ---
 
 ## 6. Du texte à l'automatisation
@@ -276,7 +296,7 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | « +X à vos jets de compétence » (sans condition) | `FlatModifier` `skill-check` (**jamais `all`**, voir 6.5) |
 | « +X aux jets … liés à <situation> » | `FlatModifier` facultatif (6.3) |
 | « +X au jet de précision » (bonus durable : Talent passif, objet, posture) | `FlatModifier` `attack-roll` (ou `melee-attack`, `ranged-attack`, `self-attack`), ou `ActiveEffectLike` `system.secondaryStats.precision.mod.mod` ; X en points de d100 |
-| « +N MdS en Précision (PRÉ) / Évasion (ÉVA) » (Capacité, gain ponctuel d'un Talent, condition) | `ActiveEffectLike` `system.secondaryStats.precision.stage.mod` (ou `esquive.stage.mod`) = N : chaque MdS est un dé (6.6) |
+| « +N MdS en Précision (PRÉ) / Esquive (ESQ) » (Capacité, gain ponctuel d'un Talent, condition) | `ActiveEffectLike` `system.secondaryStats.precision.stage.mod` (ou `esquive.stage.mod`) = N : chaque MdS est un dé (6.6) |
 | « +X à vos jets de dégâts » | `FlatModifier` `damage-roll` |
 | « <Stat> divisée par 2 » | `ActiveEffectLike` `system.stats.<stat>.halved`, mode `add`, valeur 1 (chaque règle divise encore par 2) : la stat entière d'une attaque Puissante, le Fragment d'une Modérée et le Fragment de Vitesse se lisent sur la stat divisée |
 | Effet d'un statut qui dépend du résultat de son jet (« subit -20 à tous ses jets de compétence » sur Aucune à Moyenne) | `FlatModifier` sur la fiche du statut, prédicat `status:<slug>:<bande>` (clés des bandes dans `statuses/definitions.js`, ex. `status:paralysis:stuck`) : actif du jet qui donne ce résultat jusqu'au suivant |
@@ -286,7 +306,7 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | « +X à tous vos modes de déplacement » | `ActiveEffectLike` `system.modifiers.capabilities.all` |
 | « +X au taux de critique » | `ActiveEffectLike` `system.modifiers.critRange.mod` = X (points de d100) |
 | « +X en Initiative » | `ActiveEffectLike` `system.modifiers.initiative.mod` |
-| « +X en Évasion (ÉVA) » | `ActiveEffectLike` `system.secondaryStats.esquive.mod.mod` (les évasions de PTR ne sont pas lues) |
+| « +X en Esquive (ESQ) » | `ActiveEffectLike` `system.secondaryStats.esquive.mod.mod` (les évasions de PTR ne sont pas lues) |
 | « la difficulté des jets de précision contre lui augmente de X » | `FlatModifier` selector `evasion`, sur un Effet posé sur ce personnage |
 | « … pour tous vos Pokémon » (passif) | règle avec `"scope": "party"` (6.1) |
 | « ses Capacités EOT sont rechargées » | `ResetUses` `period: "eot"`, `itemTypes: ["move"]` (sur un Effet) |
@@ -347,7 +367,7 @@ Un effet « pour vos Pokémon » s'écrit donc :
 | `system.ac` / `damageBase` | `0` / `--` ; `--` / `--` si la Capacité ne doit pas pouvoir rater (pas de jet de précision : bouton « Utiliser », ex. Calmant) |
 | `system.frequency` | Section 4 (`Daily x3 - Trainer or Pokémon Action`…) |
 | `system.range` | `Self` si l'effet est sur soi ; sinon `Range 15` (portée standard d'une Capacité de Trait ou d'un ordre du Dresseur à un Pokémon ou un personnage), ou la portée du texte en mètres entiers |
-| `system.keywords` | `Soutien` si la cible est alliée : un personnage qui n'est pas ennemi du lanceur n'oppose pas son Évasion (ÉVA), un `ac 0` ne rate pas |
+| `system.keywords` | `Soutien` si la cible est alliée : un personnage qui n'est pas ennemi du lanceur n'oppose pas son Esquive (ESQ), un `ac 0` ne rate pas |
 | `system.rules` | `ApplyEffect` : `affects: "target"` + selector `{item\|id}-damage-received`, ou `affects: "origin"` + `{item\|id}-damage-dealt` pour soi |
 | `system.referenceEffect` | UUID de l'Effet appliqué (affichage ; le code ne l'applique pas une seconde fois) |
 | `system.source.value` | `PE` |
@@ -396,16 +416,16 @@ d20 `b` s'écrit `5b` (Migration116, `migration/d100.js`). Le texte suit la règ
 « sur 85+ », « Critical Hit on 17+ » → « Coup Critique sur 80+ ».
 
 Depuis le schéma 0.117, les évasions de PTR (`system.modifiers.evasion.physical / special / speed`)
-ne s'écrivent plus : le jet de précision ne lit que l'Évasion (ÉVA). « +1 Evasion » de PTR s'écrit
+ne s'écrivent plus : le jet de précision ne lit que l'Esquive (ESQ). « +1 Evasion » de PTR s'écrit
 `system.secondaryStats.esquive.mod.mod` +5 ; un effet qui touchait plusieurs évasions garde la plus
 haute de ses valeurs (Migration117, `convertItemEvasionToEsquive`). Le vérificateur signale tout
 chemin `system.modifiers.evasion.*`.
 
-Les MdS de Précision (PRÉ) et d'Évasion (ÉVA) ne s'ajoutent pas à la statistique : chacune est un
+Les MdS de Précision (PRÉ) et d'Esquive (ESQ) ne s'ajoutent pas à la statistique : chacune est un
 dé, comme les MdS des autres statistiques (1d4 jusqu'au niveau 20, 1d6 jusqu'au 40, 1d8 jusqu'au
 60, 1d10 jusqu'au 80, 1d12 au-delà), selon le niveau de celui qui les porte. Celles de Précision
-s'ajoutent au jet de précision (« 1d100 + 2d4 + 15 »), celles d'Évasion à sa difficulté. Le lancer
-de Poké Ball se résout de même : Précision (PRÉ) et ses dés contre CA 15 + Évasion (ÉVA) de la cible.
+s'ajoutent au jet de précision (« 1d100 + 2d4 + 15 »), celles d'Esquive à sa difficulté. Le lancer
+de Poké Ball se résout de même : Précision (PRÉ) et ses dés contre CA 15 + Esquive (ESQ) de la cible.
 Le « +1 Accuracy » de PTR est une MdS de Précision quand une Capacité ou un gain ponctuel le
 donne ; un bonus durable s'écrit ×5 sur la statistique (Migration118 pour les copies des acteurs).
 `system.modifiers.acBonus` ne s'écrit plus.
@@ -486,14 +506,16 @@ Le texte précise toujours la **durée** et, pour une cible, ce qui se passe **s
 
 1. Nom, ambiance, prérequis et effet séparés ; ambiance en dernier, en italique dans un `blockquote`.
 2. Prérequis au format 1.1.
-3. Termes et typographie conformes aux sections 2 et 3 (« Évasion (ÉVA) », jamais « Esquive »).
+3. Termes et typographie conformes aux sections 2 et 3 (« Esquive (ESQ) », jamais « Évasion (ÉVA) »).
 4. Chaque Capacité, Talent, Aptitude cité existe dans son compendium sous ce nom ; sinon le
    signaler (souvent : pas encore traduit).
 5. Chaque fréquence limitée est portée par la Capacité du Trait, ou par le Trait s'il n'en a pas.
 6. Chaque bonus situationnel est un modificateur facultatif (6.3) ; chaque bonus permanent est
    inconditionnel.
 7. Tout effet « sur vos Pokémon » passe par `"scope": "party"` ou un Effet (6.1).
-8. Valeurs sur le d100 (6.6), Évasion (ÉVA) et pas d'évasion de PTR, MdS de Précision pour une Capacité, `schema.version` 0.120.
+8. Valeurs sur le d100 (6.6), Esquive (ESQ) et pas d'évasion de PTR, MdS de Précision pour une Capacité, `schema.version` 0.120.
 9. `_id` et `slug` uniques ; `source` = `PE` ; portée `Range 15` par défaut.
 10. Traits numérotés (1.3), Classe sans numéro, en emplacement gratuit avec ses Traits classés par condition (1.2),
     Capacités de Trait en `Untyped` avec `flags.pe.traitClass` (6.4).
+11. Nom en français et en anglais dans `flags.pe.i18n` (5.1), et tout texte d'interface ajouté
+    dans `fr.json` **et** `en.json`.

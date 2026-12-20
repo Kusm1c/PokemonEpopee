@@ -1,0 +1,39 @@
+{
+  "_id": "l2ndtx1ONzj0kohL",
+  "_key": "!items!l2ndtx1ONzj0kohL",
+  "name": "Electric Surge",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvChampElec01"
+    },
+    {
+      "path": "system.referenceEffect",
+      "expect": "Compendium.pe.effects.Item.oMC7M6N3hUs3m1eG",
+      "set": ""
+    },
+    {
+      "path": "system.effect",
+      "expect": "The Field becomes Electrified, as if affected by the Move Electric Terrain, for one full round.",
+      "set": "<p>The Terrain becomes @UUID[Compendium.pe.effects.Item.peEnvChampElec01]{Electric} for 5 rounds, or 8 if the Pokémon holds a Terrain Extender. It replaces the Terrain in play.</p><p>Electric Terrain: on the ground, immune to Sleep; Electric-type Moves used from the ground +2 damage Combat Stages. (On the ground: not Flying-type, without the Levitate Capability, and not flying.)</p>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Le Champ devient @UUID[Compendium.pe.effects.Item.peEnvChampElec01]{Électrifié} pendant 5 tours, 8 si le Pokémon tient un Champ’Duit. Il remplace le Champ en jeu.</p><p>Champ Électrifié : au sol, immunisé au Sommeil ; Capacités Électrik lancées depuis le sol +2 MdS de dégâts. (Au sol : ni de type Vol, ni avec l'Aptitude Lévitation, ni en vol.)</p>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

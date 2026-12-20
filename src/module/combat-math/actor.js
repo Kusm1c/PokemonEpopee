@@ -32,10 +32,12 @@ function combatStages(actor, stat) {
  * @param {object} actor
  * @param {"atk"|"spatk"} stat
  * @param {number} level
+ * @param {number} [extra] MdS of damage from elsewhere (a Climat, a Champ: "+2 MdS de dégâts"
+ *   on a type), added to the stat's own before the -6..+6 limit
  * @returns {{slug: string, label: string, value: string, ignored: boolean}}
  */
-function stageDiceModifier(actor, stat, level) {
-    const stages = combatStages(actor, stat);
+function stageDiceModifier(actor, stat, level, extra = 0) {
+    const stages = clampStages(combatStages(actor, stat) + (Number(extra) || 0));
     const term = mdsTerm(level, stages);
     return {
         slug: `epopee-mds-${stat}`,

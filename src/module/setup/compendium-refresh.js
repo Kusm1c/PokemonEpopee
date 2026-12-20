@@ -101,6 +101,11 @@ async function applyUpdate({ item, current, latest, merged }, selected) {
     const data = selectedData(current, latest, merged, selected, { sluggify });
     if (!data) return false;
     await item.update(data, { diff: false, recursive: false });
+    // The names and texts in French and English follow the compendium (content-i18n.js).
+    const i18n = latest.flags?.pe?.i18n;
+    if (i18n && (selected.has("name") || selected.has("description"))) {
+        await item.update({ "flags.pe.i18n": foundry.utils.deepClone(i18n), "flags.pe.i18nMachine": latest.flags.pe.i18nMachine ?? [] });
+    }
     return true;
 }
 

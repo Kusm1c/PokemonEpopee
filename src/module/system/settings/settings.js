@@ -9,6 +9,9 @@ import { HomebrewSettings } from "./homebrew.js";
 import { MetagameSettings } from "./metagame.js";
 import { TypeSettings } from "./types.js";
 import { VariantSettings } from "./variant.js";
+import { registerDexSettings } from "../../apps/dex/shared-dex.js";
+import { registerSpeciesVisibilitySetting } from "../../apps/species-visibility/visibility.js";
+import { SpeciesVisibilityMenu } from "../../apps/species-visibility/menu.js";
 
 export function registerSettings() {
     // // game.settings.register("pe", "errata", {
@@ -262,6 +265,20 @@ export function registerSettings() {
         type: Number
     });
 
+    // Epopee: one Pokédex for the whole table, instead of one per Trainer.
+    registerDexSettings();
+
+    // Epopee: what players see of a species sheet before they scan the species.
+    game.settings.registerMenu("pe", "speciesVisibilityMenu", {
+        name: "PTU.Epopee.SpeciesVisibility.Name",
+        label: "PTU.Epopee.SpeciesVisibility.Label",
+        hint: "PTU.Epopee.SpeciesVisibility.MenuHint",
+        icon: "fas fa-eye-slash",
+        type: SpeciesVisibilityMenu,
+        restricted: true
+    });
+    registerSpeciesVisibilitySetting();
+
     game.settings.register("pe", "weatherEffects", {
         name: "Weather & Global Effects",
         scope: "world",
@@ -269,7 +286,7 @@ export function registerSettings() {
         default: [],
         type: Object,
         onChange: () => {
-            game.pe.weather.updateGameState();
+            game.pe.weather.onSettingChange();
         }
     });
 

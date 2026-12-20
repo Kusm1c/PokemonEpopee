@@ -1,0 +1,12 @@
+{
+  "_id": "DANp8m02Ocfv3esu",
+  "_key": "!items!DANp8m02Ocfv3esu",
+  "name": "Defog",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment-clear"
+    }
+  ]
+}

@@ -1,0 +1,905 @@
+{
+  "638": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 1,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Cobaltium est le chef des Épéistes. Son corps d'acier a protégé les Pokémon contre les humains lors d'une guerre ancienne. Il reste méfiant envers les humains et observe longtemps avant de faire confiance.",
+      "diet": "Il broute peu ; il absorbe surtout les minéraux des roches qu'il frotte de ses cornes.",
+      "care": "Il a besoin de grands espaces et de respect. Il ne suit que ceux qui protègent les Pokémon.",
+      "caution": "Il charge sans hésiter quiconque menace un Pokémon devant lui."
+    },
+    "en": {
+      "notes": "Cobalion is the leader of Swords of Justice. Its steel body protected the Pokémon from humans in an ancient war. It remains suspicious of humans and observes for a long time before trusting.",
+      "diet": "It grazes little; it absorbs mainly the minerals of the rocks that it rubs with its horns.",
+      "care": "It needs large spaces and respect. It only follows those who protect the Pokémon.",
+      "caution": "It is unhesitatingly charging anyone who threatens a Pokémon in front of it."
+    },
+    "machineEn": true
+  },
+  "639": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Terrakium a jadis détruit un château pour sauver les Pokémon prisonniers des flammes de la guerre. Il vit dans les montagnes rocheuses et garde un œil sur les plus faibles.",
+      "diet": "Il se nourrit d'herbe dure et de lichens de montagne.",
+      "care": "Il lui faut des reliefs à gravir et un rôle de protecteur.",
+      "caution": "Sa charge brise la roche. Il ne pardonne pas la maltraitance des Pokémon."
+    },
+    "en": {
+      "notes": "Terrakion once destroyed a castle to save Pokémon from the flames of war. It lives in the rocky mountains and keeps an eye on the weakest.",
+      "diet": "It feeds on hard grass and mountain lichens.",
+      "care": "It needs reliefs to climb and a role of protector.",
+      "caution": "Its load breaks the rock. It does not forgive the mistreatment of Pokémon."
+    },
+    "machineEn": true
+  },
+  "640": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": 0,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Viridium se déplace si vite dans les forêts qu'on croit voir un simple coup de vent. Ses cornes tranchent comme des lames. Il a protégé les Pokémon lors de la guerre ancienne aux côtés de Cobaltium et Terrakium.",
+      "diet": "Il se nourrit de feuilles tendres et de fruits sauvages.",
+      "care": "Il a besoin d'une forêt et de liberté de mouvement.",
+      "caution": "Ses cornes sont tranchantes : ne jamais l'approcher par surprise."
+    },
+    "en": {
+      "notes": "Virizion moves so fast in the forests that it is believed to see a simple gale. Its horns slice like blades. It protected the Pokémon during the ancient war alongside Cobalion and Terrakion.",
+      "diet": "It feeds on tender leaves and wild fruits.",
+      "care": "It needs a forest and freedom of movement.",
+      "caution": "Its horns are sharp: never approach it by surprise."
+    },
+    "machineEn": true
+  },
+  "641": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Boréas fait souffler des vents violents en volant sur son nuage. Les tempêtes qu'il crée renversent les maisons et dévastent les récoltes. Il se dispute souvent avec Fulguris.",
+      "diet": "Il ne se nourrit que de l'énergie des vents.",
+      "care": "Il a besoin d'un ciel ouvert et de mouvement.",
+      "caution": "Ses vents peuvent emporter un humain. Ne jamais le provoquer en altitude."
+    },
+    "en": {
+      "notes": "Tornadus blows strong winds while flying on its cloud. The storms it creates are knocking down homes and devastating crops. It often quarrels with Thundurus.",
+      "diet": "It only feeds on the energy of the winds.",
+      "care": "It needs an open sky and movement.",
+      "caution": "Its winds can carry a human. Never provoke it at altitude."
+    },
+    "machineEn": true
+  },
+  "642": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Fulguris lance des éclairs sur les plaines en volant sur son nuage. Il provoque des incendies de forêt et rivalise avec Boréas pour causer le plus de dégâts.",
+      "diet": "Il se nourrit de l'électricité des orages.",
+      "care": "Il a besoin d'orages réguliers.",
+      "caution": "Sa foudre frappe sans prévenir. Ne pas rester à découvert quand il passe."
+    },
+    "en": {
+      "notes": "Thundurus launches lightning on the plains while flying on its cloud. It causes forest fires and rivals Tornadus to cause the most damage.",
+      "diet": "It feeds on the electricity of storms.",
+      "care": "It needs regular thunderstorms.",
+      "caution": "Its lightning strikes without warning. Do not stay uncovered when it passes."
+    },
+    "machineEn": true
+  },
+  "643": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 1,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Reshiram incarne la vérité. Les légendes d'Unys racontent qu'il naquit, avec Zekrom, d'un dragon unique qui se scinda lorsque deux frères se disputèrent. Il prête sa force à qui cherche un monde de vérité, et sa queue produit une chaleur capable de modifier le climat.",
+      "diet": "Il ne mange pas ; il se nourrirait de la chaleur de sa propre flamme.",
+      "care": "Il ne suit qu'une personne dont la quête de vérité est sincère, et la quitte dès qu'elle ment.",
+      "caution": "Ses flammes embrasent tout ce qu'elles touchent. Ne jamais l'approcher en lui mentant."
+    },
+    "en": {
+      "notes": "Reshiram embodies the truth. The legends of Unys tell that it was born, with Zekrom, of a unique dragon who split when two brothers quarreled. It lends its strength to those who seek a world of truth, and its tail produces a heat capable of modifying the climate.",
+      "diet": "It does not eat; it would feed on the heat of its own flame.",
+      "care": "It follows only a person whose search for truth is sincere, and leaves her as soon as she lies.",
+      "caution": "Its flames burn everything it touches. Never approach it by lying to it."
+    },
+    "machineEn": true
+  },
+  "644": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 1,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Zekrom incarne l'idéal. Né du même dragon que Reshiram, il prête sa force à qui poursuit un idéal sincère. Sa queue produit de l'électricité, et il voyage caché dans les nuages d'orage qu'il crée.",
+      "diet": "Il ne mange pas ; il se nourrirait de l'électricité de sa propre queue.",
+      "care": "Il ne suit qu'une personne dont l'idéal est sincère, et l'abandonne si elle y renonce.",
+      "caution": "Ses éclairs rasent un village. Les orages qu'il traîne avec lui le précèdent de plusieurs heures."
+    },
+    "en": {
+      "notes": "Zekrom embodies the ideal. Born of the same dragon as Reshiram, it lends its strength to those who pursue a sincere ideal. Its tail produces electricity, and it travels hidden in the storm clouds it creates.",
+      "diet": "It does not eat; it would feed on the electricity of its own tail.",
+      "care": "It follows only a person whose ideal is sincere, and abandons it if it renounces it.",
+      "caution": "Its lightning strikes a village. The storms that it drags with it precede it by several hours."
+    },
+    "machineEn": true
+  },
+  "645": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": -1,
+      "response": 0,
+      "category": "amicable"
+    },
+    "fr": {
+      "notes": "Démétéros fait pousser les récoltes partout où il passe, et les fermiers le vénèrent comme un protecteur des champs. On dit qu'il calme Boréas et Fulguris quand leurs tempêtes deviennent trop violentes.",
+      "diet": "Il se nourrirait de l'énergie du sol qu'il fertilise.",
+      "care": "Il a besoin de terres vivantes et cultivées. Il s'apaise auprès de ceux qui travaillent la terre.",
+      "caution": "Il ne pardonne pas la destruction des récoltes et peut rendre une terre stérile."
+    },
+    "en": {
+      "notes": "Landorus grows crops wherever it goes, and the farmers worship it as a protector of the fields. It is said to calm Tornadus and Thundurus when their storms become too violent.",
+      "diet": "It would feed on the energy of the soil that it fertilizes.",
+      "care": "It needs living and cultivated land. It calms down with those who work the land.",
+      "caution": "It does not forgive the destruction of crops and can make a land barren."
+    },
+    "machineEn": true
+  },
+  "646": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Kyurem garde en lui une énergie glacée qui ne cesse de croître et de le ronger. Il serait ce qui reste du dragon originel dont naquirent Reshiram et Zekrom. Il vit au fond d'une grotte gelée et cherche à combler le vide de son corps.",
+      "diet": "Il ne mange pas ; il absorbe le froid.",
+      "care": "Il a besoin de froid et de solitude. Il ne supporte pas d'être dérangé.",
+      "caution": "Son souffle gèle un lac entier. Ne jamais l'approcher avec Reshiram ou Zekrom : il cherche à fusionner avec eux."
+    },
+    "en": {
+      "notes": "Kyurem keeps in it an icy energy that keeps growing and gnawing at it. It would be what remains of the original dragon from which Reshiram and Zekrom were born. It lives in the depths of a frozen cave and seeks to fill the emptiness of its body.",
+      "diet": "It does not eat; it absorbs the cold.",
+      "care": "It needs cold and solitude. It can't stand being disturbed.",
+      "caution": "Its breath freezes an entire lake. Never approach it with Reshiram or Zekrom: it seeks to merge with them."
+    },
+    "machineEn": true
+  },
+  "647": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 0,
+      "response": 1,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Keldeo court sur l'eau en projetant des jets sous ses sabots. Jeune, il a été formé par les Épéistes et cherche à prouver sa valeur. Il défie souvent des adversaires bien plus forts que lui.",
+      "diet": "Il broute l'herbe des berges et boit l'eau des sources.",
+      "care": "Il a besoin d'eau vive et de défis. Il mûrit au contact d'un Dresseur qui l'encourage sans le flatter.",
+      "caution": "Il accepte trop vite des combats perdus d'avance et peut entraîner son équipe avec lui."
+    },
+    "en": {
+      "notes": "Keldeo runs on the water throwing jets under its hooves. Young, it was trained by the Swords of Justice and seeks to prove its worth. It often defies opponents who are much stronger than it.",
+      "diet": "It eats grass from the banks and drinks water from the springs.",
+      "care": "It needs fresh water and challenges. It matures in contact with a Trainer who encourages it without flattering it.",
+      "caution": "It accepts early fights too quickly and can train its team with it."
+    },
+    "machineEn": true
+  },
+  "648": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": -2,
+      "response": -1,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Meloetta chante des mélodies qui touchent le cœur de ceux qui les entendent. Elle passe d'une forme chantante, gracieuse, à une forme dansante, faite pour le combat. Les compositeurs disent qu'elle est la source de leurs plus belles œuvres.",
+      "diet": "Elle mange des baies et boit le nectar des fleurs.",
+      "care": "Elle a besoin de musique et d'un public bienveillant. Le silence prolongé la rend triste.",
+      "caution": "Ses chants peuvent troubler ou endormir ceux qui les écoutent trop longtemps."
+    },
+    "en": {
+      "notes": "Meloetta sings melodies that touch the hearts of those who hear them. It goes from a singing form, graceful, to a dancing form, made for combat. The composers say that it is the source of their most beautiful works.",
+      "diet": "She eats berries and drinks nectar from flowers.",
+      "care": "She needs music and a caring audience. The prolonged silence makes her sad.",
+      "caution": "Its songs can disturb or put to sleep those who listen to them for too long."
+    },
+    "machineEn": true
+  },
+  "649": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Genesect est un Pokémon fossile vieux de trois cents millions d'années, ramené à la vie et modifié par une organisation qui lui a greffé un canon sur le dos. Il cherche un lieu où il pourrait vivre comme autrefois, sans y parvenir.",
+      "diet": "Il ne mange pas ; il se recharge à l'énergie solaire et électrique.",
+      "care": "Il a besoin d'un environnement stable et de patience. Il ne comprend pas le monde moderne.",
+      "caution": "Son canon peut raser un bâtiment. Il ne fait pas confiance aux humains et ouvre le feu s'il se sent capturé."
+    },
+    "en": {
+      "notes": "Genesect is a three hundred million-year-old fossil Pokémon, brought back to life and modified by an organization that grafted a cannon on its back. It is looking for a place where it could live as before, without achieving it.",
+      "diet": "It does not eat; it recharges with solar and electric energy.",
+      "care": "It needs a stable environment and patience. It does not understand the modern world.",
+      "caution": "Its cannon can raze a building. It does not trust humans and opens fire if it feels captured."
+    },
+    "machineEn": true
+  },
+  "716": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": -1,
+      "response": 0,
+      "category": "amicable"
+    },
+    "fr": {
+      "notes": "Xerneas partagerait l'éternité de la vie. Lorsque ses cornes brillent de sept couleurs, il partage sa force vitale avec tout ce qui l'entoure. Quand il arrive au bout de sa vie, il prend la forme d'un arbre et dort pendant mille ans.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin de nature et de vie autour de lui. Il s'éteint dans un lieu mort.",
+      "caution": "Sa présence est bienfaisante, mais elle attire ceux qui voudraient s'emparer de son pouvoir."
+    },
+    "en": {
+      "notes": "Xerneas would share the eternity of life. When its horns shine in seven colors, it shares its life force with everything around it. When it reaches the end of its life, it takes the shape of a tree and sleeps for a thousand years.",
+      "diet": "It doesn't eat.",
+      "care": "It needs nature and life around it. It died in a dead place.",
+      "caution": "Its presence is beneficent, but it attracts those who would seize its power."
+    },
+    "machineEn": true
+  },
+  "717": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Yveltal absorberait la vie des êtres qui l'entourent lorsqu'il déploie ses ailes. À la fin de sa vie, il se transforme en cocon et dort pendant des siècles. On dit que son réveil précède celui de Xerneas.",
+      "diet": "Il absorbe l'énergie vitale des êtres et des plantes.",
+      "care": "Personne ne garde Yveltal. Le côtoyer épuise ceux qui vivent près de lui.",
+      "caution": "Ses ailes déployées peuvent vider de sa vie une région entière. Ne jamais le réveiller."
+    },
+    "en": {
+      "notes": "Yveltal would absorb the life of the beings around it as it spreads its wings. At the end of its life, it turned into a cocoon and slept for centuries. It is said that its awakening precedes that of Xerneas.",
+      "diet": "It absorbs the vital energy of beings and plants.",
+      "care": "Nobody keeps Yveltal. The people around it are exhausting those who live near it.",
+      "caution": "Its spread wings can empty an entire region of its life. Never wake it up."
+    },
+    "machineEn": true
+  },
+  "718": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 2,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Zygarde veille sur l'écosystème. Il se divise en cellules et en noyaux dispersés à travers le monde, qui observent tout. Il ne se rassemble que lorsque l'équilibre est menacé, et prend alors une forme d'autant plus grande que la menace est grave.",
+      "diet": "Il se nourrit de l'énergie de la terre.",
+      "care": "Il a besoin de ses cellules et d'un écosystème sain. Il ne reste auprès d'un Dresseur que pour une raison qui le dépasse.",
+      "caution": "Il défend l'équilibre de l'écosystème à tout prix, y compris contre les humains."
+    },
+    "en": {
+      "notes": "Zygarde looks after the ecosystem. It is divided into cells and nuclei scattered throughout the world, which observe everything. It gathers only when the balance is threatened, and then takes on a form all the greater as the threat is serious.",
+      "diet": "It feeds on the energy of the earth.",
+      "care": "It needs its cells and a healthy ecosystem. It only stays with a Trainer for a reason that exceeds it.",
+      "caution": "It defends the balance of the ecosystem at all costs, including against humans."
+    },
+    "machineEn": true
+  },
+  "719": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": -1,
+      "response": -1,
+      "category": "gentle"
+    },
+    "fr": {
+      "notes": "Diancie serait née d'une mutation de Strassie. Elle crée des diamants en comprimant le carbone de l'air entre ses mains. On la dit princesse des Strassie, qu'elle protège dans leurs cavernes.",
+      "diet": "Elle se nourrit de minéraux.",
+      "care": "Elle a besoin de calme et d'une protection contre les voleurs de pierres précieuses.",
+      "caution": "Ses diamants attirent les convoitises. La montrer en public met son Dresseur en danger."
+    },
+    "en": {
+      "notes": "Diancie is believed to have been born from a Carbink mutation. She creates diamonds by compressing the carbon in the air between her hands. They call her Princess of the Carbinks, whom she protects in their caves.",
+      "diet": "It feeds on minerals.",
+      "care": "She needs calm and protection from gem thieves.",
+      "caution": "Its diamonds attract lusts. Showing her in public puts her Trainer at risk."
+    },
+    "machineEn": true
+  },
+  "720": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 0,
+      "response": -1,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Hoopa fait apparaître des objets ou des Pokémon à travers ses anneaux, en les volant ailleurs. Il adore les farces et collectionne tout ce qui brille. Sous sa forme Déchaînée, sa puissance déborde et il devient incontrôlable.",
+      "diet": "Il mange des beignets et des sucreries, qu'il fait apparaître par ses anneaux.",
+      "care": "Il a besoin d'attention et de jeux. Il faut lui fixer des limites claires.",
+      "caution": "Ses anneaux peuvent transporter n'importe quoi, n'importe où, y compris un humain. Sous sa forme Déchaînée, ne pas l'approcher."
+    },
+    "en": {
+      "notes": "Hoopa makes objects or Pokémon appear through its rings, stealing them elsewhere. It loves pranks and collects everything that shines. In its unchained form, its power overflows and it becomes uncontrollable.",
+      "diet": "It eats doughnuts and sweets, which it makes appear by its rings.",
+      "care": "It needs attention and games. We need to set clear boundaries for it.",
+      "caution": "Its rings can carry anything, anywhere, including a human. In its wild form, do not approach it."
+    },
+    "machineEn": true
+  },
+  "721": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Volcanion expulse de la vapeur par les bras de son dos, assez fort pour pulvériser une montagne. Il vit dans les montagnes isolées et se méfie profondément des humains, qu'il juge responsables du malheur des Pokémon.",
+      "diet": "Il absorbe la chaleur et l'eau des sources chaudes.",
+      "care": "Gagner sa confiance demande beaucoup de temps et de preuves de respect envers les Pokémon.",
+      "caution": "Sa vapeur détruit tout. Il ne pardonne pas qu'on maltraite un Pokémon devant lui."
+    },
+    "en": {
+      "notes": "Volcanion expels steam through the arms of its back, strong enough to pulverize a mountain. It lives in isolated mountains and is deeply suspicious of humans, whom it deems responsible for the misfortune of Pokémon.",
+      "diet": "It absorbs heat and water from hot springs.",
+      "care": "Earning your trust takes a lot of time and a lot of respect for Pokémon.",
+      "caution": "Its steam destroys everything. It does not forgive that a Pokémon is mistreated in front of it."
+    },
+    "machineEn": true
+  },
+  "785": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Tokorico est le gardien de Mele-Mele. Curieux et colérique, il défie les Dresseurs qu'il juge dignes, puis disparaît aussi vite qu'il est venu. Il rend sa protection à ceux qui respectent l'île.",
+      "diet": "Il se nourrit de l'énergie électrique qu'il génère lui-même.",
+      "care": "Il ne quitte son île que rarement et choisit lui-même ceux qu'il accompagne.",
+      "caution": "Son humeur change vite. Ses éclairs frappent sans avertissement."
+    },
+    "en": {
+      "notes": "Tapu Koko is the keeper of Melemele. Curious and angry, it defies the Trainers it deems worthy, then disappears as quickly as it came. It gives its protection to those who respect the island.",
+      "diet": "It feeds on the electrical energy it generates itself.",
+      "care": "It rarely leaves its island and chooses those it accompanies itself.",
+      "caution": "Its mood changes quickly. Its lightning strikes without warning."
+    },
+    "machineEn": true
+  },
+  "786": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 0,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Tokopiyon est la gardienne d'Akala. Elle répand des écailles lumineuses qui guérissent, mais sa curiosité innocente peut aussi blesser. Elle observe les humains sans les juger.",
+      "diet": "Elle se nourrit du parfum des fleurs.",
+      "care": "Elle a besoin de fleurs et d'un environnement apaisant.",
+      "caution": "Ses écailles guérissent à petite dose et rendent malade en excès."
+    },
+    "en": {
+      "notes": "Tapu Lele is Akala's guardian. She spreads bright scales that heal, but her innocent curiosity can also hurt. It observes humans without judging them.",
+      "diet": "It feeds on the scent of flowers.",
+      "care": "It needs flowers and a soothing environment.",
+      "caution": "Its scales heal in small doses and make sick in excess."
+    },
+    "machineEn": true
+  },
+  "787": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": 1,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Tokotoro est le gardien d'Ula-Ula. Il fait pousser les plantes autour de lui et arrache les arbres avec ses cornes en bois. Il reste indifférent aux humains.",
+      "diet": "Il se nourrit du parfum des plantes qu'il fait pousser.",
+      "care": "Il a besoin de terres fertiles.",
+      "caution": "Ses cornes brisent tout ce qui le gêne."
+    },
+    "en": {
+      "notes": "Tapu Bulu is the guardian of Ula-Ula. It grows the plants around it and rips up the trees with its wooden horns. It is indifferent to humans.",
+      "diet": "It feeds on the scent of the plants it grows.",
+      "care": "It needs fertile land.",
+      "caution": "Its horns break anything that bothers it."
+    },
+    "machineEn": true
+  },
+  "788": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": 0,
+      "response": 0,
+      "category": "wary"
+    },
+    "fr": {
+      "notes": "Tokopisco est la gardienne de Poni. Elle purifie l'eau et soigne les blessures. Elle se méfie des humains et peut piéger ceux qui menacent son île dans un brouillard qui égare.",
+      "diet": "Elle se nourrit de la pureté de l'eau.",
+      "care": "Elle a besoin d'eau claire.",
+      "caution": "Son brouillard peut égarer pendant des jours."
+    },
+    "en": {
+      "notes": "Tapu Fini is Poni's guardian. It purifies water and heals wounds. She is suspicious of humans and can trap those who threaten her island in a fog that leads astray.",
+      "diet": "It feeds on the purity of water.",
+      "care": "She needs clear water.",
+      "caution": "Its fog can go astray for days."
+    },
+    "machineEn": true
+  },
+  "789": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": -2,
+      "response": -2,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Cosmog est un être gazeux et fragile, venu d'un autre monde. Curieux et attachant, il ne sait pas se défendre et dépend entièrement de ceux qui le protègent.",
+      "diet": "Il absorbe la poussière de l'atmosphère.",
+      "care": "Il a besoin d'une protection constante.",
+      "caution": "Il peut se téléporter sans prévenir, souvent dans des endroits dangereux."
+    },
+    "en": {
+      "notes": "Cosmog is a gaseous and fragile being from another world. Curious and endearing, it does not know how to defend itself and depends entirely on those who protect it.",
+      "diet": "It absorbs dust from the atmosphere.",
+      "care": "It needs constant protection.",
+      "caution": "It can teleport without warning, often to dangerous places."
+    },
+    "machineEn": true
+  },
+  "790": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": -2,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Cosmovum ne bouge pas. Sa coquille est d'une dureté inégalée, et à l'intérieur, sa nouvelle forme se prépare lentement. On dit qu'il est un chaînon entre les mondes.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin d'un lieu calme, à l'abri.",
+      "caution": "Aucune. Il ne réagit pas."
+    },
+    "en": {
+      "notes": "Cosmoem is not moving. Its shell is of unparalleled hardness, and inside, its new shape is slowly being prepared. It is said to be a link between the worlds.",
+      "diet": "It doesn't eat.",
+      "care": "It needs a quiet, safe place.",
+      "caution": "None. It's not reacting."
+    },
+    "machineEn": true
+  },
+  "791": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 1,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Solgaleo, appelé la bête qui dévore le soleil, irradie une lumière intense. Il ouvrirait des passages vers d'autres mondes. On le vénère comme le messager du soleil.",
+      "diet": "Il absorbe la lumière.",
+      "care": "Il a besoin de soleil.",
+      "caution": "Son rayonnement aveugle."
+    },
+    "en": {
+      "notes": "Solgaleo, called the beast that devours the sun, radiates an intense light. It would open passages to other worlds. It is worshipped as the messenger of the sun.",
+      "diet": "It absorbs light.",
+      "care": "It needs the sun.",
+      "caution": "Its blind radiation."
+    },
+    "machineEn": true
+  },
+  "792": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": 1,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Lunala, appelée la bête qui appelle la lune, absorbe la lumière. Ses ailes déployées ressemblent à un croissant de lune. Elle ouvrirait des passages vers d'autres mondes.",
+      "diet": "Elle absorbe la lumière.",
+      "care": "Elle a besoin de nuits claires.",
+      "caution": "Son obscurité peut aspirer la lumière autour d'elle."
+    },
+    "en": {
+      "notes": "Lunala, called the beast that calls to the moon, absorbs the light. Its spread wings resemble a crescent moon. It would open passages to other worlds.",
+      "diet": "It absorbs light.",
+      "care": "She needs clear nights.",
+      "caution": "Her darkness can suck the light around her."
+    },
+    "machineEn": true
+  },
+  "793": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Zéroïd est une Ultra-Chimère venue d'un autre monde. Elle ressemble à une méduse transparente et semble animée d'une conscience mystérieuse. Elle se fixerait aux autres êtres et prendrait le contrôle de leur esprit.",
+      "diet": "On ignore comment elle se nourrit.",
+      "care": "Elle est imprévisible : la garder exige une vigilance de chaque instant.",
+      "caution": "Ne jamais la laisser toucher un être vivant. Ses victimes deviennent agressives et confuses."
+    },
+    "en": {
+      "notes": "Nihilego is an Ultra Beast from another world. She looks like a transparent jellyfish and seems animated by a mysterious consciousness. She would attach herself to other beings and take control of their minds.",
+      "diet": "We don't know how she feeds.",
+      "care": "It is unpredictable: keeping it requires vigilance every moment.",
+      "caution": "Never let it touch a living being. Its victims become aggressive and confused."
+    },
+    "machineEn": true
+  },
+  "794": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 1,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Mouscoto est une Ultra-Chimère dotée d'une force musculaire démesurée. Il exhibe ses muscles comme une démonstration et défie tout ce qui lui semble faible.",
+      "diet": "Il aspire la sève et les fluides par sa trompe.",
+      "care": "Il a besoin d'exercice et de défis permanents.",
+      "caution": "Sa force brise un camion. Il considère toute posture de défi comme une invitation au combat."
+    },
+    "en": {
+      "notes": "Buzzwole is an Ultra Beast with an outsized muscle strength. It exhibits its muscles as a demonstration and defies anything that seems weak to it.",
+      "diet": "It sucks the sap and fluids through its trunk.",
+      "care": "It needs exercise and permanent challenges.",
+      "caution": "Its strength breaks a truck. It sees any challenge posture as an invitation to fight."
+    },
+    "machineEn": true
+  },
+  "795": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 0,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Cancrelove est une Ultra-Chimère d'une élégance troublante. Elle refuse de toucher quoi que ce soit, comme si le monde entier était sale, et se déplace à une vitesse extrême.",
+      "diet": "Elle se nourrirait de nectar.",
+      "care": "Elle a besoin d'un environnement propre et d'espace.",
+      "caution": "Ses phéromones troublent l'esprit de ceux qui les respirent."
+    },
+    "en": {
+      "notes": "Pheromosa is an Ultra Beast of unsettling elegance. She refuses to touch anything, as if the whole world is dirty, and moves at an extreme speed.",
+      "diet": "She would eat nectar.",
+      "care": "It needs a clean environment and space.",
+      "caution": "Its pheromones disturb the mind of those who breathe them."
+    },
+    "machineEn": true
+  },
+  "796": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Câblifère est une Ultra-Chimère faite de câbles entrelacés. Elle produit une électricité intense et peut provoquer des pannes géantes. Ses mouvements sont saccadés et imprévisibles.",
+      "diet": "Elle absorbe l'électricité des centrales et des lignes.",
+      "care": "Elle a besoin d'une source électrique stable.",
+      "caution": "Ses décharges peuvent tuer. Elle s'attaque aux installations électriques."
+    },
+    "en": {
+      "notes": "Xurkitree is an Ultra Beast made of interwoven cables. It produces intense electricity and can cause giant outages. Its movements are jerky and unpredictable.",
+      "diet": "It absorbs electricity from power plants and lines.",
+      "care": "It needs a stable power source.",
+      "caution": "Its landfills can kill. She's attacking electrical installations."
+    },
+    "machineEn": true
+  },
+  "797": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": 0,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Bamboiselle est une Ultra-Chimère qui ressemble à une fusée. Elle se propulse en brûlant du gaz et peut monter très haut dans le ciel. Malgré sa masse, elle vole avec aisance.",
+      "diet": "Elle absorberait des gaz.",
+      "care": "Elle a besoin d'espace et d'un ciel dégagé.",
+      "caution": "Ses propulseurs brûlent tout derrière elle."
+    },
+    "en": {
+      "notes": "Celesteela is an Ultra Beast that looks like a rocket. It propels itself by burning gas and can rise very high in the sky. Despite its mass, it flies with ease.",
+      "diet": "It would absorb gas.",
+      "care": "It needs space and a clear sky.",
+      "caution": "Her engines burn everything behind her."
+    },
+    "machineEn": true
+  },
+  "798": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Katagami est une Ultra-Chimère faite d'une matière semblable au papier. Malgré sa légèreté, ses bords tranchent le métal.",
+      "diet": "On ignore comment elle se nourrit.",
+      "care": "Elle a besoin d'un environnement sec.",
+      "caution": "Ses bords tranchent n'importe quoi. Elle frappe avant qu'on la voie."
+    },
+    "en": {
+      "notes": "Kartana is an Ultra Beast made of a paper-like material. Despite its lightness, its edges slice the metal.",
+      "diet": "We don't know how she feeds.",
+      "care": "It needs a dry environment.",
+      "caution": "Its edges cut anything. She knocks before one see her."
+    },
+    "machineEn": true
+  },
+  "799": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Engloutyran est une Ultra-Chimère qui dévore tout : arbres, rochers, bâtiments. Sa faim est insatiable et ne laisse derrière lui qu'un désert.",
+      "diet": "Il mange absolument tout.",
+      "care": "Il est presque impossible de le nourrir assez.",
+      "caution": "Il peut dévorer un humain. Ne jamais se tenir devant sa gueule."
+    },
+    "en": {
+      "notes": "Guzzlord is an Ultra Beast that devours everything: trees, rocks, buildings. Its hunger is insatiable and leaves behind only a desert.",
+      "diet": "It eats absolutely everything.",
+      "care": "It is almost impossible to feed it enough.",
+      "caution": "It can eat a human. Never stand in front of its mouth."
+    },
+    "machineEn": true
+  },
+  "800": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Necrozma est un être de lumière privé de sa lumière. Il cherche à la retrouver en absorbant celle des autres. Il aurait vécu sous terre pendant des millénaires, et peut fusionner avec Solgaleo ou Lunala.",
+      "diet": "Il absorbe la lumière.",
+      "care": "Il a besoin de lumière, mais l'absorbe avec avidité.",
+      "caution": "Il cherche à s'emparer de Solgaleo et de Lunala. Sa forme Ultra est d'une puissance sans égale."
+    },
+    "en": {
+      "notes": "Necrozma is a being of light deprived of its light. It tries to find her by absorbing the others. It is believed to have lived underground for millennia, and can merge with Solgaleo or Lunala.",
+      "diet": "It absorbs light.",
+      "care": "It needs light, but absorbs it with avidity.",
+      "caution": "It tries to capture Solgaleo and Lunala. Its Ultra shape is of unparalleled power."
+    },
+    "machineEn": true
+  },
+  "801": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": -1,
+      "response": -1,
+      "category": "amicable"
+    },
+    "fr": {
+      "notes": "Magearna est un Pokémon artificiel construit il y a cinq cents ans. Son âme est un cœur mécanique appelé Âme-Cœur. Elle comprend les humains et leur est d'une grande fidélité.",
+      "diet": "Elle ne mange pas.",
+      "care": "Elle a besoin d'entretien mécanique régulier et d'affection.",
+      "caution": "Son Âme-Cœur peut être convoitée par des personnes malhonnêtes."
+    },
+    "en": {
+      "notes": "Magearna is an artificial Pokémon built five hundred years ago. Its soul is a mechanical heart called Soul-Heart. She understands humans and is very loyal to them.",
+      "diet": "She doesn't eat.",
+      "care": "She needs regular mechanical maintenance and affection.",
+      "caution": "Its Soul-Heart can be coveted by dishonest people."
+    },
+    "machineEn": true
+  },
+  "802": {
+    "behavior": {
+      "temperament": -2,
+      "disposition": 0,
+      "response": -1,
+      "category": "wary"
+    },
+    "fr": {
+      "notes": "Marshadow vit caché dans l'ombre des autres. Il les suit sans se montrer, imite leurs gestes et apprend ainsi leurs techniques, au point de pouvoir les surpasser. On le dit gardien des ombres, et rares sont ceux qui l'ont vu en pleine lumière.",
+      "diet": "On ignore comment il se nourrit ; on ne l'a jamais vu manger.",
+      "care": "Il a besoin d'ombre et de solitude. Il s'attache à un Dresseur en vivant dans son ombre plutôt qu'à ses côtés.",
+      "caution": "Il copie les mouvements de son adversaire et les retourne contre lui. Une lumière vive le fait fuir."
+    },
+    "en": {
+      "notes": "Marshadow lives hidden in the shadows of others. It follows them without showing itself, imitates their gestures and thus learns their techniques, to the point of being able to surpass them. It is said to be the guardian of the shadows, and few have seen it in full light.",
+      "diet": "We don't know how it feeds; one've never seen it eat.",
+      "care": "It needs shade and solitude. It attaches itself to a Trainer by living in its shadow rather than by its side.",
+      "caution": "It copies its opponent’s movements and turns them against it. A bright light makes it flee."
+    },
+    "machineEn": true
+  },
+  "803": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 0,
+      "response": 0,
+      "category": "curious"
+    },
+    "fr": {
+      "notes": "Vémini est une Ultra-Chimère joueuse et affectueuse, que certains comparent à un enfant. Il crache un poison collant qui brille et s'accroche volontiers à ceux qui l'acceptent. Dans son monde d'origine, il vivrait en colonies.",
+      "diet": "Il se nourrit de poison, qu'il stocke dans son aiguillon.",
+      "care": "Il a besoin d'attention et de jeux. Il s'attriste vite s'il est délaissé.",
+      "caution": "Son poison est dangereux pour les humains : ses jeux peuvent mal tourner. Laver toute trace de sa salive."
+    },
+    "en": {
+      "notes": "Poipole is a playful and affectionate Ultra Beast, which some compare to a child. It spits out a sticky poison that shines and gladly clings to those who accept it. In its home world, it would live in colonies.",
+      "diet": "It feeds on poison, which it stores in its sting.",
+      "care": "It needs attention and games. It is saddened if it is abandoned.",
+      "caution": "Its poison is dangerous to humans: its games can go wrong. Wash all traces of its saliva."
+    },
+    "machineEn": true
+  },
+  "804": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Mandrillon est l'évolution de Vémini. Il vole à une vitesse prodigieuse et crache par son aiguillon un poison capable de dissoudre la roche. Son comportement reste celui d'un être fier et territorial.",
+      "diet": "Il se nourrit de poison.",
+      "care": "Il a besoin de liberté et d'espace aérien.",
+      "caution": "Son poison peut tuer. Il fond sur ceux qui le défient, depuis très haut."
+    },
+    "en": {
+      "notes": "Naganadel is the evolution of Poipole. It flies at a prodigious speed and spits out a poison by its sting capable of dissolving the rock. Its behavior remains that of a proud and territorial being.",
+      "diet": "It feeds on poison.",
+      "care": "It needs freedom and airspace.",
+      "caution": "Its poison can kill. It is based on those who challenge it, from a very high point."
+    },
+    "machineEn": true
+  },
+  "805": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 2,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Ama-Ama est une Ultra-Chimère faite de pierres empilées. Chaque pierre est un être vivant, et l'ensemble forme une muraille qui se déplace. Lorsqu'une pierre est délogée, les autres s'agitent jusqu'à ce qu'elle retrouve sa place.",
+      "diet": "Il se nourrirait de minéraux, que chaque pierre absorbe pour elle-même.",
+      "care": "Il a besoin de stabilité et d'un terrain plat.",
+      "caution": "Ses pierres peuvent s'effondrer sur ceux qui l'attaquent. Le démanteler le rend furieux."
+    },
+    "en": {
+      "notes": "Stakataka is an Ultra Beast made of stacked stones. Each stone is a living being, and the whole forms a wall that moves. When a stone is dislodged, the others move until it finds its place.",
+      "diet": "It would feed on minerals, which each stone absorbs for itself.",
+      "care": "It needs stability and flat ground.",
+      "caution": "Its stones can collapse on those who attack it. Dismantling it makes it furious."
+    },
+    "machineEn": true
+  },
+  "806": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Pierroteknik est une Ultra-Chimère qui ressemble à un clown. Il fait exploser sa tête pour attaquer, puis la reforme aussitôt. Il semble aimer surprendre et effrayer son public.",
+      "diet": "On ignore comment il se nourrit ; il semble absorber l'énergie de ses propres explosions.",
+      "care": "Il a besoin d'un public et d'espace dégagé pour ses explosions.",
+      "caution": "Ses explosions sont imprévisibles et peuvent déclencher des incendies."
+    },
+    "en": {
+      "notes": "Blacephalon is an Ultra Beast that looks like a clown. It explodes its head to attack, then immediately reformes it. It seems to like to surprise and frighten its audience.",
+      "diet": "It is not known how it feeds; it seems to absorb energy from its own explosions.",
+      "care": "It needs an audience and free space for its explosions.",
+      "caution": "Its explosions are unpredictable and can trigger fires."
+    },
+    "machineEn": true
+  },
+  "807": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Zeraora se déplace à la vitesse de l'éclair. Il génère de l'électricité qu'il fait courir sur son corps comme une armure, et frappe de ses griffes chargées. Il vit seul et se méfie des humains.",
+      "diet": "Il absorbe l'électricité des orages et des installations.",
+      "care": "Il a besoin d'espace et d'une source électrique. Sa confiance se gagne lentement.",
+      "caution": "Ses griffes électriques traversent les protections. Il frappe avant même qu'on l'ait vu bouger."
+    },
+    "en": {
+      "notes": "Zeraora moves at lightning speed. It generates electricity that it runs on its body like armor, and hits its loaded claws. It lives alone and is suspicious of humans.",
+      "diet": "It absorbs electricity from storms and installations.",
+      "care": "It needs space and an electrical source. Its confidence is slowly gaining.",
+      "caution": "Its electric claws run through the protections. It's hitting before one even saw it move."
+    },
+    "machineEn": true
+  },
+  "808": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": -1,
+      "response": -1,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Meltan est fait de métal liquide. Il absorbe le métal pour grandir et se déplace en groupes qui peuvent dévorer des installations entières. Un écrou sur sa tête retient son corps liquide.",
+      "diet": "Il mange du métal, en particulier le fer.",
+      "care": "Il a besoin d'un apport régulier de métal et de compagnie de ses semblables.",
+      "caution": "Il ronge les objets métalliques : ne pas le laisser près d'outils ou d'équipements."
+    },
+    "en": {
+      "notes": "Meltan is made of liquid metal. It absorbs metal to grow and moves in groups that can devour entire installations. A nut on its head holds its liquid body.",
+      "diet": "It eats metal, especially iron.",
+      "care": "It needs a steady supply of metal and companionship from its fellows.",
+      "caution": "It eats away at metal objects: do not leave it near tools or equipment."
+    },
+    "machineEn": true
+  },
+  "809": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Melmetal est né de la fusion de nombreux Meltan. Il frappe avec ses poings de métal liquide, qu'il peut projeter comme des boulets. Les légendes disent qu'il était vénéré par les peuples anciens qui travaillaient le métal.",
+      "diet": "Il mange du métal, en grande quantité.",
+      "care": "Il a besoin de beaucoup de métal et d'espace.",
+      "caution": "Ses poings écrasent tout. Il est très lent, mais ses coups portent loin."
+    },
+    "en": {
+      "notes": "Melmetal was born from the merger of many Meltans. It strikes with its fists of liquid metal, which it can throw like balls. Legends say that it was revered by the ancient peoples who worked metal.",
+      "diet": "It eats metal in large quantities.",
+      "care": "It needs a lot of metal and space.",
+      "caution": "Its fists crush everything. It is very slow, but its blows are far away."
+    },
+    "machineEn": true
+  }
+}

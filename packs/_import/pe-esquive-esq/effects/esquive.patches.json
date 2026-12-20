@@ -1,0 +1,342 @@
+[
+ {
+  "_id": "0zUf2fY6a4H2dyXS",
+  "_key": "!items!0zUf2fY6a4H2dyXS",
+  "name": "Évasion -10",
+  "_ops": [
+   {
+    "path": "name",
+    "expect": "Évasion -10",
+    "set": "Esquive -10"
+   },
+   {
+    "path": "system.effect",
+    "expect": "<p>Évasion (ÉVA) -10 : la difficulté des jets de précision contre ce personnage diminue d'autant.</p>",
+    "set": "<p>Esquive (ESQ) -10 : la difficulté des jets de précision contre ce personnage diminue d'autant.</p>"
+   },
+   {
+    "path": "flags.pe.i18n.fr.name",
+    "expect": "Évasion -10",
+    "set": "Esquive -10"
+   }
+  ]
+ },
+ {
+  "_id": "2hOqQJ1n8z6UPYwa",
+  "_key": "!items!2hOqQJ1n8z6UPYwa",
+  "name": "Effect: Arcane Enforcement",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "+1 Def CS, +1 Sp.Def CS, Évasion (ÉVA) +10",
+    "set": "+1 Def CS, +1 Sp.Def CS, Esquive (ESQ) +10"
+   }
+  ]
+ },
+ {
+  "_id": "4xDmk34vaAEEZ9qi",
+  "_key": "!items!4xDmk34vaAEEZ9qi",
+  "name": "Effect: Shelter",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "+1 Def CS, +1 Sp.Def CS, Évasion (ÉVA) +10",
+    "set": "+1 Def CS, +1 Sp.Def CS, Esquive (ESQ) +10"
+   }
+  ]
+ },
+ {
+  "_id": "62RHRRQy95VDenV0",
+  "_key": "!items!62RHRRQy95VDenV0",
+  "name": "Effect: Shadow Mist",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Évasion (ÉVA) -10",
+    "set": "Esquive (ESQ) -10"
+   }
+  ]
+ },
+ {
+  "_id": "93cE7dCUpOcBP4ci",
+  "_key": "!items!93cE7dCUpOcBP4ci",
+  "name": "Effect: Cone of Force",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Évasion (ÉVA) -10",
+    "set": "Esquive (ESQ) -10"
+   }
+  ]
+ },
+ {
+  "_id": "B5dNUIb1u2nz14T4",
+  "_key": "!items!B5dNUIb1u2nz14T4",
+  "name": "Effect: Shrinkable",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "While Shrunken, a Pokémon may not perform Trainer or Pokémon Actions except to return to normal size, and gains a +20 bonus to Évasion (ÉVA).",
+    "set": "While Shrunken, a Pokémon may not perform Trainer or Pokémon Actions except to return to normal size, and gains a +20 bonus to Esquive (ESQ)."
+   }
+  ]
+ },
+ {
+  "_id": "C5YgcvxK8CyqLXji",
+  "_key": "!items!C5YgcvxK8CyqLXji",
+  "name": "Effect: Inspired",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Inspired Pokémon gain a +5 bonus to Évasion (ÉVA) and +2 to Save Checks. ",
+    "set": "Inspired Pokémon gain a +5 bonus to Esquive (ESQ) and +2 to Save Checks. "
+   }
+  ]
+ },
+ {
+  "_id": "EvuwQUS2zC8pLW1e",
+  "_key": "!items!EvuwQUS2zC8pLW1e",
+  "name": "Évasion +5",
+  "_ops": [
+   {
+    "path": "name",
+    "expect": "Évasion +5",
+    "set": "Esquive +5"
+   },
+   {
+    "path": "system.effect",
+    "expect": "<p>Évasion (ÉVA) +5 : la difficulté des jets de précision contre ce personnage augmente d'autant.</p>",
+    "set": "<p>Esquive (ESQ) +5 : la difficulté des jets de précision contre ce personnage augmente d'autant.</p>"
+   },
+   {
+    "path": "flags.pe.i18n.fr.name",
+    "expect": "Évasion +5",
+    "set": "Esquive +5"
+   }
+  ]
+ },
+ {
+  "_id": "NLLlGOUIm42a4Ifr",
+  "_key": "!items!NLLlGOUIm42a4Ifr",
+  "name": "Effect: Invisible",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "While Invisible, you gain a +20 to Évasion (ÉVA) and may not perform Attacks. ",
+    "set": "While Invisible, you gain a +20 to Esquive (ESQ) and may not perform Attacks. "
+   }
+  ]
+ },
+ {
+  "_id": "R0EiIRvMNmY77vhW",
+  "_key": "!items!R0EiIRvMNmY77vhW",
+  "name": "Effect: G-Max Tartness",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Évasion (ÉVA) -5",
+    "set": "Esquive (ESQ) -5"
+   }
+  ]
+ },
+ {
+  "_id": "SgiJbGy3r8sNvZOt",
+  "_key": "!items!SgiJbGy3r8sNvZOt",
+  "name": "Ordre : Résilience",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Un Ordre Résilient augmente l'Évasion (ÉVA) de +5 et les jets de statut de +10.",
+    "set": "Un Ordre Résilient augmente l'Esquive (ESQ) de +5 et les jets de statut de +10."
+   }
+  ]
+ },
+ {
+  "_id": "WhF3JNuRUGCCx4Xt",
+  "_key": "!items!WhF3JNuRUGCCx4Xt",
+  "name": "Effect: Shadow Meld",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Gengar receives a +4 Bonus to Stealth rolls and +5 to its Évasion (ÉVA)",
+    "set": "Gengar receives a +4 Bonus to Stealth rolls and +5 to its Esquive (ESQ)"
+   }
+  ]
+ },
+ {
+  "_id": "c7ZNDXTlYlsS6RNW",
+  "_key": "!items!c7ZNDXTlYlsS6RNW",
+  "name": "Effect: Snow Cloak (Hail)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains an extra +5 Évasion (ÉVA) while in Hail or snowy terrain. \n\n@UUID[Compendium.pe.abilities.Item.XGOKQvMtgXTgrckF]",
+    "set": "The user gains an extra +5 Esquive (ESQ) while in Hail or snowy terrain. \n\n@UUID[Compendium.pe.abilities.Item.XGOKQvMtgXTgrckF]"
+   }
+  ]
+ },
+ {
+  "_id": "ciADvbrPLkN1ZMKb",
+  "_key": "!items!ciADvbrPLkN1ZMKb",
+  "name": "Effect: Sweet Scent",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Évasion (ÉVA) -10",
+    "set": "Esquive (ESQ) -10"
+   }
+  ]
+ },
+ {
+  "_id": "dchJyUBRJ6WVuOi1",
+  "_key": "!items!dchJyUBRJ6WVuOi1",
+  "name": "Évasion -5",
+  "_ops": [
+   {
+    "path": "name",
+    "expect": "Évasion -5",
+    "set": "Esquive -5"
+   },
+   {
+    "path": "system.effect",
+    "expect": "<p>Évasion (ÉVA) -5 : la difficulté des jets de précision contre ce personnage diminue d'autant.</p>",
+    "set": "<p>Esquive (ESQ) -5 : la difficulté des jets de précision contre ce personnage diminue d'autant.</p>"
+   },
+   {
+    "path": "flags.pe.i18n.fr.name",
+    "expect": "Évasion -5",
+    "set": "Esquive -5"
+   }
+  ]
+ },
+ {
+  "_id": "dvdW23rD3i0jBRye",
+  "_key": "!items!dvdW23rD3i0jBRye",
+  "name": "Effect: Mudslide",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Évasion (ÉVA) -5",
+    "set": "Esquive (ESQ) -5"
+   }
+  ]
+ },
+ {
+  "_id": "dyk9GIGBhVo3NGGZ",
+  "_key": "!items!dyk9GIGBhVo3NGGZ",
+  "name": "Effect: Inflated",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "When Inflated, Pokémon gain a -5 Penalty to Évasion (ÉVA), but become Blocking Terrain; you may not target through an Inflated Pokemon",
+    "set": "When Inflated, Pokémon gain a -5 Penalty to Esquive (ESQ), but become Blocking Terrain; you may not target through an Inflated Pokemon"
+   }
+  ]
+ },
+ {
+  "_id": "fRleASN88UKiuYYY",
+  "_key": "!items!fRleASN88UKiuYYY",
+  "name": "Effet: Voile Sable (Tempête de Sable)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "L'utilisateur gagne +5 en Évasion (ÉVA) sous la Tempête de Sable ou terrain sableux. \n\n@UUID[Compendium.pe.abilities.Item.Ewr9Oh7DddMKcWLZ]",
+    "set": "L'utilisateur gagne +5 en Esquive (ESQ) sous la Tempête de Sable ou terrain sableux. \n\n@UUID[Compendium.pe.abilities.Item.Ewr9Oh7DddMKcWLZ]"
+   }
+  ]
+ },
+ {
+  "_id": "mHxISV2xM8XfmSIJ",
+  "_key": "!items!mHxISV2xM8XfmSIJ",
+  "name": "Effect: Sage's Wards (Safeguard)",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Safeguard: +5 Évasion (ÉVA)",
+    "set": "Trigger: An ally activates one of your Moves with the Blessing Keyword.\nEffect: The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after the Blessing and the attack that triggered it are resolved.\n- Safeguard: +5 Esquive (ESQ)"
+   }
+  ]
+ },
+ {
+  "_id": "o6ScOYInR7tlYlA9",
+  "_key": "!items!o6ScOYInR7tlYlA9",
+  "name": "Effect: Splash",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Splash +10 Évasion (ÉVA)",
+    "set": "Splash +10 Esquive (ESQ)"
+   }
+  ]
+ },
+ {
+  "_id": "pMSied2gA79y0msm",
+  "_key": "!items!pMSied2gA79y0msm",
+  "name": "Effect: Stardust Crunch",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "Évasion (ÉVA) -5",
+    "set": "Esquive (ESQ) -5"
+   }
+  ]
+ },
+ {
+  "_id": "peInitSpritz0001",
+  "_key": "!items!peInitSpritz0001",
+  "name": "Effet : Spritz Spray",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "<p>+5 en Initiative et Évasion (ÉVA) +5 pendant 5 manches.</p>",
+    "set": "<p>+5 en Initiative et Esquive (ESQ) +5 pendant 5 manches.</p>"
+   }
+  ]
+ },
+ {
+  "_id": "vBiex63aqzArKYpm",
+  "_key": "!items!vBiex63aqzArKYpm",
+  "name": "Évasion +10",
+  "_ops": [
+   {
+    "path": "name",
+    "expect": "Évasion +10",
+    "set": "Esquive +10"
+   },
+   {
+    "path": "system.effect",
+    "expect": "<p>Évasion (ÉVA) +10 : la difficulté des jets de précision contre ce personnage augmente d'autant.</p>",
+    "set": "<p>Esquive (ESQ) +10 : la difficulté des jets de précision contre ce personnage augmente d'autant.</p>"
+   },
+   {
+    "path": "flags.pe.i18n.fr.name",
+    "expect": "Évasion +10",
+    "set": "Esquive +10"
+   }
+  ]
+ },
+ {
+  "_id": "wKlB25Mu17lmwpKB",
+  "_key": "!items!wKlB25Mu17lmwpKB",
+  "name": "Effect: Hidden",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "While Hidden, you gain a +10 to Évasion (ÉVA) against single target attacks.",
+    "set": "While Hidden, you gain a +10 to Esquive (ESQ) against single target attacks."
+   }
+  ]
+ },
+ {
+  "_id": "wRtj45jcqtCRKdv5",
+  "_key": "!items!wRtj45jcqtCRKdv5",
+  "name": "Effect: Minimize",
+  "_ops": [
+   {
+    "path": "system.effect",
+    "expect": "The user gains 20 Évasion (ÉVA), and the user's size is lowered to Small for the remainder of the Encounter",
+    "set": "The user gains 20 Esquive (ESQ), and the user's size is lowered to Small for the remainder of the Encounter"
+   }
+  ]
+ }
+]

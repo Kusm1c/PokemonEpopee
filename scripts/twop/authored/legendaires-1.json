@@ -1,0 +1,738 @@
+{
+  "_comment": "Légendaires et fabuleux sans notes de recherche sur The World of Pokémon : notes, alimentation, soins, précautions et comportement écrits pour Pokémon Épopée (lore des jeux, neutre vis-à-vis de la campagne). Anglais traduit automatiquement (à relire). Clé = numéro national ; s'applique à toutes les formes du numéro qui n'ont pas de notes.",
+  "144": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": 1,
+      "response": -1,
+      "category": "distrustful"
+    },
+    "fr": {
+      "notes": "Artikodin ne vit que là où l'air est assez froid pour geler l'humidité qu'il exhale. Son vol abaisse la température si vite que des cristaux de glace se forment dans son sillage, ce qui permet de suivre sa trajectoire des heures après son passage.",
+      "diet": "On ne l'a jamais vu se nourrir. Les rares témoins le décrivent buvant l'eau de fonte des glaciers.",
+      "care": "Il ne supporte ni la chaleur ni les endroits clos. Un Dresseur doit lui garantir un accès régulier à la haute montagne ou à un climat polaire.",
+      "caution": "Son souffle gèle la peau en quelques secondes. Ne jamais le suivre dans une tempête de neige : il s'en sert pour semer ses poursuivants."
+    },
+    "en": {
+      "notes": "Articuno lives only where the air is cold enough to freeze the moisture it exhales. Its flight lowers the temperature so quickly that ice crystals form in its wake, allowing it to follow its trajectory hours after its passage.",
+      "diet": "No one has ever seen it feed. The few witnesses describe it drinking meltwater from glaciers.",
+      "care": "It does not tolerate heat or enclosed areas. A Trainer must guarantee regular access to the high mountains or a polar climate.",
+      "caution": "Its breath freezes the skin in a few seconds. Never follow it in a snowstorm: it uses it to sow its pursuers."
+    },
+    "machineEn": true
+  },
+  "145": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Électhor niche au cœur des orages et recharge son corps à chaque éclair. Ses plumes crépitent en permanence ; quand il bat des ailes, l'air sent l'ozone et les appareils électriques à proximité tombent en panne.",
+      "diet": "Il se nourrit avant tout d'électricité : foudre, centrales, lignes à haute tension.",
+      "care": "Il a besoin d'orages ou d'une source d'électricité puissante. Privé de charge, il devient irritable et ses plumes perdent leur éclat.",
+      "caution": "Le toucher sans protection isolante revient à toucher la foudre. Il défend violemment les zones orageuses qu'il considère comme les siennes."
+    },
+    "en": {
+      "notes": "Zapdos nestles in the heart of thunderstorms and recharges its body with each flash. Its feathers crackle constantly; when it flaps its wings, the air smells of ozone and nearby electrical appliances break down.",
+      "diet": "It feeds primarily on electricity: lightning, power plants, high-voltage lines.",
+      "care": "It needs thunderstorms or a powerful source of electricity. Deprived of charge, it becomes irritable and its feathers lose their luster.",
+      "caution": "Touch without insulating protection is like touching lightning. It violently defends the stormy areas it considers its own."
+    },
+    "machineEn": true
+  },
+  "146": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Sulfura vit près des volcans actifs. Ses ailes de flammes ne brûlent pas ce qu'il choisit d'épargner, mais il suffit d'un battement en colère pour embraser une forêt. Les légendes en font un oiseau qui annonce le printemps en réchauffant la terre.",
+      "diet": "Il absorbe la chaleur du magma et des feux de forêt. On l'a vu gober des braises.",
+      "care": "Il lui faut un foyer de chaleur intense. Il dépérit sous la pluie prolongée et doit pouvoir s'abriter.",
+      "caution": "Ses flammes déclenchent des incendies : ne jamais l'approcher dans une forêt sèche. Une source de feu artificielle peut l'attirer et l'agacer."
+    },
+    "en": {
+      "notes": "Moltres lives near active volcanoes. Its wings of flame do not burn what it chooses to spare, but it only takes an angry beat to set a forest ablaze. Legends make it a bird that heralds spring by warming the earth.",
+      "diet": "It absorbs heat from magma and forest fires. We've seen it gobble up embers.",
+      "care": "It needs an intense heat source. It withers in the prolonged rain and must be able to shelter.",
+      "caution": "Its flames set off fires: never approach it in a dry forest. An artificial fire source can attract and annoy it."
+    },
+    "machineEn": true
+  },
+  "150": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Créé en laboratoire, Mewtwo a la puissance psychique la plus brute jamais mesurée. Il comprend le langage humain et le méprise souvent. Il vit isolé, dans des grottes ou des ruines, et use de sa télépathie pour écarter les curieux bien avant qu'ils n'arrivent.",
+      "diet": "Il mange peu et peut s'en passer longtemps en puisant dans ses réserves psychiques.",
+      "care": "Il exige d'être traité en égal. Aucun ordre ne le fait obéir : seule une confiance construite sur la durée permet de travailler avec lui.",
+      "caution": "Il lit les intentions. Le menacer, le tromper ou chercher à l'enfermer provoque une riposte psychique d'une violence extrême."
+    },
+    "en": {
+      "notes": "Created in the laboratory, Mewtwo has the most raw psychic power ever measured. It understands human language and often despises it. It lives in isolation, in caves or ruins, and uses its telepathy to keep the curious away long before they arrive.",
+      "diet": "It eats little and can do without it for a long time by drawing on its psychic reserves.",
+      "care": "It demands to be treated as equal. No order makes it obey: only a trust built over time allows to work with it.",
+      "caution": "It reads the intentions. Threatening it, deceiving it or seeking to lock it up provokes a psychic response of extreme violence."
+    },
+    "machineEn": true
+  },
+  "151": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": -2,
+      "response": -2,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Mew porterait le code génétique de tous les Pokémon. Joueur et curieux, il se rend invisible à volonté et ne se montre qu'à ceux dont le cœur lui plaît. Les rares observations sérieuses le situent dans des forêts tropicales inexplorées.",
+      "diet": "Il grignote des baies et des fruits, surtout sucrés, et chaparde volontiers dans les sacs des voyageurs.",
+      "care": "Il s'ennuie vite : il lui faut du jeu, de l'espace et de la liberté. Le retenir de force le fait disparaître.",
+      "caution": "Il n'est pas dangereux en soi, mais ses farces peuvent l'être : illusions, objets déplacés, voyageurs égarés."
+    },
+    "en": {
+      "notes": "Mew would carry the genetic code of all Pokémon. Player and curious, it makes itself invisible at will and shows itself only to those whose heart it likes. The few serious observations place it in unexplored tropical forests.",
+      "diet": "It nibbles berries and fruits, especially sweet ones, and pilfers gladly in travelers' bags.",
+      "care": "It gets bored quickly: it needs play, space and freedom. Holding it by force makes it disappear.",
+      "caution": "It is not dangerous in itself, but its pranks can be: illusions, misplaced objects, lost travelers."
+    },
+    "machineEn": true
+  },
+  "243": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": 1,
+      "response": -1,
+      "category": "distrustful"
+    },
+    "fr": {
+      "notes": "Raikou parcourt le monde à la vitesse de l'éclair. Son rugissement fait trembler l'air comme le tonnerre, et les nuages d'orage dans son dos ne le quittent jamais. On le dit né de la foudre qui frappa une tour en flammes.",
+      "diet": "Il se recharge à la foudre et mange rarement. On l'a vu chasser de petits Pokémon en un seul bond.",
+      "care": "Il a besoin de courir. Enfermé, il devient dangereux pour lui-même et pour les autres.",
+      "caution": "Il fuit à une vitesse impossible à suivre. Acculé, il lâche des décharges capables de tuer un humain."
+    },
+    "en": {
+      "notes": "Raikou travels the world at lightning speed. Its roar makes the air tremble like thunder, and the storm clouds behind it never leave. It is said to have been born of the lightning that struck a tower in flames.",
+      "diet": "It recharges with lightning and rarely eats. We've seen it hunt small Pokémon in a single hop.",
+      "care": "It needs to run. Locked up, it becomes dangerous to itself and to others.",
+      "caution": "It fled at a speed impossible to follow. Accused, it drops dumps capable of killing a human."
+    },
+    "machineEn": true
+  },
+  "244": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": 1,
+      "response": -1,
+      "category": "distrustful"
+    },
+    "fr": {
+      "notes": "Entei porte en lui la chaleur du magma. Chaque fois qu'il rugit, un volcan entrerait en éruption quelque part. Il court sans cesse, et les pistes qu'il laisse sont des traînées de cendres encore chaudes.",
+      "diet": "Il se nourrit de chaleur et de minéraux brûlants ; il chasse rarement.",
+      "care": "Il lui faut des terres chaudes et de longues courses. Il supporte mal l'humidité.",
+      "caution": "Le sol se fend et s'embrase sous ses pas. Ne pas camper sur une piste de cendres fraîches : il repasse souvent par les mêmes chemins."
+    },
+    "en": {
+      "notes": "Entei carries the warmth of magma in it. Every time it roars, a volcano would erupt somewhere. It runs incessantly, and the tracks it leaves are still hot ash trails.",
+      "diet": "It feeds on heat and hot minerals; it rarely hunts.",
+      "care": "It needs warm land and long runs. It can't handle the humidity.",
+      "caution": "The ground splits and ignites under its steps. Do not camp on a trail of fresh ash: it often goes through the same paths."
+    },
+    "machineEn": true
+  },
+  "245": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": -1,
+      "response": -1,
+      "category": "gentle"
+    },
+    "fr": {
+      "notes": "Suicune court sur l'eau et la purifie à son passage. On dit qu'il incarne les vents du nord. Il se montre parfois près des sources les plus pures, mais disparaît dès qu'on fait un pas vers lui.",
+      "diet": "Il boit l'eau des sources et semble ne rien manger d'autre.",
+      "care": "Il a besoin d'eau claire. Un environnement pollué l'affaiblit et l'attriste visiblement.",
+      "caution": "Il n'attaque presque jamais, mais le poursuivre sur un lac ou une rivière est le meilleur moyen de s'y noyer."
+    },
+    "en": {
+      "notes": "Suicune runs over the water and purifies it as it passes. It is said to embody the north winds. It sometimes shows up near the purest sources, but disappears as soon as one take a step towards it.",
+      "diet": "It drinks water from the springs and seems to eat nothing else.",
+      "care": "It needs clean water. A polluted environment weakens and visibly saddens it.",
+      "caution": "It almost never attacks, but chasing it over a lake or river is the best way to drown in it."
+    },
+    "machineEn": true
+  },
+  "249": {
+    "behavior": {
+      "temperament": -2,
+      "disposition": 0,
+      "response": -1,
+      "category": "wary"
+    },
+    "fr": {
+      "notes": "Lugia vit dans les fosses océaniques, loin de tout, parce que sa puissance est trop grande pour le monde d'en haut : un simple battement d'ailes peut provoquer une tempête. Il remonte à la surface lorsque les mers sont déséquilibrées.",
+      "diet": "Il se nourrit de plancton et de minéraux des profondeurs. Il peut jeûner pendant des années.",
+      "care": "Il a besoin des grands fonds et du calme. Le garder hors de l'océan n'est pas envisageable.",
+      "caution": "Ne jamais le provoquer en mer : ses ailes soulèvent des vagues capables de couler un navire."
+    },
+    "en": {
+      "notes": "Lugia lives in oceanic pits, far from everything, because its power is too great for the world above: a simple flapping of wings can cause a storm. It rises to the surface when the seas are unbalanced.",
+      "diet": "It feeds on plankton and minerals from the depths. It can fast for years.",
+      "care": "It needs deep funds and calm. Keeping it out of the ocean is not possible.",
+      "caution": "Never provoke it at sea: its wings raise waves capable of sinking a ship."
+    },
+    "machineEn": true
+  },
+  "250": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": 0,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Ho-Oh vole sans relâche autour du monde. Ses plumes reflètent la lumière en un arc-en-ciel, et voir l'une d'elles serait un présage de bonheur. Les légendes lui prêtent le pouvoir de rendre la vie aux morts.",
+      "diet": "Il se nourrirait de la lumière du soleil et des fruits des cimes.",
+      "care": "Il ne reste nulle part. On ne le garde pas : on l'accompagne, quand il le veut bien.",
+      "caution": "Il juge les cœurs. Ceux qui le cherchent par cupidité ne le trouvent jamais ou s'en repentent."
+    },
+    "en": {
+      "notes": "Ho-Oh flies relentlessly around the world. Its feathers reflect the light in a rainbow, and to see one of them would be an omen of happiness. Legends give it the power to restore life to the dead.",
+      "diet": "It would feed on the light of the sun and the fruits of the peaks.",
+      "care": "There's nowhere left. We don't keep it; one accompany it when it wants.",
+      "caution": "It judges hearts. Those who seek it out of greed never find it or repent of it."
+    },
+    "machineEn": true
+  },
+  "251": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": -2,
+      "response": -2,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Celebi voyage à travers le temps. Il apparaît dans les forêts saines, et sa présence garantit qu'elles le resteront. Certains voyageurs perdus disent l'avoir suivi pour se retrouver dans une forêt qui n'existait plus depuis des siècles.",
+      "diet": "Il boit la rosée et se nourrit de l'énergie des arbres anciens.",
+      "care": "Il lui faut une forêt vivante. Loin des arbres, il s'étiole très vite.",
+      "caution": "Le suivre au hasard peut faire sortir du temps présent. Ne jamais abattre un arbre ancien en sa présence."
+    },
+    "en": {
+      "notes": "Celebi travels through time. It appears in healthy forests, and its presence ensures that they will remain so. Some lost travelers say they followed it to find themselves in a forest that had not existed for centuries.",
+      "diet": "It drinks dew and feeds on the energy of ancient trees.",
+      "care": "It needs a living forest. Far from the trees, it fades very quickly.",
+      "caution": "Following it at random can take you out of the present time. Never cut down an ancient tree in its presence."
+    },
+    "machineEn": true
+  },
+  "377": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 2,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Regirock est fait de roches assemblées par une force inconnue. Les points sur son visage forment un langage ancien, le braille. Il a été scellé dans des ruines il y a des millénaires et ne bouge que si l'on brise ce sceau.",
+      "diet": "Il ne mange pas. Il remplace les pierres abîmées de son corps par celles qu'il trouve.",
+      "care": "Il a besoin de roches et de calme. Il ne comprend pas les humains mais respecte ceux qui l'ont réveillé.",
+      "caution": "Il défend son sanctuaire jusqu'à la destruction. Ne pas toucher aux inscriptions des ruines sans en comprendre le sens."
+    },
+    "en": {
+      "notes": "Regirock is made of rocks assembled by an unknown force. The dots on its face form an ancient language, Braille. It was sealed in ruins thousands of years ago and only moves if you break that seal.",
+      "diet": "It doesn't eat. It replaces the damaged stones of its body with those it finds.",
+      "care": "It needs rocks and calm. It does not understand humans but respects those who have awakened it.",
+      "caution": "It defends its sanctuary until destruction. Do not touch the inscriptions of the ruins without understanding the meaning."
+    },
+    "machineEn": true
+  },
+  "378": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 2,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Regice est sculpté dans une glace née à l'ère glaciaire, si froide qu'elle ne fond pas même dans la lave. Il dort dans un sanctuaire scellé et s'éveille au premier bruit inconnu.",
+      "diet": "Il ne mange pas. Il entretient sa glace en absorbant le froid ambiant.",
+      "care": "Il lui faut un froid intense. Il se ternit et ralentit sous un climat tempéré.",
+      "caution": "Son contact gèle instantanément. Il ne fait aucune différence entre un curieux et un pillard."
+    },
+    "en": {
+      "notes": "Regice is carved from ice born in the Ice Age, so cold that it doesn’t even melt in lava. It sleeps in a sealed sanctuary and awakens at the first unknown noise.",
+      "diet": "It doesn't eat. It maintains its ice by absorbing the ambient cold.",
+      "care": "It needs an intense cold. It tarnishes and slows down in a temperate climate.",
+      "caution": "Its contact freezes instantly. It makes no difference between a curious and a pilgrim."
+    },
+    "machineEn": true
+  },
+  "379": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 2,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Registeel est fait d'un métal inconnu, plus dur que tout alliage, mais d'une souplesse étonnante. Il a été scellé dans un sanctuaire souterrain. Les chercheurs pensent qu'il a été façonné et non qu'il est né.",
+      "diet": "Il ne mange pas. On l'a vu absorber des minerais métalliques.",
+      "care": "Il s'adapte à presque tout, mais reste lié à son sanctuaire et à ceux qui l'ont éveillé.",
+      "caution": "Aucune arme ordinaire ne l'entame. Il frappe sans relâche tant qu'il perçoit une menace."
+    },
+    "en": {
+      "notes": "Registeel is made of an unknown metal, harder than any alloy, but surprisingly flexible. It was sealed in an underground sanctuary. Researchers believe that it was shaped, not that it was born.",
+      "diet": "It doesn't eat. We've seen it absorb metal ores.",
+      "care": "It adapts to almost everything, but remains bound to its sanctuary and to those who have awakened it.",
+      "caution": "No ordinary weapon starts it. It strikes relentlessly as long as it perceives a threat."
+    },
+    "machineEn": true
+  },
+  "380": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": -1,
+      "response": -1,
+      "category": "amicable"
+    },
+    "fr": {
+      "notes": "Latias est intelligente et sensible aux émotions. Son duvet réfracte la lumière et la rend invisible ; elle peut aussi projeter des images dans l'esprit de ceux qu'elle apprécie. Elle vit en couple ou en petit groupe avec Latios.",
+      "diet": "Elle mange des baies et des fruits, et adore les sucreries des humains.",
+      "care": "Elle a besoin de confiance et de douceur. Elle comprend les humains et répond mal à la brutalité.",
+      "caution": "Elle fuit le moindre geste hostile. Ses illusions peuvent égarer un groupe entier."
+    },
+    "en": {
+      "notes": "Latias is intelligent and sensitive to emotions. Her down refracts the light and makes it invisible; she can also project images into the minds of those she appreciates. She lives in a couple or in a small group with Latios.",
+      "diet": "She eats berries and fruits, and loves human sweets.",
+      "care": "She needs confidence and gentleness. She understands humans and responds poorly to brutality.",
+      "caution": "She shuns any hostile gesture. Its illusions can lead an entire group astray."
+    },
+    "machineEn": true
+  },
+  "381": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": -1,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Latios ne se montre qu'aux cœurs sincères. Il replie ses bras pour voler plus vite qu'un avion de ligne. Comme Latias, il peut partager ce qu'il voit avec les êtres auxquels il fait confiance.",
+      "diet": "Il se nourrit de baies et de fruits, surtout en altitude.",
+      "care": "Il a besoin de grands espaces aériens. Il protège Latias et les siens avant tout.",
+      "caution": "Il défend Latias sans hésiter. Ne jamais menacer un groupe où elle se trouve."
+    },
+    "en": {
+      "notes": "Latios shows itself only to sincere hearts. It folds its arms to fly faster than an airliner. Like Latias, it can share what it sees with the beings it trusts.",
+      "diet": "It feeds on berries and fruits, especially at altitude.",
+      "care": "It needs large air spaces. It protects Latias and its family above all else.",
+      "caution": "It defends Latias without hesitation. Never threaten a group where she is."
+    },
+    "machineEn": true
+  },
+  "382": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Kyogre aurait étendu les océans en provoquant des pluies diluviennes. Il dort dans une fosse sous-marine et ne se réveille que pour affronter Groudon. Quand il s'éveille, les tempêtes suivent.",
+      "diet": "Il se nourrit de l'énergie de la mer. Il peut rester endormi pendant des siècles.",
+      "care": "Personne ne garde Kyogre. Le réveiller met en danger des régions entières.",
+      "caution": "Ses pluies inondent les terres en quelques heures. Ne jamais le mettre face à Groudon."
+    },
+    "en": {
+      "notes": "Kyogre is said to have extended the oceans by causing heavy rains. It sleeps in an underwater pit and only wakes up to face Groudon. When it wakes up, the storms follow.",
+      "diet": "It feeds on the energy of the sea. It can stay asleep for centuries.",
+      "care": "Nobody's keeping Kyogre. Waking it up puts entire regions at risk.",
+      "caution": "Its rains flood the land within hours. Never put it in front of Groudon."
+    },
+    "machineEn": true
+  },
+  "383": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Groudon aurait soulevé les continents en asséchant les eaux. Il dort dans le magma et ne s'éveille que pour affronter Kyogre. Sa chaleur évapore les lacs et fend la roche.",
+      "diet": "Il se nourrit de l'énergie du magma.",
+      "care": "Personne ne garde Groudon. Le réveiller provoque des sécheresses et des éruptions.",
+      "caution": "Le sol devient brûlant autour de lui. Ne jamais le mettre face à Kyogre."
+    },
+    "en": {
+      "notes": "Groudon would have lifted the continents by drying up the waters. It sleeps in the magma and only wakes up to face Kyogre. Its heat evaporates the lakes and splits the rock.",
+      "diet": "It feeds on the energy of magma.",
+      "care": "No one is keeping Groudon. Waking it causes droughts and eruptions.",
+      "caution": "The ground is burning around it. Never put it in front of Kyogre."
+    },
+    "machineEn": true
+  },
+  "384": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Rayquaza vit dans la couche d'ozone et ne descend que lorsque Kyogre et Groudon s'affrontent. Il se nourrit des météorites qu'il intercepte. On le dit plus vieux que les deux autres.",
+      "diet": "Il se nourrit de l'eau et des particules de l'atmosphère, et des météorites.",
+      "care": "Il ne touche jamais terre longtemps. On ne le garde pas : on le convainc, parfois.",
+      "caution": "Il ne tolère aucune présence dans son ciel. Les aéronefs qui s'approchent trop sont abattus."
+    },
+    "en": {
+      "notes": "Rayquaza lives in the ozone layer and only descends when Kyogre and Groudon clash. It feeds on the meteorites it intercepts. It is said to be older than the other two.",
+      "diet": "It feeds on water and particles from the atmosphere, and meteorites.",
+      "care": "It never touches the ground for long. We don’t keep it: one convince it sometimes.",
+      "caution": "It does not tolerate any presence in its sky. Aircraft approaching too close are shot down."
+    },
+    "machineEn": true
+  },
+  "385": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": -2,
+      "response": -2,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Jirachi dort mille ans et ne s'éveille que sept jours. Pendant ce temps, il exaucerait les vœux écrits sur les étiquettes de sa tête. Son troisième œil absorbe l'énergie des comètes.",
+      "diet": "Il ne mange pas ; il se nourrit de l'énergie d'une comète.",
+      "care": "Éveillé, il a besoin de compagnie et de chaleur humaine. Il retombe ensuite dans son sommeil.",
+      "caution": "Son vœu le plus puissant consume ses forces. Abuser de lui l'épuise."
+    },
+    "en": {
+      "notes": "Jirachi sleeps a thousand years and only wakes up seven days. Meanwhile, it would grant the vows written on the labels of its head. The third eye absorbs energy from comets.",
+      "diet": "It does not eat; it feeds on the energy of a comet.",
+      "care": "Awake, it needs company and human warmth. Then it falls back into its sleep.",
+      "caution": "Its strongest wish consumes its strength. Abusing it exhausts it."
+    },
+    "machineEn": true
+  },
+  "386": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Deoxys serait né d'un virus spatial muté par un laser. Son cristal central sert de cerveau et lui permet de changer de forme selon la situation. Il revient régulièrement près des lieux où tombent les météorites.",
+      "diet": "Il absorbe l'énergie lumineuse et les minéraux spatiaux.",
+      "care": "Il observe longtemps avant d'interagir. Il comprend la logique mieux que les émotions.",
+      "caution": "Il change de forme en plein combat. Ses rayons psychiques traversent les blindages."
+    },
+    "en": {
+      "notes": "Deoxys was born from a space virus mutated by a laser. Its central crystal serves as the brain and allows it to change shape depending on the situation. It regularly returns to the places where meteorites fall.",
+      "diet": "It absorbs light energy and space minerals.",
+      "care": "It watches for a long time before interacting. It understands logic better than emotions.",
+      "caution": "It changes form in the middle of a fight. Its psychic rays cross the shields."
+    },
+    "machineEn": true
+  },
+  "480": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": 0,
+      "response": -1,
+      "category": "wary"
+    },
+    "fr": {
+      "notes": "Créhelf serait l'être du savoir, l'un des trois esprits des lacs. Il dort au fond d'une caverne sous son lac et garde les yeux fermés : croiser son regard effacerait la mémoire. On lui attribue le don qui permet aux humains de comprendre et de résoudre les problèmes.\n\nIl ne sort presque jamais, et les rares témoins l'ont vu flotter immobile, comme plongé dans une réflexion sans fin.",
+      "diet": "Il ne semble pas manger. On le croit nourri par l'eau et le calme de son lac.",
+      "care": "Il a besoin de silence et de son lac. Éloigné trop longtemps, il s'affaiblit et devient distant.",
+      "caution": "Ne jamais chercher à lui ouvrir les yeux. Ceux qui l'ont fait disent avoir perdu le souvenir de journées entières."
+    },
+    "en": {
+      "notes": "Uxie would be the being of knowledge, one of the three spirits of the lakes. It sleeps at the bottom of a cave under its lake and keeps its eyes closed: crossing its gaze would erase its memory. It is credited with the gift that enables humans to understand and solve problems.\n\nIt almost never goes out, and the few witnesses have seen it float motionless, as if immersed in endless reflection.",
+      "diet": "It doesn't seem to be eating. It is believed to be nourished by the water and the calm of its lake.",
+      "care": "It needs silence and its lake. Staying away for too long, it weakens and becomes distant.",
+      "caution": "Never try to open its eyes. Those who have done so say they have lost the memory of whole days."
+    },
+    "machineEn": true
+  },
+  "481": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": -1,
+      "response": -1,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Créfollet serait l'être de l'émotion. Contrairement aux deux autres esprits des lacs, il quitte souvent le sien pour survoler le monde, et ses passages laissent derrière lui une impression de joie ou de chagrin inexpliqués.\n\nOn raconte que quiconque le touche sans son accord éprouve pendant trois jours une tristesse profonde, et que celui qu'il touche de lui-même se sent comblé.",
+      "diet": "Il ne semble pas manger.",
+      "care": "Il a besoin de liberté et de contacts. Il s'attache aux personnes sincères et s'ennuie avec les autres.",
+      "caution": "Le toucher sans son accord bouleverse les émotions. Il disparaît si on cherche à le retenir."
+    },
+    "en": {
+      "notes": "Mspirit would be the being of emotion. Unlike the other two lake spirits, it often leaves its own to fly over the world, and its passages leave behind an impression of unexplained joy or grief.\n\nIt is said that anyone who touches it without its consent experiences for three days a deep sadness, and that the one it touches of itself feels fulfilled.",
+      "diet": "It doesn't seem to be eating.",
+      "care": "It needs freedom and contacts. It cares about sincere people and gets bored with others.",
+      "caution": "Touching without its consent upsets emotions. It disappears if one try to hold it back."
+    },
+    "machineEn": true
+  },
+  "482": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 1,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Créfadet serait l'être de la volonté. Il dort au fond de son lac et ne se lève que lorsqu'il faut défendre l'équilibre du monde. Il est le plus combatif des trois esprits des lacs.\n\nOn dit que celui qui lui fait du mal perdrait en un jour toute volonté d'agir.",
+      "diet": "Il ne semble pas manger.",
+      "care": "Il a besoin de son lac et de défis à sa mesure. Il respecte les Dresseurs déterminés.",
+      "caution": "Le blesser vide l'agresseur de sa volonté. Il protège son lac avec acharnement."
+    },
+    "en": {
+      "notes": "Azelf would be the being of the will. It sleeps at the bottom of its lake and only rises when it is necessary to defend the balance of the world. It is the most combative of the three lake spirits.\n\nIt is said that whoever harms it would lose in one day all will to act.",
+      "diet": "It doesn't seem to be eating.",
+      "care": "It needs its lake and challenges to its measure. It respects the determined Trainers.",
+      "caution": "Injuring it empties the aggressor of its will. It protects its lake with determination."
+    },
+    "machineEn": true
+  },
+  "483": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 1,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Dialga gouverne le temps. Les mythes de Sinnoh disent que le temps s'est mis à couler à sa naissance et que chaque battement de son cœur le fait avancer. Il vit dans une dimension à part et ne se manifeste que lorsque le temps lui-même est menacé.\n\nAutour de lui, les horloges s'emballent ou s'arrêtent, et les témoins racontent avoir vu des fleurs éclore et faner en un instant.",
+      "diet": "Il ne mange pas.",
+      "care": "Personne ne garde Dialga. Le côtoyer longtemps altère le cours du temps autour de soi.",
+      "caution": "Sa colère peut figer ou accélérer le temps sur une région entière. Ne jamais le mettre face à Palkia."
+    },
+    "en": {
+      "notes": "Dialga governs time. Sinnoh myths say that time began to flow at birth and that every beat of its heart moves it forward. It lives in a dimension apart and only manifests itself when time itself is threatened.\n\nAround it, the clocks are racing or stopping, and witnesses say they saw flowers bloom and fade in an instant.",
+      "diet": "It doesn't eat.",
+      "care": "Nobody keeps Dialga. Being around it for a long time alters the course of time around you.",
+      "caution": "Its anger can freeze or accelerate time over an entire region. Never put it in front of Palkia."
+    },
+    "machineEn": true
+  },
+  "484": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 1,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Palkia gouverne l'espace. Les mythes disent que chacune de ses respirations stabilise l'espace. Il vit dans une dimension parallèle et n'en sort que lorsque l'espace est menacé.\n\nPrès de lui, les distances se trompent : un pas peut couvrir un mètre ou une lieue, et les chemins se replient sur eux-mêmes.",
+      "diet": "Il ne mange pas.",
+      "care": "Personne ne garde Palkia. Le côtoyer tord les distances autour de soi.",
+      "caution": "Sa colère déchire l'espace. Ne jamais le mettre face à Dialga."
+    },
+    "en": {
+      "notes": "Palkia governs space. Myths say that each of its breaths stabilizes space. It lives in a parallel dimension and comes out of it only when space is threatened.\n\nNear it, the distances are wrong: a step can cover a meter or a league, and the paths fold on themselves.",
+      "diet": "It doesn't eat.",
+      "care": "No one is keeping Palkia. It distorts the distances around you.",
+      "caution": "Its anger is tearing up the space. Never put it in front of Dialga."
+    },
+    "machineEn": true
+  },
+  "485": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Heatran vit dans les cavernes des volcans. Son sang bouillonne comme du magma, et ses pattes en forme de croix lui permettent de marcher aux parois et aux plafonds. Il ne quitte le cœur du volcan que lorsque celui-ci se refroidit.",
+      "diet": "Il se nourrit de magma et de minéraux en fusion.",
+      "care": "Il lui faut un foyer volcanique. Ailleurs, son corps refroidit et il s'affaiblit.",
+      "caution": "Son corps fait fondre l'acier. Il défend son volcan sans relâche contre tout intrus."
+    },
+    "en": {
+      "notes": "Heatran lives in the caverns of volcanoes. Its blood boils like magma, and its legs in the shape of a cross allow it to walk on walls and ceilings. It only leaves the heart of the volcano when it cools.",
+      "diet": "It feeds on magma and molten minerals.",
+      "care": "It needs a volcanic home. Elsewhere, its body cools and it weakens.",
+      "caution": "Its body melts steel. It defends its volcano relentlessly against any intruder."
+    },
+    "machineEn": true
+  },
+  "486": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 1,
+      "response": 2,
+      "category": "watchful"
+    },
+    "fr": {
+      "notes": "Regigigas aurait tiré les continents avec des cordes pour leur donner leur place. Il dort sous forme de statue dans un sanctuaire et met longtemps à s'éveiller. Les légendes en font le créateur de Regirock, Regice et Registeel.\n\nIl ne retrouve sa pleine force qu'après plusieurs instants de combat, mais rien ne lui résiste ensuite.",
+      "diet": "Il ne mange pas.",
+      "care": "Il a besoin de ses créations près de lui pour retrouver toute sa force.",
+      "caution": "Lent à démarrer, il est irrésistible une fois éveillé. Ne pas compter sur sa lenteur pour fuir."
+    },
+    "en": {
+      "notes": "Regigigas would have pulled the continents with ropes to give them their place. It sleeps in the form of a statue in a sanctuary and takes a long time to awaken. Legends make it the creator of Regirock, Regice and Registeel.\n\nIt only regains its full strength after several moments of fighting, but nothing resists it afterwards.",
+      "diet": "It doesn't eat.",
+      "care": "It needs its creations close to it to regain all its strength.",
+      "caution": "Slow to start, it is irresistible once awake. Do not count on its slowness to flee."
+    },
+    "machineEn": true
+  },
+  "487": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 2,
+      "response": 2,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Giratina fut banni dans le Monde Distorsion pour sa violence. Il observe le monde ordinaire depuis l'envers des choses et se montre parfois dans les vieux cimetières ou à travers les reflets de l'eau.\n\nDans son monde, la gravité et le temps n'obéissent à aucune règle connue.",
+      "diet": "Il ne mange pas.",
+      "care": "Personne ne garde Giratina. Le côtoyer brouille les lois de la physique.",
+      "caution": "Il peut entraîner quelqu'un dans le Monde Distorsion. Ne jamais l'insulter ni le défier près d'un reflet."
+    },
+    "en": {
+      "notes": "Giratina was banned from Distortion World for her violence. It observes the ordinary world from the inside out and sometimes shows itself in old cemeteries or through the reflections of water.\n\nIn its world, gravity and time do not obey any known rule.",
+      "diet": "It doesn't eat.",
+      "care": "No one is keeping Giratina. The law of physics is a mystery.",
+      "caution": "It can drag someone into the Distortion World. Never insult it or challenge it near a reflection."
+    },
+    "machineEn": true
+  },
+  "488": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": -1,
+      "response": -1,
+      "category": "amicable"
+    },
+    "fr": {
+      "notes": "Cresselia apporte les rêves joyeux. Ses voiles laissent tomber une poussière scintillante, et dormir avec l'une de ses plumes chasserait les cauchemars. On l'aperçoit les nuits de croissant de lune, volant au-dessus des lacs.",
+      "diet": "Elle se nourrirait de la lumière de la lune.",
+      "care": "Elle a besoin de nuits claires et de calme. Elle veille volontiers sur ceux qui dorment mal.",
+      "caution": "Elle poursuit Darkrai et peut s'en prendre à ceux qui le protègent."
+    },
+    "en": {
+      "notes": "Cresselia brings joyful dreams. Its sails drop a shimmering dust, and sleeping with one of its feathers would chase nightmares. It is seen on crescent moon nights, flying over the lakes.",
+      "diet": "She would feed on the light of the moon.",
+      "care": "She needs clear nights and quiet. She is willing to take care of those who sleep poorly.",
+      "caution": "She pursues Darkrai and can take on those who protect her."
+    },
+    "machineEn": true
+  },
+  "490": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": -2,
+      "response": -2,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Manaphy naît dans les mers chaudes et nage très loin avant de revenir, toujours, à son lieu de naissance. Il est très attaché à ceux qui l'ont vu éclore. Il pourrait échanger son cœur avec celui d'un autre être.",
+      "diet": "Il se nourrit de plancton et d'algues.",
+      "care": "Il a besoin de l'océan et de liens forts. Il est triste quand on le laisse seul.",
+      "caution": "Ses échanges de cœur bouleversent ceux qui en sont l'objet, parfois durablement."
+    },
+    "en": {
+      "notes": "Manaphy is born in the warm seas and swims very far before returning, always, to its place of birth. It is very attached to those who have seen it hatch. It could exchange its heart with that of another being.",
+      "diet": "It feeds on plankton and algae.",
+      "care": "It needs the ocean and strong bonds. It is sad when it is left alone.",
+      "caution": "Its exchanges of heart upset those who are the object, sometimes durably."
+    },
+    "machineEn": true
+  },
+  "491": {
+    "behavior": {
+      "temperament": 1,
+      "disposition": 1,
+      "response": 0,
+      "category": "territorial"
+    },
+    "fr": {
+      "notes": "Darkrai apparaît dans les nuits sans lune. Ceux qui dorment près de lui font des cauchemars sans fin. On ignore s'il le veut ou s'il ne peut pas s'en empêcher : certains récits le décrivent comme un protecteur solitaire.",
+      "diet": "Il ne semble pas manger.",
+      "care": "Il préfère la solitude et l'ombre. Il se méfie de tous.",
+      "caution": "Ne pas dormir à sa portée. Une plume de Cresselia protège de ses cauchemars."
+    },
+    "en": {
+      "notes": "Darkrai appears in moonless nights. Those who sleep near it have endless nightmares. It is not known if it wants it or if it cannot help it: some stories describe it as a solitary protector.",
+      "diet": "It doesn't seem to be eating.",
+      "care": "It prefers solitude and shadow. It's suspicious of everyone.",
+      "caution": "Do not sleep within your reach. A feather of Cresselia protects from her nightmares."
+    },
+    "machineEn": true
+  },
+  "492": {
+    "behavior": {
+      "temperament": -1,
+      "disposition": -1,
+      "response": -1,
+      "category": "gentle"
+    },
+    "fr": {
+      "notes": "Shaymin purifie l'air en dispersant le pollen des fleurs. Il vit dans les prairies fleuries et se cache dans l'herbe dès qu'on approche. À la floraison, il prend une forme ailée et part en bande vers d'autres régions.",
+      "diet": "Il se nourrit de pollen et de rosée.",
+      "care": "Il a besoin de fleurs et de soleil. Il dépérit dans un air pollué.",
+      "caution": "Il ne fait de mal à personne, sauf s'il est pris au piège. Sa purification peut assécher les plantes alentour."
+    },
+    "en": {
+      "notes": "Shaymin purifies the air by dispersing pollen from the flowers. It lives in flowery meadows and hides in the grass as soon as one approach. When flowering, it takes on a winged shape and goes in a band to other regions.",
+      "diet": "It feeds on pollen and dew.",
+      "care": "It needs flowers and sun. It is dying in polluted air.",
+      "caution": "It doesn't hurt anyone unless it's trapped. Its purification can dry the plants around."
+    },
+    "machineEn": true
+  },
+  "493": {
+    "behavior": {
+      "temperament": 0,
+      "disposition": 0,
+      "response": 1,
+      "category": "aloof"
+    },
+    "fr": {
+      "notes": "Arceus serait le créateur du monde dans la mythologie de Sinnoh. Il aurait façonné Dialga, Palkia et Giratina, puis le reste du monde. Il dort la plupart du temps et ne s'éveille qu'aux heures décisives.",
+      "diet": "Il ne mange pas.",
+      "care": "Personne ne garde Arceus. On ne fait que croiser son chemin, et il choisit seul s'il reste.",
+      "caution": "Ses jugements sont définitifs. Ne jamais le tromper ni trahir une promesse faite en sa présence."
+    },
+    "en": {
+      "notes": "Arceus is believed to be the creator of the world in the mythology of Sinnoh. It would have shaped Dialga, Palkia and Giratina, then the rest of the world. It sleeps most of the time and only wakes up in the decisive hours.",
+      "diet": "It doesn't eat.",
+      "care": "No one is keeping Arceus. We just cross its path, and it chooses alone if it stays.",
+      "caution": "Its judgments are final. Never betray a promise made in its presence."
+    },
+    "machineEn": true
+  },
+  "494": {
+    "behavior": {
+      "temperament": 2,
+      "disposition": -2,
+      "response": -1,
+      "category": "friendly"
+    },
+    "fr": {
+      "notes": "Victini produirait une énergie inépuisable qui donne la victoire à ceux qui le côtoient. Il vit caché dans les vieux châteaux et les tours, et se montre aux enfants plus volontiers qu'aux adultes.",
+      "diet": "Il mange des baies et des sucreries, qu'il partage volontiers.",
+      "care": "Il a besoin d'affection et d'attention. Il s'attache vite.",
+      "caution": "Son énergie attire les ambitieux. Ne jamais révéler où il se cache."
+    },
+    "en": {
+      "notes": "Victini would produce an inexhaustible energy that gives victory to those who rub shoulders with it. It lives hidden in old castles and towers, and shows itself to children more willingly than to adults.",
+      "diet": "It eats berries and sweets, which it gladly shares.",
+      "care": "It needs affection and attention. It's fast.",
+      "caution": "Its energy attracts the ambitious. Never reveal where it is hiding."
+    },
+    "machineEn": true
+  }
+}

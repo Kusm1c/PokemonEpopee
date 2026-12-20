@@ -19,6 +19,7 @@ import { splitClassMoves } from "../class-moves.js";
 import { stripTraitNumber } from "../../item/feat/numbering.js";
 import { createItemsOn, updateItemsOn } from "../../system/gm-relay.js";
 import { activateMoveTooltips } from "../../item/move/tooltips.js";
+import { prepareAptitudes, resetManualModifier } from "../aptitudes.js";
 
 export class PTUCharacterSheet extends PTUActorSheet {
 
@@ -154,6 +155,8 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		return {
 			...prepareEpopeeSheetData(this.actor, { includeFlavours: false }),
 			maxControlLevel: maxControl,
+			// Common Aptitudes with their tooltip, and the Mechanics rows.
+			aptitudes: prepareAptitudes(this.actor, { showAll: this._showAllAptitudes }),
 			maxControlOverridden: isMaxControlOverridden(this.actor),
 			hideExperience: ep.hideExperience === true,
 			listOrder: this._prepareListOrder(),
@@ -349,6 +352,17 @@ export class PTUCharacterSheet extends PTUActorSheet {
 
 		bindLinkedFields(this);
 
+		// Epopee: the Aptitudes box of the Mechanics tab lists the owned Aptitudes; this shows them all.
+		html.find('.aptitudes-show-all').on('change', (ev) => {
+			ev.stopPropagation();
+			this._showAllAptitudes = ev.currentTarget.checked;
+			this.render();
+		});
+		html.find('.aptitude-reset').on('click', (ev) => {
+			ev.preventDefault();
+			return resetManualModifier(this.actor, ev.currentTarget.dataset.key);
+		});
+
 		// Before anything else reads the layout: hides the tabs and panels switched off
 		// in the "Display" menu, and leaves a hidden tab if the sheet was on one.
 		applySheetLayout(this, html);
@@ -498,7 +512,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		});
 		html.find('.rollable.save').click(this._onSaveRoll.bind(this));
 
-		html.find('.item .item-icon.rollable').click((event) => {
+		html.find('.item .item-icon.rollable:not(.move)').click((event) => {
 			event.preventDefault();
 			// An item of a referenced inventory is rolled by the character who carries it.
 			const li = $(event.currentTarget).closest("li.item");

@@ -1,0 +1,34 @@
+{
+  "_id": "IuGk58XiaSA0Gypi",
+  "_key": "!items!IuGk58XiaSA0Gypi",
+  "name": "Gravity",
+  "_ops": [
+    {
+      "path": "flags.pe.turnAction",
+      "expect": null,
+      "set": "environment"
+    },
+    {
+      "path": "flags.pe.environmentEffect",
+      "expect": null,
+      "set": "Compendium.pe.effects.Item.peEnvZoneGravit1"
+    },
+    {
+      "path": "system.effect",
+      "expect": "For 5 rounds, the area is considered Warped. While Warped, Moves that involve the user being airborne may not be used. Pokémon cannot use Sky or Levitate Capabilities to end their turn at an altitude higher than 1 meter. Flying-Types and Pokémon with the Ability Levitate are no longer immune to Ground-Type Moves. All Accuracy Rolls receive a +2 Bonus.",
+      "set": "<p>For 5 rounds, the area is under @UUID[Compendium.pe.effects.Item.peEnvZoneGravit1]{Gravity}:</p><ul><li>Pokémon that fly or levitate land: they cannot end their turn higher than 1 m above the ground, and everyone touches the ground (Terrains included);</li><li>Moves that need the user to be airborne cannot be used;</li><li>Flying-types and Levitate no longer grant immunity to Ground-type Moves.</li></ul>"
+    },
+    {
+      "path": "flags.pe.i18n.fr.system.effect",
+      "expect": null,
+      "set": "<p>Pendant 5 tours, la zone est sous @UUID[Compendium.pe.effects.Item.peEnvZoneGravit1]{Gravité} :</p><ul><li>les Pokémon qui volent ou lévitent se posent : ils ne peuvent pas finir leur tour à plus de 1 m du sol, et tous touchent le sol (Champs compris) ;</li><li>les Capacités qui demandent au lanceur d'être dans les airs ne peuvent pas être utilisées ;</li><li>le type Vol et la Lévitation n'immunisent plus aux Capacités Sol.</li></ul>"
+    },
+    {
+      "path": "flags.pe.i18nMachine.texts",
+      "expect": null,
+      "set": [
+        "en.system.effect"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "dmn8Ks6BV45WdqI3",
+  "_key": "!items!dmn8Ks6BV45WdqI3",
+  "name": "Victory Star",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "MassApplyEffect",
+          "uuid": "Compendium.pe.effects.Item.wznfaAte7p4woIZq",
+          "mode": "allies",
+          "predicate": [],
+          "includeSelf": true,
+          "targetPredicate": [
+            "self:type:pokemon"
+          ]
+        }
+      ]
+    }
+  ]
+}

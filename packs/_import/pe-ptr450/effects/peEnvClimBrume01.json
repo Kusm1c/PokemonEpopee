@@ -1,0 +1,239 @@
+{
+  "_id": "peEnvClimBrume01",
+  "_key": "!items!peEnvClimBrume01",
+  "name": "Climat : Brume",
+  "type": "effect",
+  "img": "systems/pe/static/css/images/types2/NormalIC_Icon.png",
+  "system": {
+    "origin": "",
+    "effect": "<p><strong>Climat.</strong> Un seul Climat à la fois (deux avec Climate Control) ; il affecte toute la scène. Lancé par une Capacité ou un Talent, il dure 5 tours, 8 si le lanceur tient une Roche Fumée.</p><ul><li>Quand la Brume se lève, toutes les MdS de ceux qui sont en combat sont purgées ; tant qu'elle dure, aucune MdS ne s'applique.</li><li>Capacités de Réaction et de Bouclier (Protection) : +10 à leurs jets de précision.</li></ul>",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "environment:weather:mist"
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.atk.stage.value",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.atk.stage.mod",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.def.stage.value",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.def.stage.mod",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spatk.stage.value",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spatk.stage.mod",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spdef.stage.value",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spdef.stage.mod",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spd.stage.value",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.stats.spd.stage.mod",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.precision.stage.value",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.precision.stage.mod",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.esquive.stage.value",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "ActiveEffectLike",
+        "path": "system.secondaryStats.esquive.stage.mod",
+        "mode": "override",
+        "value": 0,
+        "predicate": [],
+        "phase": "applyAEs",
+        "priority": 999
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "attack-roll"
+        ],
+        "value": 10,
+        "label": "Brume (Réaction, Bouclier)",
+        "predicate": [
+          {
+            "or": [
+              "move:reaction",
+              "move:réaction",
+              "move:shield",
+              "move:bouclier"
+            ]
+          }
+        ],
+        "hideIfDisabled": true
+      }
+    ],
+    "enabled": true,
+    "slug": "climat-brume",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    },
+    "level": {
+      "value": 1
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "target": null,
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "context": null
+  },
+  "effects": [],
+  "folder": "peEnvDossier0001",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "showInTokenPanel": false,
+      "environment": {
+        "kind": "weather",
+        "key": "mist",
+        "duration": 5,
+        "extendedDuration": 8,
+        "extenders": [
+          "roche-fumée"
+        ],
+        "onApply": {
+          "purgeStages": true
+        }
+      },
+      "i18n": {
+        "fr": {
+          "name": "Climat : Brume"
+        },
+        "en": {
+          "name": "Weather: Fog",
+          "system": {
+            "effect": "<p><strong>Weather.</strong> Only one Weather at a time (two with Climate Control); it affects the whole scene. When a Move or an Ability starts it, it lasts 5 rounds, or 8 if the user holds a Smoke Rock.</p><ul><li>When the Fog sets in, all Combat Stages of those in the combat are cleared; while it lasts, no Combat Stage applies.</li><li>Reaction and Shield (Protection) Moves: +10 to their Accuracy Rolls.</li></ul>"
+          }
+        }
+      },
+      "i18nMachine": {
+        "names": [
+          "en"
+        ],
+        "texts": [
+          "en.system.effect"
+        ]
+      }
+    }
+  }
+}

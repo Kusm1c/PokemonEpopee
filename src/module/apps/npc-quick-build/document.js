@@ -245,10 +245,11 @@ export class NpcQuickBuildData {
         for (const compendium of speciesCompendiums) {
             for (const species of game.packs.get(compendium).index) {
                 if (species.type !== "species") continue;
-                if (species.name.includes("-Mega")) continue; // Mega evolutions aren't real evolutions
-                if (species.name.includes("-Terrastal")) continue; // Same with 
-                if (species.name.includes("-Eternamax")) continue; // Same with Terrastalized
-                if (species.name.startsWith("Delta ")) continue; // What even is this?
+                const baseName = species.peBaseName ?? species.name; // stored name (content-i18n.js)
+                if (baseName.includes("-Mega")) continue; // Mega evolutions aren't real evolutions
+                if (baseName.includes("-Terrastal")) continue; // Same with 
+                if (baseName.includes("-Eternamax")) continue; // Same with Terrastalized
+                if (baseName.startsWith("Delta ")) continue; // What even is this?
                 this._staticMultiselects.species.options.push({
                     label: species.name,
                     value: species.name,
@@ -1482,6 +1483,7 @@ export class NpcQuickBuildData {
             generator.gender = mon.species.gender.current;
             generator.shiny = mon.shiny;
             generator.evolution = true; // don't change the species via evolution
+            generator.wild = false; // a Trainer's Pokémon: no forced wild moves
             const generatorData = await generator.prepare().then(() => generator.create({
                 folder: partyFolder?._id ?? null,
                 generate: false,

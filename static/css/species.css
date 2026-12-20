@@ -1,0 +1,620 @@
+/*
+ * Epopee: species sheet (Aperçu / Inné / Progression + the GM's column), the shared
+ * Pokédex and the snippet tooltips. Kept out of main.less so the rules for these screens
+ * live in one place.
+ */
+
+/* ------------------------------------------------------------------ species sheet */
+
+.sheet.item.species form.item-sheet.pe-species-sheet .pe-species-body {
+    flex-direction: row;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sheet.item.species .pe-species-tabs-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sheet.item.species .pe-species-tabs-content > .tab.active {
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow-y: auto;
+    max-width: none;
+    padding: 0.5rem 0.75rem 1rem;
+    gap: 0.6rem;
+}
+
+/* Identity card */
+.pe-species-sheet .pe-species-card {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.pe-species-sheet .pe-species-sprite {
+    flex: 0 0 128px;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #ffffff 0%, #cfe9c7 70%);
+    border-radius: 50%;
+}
+
+.pe-species-sheet .pe-species-sprite img {
+    max-width: 112px;
+    max-height: 112px;
+    border: none;
+    image-rendering: pixelated;
+}
+
+.pe-species-sheet .pe-species-ident {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.pe-species-sheet h1.pe-species-name,
+.pe-species-sheet input.pe-species-name {
+    margin: 0;
+    border: none;
+    font-size: 26px;
+    font-variant: small-caps;
+    font-weight: bold;
+    background: transparent;
+    height: auto;
+}
+
+.pe-species-sheet input.pe-species-name {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.3);
+}
+
+.pe-species-sheet .pe-species-idline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 13px;
+    color: #444;
+}
+
+.pe-species-sheet .pe-species-number {
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.pe-species-sheet .pe-species-number input {
+    width: 70px;
+}
+
+.pe-species-sheet .pe-species-form-edit input {
+    width: 110px;
+    height: 20px;
+    font-style: italic;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
+}
+
+.pe-species-sheet .pe-species-form,
+.pe-species-sheet .pe-species-category {
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.08);
+    font-style: italic;
+}
+
+.pe-species-sheet .pe-species-types {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.pe-species-sheet .pe-species-types img.pe-species-type {
+    height: 24px;
+    border: none;
+}
+
+.pe-species-sheet .pe-species-types .type-select {
+    height: 30px;
+    width: 150px;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    color: transparent;
+}
+
+.pe-species-sheet .pe-species-types .type-select option {
+    color: black;
+}
+
+.pe-species-sheet .pe-species-types .arrow-box.optional {
+    opacity: 0.5;
+}
+
+.pe-species-sheet .pe-species-snippet {
+    margin: 0.2rem 0 0;
+    font-style: italic;
+    line-height: 1.4;
+    color: #2d3a2a;
+}
+
+/* Sections and airy prose */
+.pe-species-sheet .pe-species-section > h3 {
+    margin: 0 0 0.35rem;
+    padding-bottom: 2px;
+    border-bottom: 2px solid rgba(80, 120, 70, 0.45);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.pe-species-sheet .pe-species-section > h3 i {
+    color: #4f7a44;
+    width: 18px;
+    text-align: center;
+}
+
+.pe-species-sheet .pe-species-section > h3 small {
+    font-weight: normal;
+    color: #555;
+}
+
+.pe-species-sheet .pe-prose,
+.pe-species-sheet .pe-gm-behavior {
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.pe-species-sheet .pe-prose p,
+.pe-species-sheet .pe-gm-behavior p {
+    margin: 0 0 0.65em;
+}
+
+.pe-species-sheet .pe-prose p:last-child,
+.pe-species-sheet .pe-gm-behavior p:last-child {
+    margin-bottom: 0;
+}
+
+.pe-species-sheet .pe-empty,
+.pe-species-sheet .pe-hint {
+    color: #666;
+    font-style: italic;
+    font-size: 12px;
+}
+
+.pe-species-sheet .pe-behavior-scores {
+    color: #666;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.pe-species-sheet .pe-species-credit {
+    margin: 0;
+    font-size: 11px;
+    color: #666;
+    text-align: right;
+}
+
+/* General facts */
+.pe-species-sheet .pe-species-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    font-size: 13px;
+}
+
+.pe-species-sheet .pe-species-facts dt {
+    font-weight: bold;
+}
+
+.pe-species-sheet .pe-species-facts dd {
+    margin: 0;
+}
+
+.pe-species-sheet .pe-species-note {
+    color: #666;
+    font-style: italic;
+}
+
+.pe-species-sheet .pe-species-form-grid {
+    display: grid;
+    grid-template-columns: minmax(120px, max-content) 1fr;
+    gap: 0.3rem 0.6rem;
+    align-items: center;
+    margin: 0.25rem 0;
+}
+
+.pe-species-sheet .pe-species-form-grid label {
+    font-weight: bold;
+}
+
+.pe-species-sheet .pe-species-file {
+    display: flex;
+    gap: 4px;
+}
+
+.pe-species-sheet .pe-species-file input {
+    flex: 1 1 auto;
+}
+
+.pe-species-sheet .pe-species-file button {
+    flex: 0 0 32px;
+}
+
+/* Sub-menus (what the old "Fiche" and "Règles" tabs held) */
+.pe-species-sheet details.pe-species-sub {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 0.25rem 0.5rem;
+}
+
+.pe-species-sheet details.pe-species-sub > summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0.2rem 0;
+}
+
+.pe-species-sheet details.pe-species-sub[open] > summary {
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.pe-species-sheet details.pe-species-sub textarea {
+    width: 100%;
+    resize: vertical;
+    margin-bottom: 0.4rem;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.pe-species-sheet details.pe-species-sub.rules {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Innate: stats */
+.pe-species-sheet .pe-species-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.pe-species-sheet .pe-species-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #fefefe;
+}
+
+.pe-species-sheet .pe-species-stat:nth-child(even) {
+    background: #e1ecf2;
+}
+
+.pe-species-sheet .pe-species-stat .label {
+    font-weight: bold;
+}
+
+.pe-species-sheet .pe-species-stat .value {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.pe-species-sheet .pe-species-stat input {
+    width: 56px;
+    text-align: center;
+}
+
+/* Innate: skills, with the actor sheets' colours (main.less, ".capability .skills") */
+.pe-species-sheet .pe-species-skills {
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.pe-species-sheet .pe-skill-head,
+.pe-species-sheet .pe-skill-row {
+    display: grid;
+    grid-template-columns: 1fr 110px 70px 70px;
+    align-items: stretch;
+}
+
+.pe-species-sheet .pe-skill-head {
+    background: #AED3A2;
+    font-weight: bold;
+    text-align: center;
+    padding: 4px 0;
+}
+
+.pe-species-sheet .pe-skill-group {
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 11px;
+    text-align: center;
+    padding: 2px 0;
+}
+
+.pe-species-sheet .pe-skill-row > * {
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.pe-species-sheet .pe-skill-row > .name {
+    justify-content: flex-start;
+    font-weight: bold;
+}
+
+.pe-species-sheet .pe-skill-row input.dice,
+.pe-species-sheet .pe-skill-row input.mod {
+    width: 100%;
+    height: 24px;
+    text-align: center;
+    padding: 0 2px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.pe-species-sheet .type--body { background-color: #e06666aa; }
+.pe-species-sheet .type--mind { background-color: #ffe599aa; }
+.pe-species-sheet .type--spirit { background-color: #93c47daa; }
+.pe-species-sheet .skill--pathetic { background: #cfe2f3; }
+.pe-species-sheet .skill--untrained { background: #9fc5e8; }
+.pe-species-sheet .skill--novice { background: #6fa8dc; }
+.pe-species-sheet .skill--adept { background: #3d85c6; color: #fff; }
+.pe-species-sheet .skill--expert { background: #0b5394; color: #cfe2f3; }
+.pe-species-sheet .skill--master { background: #073763; color: #cfe2f3; }
+.pe-species-sheet .skill--virtuoso { background: #e9be25; }
+.pe-species-sheet .skill--invalid { background: #ff0f0faa; }
+
+/* Innate: Aptitudes */
+.pe-species-sheet .pe-species-movement {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 4px;
+    margin-bottom: 0.35rem;
+}
+
+.pe-species-sheet .pe-species-move {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.pe-species-sheet .pe-species-move .label {
+    font-weight: bold;
+}
+
+.pe-species-sheet .pe-species-move input {
+    width: 52px;
+    text-align: center;
+}
+
+/* Progression: the merged "Maîtrise" list in columns */
+.pe-species-sheet .pe-mastery-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    column-gap: 0.5rem;
+}
+
+.pe-species-sheet .pe-mastery-list .item.empty {
+    grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------------ GM column */
+
+.sheet.item.species .pe-species-gm {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+    padding: 0.5rem 0.6rem 1rem;
+    background: #2f3b2c;
+    color: #ecf1e8;
+    box-shadow: inset 6px 0 8px -6px rgba(0, 0, 0, 0.6);
+}
+
+.sheet.item.species .pe-species-gm h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #f5d77a;
+    border-bottom: 1px solid rgba(245, 215, 122, 0.4);
+    padding-bottom: 3px;
+}
+
+.sheet.item.species .pe-species-gm h3 small {
+    font-weight: normal;
+    color: #c9d4c3;
+}
+
+.sheet.item.species .pe-species-gm .pe-gm-behavior strong {
+    color: #f5d77a;
+}
+
+.sheet.item.species .pe-species-gm a.content-link {
+    background: rgba(255, 255, 255, 0.9);
+    color: #222;
+}
+
+.sheet.item.species .pe-species-gm .pe-gm-guaranteed {
+    border: 1px dashed rgba(245, 215, 122, 0.5);
+    border-radius: 6px;
+    padding: 0.35rem 0.5rem;
+}
+
+.sheet.item.species .pe-species-gm .pe-gm-guaranteed.dragover {
+    background: rgba(245, 215, 122, 0.18);
+}
+
+.sheet.item.species .pe-species-gm .pe-gm-guaranteed ul {
+    list-style: none;
+    margin: 0.25rem 0;
+    padding: 0;
+}
+
+.sheet.item.species .pe-species-gm .pe-gm-guaranteed li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.sheet.item.species .pe-species-gm .pe-gm-guaranteed .item-delete {
+    color: #f19a8f;
+}
+
+.sheet.item.species .pe-species-gm .pe-hint,
+.sheet.item.species .pe-species-gm .pe-empty {
+    color: #b9c5b2;
+}
+
+.sheet.item.species .pe-species-gm details.pe-species-sub {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.sheet.item.species .pe-species-gm textarea {
+    background: #f4f4ef;
+    color: #222;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+/* ------------------------------------------------------------------ Pokédex */
+
+.pe.sheet.dex .dex-item {
+    cursor: pointer;
+}
+
+.pe.sheet.dex .dex-item-img img {
+    opacity: 0;
+    transition: opacity 0.15s ease-in;
+}
+
+.pe.sheet.dex .dex-item-img img.loaded {
+    opacity: 1;
+}
+
+.pe.sheet.dex .dex-item-img img.missing {
+    image-rendering: auto;
+    padding: 18%;
+}
+
+.pe.sheet.dex .dex-item:hover .dex-item-img {
+    box-shadow: 0 0 0 2px #5a9b4b;
+}
+
+.pe.sheet.dex .dex-counts {
+    font-style: normal;
+}
+
+/* ------------------------------------------------------------------ tooltips */
+
+.pe-snippet-tooltip .tooltipster-content {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.pe-snippet-tip .pe-snippet-head,
+.pe-species-tip .pe-species-tip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin-bottom: 4px;
+}
+
+.pe-snippet-tip .pe-snippet-meta {
+    color: #666;
+    font-size: 11px;
+}
+
+.pe-species-tip .pe-species-tip-snippet {
+    font-style: italic;
+}
+
+.pe-type-chip {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #fff;
+    background: #8a8a8a;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+.pe-type-chip.type-normal { background: #a8a77a; }
+.pe-type-chip.type-fire { background: #ee8130; }
+.pe-type-chip.type-water { background: #6390f0; }
+.pe-type-chip.type-electric { background: #d9b51c; }
+.pe-type-chip.type-grass { background: #6eb33c; }
+.pe-type-chip.type-ice { background: #73c4c0; }
+.pe-type-chip.type-fighting { background: #c22e28; }
+.pe-type-chip.type-poison { background: #a33ea1; }
+.pe-type-chip.type-ground { background: #c9a84a; }
+.pe-type-chip.type-flying { background: #8f78e0; }
+.pe-type-chip.type-psychic { background: #f95587; }
+.pe-type-chip.type-bug { background: #92a11a; }
+.pe-type-chip.type-rock { background: #b6a136; }
+.pe-type-chip.type-ghost { background: #735797; }
+.pe-type-chip.type-dragon { background: #6f35fc; }
+.pe-type-chip.type-dark { background: #705746; }
+.pe-type-chip.type-steel { background: #8f8fa8; }
+.pe-type-chip.type-fairy { background: #d685ad; }
+.pe-type-chip.type-nuclear { background: #6f9e2c; }
+
+/* Evolution predicate column (actor/pokemon/evolution.js) */
+.sheet.item.species .evolutions .evolution-predicate {
+    flex: 0 0 150px;
+    margin-left: 0.25rem;
+}
+.sheet.item.species .evolutions .evolution-predicate input {
+    font-family: monospace;
+    font-size: 11px;
+
+/* Epopee: what a player may not see yet (menu "Fiches d'espèce non scannées"). */
+.pe-species-sheet .pe-locked {
+    margin: 0.25rem 0;
+    padding: 0.4rem 0.6rem;
+    border: 1px dashed rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    font-style: italic;
+    opacity: 0.75;
+}
+.pe-species-sheet .pe-locked-inline {
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+}
+.pe-species-visibility fieldset.pe-visibility-group {
+    margin-bottom: 0.5rem;
+}
+.pe-species-visibility .form-group select {
+    min-width: 12rem;
+}

@@ -14,11 +14,14 @@ import { emitSocket, onSocket } from "../travel/socket.js";
 import { createItemsOn } from "../system/gm-relay.js";
 import { canUse, spendUse } from "../usage/engine.js";
 import { addMarker, combatantValue, ignoresInitiativeLoss, isReversed } from "./turn-order.js";
+import { requestAdd, requestClear } from "../environment/global-effects.js";
 
 const RUN = "turn.run";
 const DONE = "turn.done";
 const TIMEOUT_MS = 15000;
-const TAILWIND = "Compendium.pe.effects.Item.kQdPof3rxBVN6BiS";
+/** The zones Distorsion and Vent Arrière start (compendium Effects, environment/global-effects.js). */
+const ZONE_TRICK_ROOM = "Compendium.pe.effects.Item.peEnvZoneDistor1";
+const ZONE_TAILWIND = "Compendium.pe.effects.Item.peEnvZoneVentAr1";
 const BLUFF_TRAITS = ["entrée-maîtrisée", "entree-maitrisee"];
 
 const KEY = "PTU.Epopee.TurnOrder";
@@ -316,36 +319,30 @@ const ACTIONS = {
         };
     },
 
-    /** Distorsion: from the next round, for 5 rounds; used again, it lasts 5 rounds anew. */
+    /**
+     * Distorsion and Vent Arrière are zones now: the weather window keeps them, with their
+     * duration (5 rounds when a move starts them), and Distorsion reverses the order from the
+     * round in progress (environment/global-effects.js).
+     */
     "trick-room"(item) {
-        const combat = activeCombat();
-        if (!combat) return refuse("NoCombat");
-        const round = combat.round;
-        const current = combat.flags.pe?.trickRoom;
-        const value = { from: isReversed(current, round) ? current.from : round + 1, until: round + 5 };
-        return {
-            apply: async () => {
-                if (!await requestOperations(combat, [{ type: "trickRoom", value }])) return;
-                await announce("TrickRoom", { from: value.from, until: value.until });
-            }
-        };
+        return environmentPlan(item, ZONE_TRICK_ROOM);
     },
 
-    /** Vent Arrière: every ally gets the Effect; it does not stack. */
-    tailwind(item, targets) {
-        const combat = activeCombat();
-        const actors = combat
-            ? combat.turns.map((c) => c.actor).filter((a) => a && sameSide(a, item.actor))
-            : [item.actor, ...(targets ?? []).map((t) => t.actor)];
-        const recipients = [...new Set([item.actor, ...actors])]
-            .filter((a) => a && !a.items.some((i) => i.type === "effect" && i.slug === "effect-tailwind"));
-        if (!recipients.length) return refuse("Tailwind");
+    tailwind(item) {
+        return environmentPlan(item, ZONE_TAILWIND);
+    },
+
+    /** A weather, a field or a zone: the Effect named by `flags.pe.environmentEffect`. */
+    environment(item) {
+        return environmentPlan(item, item.flags?.pe?.environmentEffect);
+    },
+
+    /** "The weather becomes Clear": ends the kinds named by `flags.pe.environmentClear` (weather by default). */
+    "environment-clear"(item) {
+        const kinds = [item.flags?.pe?.environmentClear ?? ["weather"]].flat();
         return {
             apply: async () => {
-                const effect = await fromUuid(item.referenceEffect || TAILWIND);
-                if (!effect) return;
-                for (const actor of recipients) await createItemsOn(actor, [effect.toObject()]);
-                await announce("Tailwind", { names: recipients.map((a) => a.name).join(", ") });
+                await requestClear(kinds, { sourceName: item.name });
             }
         };
     },
@@ -400,6 +397,16 @@ const ACTIONS = {
         return effectOn(item, actors);
     }
 };
+
+/** Put a weather, field or zone in play; the GM answers how long and what it replaces. */
+function environmentPlan(item, uuid) {
+    if (!uuid) return refuse("NoEnvironment");
+    return {
+        apply: async () => {
+            await requestAdd(uuid, { sourceActorUuid: item.actor?.uuid ?? null, sourceName: item.name });
+        }
+    };
+}
 
 function effectOn(item, actors) {
     return {

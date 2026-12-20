@@ -56,6 +56,18 @@
                         <h4>{{item.name}}</h4>
                     </div>
                     <div class="item-tags">
+                        {{!-- Origine de Capacité (PTUMove#learnedFrom): no tag for a level move or a granted one --}}
+                        {{#if (is item.learnedFrom "egg")}}
+                            <div class="tag shadowless pe-learned-from" data-tooltip="{{localize "PTU.Move.LearnedFrom.Egg.Hint"}}"><i class="fa-solid fa-egg"></i></div>
+                        {{else if (is item.learnedFrom "tm")}}
+                            <div class="tag shadowless pe-learned-from" data-tooltip="{{localize "PTU.Move.LearnedFrom.TM.Hint"}}"><i class="fa-solid fa-compact-disc"></i></div>
+                        {{else if (is item.learnedFrom "tutor")}}
+                            <div class="tag shadowless pe-learned-from" data-tooltip="{{localize "PTU.Move.LearnedFrom.Tutor.Hint"}}"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        {{else if (is item.learnedFrom "alpha")}}
+                            <div class="tag shadowless pe-learned-from" data-tooltip="{{localize "PTU.Move.LearnedFrom.Alpha.Hint"}}"><i class="fa-solid fa-crown"></i></div>
+                        {{else if (is item.learnedFrom "unknown")}}
+                            <div class="tag shadowless pe-learned-from" data-tooltip="{{localize "PTU.Move.LearnedFrom.Unknown.Hint"}}"><i class="fa-solid fa-question"></i></div>
+                        {{/if}}
                         {{#if item.grantedBy}}
                             <div class="tag shadowless tooltip" title="{{peLocalize "PTU.Epopee.ItemList.GrantedBy" name=item.grantedBy.name}}">
                                 <img src="/systems/pe/static/css/images/icons/granted_icon.png"/>
@@ -108,7 +120,12 @@
                     {{/if}}
                     <div class="item-info">
                         <div class="item-name">
-                            <h4>{{item.name}}</h4>
+                            {{#if (and (is item.type "capability") (or item.system.snippet item.system.effect))}}
+                                {{!-- Epopee: the tooltip of an Aptitude that is an item shows its snippet (the effect when it has none). --}}
+                                <h4 class="pe-help pe-aptitude">{{item.name}}<template><div class="pe-aptitude-tip"><div class="pe-apt-head"><span class="pe-apt-title">{{item.name}}</span></div><div class="pe-apt-desc pe-apt-snippet">{{#if item.system.snippet}}{{item.system.snippet}}{{else}}{{item.system.effect}}{{/if}}</div></div></template></h4>
+                            {{else}}
+                                <h4>{{item.name}}</h4>
+                            {{/if}}
                         </div>
                         <div class="item-tags">
                             {{#unless (usageUnlimited item)}}
@@ -123,6 +140,12 @@
                                 <div class="tag shadowless tooltip" title="{{peLocalize "PTU.Epopee.ItemList.GrantedBy" name=item.grantedBy.name}}">
                                     <img src="/systems/pe/static/css/images/icons/granted_icon.png"/>
                                 </div>
+                            {{/if}}
+                            {{#if item.isMassApplyEffect}}
+                                <div class="tag shadowless" data-tooltip="{{peLocalize "PTU.Epopee.ItemList.MassApplied"}}"><i class="fas fa-layer-group"></i></div>
+                            {{/if}}
+                            {{#if item.flags.pe.globalEffect}}
+                                <div class="tag shadowless" data-tooltip="{{peLocalize "PTU.Epopee.ItemList.GlobalEffect"}}"><i class="fas fa-cloud-sun-rain"></i></div>
                             {{/if}}
                             {{#unless (or (is type "effect") (is type "condition"))}}
                                 {{#if item.hasAutomation}}

@@ -1,0 +1,21 @@
+{
+  "_id": "HLf20bk1RZXORlmp",
+  "_key": "!items!HLf20bk1RZXORlmp",
+  "name": "Power Spot",
+  "_ops": [
+    {
+      "path": "system.rules",
+      "expect": [],
+      "set": [
+        {
+          "key": "MassApplyEffect",
+          "uuid": "Compendium.pe.effects.Item.veDsF0uusO9nOcc9",
+          "mode": "emanation",
+          "predicate": [],
+          "range": 2,
+          "alliance": "allies"
+        }
+      ]
+    }
+  ]
+}

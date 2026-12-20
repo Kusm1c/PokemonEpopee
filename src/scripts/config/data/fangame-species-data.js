@@ -32,6 +32,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -151,6 +152,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Grassland", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -267,6 +269,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Grassland", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -386,6 +389,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -499,6 +503,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -606,6 +611,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 6,
       "Swim": 5,
@@ -722,6 +728,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 6,
@@ -841,6 +848,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 6,
@@ -956,6 +964,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 8,
@@ -1070,6 +1079,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Mountain"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 5,
       "Swim": 2,
@@ -1193,6 +1203,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 7,
       "Swim": 4,
@@ -1315,6 +1326,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 1,
@@ -1437,6 +1449,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -1555,6 +1568,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 10,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -1676,6 +1690,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 9,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -1793,6 +1808,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 1,
       "Sky": 0,
       "Swim": 1,
@@ -1916,6 +1932,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -2039,6 +2056,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -2165,6 +2183,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -2282,6 +2301,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Arctic", "Tundra"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -2411,6 +2431,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Arctic", "Tundra"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -2543,6 +2564,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -2666,6 +2688,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -2783,6 +2806,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 1,
       "Sky": 5,
       "Swim": 1,
@@ -2870,6 +2894,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 6,
       "Swim": 3,
@@ -2984,6 +3009,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Grassland", "Mountain"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 5,
       "Swim": 1,
@@ -3104,6 +3130,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Grassland", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 6,
       "Swim": 1,
@@ -3218,6 +3245,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -3344,6 +3372,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -3467,6 +3496,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 1,
       "Sky": 0,
       "Swim": 1,
@@ -3584,6 +3614,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -3699,6 +3730,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -3813,6 +3845,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -3924,6 +3957,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
@@ -4039,6 +4073,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -4154,6 +4189,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -4266,6 +4302,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 5,
@@ -4380,6 +4417,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -4506,6 +4544,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -4627,6 +4666,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -4721,6 +4761,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -4842,6 +4883,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -4965,6 +5007,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 4,
       "Swim": 1,
@@ -5082,6 +5125,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 6,
       "Swim": 1,
@@ -5196,6 +5240,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
@@ -5322,6 +5367,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -5445,6 +5491,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -5556,6 +5603,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 5,
@@ -5661,6 +5709,7 @@ export const insurgenceData = [{
     "Diet": ["Phototroph"],
     "Habitat": ["Forest", "Grassland"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 0,
       "Swim": 2,
@@ -5781,6 +5830,7 @@ export const insurgenceData = [{
     "Diet": ["Phototroph"],
     "Habitat": ["Forest", "Grassland"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -5898,6 +5948,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Tundra"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 0,
       "Swim": 1,
@@ -6015,6 +6066,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Tundra"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 0,
       "Swim": 3,
@@ -6127,6 +6179,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -6248,6 +6301,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -6363,6 +6417,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 9,
       "Sky": 0,
       "Swim": 5,
@@ -6478,6 +6533,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -6596,6 +6652,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -6714,6 +6771,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 5,
@@ -6835,6 +6893,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Grassland", "Desert"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -6947,6 +7006,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Grassland", "Desert"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 8,
       "Sky": 0,
       "Swim": 3,
@@ -7059,6 +7119,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Grassland", "Desert"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 10,
       "Sky": 8,
       "Swim": 4,
@@ -7174,6 +7235,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 2,
       "Sky": 0,
       "Swim": 4,
@@ -7286,6 +7348,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -7395,6 +7458,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 6,
@@ -7507,6 +7571,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 5,
@@ -7628,6 +7693,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 6,
@@ -7746,6 +7812,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 8,
       "Sky": 0,
       "Swim": 8,
@@ -7864,6 +7931,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -7982,6 +8050,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 6,
@@ -8094,6 +8163,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 8,
       "Sky": 0,
       "Swim": 6,
@@ -8215,6 +8285,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 2,
       "Sky": 5,
       "Swim": 2,
@@ -8333,6 +8404,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 7,
       "Swim": 2,
@@ -8448,6 +8520,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 9,
       "Swim": 3,
@@ -8562,6 +8635,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Tundra"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 1,
       "Sky": 0,
       "Swim": 0,
@@ -8679,6 +8753,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Tundra"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 0,
@@ -8793,6 +8868,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Mountain", "Rainforest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -8922,6 +8998,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Mountain", "Rainforest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -9049,6 +9126,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Forest", "Mountain", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -9173,6 +9251,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Forest", "Mountain", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -9291,6 +9370,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Forest", "Mountain", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -9411,6 +9491,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore", "Phototroph"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -9537,6 +9618,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore", "Phototroph"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -9660,6 +9742,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Grassland"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 2,
@@ -9777,6 +9860,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Grassland"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 9,
       "Sky": 0,
       "Swim": 4,
@@ -9888,6 +9972,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 1,
@@ -10020,6 +10105,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 5,
@@ -10148,6 +10234,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore", "can"],
     "Habitat": ["Forest", "Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -10232,6 +10319,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 4,
       "Sky": 4,
       "Swim": 2,
@@ -10343,6 +10431,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Grassland", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 5,
       "Swim": 3,
@@ -10455,6 +10544,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -10573,6 +10663,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 6,
@@ -10685,6 +10776,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 8,
@@ -10802,6 +10894,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Taiga", "Tundra"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 4,
       "Swim": 1,
@@ -10928,6 +11021,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Taiga", "Tundra"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 7,
       "Swim": 2,
@@ -11045,6 +11139,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Forest", "Marsh"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 1,
       "Sky": 0,
       "Swim": 1,
@@ -11168,6 +11263,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Forest", "Marsh"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -11295,6 +11391,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -11389,6 +11486,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 6,
       "Swim": 2,
@@ -11519,6 +11617,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 7,
       "Swim": 3,
@@ -11642,6 +11741,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -11756,6 +11856,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -11867,6 +11968,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 4,
       "Swim": 2,
@@ -11990,6 +12092,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 7,
       "Swim": 3,
@@ -12106,6 +12209,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Marsh,", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -12228,6 +12332,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Fresh"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 7,
@@ -12356,6 +12461,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -12488,6 +12594,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 0,
       "Swim": 6,
@@ -12602,6 +12709,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 6,
@@ -12717,6 +12825,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Mountain", "Urban"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 4,
       "Sky": 3,
       "Swim": 2,
@@ -12835,6 +12944,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Mountain", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 5,
       "Swim": 3,
@@ -12947,6 +13057,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Mountain", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 5,
       "Swim": 3,
@@ -13065,6 +13176,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Beach", "Fresh"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -13183,6 +13295,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Beach", "Fresh"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 6,
@@ -13295,6 +13408,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Beach", "Fresh"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 7,
@@ -13410,6 +13524,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Fresh"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 0,
       "Swim": 4,
@@ -13525,6 +13640,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Fresh"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 5,
@@ -13637,6 +13753,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Fresh"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 7,
@@ -13749,6 +13866,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -13846,6 +13964,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -13955,6 +14074,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -14065,6 +14185,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -14199,6 +14320,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -14320,6 +14442,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -14450,6 +14573,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -14574,6 +14698,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -14697,6 +14822,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -14823,6 +14949,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Forest", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -14946,6 +15073,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -15066,6 +15194,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -15182,6 +15311,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 4,
       "Swim": 3,
@@ -15316,6 +15446,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 4,
       "Swim": 3,
@@ -15451,6 +15582,7 @@ export const insurgenceData = [{
     "Diet": ["Filter"],
     "Habitat": ["Sky"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 4,
       "Swim": 1,
@@ -15574,6 +15706,7 @@ export const insurgenceData = [{
     "Diet": ["Filter"],
     "Habitat": ["Sky"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 7,
       "Swim": 1,
@@ -15694,6 +15827,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Fresh"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 1,
       "Sky": 0,
       "Swim": 5,
@@ -15778,6 +15912,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Fresh"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 6,
@@ -15899,6 +16034,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 1,
       "Sky": 0,
       "Swim": 4,
@@ -15989,6 +16125,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 6,
@@ -16106,6 +16243,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 6,
@@ -16224,6 +16362,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -16315,6 +16454,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -16427,6 +16567,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -16542,6 +16683,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 1,
       "Sky": 0,
       "Swim": 2,
@@ -16621,6 +16763,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -16736,6 +16879,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Forest", "Rainforest"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -16853,6 +16997,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -16979,6 +17124,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -17093,6 +17239,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Desert", "Urban"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -17201,6 +17348,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Desert", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 2,
@@ -17318,6 +17466,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -17441,6 +17590,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 5,
@@ -17562,6 +17712,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -17683,6 +17834,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -17801,6 +17953,7 @@ export const insurgenceData = [{
     "Diet": ["Terravore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -17921,6 +18074,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 1,
       "Sky": 0,
       "Swim": 4,
@@ -18044,6 +18198,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -18179,6 +18334,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Mountain"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 1,
       "Sky": 4,
       "Swim": 1,
@@ -18302,6 +18458,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 5,
       "Swim": 2,
@@ -18435,6 +18592,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -18559,6 +18717,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -18680,6 +18839,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 9,
       "Overland": 3,
       "Sky": 0,
       "Swim": 2,
@@ -18803,6 +18963,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -18926,6 +19087,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -19048,6 +19210,7 @@ export const insurgenceData = [{
     "Diet": ["Ergovore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -19180,6 +19343,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 1,
@@ -19306,6 +19470,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -19429,6 +19594,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Grassland"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 1,
@@ -19549,6 +19715,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Grassland"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -19666,6 +19833,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -19783,6 +19951,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 2,
@@ -19896,6 +20065,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
@@ -20019,6 +20189,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -20139,6 +20310,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Forest", "Grassland"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 7,
       "Swim": 3,
@@ -20259,6 +20431,7 @@ export const insurgenceData = [{
     "Diet": ["Phototroph"],
     "Habitat": ["Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 1,
@@ -20379,6 +20552,7 @@ export const insurgenceData = [{
     "Diet": ["Phototroph"],
     "Habitat": ["Grassland", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -20497,6 +20671,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Cave", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 0,
       "Swim": 2,
@@ -20624,6 +20799,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Cave", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 0,
       "Swim": 3,
@@ -20745,6 +20921,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Cave", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 1,
       "Sky": 0,
       "Swim": 4,
@@ -20866,6 +21043,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -20990,6 +21168,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 5,
@@ -21111,6 +21290,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -21234,6 +21414,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Desert", "Mountain", "Urban"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -21354,6 +21535,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Desert", "Mountain", "Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -21470,6 +21652,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -21597,6 +21780,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 3,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -21721,6 +21905,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -21842,6 +22027,7 @@ export const insurgenceData = [{
     "Diet": ["Carnivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -21965,6 +22151,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -22076,6 +22263,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 7,
       "Swim": 3,
@@ -22190,6 +22378,7 @@ export const insurgenceData = [{
     "Diet": ["Phototroph"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 5,
@@ -22319,6 +22508,7 @@ export const insurgenceData = [{
     "Diet": ["Phototroph"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 6,
@@ -22446,6 +22636,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Beach", "Grassland"],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -22555,6 +22746,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Beach", "Grassland"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -22658,6 +22850,7 @@ export const insurgenceData = [{
     "Diet": ["Omnivore"],
     "Habitat": ["Beach", "Grassland"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -22768,6 +22961,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Desert"],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -22881,6 +23075,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Ocean"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 5,
       "Sky": 0,
       "Swim": 8,
@@ -22994,6 +23189,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Cave", "Mountain"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -23107,6 +23303,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -23226,6 +23423,7 @@ export const insurgenceData = [{
     "Diet": ["Herbivore"],
     "Habitat": ["Urban"],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -23345,6 +23543,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Sky"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 3,
       "Sky": 10,
       "Swim": 1,
@@ -23470,6 +23669,7 @@ export const insurgenceData = [{
     "Diet": ["Nullivore"],
     "Habitat": ["Sky"],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 8,
       "Sky": 8,
       "Swim": 4,
@@ -23635,6 +23835,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -23870,6 +24071,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 6,
       "Swim": 2,
@@ -24102,6 +24304,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 8,
       "Swim": 2,
@@ -24337,6 +24540,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -24577,6 +24781,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -24817,6 +25022,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -25068,6 +25274,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -25315,6 +25522,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -25567,6 +25775,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -25828,6 +26037,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 2,
       "Sky": 4,
       "Swim": 1,
@@ -26065,6 +26275,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 6,
       "Swim": 1,
@@ -26291,6 +26502,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 8,
       "Swim": 1,
@@ -26518,6 +26730,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -26752,6 +26965,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -26979,6 +27193,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -27198,6 +27413,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 5,
@@ -27428,6 +27644,7 @@ export const sageData = [
       "Taiga"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -27648,6 +27865,7 @@ export const sageData = [
       "Taiga"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -27862,6 +28080,7 @@ export const sageData = [
       "Taiga"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -28075,6 +28294,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -28317,6 +28537,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 7,
@@ -28553,6 +28774,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -28779,6 +29001,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 7,
       "Swim": 2,
@@ -29013,6 +29236,7 @@ export const sageData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -29242,6 +29466,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -29480,6 +29705,7 @@ export const sageData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -29730,6 +29956,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -29969,6 +30196,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -30207,6 +30435,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -30455,6 +30684,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -30687,6 +30917,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -30922,6 +31153,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -31159,6 +31391,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -31411,6 +31644,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -31668,6 +31902,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -31855,6 +32090,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -32072,6 +32308,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 6,
       "Swim": 2,
@@ -32297,6 +32534,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -32513,6 +32751,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -32752,6 +32991,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -32973,6 +33213,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 5,
@@ -33242,6 +33483,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -33477,6 +33719,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -33703,6 +33946,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -33945,6 +34189,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -34167,6 +34412,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -34407,6 +34653,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -34666,6 +34913,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -34903,6 +35151,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -35134,6 +35383,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -35371,6 +35621,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -35612,6 +35863,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -35858,6 +36110,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -36096,6 +36349,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -36337,6 +36591,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -36577,6 +36832,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -36813,6 +37069,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -37067,6 +37324,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -37317,6 +37575,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -37553,6 +37812,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -37778,6 +38038,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -38023,6 +38284,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -38264,6 +38526,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 6,
@@ -38513,6 +38776,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 3,
       "Sky": 0,
       "Swim": 2,
@@ -38649,6 +38913,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -38795,6 +39060,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 5,
       "Swim": 2,
@@ -39019,6 +39285,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -39268,6 +39535,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -39445,6 +39713,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -39669,6 +39938,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 6,
@@ -39891,6 +40161,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 5,
@@ -40131,6 +40402,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 6,
@@ -40370,6 +40642,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 7,
@@ -40614,6 +40887,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -40842,6 +41116,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -41066,6 +41341,7 @@ export const sageData = [
       "Wetland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -41313,6 +41589,7 @@ export const sageData = [
       "Wetland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -41551,6 +41828,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -41764,6 +42042,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 7,
@@ -41975,6 +42254,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 7,
       "Swim": 2,
@@ -42190,6 +42470,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 8,
       "Sky": 0,
       "Swim": 2,
@@ -42446,6 +42727,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -42701,6 +42983,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -42955,6 +43238,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 5,
@@ -43211,6 +43495,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 7,
@@ -43453,6 +43738,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -43689,6 +43975,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -43941,6 +44228,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -44194,6 +44482,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 5,
@@ -44443,6 +44732,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 4,
@@ -44689,6 +44979,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 8,
@@ -44934,6 +45225,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 4,
       "Swim": 2,
@@ -45173,6 +45465,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 6,
       "Swim": 2,
@@ -45406,6 +45699,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 7,
       "Swim": 3,
@@ -45646,6 +45940,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 5,
       "Swim": 2,
@@ -45876,6 +46171,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 7,
       "Swim": 3,
@@ -46099,6 +46395,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 3,
       "Swim": 2,
@@ -46316,6 +46613,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 7,
       "Swim": 2,
@@ -46523,6 +46821,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -46766,6 +47065,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -47012,6 +47312,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -47259,6 +47560,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -47492,6 +47794,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -47731,6 +48034,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -47963,6 +48267,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -48216,6 +48521,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 2,
@@ -48464,6 +48770,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -48709,6 +49016,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 7,
       "Swim": 1,
@@ -48943,6 +49251,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -49204,6 +49513,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
@@ -49434,6 +49744,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 5,
       "Sky": 7,
       "Swim": 3,
@@ -49652,6 +49963,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -49897,6 +50209,7 @@ export const sageData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -50150,6 +50463,7 @@ export const sageData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -50397,6 +50711,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -50638,6 +50953,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -50870,6 +51186,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -51107,6 +51424,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -51361,6 +51679,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 4,
       "Swim": 3,
@@ -51615,6 +51934,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -51890,6 +52210,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -52167,6 +52488,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -52404,6 +52726,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 6,
       "Swim": 4,
@@ -52669,6 +52992,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 1,
       "Sky": 0,
       "Swim": 1,
@@ -52936,6 +53260,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -53199,6 +53524,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -53439,6 +53765,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -53679,6 +54006,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -53913,6 +54241,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -54145,6 +54474,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 4,
       "Swim": 4,
@@ -54395,6 +54725,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 2,
       "Swim": 1,
@@ -54640,6 +54971,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 5,
       "Swim": 2,
@@ -54877,6 +55209,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 7,
       "Swim": 3,
@@ -55113,6 +55446,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -55328,6 +55662,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 7,
@@ -55555,6 +55890,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -55771,6 +56107,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -55987,6 +56324,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 7,
       "Swim": 2,
@@ -56226,6 +56564,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 6,
@@ -56465,6 +56804,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -56727,6 +57067,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -56979,6 +57320,7 @@ export const sageData = [
       "Marsh"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 4,
       "Swim": 2,
@@ -57209,6 +57551,7 @@ export const sageData = [
       "Marsh"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 6,
       "Swim": 4,
@@ -57438,6 +57781,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -57677,6 +58021,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -57914,6 +58259,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -58169,6 +58515,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -58409,6 +58756,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -58666,6 +59014,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 5,
@@ -58918,6 +59267,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -59170,6 +59520,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -59403,6 +59754,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -59658,6 +60010,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -59906,6 +60259,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -60144,6 +60498,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -60400,6 +60755,7 @@ export const sageData = [
       "Marsh"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 2,
       "Sky": 5,
       "Swim": 1,
@@ -60634,6 +60990,7 @@ export const sageData = [
       "Marsh"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 8,
       "Swim": 1,
@@ -60875,6 +61232,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -61097,6 +61455,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -61315,6 +61674,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -61537,6 +61897,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -61800,6 +62161,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 5,
@@ -62039,6 +62401,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 8,
@@ -62283,6 +62646,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -62495,6 +62859,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -62722,6 +63087,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -62958,6 +63324,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -63159,6 +63526,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 8,
@@ -63368,6 +63736,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 6,
       "Swim": 2,
@@ -63630,6 +63999,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -63877,6 +64247,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -64116,6 +64487,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -64360,6 +64732,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 1,
       "Sky": 4,
       "Swim": 4,
@@ -64591,6 +64964,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 8,
       "Swim": 8,
@@ -64820,6 +65194,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -65004,6 +65379,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 3,
       "Swim": 3,
@@ -65221,6 +65597,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 6,
       "Swim": 4,
@@ -65447,6 +65824,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -65682,6 +66060,7 @@ export const sageData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -65931,6 +66310,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -66173,6 +66553,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -66399,6 +66780,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 5,
@@ -66631,6 +67013,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -66852,6 +67235,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -67093,6 +67477,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 5,
       "Swim": 4,
@@ -67344,6 +67729,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 8,
       "Swim": 6,
@@ -67599,6 +67985,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 0,
       "Swim": 5,
@@ -67833,6 +68220,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 8,
@@ -68056,6 +68444,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -68308,6 +68697,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -68544,6 +68934,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 1,
       "Sky": 0,
       "Swim": 1,
@@ -68793,6 +69184,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -69028,6 +69420,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 0,
       "Swim": 6,
@@ -69255,6 +69648,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 8,
@@ -69509,6 +69903,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
@@ -69751,6 +70146,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -69980,6 +70376,7 @@ export const sageData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -70227,6 +70624,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -70476,6 +70874,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -70722,6 +71121,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 9,
       "Sky": 0,
       "Swim": 4,
@@ -70978,6 +71378,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -71236,6 +71637,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -71475,6 +71877,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -71711,6 +72114,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -71935,6 +72339,7 @@ export const sageData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 5,
@@ -72174,6 +72579,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -72437,6 +72843,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -72701,6 +73108,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -72942,6 +73350,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -73187,6 +73596,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -73373,6 +73783,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -73563,6 +73974,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 5,
       "Swim": 3,
@@ -73818,6 +74230,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -74058,6 +74471,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -74289,6 +74703,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -74539,6 +74954,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -74766,6 +75182,7 @@ export const sageData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 7,
       "Swim": 3,
@@ -75005,6 +75422,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -75236,6 +75654,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 8,
       "Swim": 3,
@@ -75474,6 +75893,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 6,
@@ -75709,6 +76129,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 8,
@@ -75937,6 +76358,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -76168,6 +76590,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -76395,6 +76818,7 @@ export const sageData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -76627,6 +77051,7 @@ export const sageData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 7,
       "Swim": 3,
@@ -76854,6 +77279,7 @@ export const sageData = [
       "Desert"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 10,
       "Swim": 3,
@@ -77079,6 +77505,7 @@ export const sageData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 7,
       "Swim": 7,
@@ -77307,6 +77734,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 8,
       "Sky": 5,
       "Swim": 6,
@@ -77564,6 +77992,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 6,
       "Sky": 10,
       "Swim": 4,
@@ -77827,6 +78256,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 6,
       "Swim": 3,
@@ -78096,6 +78526,7 @@ export const sageData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 7,
       "Swim": 3,
@@ -78369,6 +78800,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -78582,6 +79014,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -78794,6 +79227,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -79003,6 +79437,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -79211,6 +79646,7 @@ export const uraniumData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 5,
@@ -79432,6 +79868,7 @@ export const uraniumData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 7,
@@ -79646,6 +80083,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -79850,6 +80288,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -80048,6 +80487,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 4,
       "Swim": 1,
@@ -80282,6 +80722,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 6,
       "Swim": 1,
@@ -80502,6 +80943,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 7,
       "Swim": 2,
@@ -80725,6 +81167,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -80932,6 +81375,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 5,
       "Swim": 2,
@@ -81151,6 +81595,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 7,
       "Swim": 2,
@@ -81382,6 +81827,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -81600,6 +82046,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -81805,6 +82252,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -82004,6 +82452,7 @@ export const uraniumData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -82208,6 +82657,7 @@ export const uraniumData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 1,
@@ -82408,6 +82858,7 @@ export const uraniumData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -82615,6 +83066,7 @@ export const uraniumData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -82813,6 +83265,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 8,
       "Swim": 6,
@@ -83089,6 +83542,7 @@ export const uraniumData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -83297,6 +83751,7 @@ export const uraniumData = [
       "Wetland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 5,
@@ -83494,6 +83949,7 @@ export const uraniumData = [
       "Wetland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -83710,6 +84166,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -83912,6 +84369,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -84136,6 +84594,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -84367,6 +84826,7 @@ export const uraniumData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -84614,6 +85074,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 5,
       "Swim": 1,
@@ -84832,6 +85293,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 7,
       "Swim": 3,
@@ -85036,6 +85498,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -85238,6 +85701,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -85441,6 +85905,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 1,
       "Sky": 0,
       "Swim": 4,
@@ -85658,6 +86123,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 2,
       "Sky": 0,
       "Swim": 7,
@@ -85865,6 +86331,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -86073,6 +86540,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -86268,6 +86736,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -86472,6 +86941,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 6,
@@ -86677,6 +87147,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 4,
       "Swim": 2,
@@ -86895,6 +87366,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 3,
       "Sky": 6,
       "Swim": 2,
@@ -87106,6 +87578,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 8,
       "Swim": 2,
@@ -87308,6 +87781,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -87563,6 +88037,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -87818,6 +88293,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -88062,6 +88538,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 7,
       "Swim": 2,
@@ -88309,6 +88786,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -88524,6 +89002,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -88743,6 +89222,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -88966,6 +89446,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -89169,6 +89650,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -89372,6 +89854,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -89598,6 +90081,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -89816,6 +90300,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -90048,6 +90533,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -90287,6 +90773,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 4,
       "Swim": 2,
@@ -90542,6 +91029,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 6,
       "Swim": 2,
@@ -90791,6 +91279,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -91034,6 +91523,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -91274,6 +91764,7 @@ export const uraniumData = [
       "Beach"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -91509,6 +92000,7 @@ export const uraniumData = [
       "Beach"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 1,
@@ -91736,6 +92228,7 @@ export const uraniumData = [
       "Beach"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 8,
       "Sky": 0,
       "Swim": 2,
@@ -91958,6 +92451,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 6,
@@ -92193,6 +92687,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 6,
@@ -92408,6 +92903,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 0,
       "Swim": 8,
@@ -92618,6 +93114,7 @@ export const uraniumData = [
       "Beach"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
@@ -92849,6 +93346,7 @@ export const uraniumData = [
       "Beach"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -93063,6 +93561,7 @@ export const uraniumData = [
       "Beach"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 5,
@@ -93275,6 +93774,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -93487,6 +93987,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -93696,6 +94197,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 6,
       "Sky": 0,
       "Swim": 5,
@@ -93905,6 +94407,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 6,
@@ -94127,6 +94630,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 5,
       "Sky": 0,
       "Swim": 8,
@@ -94335,6 +94839,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 6,
       "Swim": 2,
@@ -94590,6 +95095,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 2,
       "Sky": 8,
       "Swim": 2,
@@ -94847,6 +95353,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -95090,6 +95597,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -95322,6 +95830,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 2,
@@ -95540,6 +96049,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 9,
       "Sky": 0,
       "Swim": 4,
@@ -95748,6 +96258,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -95971,6 +96482,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 5,
       "Swim": 4,
@@ -96186,6 +96698,7 @@ export const uraniumData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -96418,6 +96931,7 @@ export const uraniumData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -96657,6 +97171,7 @@ export const uraniumData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 5,
       "Sky": 0,
       "Swim": 4,
@@ -96853,6 +97368,7 @@ export const uraniumData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 6,
       "Swim": 3,
@@ -97081,6 +97597,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -97310,6 +97827,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 6,
       "Swim": 5,
@@ -97541,6 +98059,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 8,
       "Swim": 6,
@@ -97771,6 +98290,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 2,
@@ -97991,6 +98511,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -98209,6 +98730,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -98440,6 +98962,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -98674,6 +99197,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -98888,6 +99412,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 8,
@@ -99121,6 +99646,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 5,
@@ -99355,6 +99881,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 7,
@@ -99578,6 +100105,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 8,
@@ -99804,6 +100332,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 5,
@@ -100010,6 +100539,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 7,
@@ -100212,6 +100742,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 6,
       "Swim": 2,
@@ -100439,6 +100970,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -100671,6 +101203,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -100889,6 +101422,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -101043,6 +101577,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 7,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -101239,6 +101774,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -101420,6 +101956,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -101584,6 +102121,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 6,
       "Swim": 4,
@@ -101800,6 +102338,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -102038,6 +102577,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -102270,6 +102810,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 3,
@@ -102494,6 +103035,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -102723,6 +103265,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 1,
@@ -102933,6 +103476,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 3,
@@ -103143,6 +103687,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -103356,6 +103901,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -103570,6 +104116,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -103793,6 +104340,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 4,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -104002,6 +104550,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 0,
       "Swim": 2,
@@ -104212,6 +104761,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 8,
       "Swim": 3,
@@ -104441,6 +104991,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -104677,6 +105228,7 @@ export const uraniumData = [
       "Tundra"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 6,
@@ -104905,6 +105457,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 4,
@@ -105113,6 +105666,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 6,
@@ -105307,6 +105861,7 @@ export const uraniumData = [
       "Ocean"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 6,
@@ -105533,6 +106088,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 1,
@@ -105770,6 +106326,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 1,
@@ -105998,6 +106555,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 1,
@@ -106218,6 +106776,7 @@ export const uraniumData = [
       "Grassland"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -106443,6 +107002,7 @@ export const uraniumData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 5,
@@ -106667,6 +107227,7 @@ export const uraniumData = [
       "Rainforest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 2,
@@ -106895,6 +107456,7 @@ export const uraniumData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 5,
@@ -107125,6 +107687,7 @@ export const uraniumData = [
       "Freshwater"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 5,
       "Sky": 0,
       "Swim": 5,
@@ -107348,6 +107911,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -107558,6 +108122,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -107762,6 +108327,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 9,
       "Sky": 0,
       "Swim": 5,
@@ -107957,6 +108523,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 6,
       "Sky": 0,
       "Swim": 4,
@@ -108159,6 +108726,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 7,
       "Sky": 0,
       "Swim": 3,
@@ -108390,6 +108958,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -108614,6 +109183,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -108829,6 +109399,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -109055,6 +109626,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 4,
       "Sky": 0,
       "Swim": 2,
@@ -109294,6 +109866,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -109518,6 +110091,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -109732,6 +110306,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -109954,6 +110529,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 3,
       "Sky": 0,
       "Swim": 1,
@@ -110188,6 +110764,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -110433,6 +111010,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -110662,6 +111240,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 4,
@@ -110899,6 +111478,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 2,
       "Sky": 4,
       "Swim": 2,
@@ -111154,6 +111734,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 6,
       "Swim": 3,
@@ -111403,6 +111984,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 8,
       "Swim": 4,
@@ -111655,6 +112237,7 @@ export const uraniumData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 5,
       "Sky": 0,
       "Swim": 2,
@@ -111896,6 +112479,7 @@ export const uraniumData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 6,
       "Sky": 0,
       "Swim": 3,
@@ -112130,6 +112714,7 @@ export const uraniumData = [
       "Cave"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 6,
       "Swim": 4,
@@ -112358,6 +112943,7 @@ export const uraniumData = [
       "Forest"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 6,
       "Swim": 4,
@@ -112589,6 +113175,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 7,
       "Sky": 0,
       "Swim": 4,
@@ -112806,6 +113393,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 8,
       "Sky": 0,
       "Swim": 5,
@@ -113027,6 +113615,7 @@ export const uraniumData = [
       "Mountain"
     ],
     "Capabilities": {
+      "Intelligence": 5,
       "Overland": 8,
       "Sky": 0,
       "Swim": 5,
@@ -113245,6 +113834,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
@@ -113459,6 +114049,7 @@ export const uraniumData = [
       "Urban"
     ],
     "Capabilities": {
+      "Intelligence": 6,
       "Overland": 4,
       "Sky": 0,
       "Swim": 3,
