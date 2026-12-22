@@ -6,7 +6,7 @@
     cursor: help;
 }
 /* A disabled field takes no pointer event: the tag around it gets them, so the value opens the tooltip too. */
-.pe-help.pe-aptitude input {
+.pe-help.pe-aptitude input:disabled {
     pointer-events: none;
 }
 

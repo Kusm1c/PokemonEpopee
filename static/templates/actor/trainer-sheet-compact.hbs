@@ -87,7 +87,7 @@
                 </div>
 
                 <div data-sheet-block="stats.stats" class="combat">
-                    <div class="w-100 stats swsh-box mb-2">
+                    <div class="w-100 stats swsh-box mb-2" data-pe-fold="stats">
                         <div class="d-flex flex-row swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2">
                             <div class="fb-20 pt-2 pb-2 key stat-header">{{localize "PTU.StatsLabel"}}</div>
                             <div class="fb-15 mt-2 mb-2">{{localize "PTU.StatsBase"}}</div>
@@ -262,7 +262,7 @@
 
                 <div data-sheet-block="stats.typing" class="combat">
                     {{#if (or (gt effectiveness.weaknesses.length 0) (or (gt effectiveness.resistances.length 0) (gt effectiveness.immunities.length 0)))}}
-                    <div class="swsh-box effectiveness mb-2 w-100">
+                    <div class="swsh-box effectiveness mb-2 w-100" data-pe-fold="typing">
                         <div
                             class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <b>{{localize "PTU.Typing"}}</b>
@@ -468,7 +468,7 @@
             <div class="pe-layout">
             <div data-sheet-group class="pe-col pe-col-main">
                 <div data-sheet-group class="pe-group" style="order: {{epopee.listOrder.moves}};">
-                    <div data-sheet-block="actions.commonMoves" class="swsh-box w-100 mb-2">
+                    <div data-sheet-block="actions.commonMoves" class="swsh-box w-100 mb-2" data-pe-fold="commonMoves">
                         <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <b>{{localize "PTU.Epopee.CommonCapabilities"}}</b>
                         </div>
@@ -532,7 +532,7 @@
 
                 <div data-sheet-block="actions.skills" class="pe-group capability" style="order: {{epopee.listOrder.skills}};">
                     <div class="skills">
-                        <div class="swsh-box w-100 mb-2" style="height: fit-content;">
+                        <div class="swsh-box w-100 mb-2" style="height: fit-content;" data-pe-fold="skills">
                             <div class="swsh-header d-flex flex-row center-text ball-themes {{ballStyle}} highlight" style="padding:unset;">
                                 <div class="fb-30 mt-2 mb-2"><b>{{localize "PTU.SkillLabel"}}</b></div>
                                 <div class="fb-15 mt-2 mb-2"><b>{{localize "PTU.SkillValue"}}</b></div>
@@ -543,13 +543,13 @@
                             <div class="swsh-body p-0">
                                 {{#each epopee.skillGroups as |group|}}
                                 <div class="d-flex flex-row align-items-center w-100 center-text"
-                                    style="background:{{group.colour}};color:#fff;font-weight:bold;letter-spacing:1px;padding:2px 0;font-size:11px;">
+                                    style="background:{{group.colour}};color:{{group.text}};font-weight:bold;letter-spacing:1px;padding:2px 0;font-size:11px;">
                                     <div class="w-100">{{localize group.labelKey}}</div>
                                 </div>
                                 {{#each group.skills as |s|}}
                                 <div class="d-flex flex-row {{s.key}} align-items-center w-100" data-pe-tip-row>
                                     <template>{{> "systems/pe/static/templates/partials/move-tip.hbs" s.tip}}</template>
-                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} pe-preview align-self-center">
+                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} align-self-center">
                                         <label class="resource-label">{{localize s.labelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 pr-1 center-text center-self">
@@ -557,7 +557,7 @@
                                             path=s.valuePath value=s.value dtype="Number"
                                             mod=s.valueMod total=s.valueTotal modOrigins=s.valueOrigins}}
                                     </div>
-                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} pe-preview center-text center-self">
+                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} center-text center-self">
                                         <label class="resource-label">{{localize s.rankLabelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 center-text center-self">
@@ -705,7 +705,7 @@
                     </div>
                 </div>
 
-                <div data-sheet-block="actions.capabilities" class="swsh-box mb-2 w-100">
+                <div data-sheet-block="actions.capabilities" class="swsh-box mb-2 w-100" data-pe-fold="aptitudes">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{localize "ITEM.TypeCapabilityPlural"}}</b>
                     </div>

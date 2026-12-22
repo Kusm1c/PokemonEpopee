@@ -6,6 +6,7 @@ import { PTUPartySheet } from "../../apps/party/sheet.js";
 import { Statistic } from "../../system/statistic/index.js";
 import { PTUDexSheet } from "../../apps/dex/sheet.js";
 import { PTUActorSheet } from "../sheet.js";
+import { activateFolds } from "../sheet/folds.js";
 import { bindLinkedFields, prepareCommonMoves, prepareEpopeeSheetData, skillOptions } from "../epopee-sheet.js";
 import { runOriginWizard } from "./origin-wizard.js";
 import { PERIODS, resetUses } from "../../usage/engine.js";
@@ -35,7 +36,9 @@ export class PTUCharacterSheet extends PTUActorSheet {
 				contentSelector: '.sheet-body',
 				initial: 'stats'
 			}],
-			submitOnClose: true,
+			// submitOnChange already sends every edit as it is made; submitting the whole form again on close
+			// rewrote derived fields and re-prepared the actor while the window was closing (the freeze).
+			submitOnClose: false,
 			submitOnChange: true,
 			// Each tab scrolls on its own since the merge, so remembering the scroll of
 			// `.sheet-body` restored a position nothing uses: with submitOnChange, every
@@ -343,6 +346,12 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		return Object.fromEntries(lists.map((key, i) => [key, ((i - rotation) % 3 + 3) % 3 + 1]));
 	}
 
+	/** @override Open tooltips are dropped first: they would otherwise be removed one by one during the closing animation. */
+	async close(options = {}) {
+		document.querySelectorAll(".tooltipster-base").forEach((element) => element.remove());
+		return super.close(options);
+	}
+
 	activateListeners(html) {
 		super.activateListeners(html);
 		activateStatusListeners(html, this.actor);
@@ -351,6 +360,7 @@ export class PTUCharacterSheet extends PTUActorSheet {
 		this._itemSummaryRenderer.activateListeners(html);
 
 		bindLinkedFields(this);
+		activateFolds(html, this);
 
 		// Epopee: the Aptitudes box of the Mechanics tab lists the owned Aptitudes; this shows them all.
 		html.find('.aptitudes-show-all').on('change', (ev) => {

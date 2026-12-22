@@ -71,7 +71,7 @@ function prepareStatDisplay(actor) {
 function prepareSkillGroups(actor) {
     const skills = Object.entries(actor.system.skills ?? {});
     const groups = SKILL_GROUPS.map(g => ({ ...g, skills: [] }));
-    const other = { id: "other", labelKey: "PTU.Epopee.SkillGroupOther", colour: "#777777", skills: [] };
+    const other = { id: "other", labelKey: "PTU.Epopee.SkillGroupOther", colour: "#777777", text: "#fff", skills: [] };
     const origins = actor.origins ?? {};
 
     for (const [key, skill] of skills) {
@@ -86,9 +86,13 @@ function prepareSkillGroups(actor) {
         const slug = skill.slug ?? key;
         const rank = skill.rank ?? "invalid";
 
+        // The group is the one that holds the row (Intimidation sits in ÉMOTION whatever type the actor stored),
+        // so the row takes the colour of that group.
+        const group = SKILL_GROUP_OVERRIDES[key] ?? skill.type;
+
         const entry = {
             key,
-            type: skill.type,
+            type: SKILL_GROUPS.some(g => g.id === group) ? group : skill.type,
             rank,
             labelKey: `PTU.Skills.${slug}`,
             rankLabelKey: `PTU.Skill${rank.toString().capitalize()}`,
@@ -114,7 +118,6 @@ function prepareSkillGroups(actor) {
             })
         };
 
-        const group = SKILL_GROUP_OVERRIDES[key] ?? skill.type;
         (groups.find(g => g.id === group) ?? other).skills.push(entry);
     }
 

@@ -16,6 +16,7 @@ import { ItemSummaryRenderer } from "../sheet/item-summary.js";
 import { runTraining } from "../../system/check/training.js";
 import { getSpeciesImages, speciesStages, stageLabel, tokenSize } from "./species-helpers.js";
 import { activateMoveTooltips } from "../../item/move/tooltips.js";
+import { activateFolds } from "../sheet/folds.js";
 import { prepareAptitudes, resetManualModifier } from "../aptitudes.js";
 
 export class PTUPokemonSheet extends PTUActorSheet {
@@ -31,7 +32,9 @@ export class PTUPokemonSheet extends PTUActorSheet {
 				contentSelector: '.sheet-body',
 				initial: 'stats'
 			}],
-			submitOnClose: true,
+			// submitOnChange already sends every edit as it is made; submitting the whole form again on close
+			// rewrote derived fields and re-prepared the actor while the window was closing (the freeze).
+			submitOnClose: false,
 			submitOnChange: true,
 			// Each tab scrolls on its own since the merge, so remembering the scroll of
 			// `.sheet-body` restored a position nothing uses: with submitOnChange, every
@@ -101,6 +104,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		}
 
 		data.epopee = this._prepareEpopeeData();
+		data.wildGm = await this._wildGameplay();
 
 		// Epopee: the "Évolutions" list beside the species.
 		const species = this.actor.itemTypes.species[0];
@@ -110,6 +114,48 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		}));
 
 		return data;
+	}
+
+	/**
+	 * Epopee: for the GM looking at a wild Pokémon, the "Gameplay" of its species (how it behaves, the move it
+	 * always knows), drawn beside the sheet. Null for everyone else.
+	 */
+	async _wildGameplay() {
+		if (!game.user.isGM || !this.actor.isWild) return null;
+		const gameplay = this.actor.species?.system?.gameplay;
+		const TextEditor = foundry.applications.ux.TextEditor.implementation;
+		const named = (entry) => {
+			let name = entry.slug ?? "?";
+			try { name = (entry.uuid ? fromUuidSync(entry.uuid, { strict: false })?.name : null) ?? name; } catch (_error) { /* not indexed */ }
+			return { uuid: entry.uuid, name };
+		};
+		return {
+			html: gameplay?.behavior ? await TextEditor.enrichHTML(gameplay.behavior, { async: true, secrets: true }) : "",
+			guaranteed: (gameplay?.guaranteedMoves ?? []).map(named)
+		};
+	}
+
+	/**
+	 * Epopee: the GM's column of a wild Pokémon is added to the width of the sheet, once.
+	 * @override
+	 */
+	/** @override Open tooltips are dropped first: they would otherwise be removed one by one during the closing animation. */
+	async close(options = {}) {
+		document.querySelectorAll(".tooltipster-base").forEach((element) => element.remove());
+		return super.close(options);
+	}
+
+	async _render(force, options) {
+		await super._render(force, options);
+		const column = this.element?.[0]?.querySelector(".pe-wild-gm");
+		if (column && !this._wildGmWidened) {
+			this._wildGmWidened = true;
+			this.setPosition({ width: this.position.width + column.offsetWidth });
+		}
+		else if (!column && this._wildGmWidened) {
+			this._wildGmWidened = false;
+			this.setPosition({ width: Math.max(600, this.position.width - 300) });
+		}
 	}
 
 	/**
@@ -393,6 +439,7 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		this._itemSummaryRenderer.activateListeners(html);
 
 		bindLinkedFields(this);
+		activateFolds(html, this);
 
 		// Epopee: the Aptitudes box of the Mechanics tab lists the owned Aptitudes; this shows them all.
 		html.find('.aptitudes-show-all').on('change', (ev) => {

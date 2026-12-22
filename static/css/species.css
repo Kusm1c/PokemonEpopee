@@ -179,7 +179,8 @@
 }
 
 /* Sections and airy prose */
-.pe-species-sheet .pe-species-section > h3 {
+.pe-species-sheet .pe-species-section > h3,
+.pe-species-sheet .pe-species-section > summary > h3 {
     margin: 0 0 0.35rem;
     padding-bottom: 2px;
     border-bottom: 2px solid rgba(80, 120, 70, 0.45);
@@ -189,13 +190,15 @@
     gap: 0.4rem;
 }
 
-.pe-species-sheet .pe-species-section > h3 i {
+.pe-species-sheet .pe-species-section > h3 i,
+.pe-species-sheet .pe-species-section > summary > h3 i {
     color: #4f7a44;
     width: 18px;
     text-align: center;
 }
 
-.pe-species-sheet .pe-species-section > h3 small {
+.pe-species-sheet .pe-species-section > h3 small,
+.pe-species-sheet .pe-species-section > summary > h3 small {
     font-weight: normal;
     color: #555;
 }
@@ -247,6 +250,12 @@
 
 .pe-species-sheet .pe-species-facts dt {
     font-weight: bold;
+}
+
+/* A bold heading stays plain bold: the sheets' text shadow made them hard to read. */
+.pe-species-sheet :is(b, strong, dt, dd, label, h1, h2, h3, h4, summary, .label),
+.sheet.item.species .pe-species-gm :is(b, strong, h3, summary) {
+    text-shadow: none;
 }
 
 .pe-species-sheet .pe-species-facts dd {
@@ -381,7 +390,12 @@
     padding: 2px 0;
 }
 
-.pe-species-sheet .pe-skill-row > * {
+/* The <template> holding the roll recap is no cell of the grid (display: flex below would show it). */
+.pe-species-sheet .pe-skill-row > template {
+    display: none;
+}
+
+.pe-species-sheet .pe-skill-row > :not(template) {
     padding: 4px 6px;
     display: flex;
     align-items: center;
@@ -436,6 +450,16 @@
     font-weight: bold;
 }
 
+/* An Aptitude the species does not have (0) stays listed, but recedes. */
+.pe-species-sheet .pe-species-move.pe-zero {
+    opacity: 0.5;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.pe-species-sheet .pe-species-move.pe-zero:hover {
+    opacity: 0.85;
+}
+
 .pe-species-sheet .pe-species-move input {
     width: 52px;
     text-align: center;
@@ -475,6 +499,15 @@
 
 .pe-species-sheet details.pe-species-list[open] > summary::before {
     transform: rotate(90deg);
+}
+
+.pe-species-sheet details.pe-species-fold > summary {
+    margin-bottom: 0.35rem;
+}
+
+.pe-species-sheet details.pe-species-fold > summary > h3 {
+    flex: 1 1 auto;
+    margin-bottom: 0;
 }
 
 .pe-species-sheet details.pe-species-list > summary h3 small {
@@ -659,6 +692,7 @@
 .sheet.item.species .evolutions .evolution-predicate input {
     font-family: monospace;
     font-size: 11px;
+}
 
 /* Epopee: what a player may not see yet (menu "Fiches d'espèce non scannées"). */
 .pe-species-sheet .pe-locked {

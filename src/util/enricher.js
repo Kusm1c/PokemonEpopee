@@ -1,3 +1,5 @@
+import { allNames, foldText } from "../module/system/content-i18n.js";
+
 class Enricher {
     /**
      * Convert text of the form @UUID[uuid]{name} to anchor elements.
@@ -68,7 +70,9 @@ class Enricher {
                     if (hash) attrs["data-hash"] = hash;
                     return doc.toAnchor({ attrs, classes: data.cls, name: data.name });
                 }
-                data.name = data.name || doc.name || target;
+                // Epopee: a label that is one of the entry's names reads in the client's language.
+                const given = data.name && allNames(doc).some((known) => foldText(known) === foldText(data.name)) ? doc.name : data.name;
+                data.name = given || doc.name || target;
                 const type = game.packs.get(doc.pack)?.documentName;
                 data.dataset.type = type;
                 data.dataset.id = doc._id;

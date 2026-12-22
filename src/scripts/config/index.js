@@ -361,6 +361,6 @@ export const PTUCONFIG = {
   },
   Capabilities: {
     numericNonMovement: ["highJump", "longJump", "jump", "power", "intelligence", "weightClass", "throwingRange"],
-    stringArray: ["naturewalk", "other"],
+    stringArray: ["other"],
   }
 }

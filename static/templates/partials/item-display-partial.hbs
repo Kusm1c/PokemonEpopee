@@ -1,4 +1,4 @@
-<div class="item-list-header p-1">
+<div class="item-list-header p-1" data-pe-fold-type="{{type}}">
     {{#if hint}}
     <h3 class="title" data-tooltip="{{hint}}">{{title}} <i class="fas fa-circle-info" style="font-size: 0.7em; opacity: 0.6;"></i></h3>
     {{else}}
@@ -122,7 +122,7 @@
                         <div class="item-name">
                             {{#if (and (is item.type "capability") (or item.system.snippet item.system.effect))}}
                                 {{!-- Epopee: the tooltip of an Aptitude that is an item shows its snippet (the effect when it has none). --}}
-                                <h4 class="pe-help pe-aptitude">{{item.name}}<template><div class="pe-aptitude-tip"><div class="pe-apt-head"><span class="pe-apt-title">{{item.name}}</span></div><div class="pe-apt-desc pe-apt-snippet">{{#if item.system.snippet}}{{item.system.snippet}}{{else}}{{item.system.effect}}{{/if}}</div></div></template></h4>
+                                <h4 class="pe-help pe-aptitude">{{item.name}}<template><div class="pe-aptitude-tip"><div class="pe-apt-head"><span class="pe-apt-title">{{item.name}}</span></div><div class="pe-apt-desc pe-apt-snippet">{{#if item.system.snippet}}{{item.system.snippet}}{{else}}{{{item.system.effect}}}{{/if}}</div></div></template></h4>
                             {{else}}
                                 <h4>{{item.name}}</h4>
                             {{/if}}

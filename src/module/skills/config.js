@@ -58,9 +58,11 @@ function skillRankBonus(rank) {
  * rather than a new taxonomy.
  */
 const SKILL_GROUPS = [
-    { id: "body", labelKey: "PTU.Epopee.SkillGroupBody", colour: "#c0392b" },
-    { id: "mind", labelKey: "PTU.Epopee.SkillGroupMind", colour: "#27ae60" },
-    { id: "spirit", labelKey: "PTU.Epopee.SkillGroupSpirit", colour: "#2980b9" }
+    // Volonté: cyan (Créfadet). Connaissance: yellow (Créhelf). Émotion: magenta (Créfollet).
+    // The same colours tint the name cells (static/css/skills.css); the rank has its own green ramp.
+    { id: "body", labelKey: "PTU.Epopee.SkillGroupBody", colour: "#64ABBF", text: "#1f2a30" },
+    { id: "mind", labelKey: "PTU.Epopee.SkillGroupMind", colour: "#EDCD7F", text: "#1f2a30" },
+    { id: "spirit", labelKey: "PTU.Epopee.SkillGroupSpirit", colour: "#E993B5", text: "#1f2a30" }
 ];
 
 /**

@@ -126,6 +126,8 @@ function commonTip(definition, value) {
         valueText: valueText(definition, value),
         scale: definition.scale ? t("Scale", { max: definition.scale }) : "",
         desc: t(`Common.${definition.key}.Desc`, data),
+        // Epopee: there is no scale of measure yet, so a distance is only "a value in metres".
+        unitNote: definition.unit === "m" ? t("Unit.Metres") : "",
         table: tableOf(definition, value, label),
         beyond: t(`Common.${definition.key}.Beyond`, data)
     };
@@ -192,23 +194,6 @@ function physiqueOf(actor) {
     };
 }
 
-/** Naturewalk: the terrains listed in the species, with a tooltip. Null when there are none. */
-function naturewalkOf(actor) {
-    const raw = actor.system.capabilities?.naturewalk;
-    const terrains = Array.isArray(raw) ? raw.filter(Boolean) : raw ? [String(raw)] : [];
-    if (!terrains.length) return null;
-    const label = localize("naturewalk");
-    return {
-        label,
-        text: terrains.join(", "),
-        tip: {
-            title: label,
-            valueText: terrains.join(", "),
-            desc: t("Common.naturewalk.Desc")
-        }
-    };
-}
-
 /**
  * The rows of the Mechanics tab: each Aptitude with its manual modifier (the stored value, the one
  * the field edits), what the rules add on top, and the resulting value.
@@ -268,7 +253,6 @@ function prepareAptitudes(actor, { showAll = false } = {}) {
     return {
         common,
         physique: actor.type === "pokemon" ? physiqueOf(actor) : null,
-        naturewalk: actor.type === "pokemon" ? naturewalkOf(actor) : null,
         overrides: overrideRows(actor, showAll)
     };
 }

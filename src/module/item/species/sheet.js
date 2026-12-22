@@ -5,16 +5,21 @@ import { SKILL_GROUPS, SKILL_GROUP_OVERRIDES } from "../../skills/config.js";
 import { PokemonGenerator } from "../../actor/pokemon/generator.js";
 import { sharedDex } from "../../apps/dex/shared-dex.js";
 import { hiddenElements } from "../../apps/species-visibility/visibility.js";
-import { asList, behaviorText, dietLabels, eggGroupLabels, habitatLabels, paragraphsHtml, typeLabel } from "./labels.js";
+import { behaviorText, dietEntries, eggGroupLabels, habitatLabels, paragraphsHtml, typeLabel } from "./labels.js";
 import { describePredicate, stagePredicate } from "../../actor/pokemon/evolution.js";
 import { COMMON_APTITUDES, commonTip } from "../../actor/aptitudes.js";
 import { skillTip } from "../../skills/preview.js";
 import { DEFAULT_INTELLIGENCE } from "../../actor/pokemon/species-aptitudes.js";
 
-/** The common Aptitude whose tooltip a species field shares: both jumps read as the Saut. */
-const APTITUDE_OF = { highJump: "jump", longJump: "jump" };
-/** Stored numbers that are no longer Aptitude ranks: Human Speak is an "other" Aptitude (a `capability` item). */
-const RETIRED_CAPABILITIES = ["humanSpeak"];
+/** The two stored jumps read as one Aptitude, the Saut (the higher of the two, as the actor sheets do). */
+const JUMP_FIELDS = ["highJump", "longJump"];
+/**
+ * Stored fields that are no longer Aptitude ranks: Human Speak is an "other" Aptitude (a `capability` item),
+ * and the Aisances (Naturewalk) no longer exist.
+ */
+const RETIRED_CAPABILITIES = ["humanSpeak", "naturewalk"];
+/** The highest of the two stored jumps: what the Saut of the species is. */
+const jumpOf = (capabilities = {}) => Math.max(...JUMP_FIELDS.map((key) => Number(capabilities?.[key]) || 0));
 
 /**
  * Evolution predicate <-> the text of its field: simple statements comma-separated
@@ -57,6 +62,21 @@ function nameOf(uuid, slug) {
 
 /** A copy of a list of {uuid, slug} with the names to show. */
 const named = (list) => (list ?? []).map((entry) => ({ ...entry, name: nameOf(entry.uuid, entry.slug) }));
+
+/** The blocks closed by hand, kept by this browser for every species sheet. */
+const FOLD_STORAGE = "pe.speciesFolds";
+const closedLists = (() => {
+    try {
+        return new Set(JSON.parse(globalThis.localStorage?.getItem(FOLD_STORAGE) ?? "[]"));
+    } catch (_error) {
+        return new Set();
+    }
+})();
+function saveClosedLists() {
+    try {
+        globalThis.localStorage?.setItem(FOLD_STORAGE, JSON.stringify([...closedLists]));
+    } catch (_error) { /* storage unavailable: the choice lasts until the page is reloaded */ }
+}
 
 class PTUSpeciesSheet extends PTUItemSheet {
     /** @override */
@@ -147,21 +167,7 @@ class PTUSpeciesSheet extends PTUItemSheet {
         }));
         data.statTotal = data.statList.reduce((sum, stat) => sum + (Number(stat.value) || 0), 0);
         data.skillGroups = this._skillGroups(system.skills);
-        data.movement = Object.entries(system.capabilities ?? {})
-            .filter(([key]) => !["other", "naturewalk", ...RETIRED_CAPABILITIES].includes(key))
-            .map(([key, value]) => {
-                const labelKey = `SPECIES.${key.charAt(0).toUpperCase()}${key.slice(1)}`;
-                const label = game.i18n.localize(labelKey);
-                const title = label === labelKey ? formatSlug(key) : label;
-                // The same tooltip as the Pokémon and Trainer sheets, on the label and on the value.
-                const definition = COMMON_APTITUDES.find((entry) => entry.key === (APTITUDE_OF[key] ?? key));
-                const number = Number(value) || 0;
-                // An Intelligence left at 0 is "Normal".
-                const shown = key === "intelligence" && !number ? DEFAULT_INTELLIGENCE : number;
-                const tip = definition && shown > 0 ? { ...commonTip(definition, shown), title } : null;
-                return { key, value, label: title, tip };
-            });
-        data.naturewalk = asList(system.capabilities?.naturewalk).join(", ");
+        data.movement = this._aptitudes(system.capabilities);
         data.otherCapabilities = named(system.capabilities?.other);
 
         // Progression: Talents, moves, evolutions. Machine and tutor moves read as one list.
@@ -227,7 +233,7 @@ class PTUSpeciesSheet extends PTUItemSheet {
         if (hidden.habitat) data.facts.forEach((fact) => { fact.note = ""; });
         if (hidden.stats) { data.statList = []; data.statTotal = "?"; }
         if (hidden.skills) data.skillGroups = [];
-        if (hidden.capabilities) { data.movement = []; data.naturewalk = ""; data.otherCapabilities = []; }
+        if (hidden.capabilities) { data.movement = []; data.otherCapabilities = []; }
         if (hidden.abilities) data.lists = { ...data.lists, basic: [], advanced: [], high: [] };
         if (hidden.moves) data.lists = { ...data.lists, level: [], egg: [], mastery: [] };
         if (hidden.evolutions) data.lists = { ...data.lists, evolutions: [] };
@@ -273,13 +279,47 @@ class PTUSpeciesSheet extends PTUItemSheet {
         const sizeClass = system.size?.sizeClass;
         return [
             { key: "habitats", label: localize("SPECIES.Habitats"), value: habitatLabels(system.habitats).join(", "), note: system.research?.habitat ?? "" },
-            { key: "diet", label: localize("SPECIES.Diet"), value: dietLabels(system.diet).join(", ") },
+            { key: "diet", label: localize("SPECIES.Diet"), value: dietEntries(system.diet).map((entry) => entry.label).join(", "), parts: dietEntries(system.diet) },
             { key: "eggGroups", label: localize("SPECIES.EggGroups"), value: eggGroupLabels(system.breeding?.eggGroups).join(", ") },
             { key: "gender", label: localize("SPECIES.GenderRatio"), value: gender },
             { key: "hatchRate", label: localize("PTU.Epopee.ItemSheet.Species.HatchRate"), value: Number(system.breeding?.hatchRate) > 0 ? localize("PTU.Epopee.SpeciesSheet.Days", { days: system.breeding.hatchRate }) : "—" },
             { key: "height", label: localize("SPECIES.Height"), value: `${system.size?.height ?? "?"} m${sizeClass ? ` · ${game.i18n.lang?.startsWith("fr") ? SIZE_FR[sizeClass] ?? sizeClass : sizeClass}` : ""}` },
             { key: "weight", label: localize("SPECIES.Weight"), value: `${system.size?.weight ?? "?"} kg · ${localize("SPECIES.WeightClass")} ${system.size?.weightClass ?? "?"}` }
         ].filter(f => f.value);
+    }
+
+    /**
+     * The Aptitudes of the species, as the sheet lists them. The two stored jumps are one Saut (edited as one:
+     * see `_updateObject`). Each has the tooltip of the actor sheets, whatever its value; one that is 0 is greyed.
+     */
+    _aptitudes(capabilities = {}) {
+        const entries = [];
+        let jumpDone = false;
+        for (const [key, value] of Object.entries(capabilities ?? {})) {
+            if (["other", ...RETIRED_CAPABILITIES].includes(key)) continue;
+            const isJump = JUMP_FIELDS.includes(key);
+            if (isJump) {
+                if (jumpDone) continue;
+                jumpDone = true;
+            }
+            const aptitude = isJump ? "jump" : key;
+            const definition = COMMON_APTITUDES.find((entry) => entry.key === aptitude);
+            const labelKey = `SPECIES.${key.charAt(0).toUpperCase()}${key.slice(1)}`;
+            const label = isJump ? localize("jump") : (game.i18n.has(labelKey) ? game.i18n.localize(labelKey) : formatSlug(key));
+            const number = isJump ? jumpOf(capabilities) : Number(value) || 0;
+            // An Intelligence left at 0 is "Normal": it is read, and shown, as the default rank.
+            const shown = aptitude === "intelligence" && !number ? DEFAULT_INTELLIGENCE : number;
+            entries.push({
+                key: aptitude,
+                field: aptitude,
+                value: number,
+                shown,
+                label,
+                zero: shown === 0,
+                tip: definition ? { ...commonTip(definition, shown), title: label } : null
+            });
+        }
+        return entries;
     }
 
     /** The skills by group, with the rank names and colours of the actor sheets. */
@@ -431,14 +471,14 @@ class PTUSpeciesSheet extends PTUItemSheet {
             event.currentTarget.classList.remove("dragover");
         });
 
-        // The lists (Talents, Capacités, Aptitudes, évolutions) fold away: open by default, the ones
-        // closed by hand stay closed across renders.
-        this._closedLists ??= new Set();
+        // The blocks (every section of the three tabs) and the lists (Talents, Capacités, évolutions) fold away:
+        // open by default, the ones closed by hand stay closed across renders, sheets and sessions.
         html.find("details[data-list-key]").each((_, details) => {
-            details.open = !this._closedLists.has(details.dataset.listKey);
+            details.open = !closedLists.has(details.dataset.listKey);
             details.addEventListener("toggle", () => {
-                if (details.open) this._closedLists.delete(details.dataset.listKey);
-                else this._closedLists.add(details.dataset.listKey);
+                if (details.open) closedLists.delete(details.dataset.listKey);
+                else closedLists.add(details.dataset.listKey);
+                saveClosedLists();
             });
         });
 
@@ -735,8 +775,17 @@ class PTUSpeciesSheet extends PTUItemSheet {
 
         // Comma-separated fields; an emptied one is an empty list.
         const list = (value) => (Array.isArray(value) ? value : String(value ?? "").split(",")).map(v => String(v).trim()).filter(Boolean);
-        for(const [parent, key] of [[expanded.system.capabilities, "naturewalk"], [expanded.system.breeding, "eggGroups"], [expanded.system, "habitats"], [expanded.system, "diet"]]) {
+        for(const [parent, key] of [[expanded.system.breeding, "eggGroups"], [expanded.system, "habitats"], [expanded.system, "diet"]]) {
             if(parent && parent[key] !== undefined) parent[key] = list(parent[key]);
+        }
+
+        // Epopee: one Saut field stands for both stored jumps; it only writes them when the player changed it.
+        if (expanded.system.capabilities && "jump" in expanded.system.capabilities) {
+            const jump = Math.max(0, Number(expanded.system.capabilities.jump) || 0);
+            delete expanded.system.capabilities.jump;
+            if (jump !== jumpOf(this.item.system.capabilities)) {
+                for (const field of JUMP_FIELDS) expanded.system.capabilities[field] = jump;
+            }
         }
 
         if(expanded.system.moves?.level) {

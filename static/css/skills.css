@@ -1,0 +1,38 @@
+/*
+ * Skill colours (Pokémon, Trainer and species sheets, quick build).
+ *   Category (name cell and band): Volonté cyan, Connaissance yellow, Émotion magenta
+ *   (src/module/skills/config.js SKILL_GROUPS holds the same hexes for the bands).
+ *   Rank: a ramp of greens, lightest for Pathetic, darkest for Virtuoso; Invalid stays red.
+ */
+:root {
+    --pe-skill-body: #64ABBF;
+    --pe-skill-mind: #EDCD7F;
+    --pe-skill-spirit: #E993B5;
+
+    --skillBkgColor--pathetic: #eef7e8;
+    --skillFgColor--pathetic: #1f2a30;
+    --skillBkgColor--untrained: #d3ebc6;
+    --skillFgColor--untrained: #1f2a30;
+    --skillBkgColor--novice: #b0da9f;
+    --skillFgColor--novice: #1f2a30;
+    --skillBkgColor--adept: #84c373;
+    --skillFgColor--adept: #1f2a30;
+    --skillBkgColor--expert: #4f9f4b;
+    --skillFgColor--expert: #fff;
+    --skillBkgColor--master: #2f7438;
+    --skillFgColor--master: #fff;
+    --skillBkgColor--virtuoso: #14471f;
+    --skillFgColor--virtuoso: #fff;
+}
+
+.pe .skills .type--body, .pe-species-sheet .type--body { background-color: color-mix(in srgb, var(--pe-skill-body) 75%, transparent) !important; }
+.pe .skills .type--mind, .pe-species-sheet .type--mind { background-color: color-mix(in srgb, var(--pe-skill-mind) 75%, transparent) !important; }
+.pe .skills .type--spirit, .pe-species-sheet .type--spirit { background-color: color-mix(in srgb, var(--pe-skill-spirit) 75%, transparent) !important; }
+
+.pe .skills .skill--pathetic, .pe-species-sheet .skill--pathetic { background: var(--skillBkgColor--pathetic) !important; color: var(--skillFgColor--pathetic) !important; }
+.pe .skills .skill--untrained, .pe-species-sheet .skill--untrained { background: var(--skillBkgColor--untrained) !important; color: var(--skillFgColor--untrained) !important; }
+.pe .skills .skill--novice, .pe-species-sheet .skill--novice { background: var(--skillBkgColor--novice) !important; color: var(--skillFgColor--novice) !important; }
+.pe .skills .skill--adept, .pe-species-sheet .skill--adept { background: var(--skillBkgColor--adept) !important; color: var(--skillFgColor--adept) !important; }
+.pe .skills .skill--expert, .pe-species-sheet .skill--expert { background: var(--skillBkgColor--expert) !important; color: var(--skillFgColor--expert) !important; }
+.pe .skills .skill--master, .pe-species-sheet .skill--master { background: var(--skillBkgColor--master) !important; color: var(--skillFgColor--master) !important; }
+.pe .skills .skill--virtuoso, .pe-species-sheet .skill--virtuoso { background: var(--skillBkgColor--virtuoso) !important; color: var(--skillFgColor--virtuoso) !important; }

@@ -110,7 +110,6 @@
   "SPECIES.Power": "Power",
   "SPECIES.Intelligence": "Intelligence",
   "SPECIES.Teleporter": "Teleporter",
-  "SPECIES.Naturewalk": "Naturewalk",
   "SPECIES.Other": "Other Capabilities",
   "SPECIES.AbilitiesBasic": "Basic Abilities",
   "SPECIES.AbilitiesAdvanced": "Advanced Abilities",
@@ -183,6 +182,7 @@
         "Aptitudes": {
           "Title": "Aptitudes",
           "Scale": "Scale from 1 to {max}",
+          "Unit": { "Metres": "Value in metres (no measuring scale yet)." },
           "Yes": "Yes",
           "No": "No",
           "Mechanics": {
@@ -314,9 +314,6 @@
             "intelligence": {
               "Desc": "Describes the ability to reason and act on one's own.",
               "Beyond": "A task beyond this level calls for a Focus or Guile roll."
-            },
-            "naturewalk": {
-              "Desc": "The listed terrains do not slow or hinder the character."
             }
           }
         },
@@ -1878,7 +1875,21 @@
           "1": "Tends to fight.",
           "2": "Almost always fights."
         },
-        "BehaviorScores": "(temperament {temperament} · disposition {disposition} · response {response})"
+        "DietHelp": {
+          "herbivore": "Herbivore: eats plants (grass, leaves, fruit, berries).",
+          "carnivore": "Carnivore: eats meat (prey, fish, insects).",
+          "omnivore": "Omnivore: eats plants and meat alike.",
+          "phototroph": "Phototroph: draws its energy from sunlight, like a plant.",
+          "terravore": "Terravore: feeds on earth, rock and minerals.",
+          "ergovore": "Ergovore: feeds on energy (electricity, heat...).",
+          "illumivore": "Illumivore: feeds on light.",
+          "radiovore": "Radiovore: feeds on radiation.",
+          "auravore": "Auravore: feeds on auras and spiritual energy.",
+          "filter": "Filter feeder: filters water to catch plankton and particles.",
+          "detritivore": "Detritivore: feeds on decaying matter and organic waste.",
+          "nullivore": "Nullivore: needs no food.",
+          "unknown": "Unknown diet."
+        }
       },
       "SpeciesVisibility": {
         "Name": "Unscanned species sheets",
@@ -2464,8 +2475,6 @@
         "Unknown": { "Label": "Unknown", "Hint": "Not on this species' move lists" }
       }
     },
-
-    "CapabilityNaturewalk": "Naturewalk",
     "CapabilityOther": "Other Capabilities",
 
     "TutorPoints": "Tutor Points",
@@ -3453,7 +3462,6 @@
   "intelligence": "Intelligence",
   "jump": "Jump",
   "humanSpeak": "Human Speak",
-  "naturewalk": "Naturewalk",
   "weightClass": "Weight Class",
   "throwingRange": "Throwing Range",
 

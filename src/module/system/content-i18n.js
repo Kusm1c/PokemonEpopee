@@ -148,6 +148,68 @@ function applyContentI18n(item) {
     if (isPlainObject(item.system)) layChain(item.system, chain.map((key) => block[key]?.system));
 }
 
+/* -------------------------------------------- */
+/*  Line breaks                                 */
+/* -------------------------------------------- */
+
+/**
+ * The prose fields of an item (`system.<field>`, also inside `system.research` and `system.gameplay`).
+ * HTML ones break their lines with <br>; the plain ones (shown as text, where a <br> would read as is) with
+ * a real newline.
+ */
+const HTML_FIELDS = new Set([
+    "effect", "referenceEffect", "entry", "dexentry", "behavior", "diet", "care", "caution", "didYouKnow", "etymology"
+]);
+const PLAIN_FIELDS = new Set(["snippet", "notes", "trigger"]);
+
+const BLOCK_HTML = /<(p|div|ul|ol|li|br|h[1-6]|table|blockquote)[\s>/]/i;
+
+/**
+ * A text with its line breaks as <br>. The texts of the compendiums were typed or imported with a literal
+ * "\n" (a backslash and an n, often followed by a stray backslash) or with real newlines, which HTML folds
+ * into a space: both become <br>. A text that already has block markup (<p>, <br>, <ul>...) keeps the real
+ * newlines of its source, which are only layout there.
+ * @param {string} text
+ * @returns {string}
+ */
+function normalizeBreaks(text, { html = true } = {}) {
+    if (typeof text !== "string" || !text) return text;
+    const lineBreak = html ? "<br>" : "\n";
+    let out = text;
+    if (out.includes("\\")) {
+        // A real newline followed by a stray backslash ("...\n\ Text"): the backslash goes.
+        out = out.replace(/(\r?\n)[ \t]*\\(?!n)[ \t]*/g, "$1");
+        // A literal "\n", with the backslash that sometimes follows it ("\n\ ", "\n\- ").
+        out = out.replace(/[ \t]*\\n[ \t]*(?:\\(?!n)[ \t]*)?/g, lineBreak);
+    }
+    if (!html) return out;
+    if (!BLOCK_HTML.test(out.replace(/<br>/g, ""))) out = out.replace(/\r?\n/g, "<br>");
+    else if (/\\n/.test(text)) out = out.replace(/(<br>)[ \t]*\r?\n/g, "$1");
+    return out;
+}
+
+function normalizeSystemTexts(system) {
+    if (!isPlainObject(system)) return;
+    for (const [key, value] of Object.entries(system)) {
+        if (typeof value === "string") {
+            if (HTML_FIELDS.has(key)) system[key] = normalizeBreaks(value);
+            else if (PLAIN_FIELDS.has(key)) system[key] = normalizeBreaks(value, { html: false });
+        }
+        else if (isPlainObject(value) && (key === "research" || key === "gameplay")) normalizeSystemTexts(value);
+    }
+}
+
+/**
+ * Called from PTUItem#prepareBaseData, after the language is laid over the item: the line breaks of its
+ * texts are <br>, whatever way they were stored.
+ * @param {Item} item
+ */
+function normalizeItemTexts(item) {
+    // A species keeps its Pokédex entry and research notes as plain paragraphs (see paragraphsHtml).
+    if (item?.type === "species") return;
+    normalizeSystemTexts(item?.system);
+}
+
 /**
  * Sends the fields a sheet edited to the language block they were read from, so that a
  * French GM editing a French text does not overwrite the stored text (or the English one).
@@ -380,5 +442,5 @@ function registerContentI18n() {
 
 export {
     LANGS, NAME_FIELDS, contentLang, languageChain, languageOf, i18nOf, localizedName, allNames, applyContentI18n,
-    routeLocalizedUpdate, localizeEntry, localizePackIndex, namesForUuid, foldText, registerContentI18n
+    routeLocalizedUpdate, localizeEntry, normalizeBreaks, normalizeItemTexts, localizePackIndex, namesForUuid, foldText, registerContentI18n
 };

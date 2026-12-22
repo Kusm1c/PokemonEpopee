@@ -69,24 +69,24 @@
                     </div>
                 </div>
 
-                <section class="pe-species-section description">
-                    <h3><i class="fas fa-book"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.description"}}</h3>
+                <details class="pe-species-section pe-species-list pe-species-fold description" data-list-key="fold-description" open>
+                    <summary><h3><i class="fas fa-book"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.description"}}</h3></summary>
                     <div class="pe-prose">{{#if hide.description}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{else if description}}{{{description}}}{{else}}<p class="pe-empty">{{peLocalize "PTU.Epopee.SpeciesSheet.NoDescription"}}</p>{{/if}}</div>
-                </section>
+                </details>
 
                 {{#if full}}
                     {{#each sections}}
-                        <section class="pe-species-section {{key}}">
-                            <h3><i class="fas {{icon}}"></i> {{label}}</h3>
+                        <details class="pe-species-section pe-species-list pe-species-fold {{key}}" data-list-key="fold-{{key}}" open>
+                            <summary><h3><i class="fas {{icon}}"></i> {{label}}</h3></summary>
                             <div class="pe-prose">{{{html}}}</div>
-                        </section>
+                        </details>
                     {{/each}}
                     {{#if research.source}}
                         <p class="pe-species-credit">{{peLocalize "PTU.Epopee.SpeciesSheet.Credit"}} <a href="https://theworldofpokemon.com" target="_blank" rel="noopener">The World of Pokémon</a></p>
                     {{/if}}
 
-                    <section class="pe-species-section general">
-                        <h3><i class="fas fa-circle-info"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.general"}}</h3>
+                    <details class="pe-species-section pe-species-list pe-species-fold general" data-list-key="fold-general" open>
+                    <summary><h3><i class="fas fa-circle-info"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.general"}}</h3></summary>
                         {{#if edit}}
                             <div class="pe-species-form-grid">
                                 <label>{{localize "SPECIES.Habitats"}}</label><input name="system.habitats" type="text" value="{{item.system.habitats}}"/>
@@ -103,11 +103,11 @@
                             <dl class="pe-species-facts">
                                 {{#each facts}}
                                     <dt>{{label}}</dt>
-                                    <dd>{{value}}{{#if note}}<br><small class="pe-species-note">{{note}}</small>{{/if}}</dd>
+                                    <dd>{{#if parts}}{{#each parts}}<span class="pe-help"{{#if tip}} title="{{tip}}"{{/if}}>{{label}}</span>{{#unless @last}}, {{/unless}}{{/each}}{{else}}{{value}}{{/if}}{{#if note}}<br><small class="pe-species-note">{{note}}</small>{{/if}}</dd>
                                 {{/each}}
                             </dl>
                         {{/if}}
-                    </section>
+                    </details>
                 {{/if}}
 
                 {{#if edit}}
@@ -158,8 +158,8 @@
             {{#if full}}
             {{!-- ================================================= INNÉ --}}
             <div class="tab innate" data-group="primary" data-tab="innate">
-                <section class="pe-species-section stats">
-                    <h3><i class="fas fa-chart-simple"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.stats"}} <small>({{statTotal}})</small></h3>
+                <details class="pe-species-section pe-species-list pe-species-fold stats" data-list-key="fold-stats" open>
+                    <summary><h3><i class="fas fa-chart-simple"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.stats"}} <small>({{statTotal}})</small></h3></summary>
                     {{#if hide.stats}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{/if}}
                     <div class="pe-species-stats">
                         {{#each statList}}
@@ -173,10 +173,10 @@
                             </div>
                         {{/each}}
                     </div>
-                </section>
+                </details>
 
-                <section class="pe-species-section skills">
-                    <h3><i class="fas fa-dice-d20"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.skills"}}</h3>
+                <details class="pe-species-section pe-species-list pe-species-fold skills" data-list-key="fold-skills" open>
+                    <summary><h3><i class="fas fa-dice-d20"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.skills"}}</h3></summary>
                     {{#if hide.skills}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{else}}
                     <div class="pe-species-skills">
                         <div class="pe-skill-head">
@@ -186,48 +186,46 @@
                             <span class="mod">{{localize "PTU.SkillMod"}}</span>
                         </div>
                         {{#each skillGroups as |group|}}
-                            <div class="pe-skill-group" style="background:{{group.colour}};">{{localize group.labelKey}}</div>
+                            <div class="pe-skill-group" style="background:{{group.colour}};color:{{group.text}};">{{localize group.labelKey}}</div>
                             {{#each group.skills as |s|}}
-                                {{!-- The recap of the roll (formula and range) opens on the idle zones of the row: the name
-                                      and the rank, and the dice and modifier too when they are not fields. --}}
+                                {{!-- The recap of the roll (formula and range) opens on the dice only, the species sheet's
+                                      stand-in for the roll button of the actor sheets (the row holds its template). --}}
                                 <div class="pe-skill-row" data-pe-tip-row>
                                     <template>{{> "systems/pe/static/templates/partials/move-tip.hbs" s.tip}}</template>
-                                    <span class="name type--{{s.type}} pe-preview">{{s.label}}</span>
-                                    <span class="rank skill--{{s.rank}} pe-preview">{{s.rankLabel}}</span>
+                                    <span class="name type--{{s.type}}">{{s.label}}</span>
+                                    <span class="rank skill--{{s.rank}}">{{s.rankLabel}}</span>
                                     {{#if ../../edit}}
                                         <input class="dice" name="system.skills.{{s.key}}.value" type="number" value="{{s.value}}" min="1"/>
                                         <input class="mod" name="system.skills.{{s.key}}.modifier" type="number" value="{{s.modifier}}" step="5"/>
                                     {{else}}
                                         <span class="dice pe-preview">{{s.value}}d20</span>
-                                        <span class="mod pe-preview">{{#if s.modifier}}+{{s.modifier}}{{else}}—{{/if}}</span>
+                                        <span class="mod">{{#if s.modifier}}+{{s.modifier}}{{else}}—{{/if}}</span>
                                     {{/if}}
                                 </div>
                             {{/each}}
                         {{/each}}
                     </div>
                     {{/if}}
-                </section>
+                </details>
 
-                <section class="pe-species-section capabilities">
-                    <h3><i class="fas fa-person-running"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.capabilities"}}</h3>
+                <details class="pe-species-section pe-species-list pe-species-fold capabilities" data-list-key="fold-capabilities" open>
+                    <summary><h3><i class="fas fa-person-running"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Section.capabilities"}}</h3></summary>
                     {{#if hide.capabilities}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{else}}
                     <div class="pe-species-movement">
                         {{#each movement}}
                             {{!-- Same tooltip as the Pokémon and Trainer sheets, on the label and on the value. --}}
-                            <div class="pe-species-move{{#if tip}} pe-help pe-aptitude{{/if}}">
+                            <div class="pe-species-move{{#if tip}} pe-help pe-aptitude{{/if}}{{#if zero}} pe-zero{{/if}}">
                                 <span class="label">{{label}}</span>
                                 {{#if ../edit}}
-                                    <input name="system.capabilities.{{key}}" type="number" value="{{value}}" min="0"/>
+                                    <input name="system.capabilities.{{field}}" type="number" value="{{value}}" min="0"/>
                                 {{else}}
-                                    <span class="value">{{value}}</span>
+                                    <span class="value">{{shown}}</span>
                                 {{/if}}
                                 {{#if tip}}<template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=tip}}</template>{{/if}}
                             </div>
                         {{/each}}
                     </div>
                     <div class="pe-species-form-grid">
-                        <label>{{localize "SPECIES.Naturewalk"}}</label>
-                        {{#if edit}}<input name="system.capabilities.naturewalk" type="text" value="{{item.system.capabilities.naturewalk}}"/>{{else}}<span>{{naturewalk}}</span>{{/if}}
                         <label>{{localize "ITEM.Keywords"}}</label>
                         <input type="text" class="pe-tagify system-keywords" name="system.keywords" value="{{json item.system.keywords}}" data-dtype="JSON"/>
                     </div>
@@ -235,13 +233,13 @@
                         {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.Other") type="capability" items=otherCapabilities}}
                     </div>
                     {{/if}}
-                </section>
+                </details>
             </div>
 
             {{!-- ================================================= PROGRESSION --}}
             <div class="tab progression" data-group="primary" data-tab="progression">
-                <section class="pe-species-section abilities">
-                    <h3><i class="fas fa-star"></i> {{peLocalize "PTU.Epopee.ItemSheet.Tab.Abilities"}}</h3>
+                <details class="pe-species-section pe-species-list pe-species-fold abilities" data-list-key="fold-abilities" open>
+                    <summary><h3><i class="fas fa-star"></i> {{peLocalize "PTU.Epopee.ItemSheet.Tab.Abilities"}}</h3></summary>
                     {{#if hide.abilities}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{else}}
                     <div class="fb-100 d-flex flex-column mb-2 drop-zone" data-zone="ability" data-sub-zone="basic">
                         {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.AbilitiesBasic") type="ability" subtype="basic" items=lists.basic}}
@@ -253,10 +251,10 @@
                         {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.AbilitiesHigh") type="ability" subtype="high" items=lists.high}}
                     </div>
                     {{/if}}
-                </section>
+                </details>
 
-                <section class="pe-species-section moves">
-                    <h3><i class="fas fa-burst"></i> {{peLocalize "PTU.Epopee.ItemSheet.Tab.Moves"}}</h3>
+                <details class="pe-species-section pe-species-list pe-species-fold moves" data-list-key="fold-moves" open>
+                    <summary><h3><i class="fas fa-burst"></i> {{peLocalize "PTU.Epopee.ItemSheet.Tab.Moves"}}</h3></summary>
                     {{#if hide.moves}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{else}}
                     <div class="fb-100 d-flex flex-column mb-2 drop-zone" data-zone="move" data-sub-zone="level">
                         {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.MovesLevel") type="move" subtype="level" items=lists.level}}
@@ -291,17 +289,17 @@
                         {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.MovesEgg") type="move" subtype="egg" items=lists.egg}}
                     </div>
                     {{/if}}
-                </section>
+                </details>
 
-                <section class="pe-species-section evolutions">
-                    <h3><i class="fas fa-up"></i> {{localize "SPECIES.Evolutions"}}</h3>
+                <details class="pe-species-section pe-species-list pe-species-fold evolutions" data-list-key="fold-evolutions" open>
+                    <summary><h3><i class="fas fa-up"></i> {{localize "SPECIES.Evolutions"}}</h3></summary>
                     {{#if hide.evolutions}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{else}}
                     {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.Evolutions") type="evolution" items=lists.evolutions}}
                     {{/if}}
                     {{#if missingSelfStage}}
                         <button type="button" class="species-add-self m-1"><i class="fas fa-plus"></i> {{peLocalize "PTU.Epopee.ItemList.AddSelfStage"}}</button>
                     {{/if}}
-                </section>
+                </details>
 
                 {{#if editable}}
                     <details class="pe-species-sub rules" data-key="rules">

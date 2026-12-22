@@ -1,4 +1,4 @@
-<form class="{{cssClass}} container-fluid" autocomplete="off">
+<form class="{{cssClass}} container-fluid{{#if wildGm}} pe-has-wild-gm{{/if}}" autocomplete="off">
 
     <div class="ball-themes element background {{ballStyle}}"></div>
     <div class="ball-themes element gradient {{ballStyle}}"></div>
@@ -23,7 +23,7 @@
         <div class="tab details stats pe-tab" data-group="primary" data-tab="stats">
             <div class="pe-layout">
             <div class="pe-col pe-col-main">
-                <div class="w-100 stats-box swsh-box mb-2">
+                <div class="w-100 stats-box swsh-box mb-2" data-pe-fold="stats">
                     <div class="d-flex flex-row swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2">
                         <div class="fb-20 pt-2 pb-2 key stat-header">{{localize "PTU.StatsLabel"}}</div>
                         <div class="fb-15 mt-2 mb-2">{{localize "PTU.StatsBase"}}</div>
@@ -220,7 +220,7 @@
                 </div>
 
                 <div class="combat">
-                    <div class="swsh-box effectiveness mb-2 w-100">
+                    <div class="swsh-box effectiveness mb-2 w-100" data-pe-fold="typing">
                         <div
                             class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <b>{{localize "PTU.Typing"}}</b>
@@ -493,7 +493,7 @@
             <div class="pe-layout">
             <div class="pe-col pe-col-main">
                 <div class="pe-group" style="order: {{#if epopee.skillsFirst}}2{{else}}1{{/if}};">
-                    <div class="swsh-box mb-2 w-100">
+                    <div class="swsh-box mb-2 w-100" data-pe-fold="commonMoves">
                         <div
                             class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                             <b>{{localize "PTU.Epopee.CommonCapabilities"}}</b>
@@ -587,7 +587,7 @@
 
                 <div class="pe-group capability" style="order: {{#if epopee.skillsFirst}}1{{else}}2{{/if}};">
                     <div class="skills">
-                        <div class="swsh-box w-100 mb-2" style="height: fit-content;">
+                        <div class="swsh-box w-100 mb-2" style="height: fit-content;" data-pe-fold="skills">
                             <div class="swsh-header d-flex flex-row center-text ball-themes {{ballStyle}} highlight"
                                 style="padding:unset;">
                                 <div class="fb-30 mt-2 mb-2"><b>{{localize "PTU.SkillLabel"}}</b></div>
@@ -599,13 +599,13 @@
                             <div class="swsh-body p-0">
                                 {{#each epopee.skillGroups as |group|}}
                                 <div class="d-flex flex-row align-items-center w-100 center-text"
-                                    style="background:{{group.colour}};color:#fff;font-weight:bold;letter-spacing:1px;padding:2px 0;font-size:11px;">
+                                    style="background:{{group.colour}};color:{{group.text}};font-weight:bold;letter-spacing:1px;padding:2px 0;font-size:11px;">
                                     <div class="w-100">{{localize group.labelKey}}</div>
                                 </div>
                                 {{#each group.skills as |s|}}
                                 <div class="d-flex flex-row {{s.key}} align-items-center w-100" data-pe-tip-row>
                                     <template>{{> "systems/pe/static/templates/partials/move-tip.hbs" s.tip}}</template>
-                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} pe-preview align-self-center">
+                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} align-self-center">
                                         <label class="resource-label">{{localize s.labelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 pr-1 center-text center-self">
@@ -618,7 +618,7 @@
                                         modOrigins=s.valueOrigins
                                         disabled=true}}
                                     </div>
-                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} pe-preview center-text center-self">
+                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} center-text center-self">
                                         <label class="resource-label">{{localize s.rankLabelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 center-text center-self">
@@ -748,7 +748,7 @@
                     </div>
                 </div>
 
-                <div class="swsh-box mb-2 w-100">
+                <div class="swsh-box mb-2 w-100" data-pe-fold="aptitudes">
                     <div
                         class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
                         <b>{{localize "ITEM.TypeCapabilityPlural"}}</b>
@@ -782,22 +782,6 @@
                             </div>
                         </div>
                         {{/with}}
-                        <div class="fb-100 d-flex flex-row align-items-center">
-                            <div class="fb-35">
-                                {{#if epopee.aptitudes.naturewalk}}
-                                <span class="pe-help pe-aptitude"><label class="pl-1" for="system.capabilities.naturewalk">{{localize "naturewalk"}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=epopee.aptitudes.naturewalk.tip}}</template></span>
-                                {{else}}
-                                <label class="pl-1" for="system.capabilities.naturewalk">{{localize "naturewalk"}}</label>
-                                {{/if}}
-                            </div>
-                            <div class="fb-65 p-1">
-                                {{#if epopee.aptitudes.naturewalk}}
-                                <span class="pe-help pe-aptitude"><input type="text" name="system.capabilities.naturewalk" value="{{actor.system.capabilities.naturewalk}}" disabled /><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=epopee.aptitudes.naturewalk.tip}}</template></span>
-                                {{else}}
-                                <input type="text" name="system.capabilities.naturewalk" value="{{actor.system.capabilities.naturewalk}}" disabled />
-                                {{/if}}
-                            </div>
-                        </div>
                     </div>
                     <!-- Other Capabilities -->
                     <div class="swsh-body w-100 mt-2" style="display: block;">
@@ -1247,4 +1231,20 @@
             </div>
         </div>
     </main>
+
+    {{#if wildGm}}
+    {{!-- Epopee: what the GM knows of a wild Pokémon, from its species (the species sheet's "Gameplay" column). --}}
+    <aside class="pe-wild-gm">
+        <h3><i class="fas fa-mask"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Gameplay"}} <small>{{peLocalize "PTU.Epopee.SpeciesSheet.GmOnly"}}</small></h3>
+        <div class="pe-gm-guaranteed">
+            <span class="pe-gm-guaranteed-label pe-help" title="{{peLocalize "PTU.Epopee.SpeciesSheet.GuaranteedHint"}}"><i class="fas fa-bullseye"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Guaranteed"}}</span>
+            {{#each wildGm.guaranteed as |move|}}
+                <span class="pe-gm-chip"><a class="content-link" data-uuid="{{move.uuid}}" data-link draggable="true"><i class="fas fa-burst"></i>{{move.name}}</a></span>
+            {{else}}
+                <span class="pe-empty">{{peLocalize "PTU.Epopee.SpeciesSheet.GuaranteedNone"}}</span>
+            {{/each}}
+        </div>
+        <div class="pe-prose pe-gm-behavior">{{#if wildGm.html}}{{{wildGm.html}}}{{else}}<p class="pe-empty">{{peLocalize "PTU.Epopee.SpeciesSheet.GameplayEmpty"}}</p>{{/if}}</div>
+    </aside>
+    {{/if}}
 </form>

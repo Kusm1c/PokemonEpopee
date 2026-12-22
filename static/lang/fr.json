@@ -108,7 +108,6 @@
   "SPECIES.Power": "Puissance",
   "SPECIES.Intelligence": "Intelligence",
   "SPECIES.Teleporter": "Téléportation",
-  "SPECIES.Naturewalk": "Aisance",
   "SPECIES.Other": "Autres Aptitudes",
   "SPECIES.AbilitiesBasic": "Talents basiques",
   "SPECIES.AbilitiesAdvanced": "Talents avancées",
@@ -178,6 +177,7 @@
         "Aptitudes": {
           "Title": "Aptitudes",
           "Scale": "Échelle de 1 à {max}",
+          "Unit": { "Metres": "Valeur en mètres (pas encore d'échelle de mesure)." },
           "Yes": "Oui",
           "No": "Non",
           "Mechanics": {
@@ -309,9 +309,6 @@
             "intelligence": {
               "Desc": "Décrit la capacité de raisonner et d'agir par soi-même.",
               "Beyond": "Une tâche qui dépasse ce niveau demande un jet de Concentration ou de Ruse."
-            },
-            "naturewalk": {
-              "Desc": "Les terrains listés ne ralentissent ni ne gênent le personnage."
             }
           }
         },
@@ -1868,7 +1865,21 @@
           "1": "Combat plutôt qu'il ne fuit.",
           "2": "Combat presque toujours."
         },
-        "BehaviorScores": "(tempérament {temperament} · disposition {disposition} · réaction {response})"
+        "DietHelp": {
+          "herbivore": "Herbivore : se nourrit de végétaux (herbes, feuilles, fruits, baies).",
+          "carnivore": "Carnivore : se nourrit de viande (proies, poissons, insectes).",
+          "omnivore": "Omnivore : mange aussi bien des végétaux que de la viande.",
+          "phototroph": "Phototrophe : tire son énergie de la lumière du soleil, comme une plante.",
+          "terravore": "Terravore : se nourrit de terre, de roche et de minéraux.",
+          "ergovore": "Ergovore : se nourrit d'énergie (électricité, chaleur…).",
+          "illumivore": "Illumivore : se nourrit de lumière.",
+          "radiovore": "Radiovore : se nourrit de radiations.",
+          "auravore": "Auravore : se nourrit d'auras et d'énergie spirituelle.",
+          "filter": "Filtreur : filtre l'eau pour en retenir plancton et particules.",
+          "detritivore": "Détritivore : se nourrit de matière en décomposition et de déchets organiques.",
+          "nullivore": "Nullivore : n'a pas besoin de se nourrir.",
+          "unknown": "Régime alimentaire inconnu."
+        }
       },
       "SpeciesVisibility": {
         "Name": "Fiches d'espèce non scannées",
@@ -2458,7 +2469,6 @@
         "Unknown": { "Label": "Inconnue", "Hint": "Absente des listes de Capacités de l'espèce" }
       }
     },
-    "CapabilityNaturewalk": "Aisances",
     "CapabilityOther": "Autres Aptitudes",
     "TutorPoints": "Points de Maîtrise",
     "PokeedgePoints": "Poké-Atouts utilisés",
@@ -3441,7 +3451,6 @@
   "intelligence": "Intelligence",
   "jump": "Saut",
   "humanSpeak": "Parole humaine",
-  "naturewalk": "Aisance",
   "weightClass": "Classe de poids",
   "throwingRange": "Portée de Lancer",
   "party": "Groupe",

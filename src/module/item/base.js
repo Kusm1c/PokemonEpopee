@@ -7,7 +7,7 @@ import { processGrantDeletions } from "../rules/rule-element/grant-item/helper.j
 import { sluggify } from "../../util/misc.js"
 import { fixAssetPath } from "../../util/asset-paths.js";
 import { GrantItemRuleElement } from "../rules/rule-element/grant-item/rule-element.js";
-import { applyContentI18n } from "../system/content-i18n.js";
+import { allNames, applyContentI18n, foldText, normalizeItemTexts } from "../system/content-i18n.js";
 import { refusesStatus } from "../environment/rules.js";
 
 class PTUItem extends Item {
@@ -113,12 +113,29 @@ class PTUItem extends Item {
         }
     }
 
+    /**
+     * Epopee: a link written with a name of the item (`@UUID[...]{Horn Leech}`) shows the name in the client's
+     * language (Encornebois): the text of a Species, an Ability or a journal keeps the language it was written
+     * in, the links in it follow the player. A label that is not one of the item's names is left as written.
+     * @override
+     */
+    toAnchor(options = {}) {
+        const label = options?.name;
+        if (typeof label === "string" && label.trim() && this.name) {
+            const wanted = foldText(label.trim());
+            if (allNames(this).some((name) => foldText(name) === wanted)) options = { ...options, name: this.name };
+        }
+        return super.toAnchor(options);
+    }
+
     /** @override */
     prepareBaseData() {
         // Shown right even straight from a compendium; what is stored is left as it is.
         this.img = fixAssetPath(this.img);
         // Shown in the client's language (French or English); the stored fields are kept.
         applyContentI18n(this);
+        // Line breaks of every text are <br> (a literal "\n" in the data would show as is).
+        normalizeItemTexts(this);
         this.flags.pe = foundry.utils.mergeObject({ rulesSelections: {} }, this.flags.pe ?? {});
 
         this.flags.pe = foundry.utils.mergeObject(this.flags.pe ?? {}, {

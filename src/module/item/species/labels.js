@@ -52,6 +52,25 @@ function translate(table, values) {
 
 export const habitatLabels = (values) => translate(HABITAT_FR, values);
 export const dietLabels = (values) => translate(DIET_FR, values);
+
+/** Spellings of a diet that stand for the same one (the key of its tooltip: `PTU.Epopee.SpeciesSheet.DietHelp.<key>`). */
+const DIET_KEY = { omnivores: "omnivore", "filter feeder": "filter", nulivore: "nullivore" };
+
+/**
+ * The diets of a species, each with its label and the tooltip that says what it eats.
+ * @returns {{label: string, tip: string}[]}
+ */
+export function dietEntries(values) {
+    const entries = [];
+    for (const value of asList(values)) {
+        const lower = value.toLowerCase();
+        const label = isFrench() ? DIET_FR[lower] ?? value : value;
+        if (entries.some((entry) => entry.label === label)) continue;
+        const helpKey = `PTU.Epopee.SpeciesSheet.DietHelp.${DIET_KEY[lower] ?? lower}`;
+        entries.push({ label, tip: game.i18n.has(helpKey) ? game.i18n.localize(helpKey) : "" });
+    }
+    return entries;
+}
 export const eggGroupLabels = (values) => translate(EGG_FR, values);
 
 /** A type's name in the player's language ("Grass" -> "Plante"). */
@@ -76,19 +95,15 @@ export function paragraphsHtml(text) {
 
 /**
  * The behaviour the site's research notes give a species, as a sentence: its category
- * (from temperament and disposition) and how it answers danger.
+ * (from temperament and disposition) and how it answers danger. The scores themselves
+ * (temperament, disposition, response) are not shown.
  * @param {{temperament: number, disposition: number, response: number, category: string}|null} behavior
  */
 export function behaviorText(behavior) {
     if (!behavior?.category) return "";
     const category = localize(`PTU.Epopee.SpeciesSheet.Behavior.${behavior.category}`);
     const response = localize(`PTU.Epopee.SpeciesSheet.Response.${Math.max(-2, Math.min(2, Number(behavior.response) || 0))}`);
-    const scores = localize("PTU.Epopee.SpeciesSheet.BehaviorScores", {
-        temperament: behavior.temperament,
-        disposition: behavior.disposition,
-        response: behavior.response
-    });
-    return `${category} ${response} <span class="pe-behavior-scores">${scores}</span>`;
+    return `${category} ${response}`;
 }
 
 /** The short tooltip of a species: name, types, snippet. */

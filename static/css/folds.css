@@ -1,0 +1,130 @@
+/* Epopee: the blocks of the Pokémon and Trainer sheets that fold away (actor/sheet/folds.js). */
+
+.pe.sheet.actor .pe-fold-head {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* The chevron: before the title of a list, in the corner of a panel's heading. */
+.pe.sheet.actor .item-list-header[data-pe-foldable] .title::before,
+.pe.sheet.actor [data-pe-fold][data-pe-foldable] > .pe-fold-head::after {
+    content: "\f0d7";
+    font-family: var(--font-awesome, "Font Awesome 6 Pro");
+    font-weight: 900;
+    display: inline-block;
+    width: 1em;
+    font-size: 0.9em;
+    transition: transform 0.12s ease;
+}
+
+.pe.sheet.actor .item-list-header[data-pe-foldable] .title::before {
+    margin-right: 0.25em;
+}
+
+.pe.sheet.actor [data-pe-fold][data-pe-foldable] > .pe-fold-head {
+    position: relative;
+}
+
+.pe.sheet.actor [data-pe-fold][data-pe-foldable] > .pe-fold-head::after {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    margin-top: -0.5em;
+    text-align: center;
+}
+
+.pe.sheet.actor .item-list-header[data-folded] .title::before,
+.pe.sheet.actor [data-pe-fold][data-folded] > .pe-fold-head::after {
+    transform: rotate(-90deg);
+}
+
+/* Closed: the heading stays, the rest goes. */
+.pe.sheet.actor [data-pe-fold][data-folded] > :not(:first-child) {
+    display: none !important;
+}
+
+.pe.sheet.actor .item-list-header[data-folded] ~ ol.item-list,
+.pe.sheet.actor .item-list-header[data-folded] ~ .species-add {
+    display: none;
+}
+
+/* Epopee: the GM's column of a wild Pokémon (what its species says of its behaviour), right of the sheet. */
+.pe.sheet.gen8.actor.compact form.pe-has-wild-gm {
+    position: relative;
+    padding-right: 300px;
+}
+
+.pe.sheet.gen8.actor.compact .pe-wild-gm {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 300px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.6rem 0.7rem 1rem;
+    background: #2f3b2c;
+    color: #ecf1e8;
+    box-shadow: inset 6px 0 8px -6px rgba(0, 0, 0, 0.6);
+}
+
+.pe-wild-gm h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #f5d77a;
+    border-bottom: 1px solid rgba(245, 215, 122, 0.4);
+    padding-bottom: 3px;
+    text-shadow: none;
+}
+
+.pe-wild-gm h3 small {
+    font-weight: normal;
+    color: #c9d4c3;
+}
+
+.pe-wild-gm .pe-gm-guaranteed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    border: 1px dashed rgba(245, 215, 122, 0.5);
+    border-radius: 6px;
+    padding: 0.3rem 0.5rem;
+}
+
+.pe-wild-gm .pe-gm-guaranteed-label {
+    color: #f5d77a;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: help;
+    text-shadow: none;
+}
+
+.pe-wild-gm .pe-gm-behavior {
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.pe-wild-gm .pe-gm-behavior p {
+    margin: 0 0 0.65em;
+}
+
+.pe-wild-gm .pe-gm-behavior strong {
+    color: #f5d77a;
+    text-shadow: none;
+}
+
+.pe-wild-gm a.content-link {
+    background: rgba(255, 255, 255, 0.9);
+    color: #222;
+}
+
+.pe-wild-gm .pe-empty {
+    color: #b9c5b2;
+    font-style: italic;
+    font-size: 12px;
+}

@@ -52,6 +52,15 @@ class PTUPokemonActor extends PTUActor {
     }
 
     /**
+     * Epopee: a wild Pokémon belongs to nobody: no player owns it and no Trainer has it in a party or a box.
+     * The GM sees the behaviour of its species beside its sheet (pokemon/sheet.js).
+     */
+    get isWild() {
+        if (this.hasPlayerOwner) return false;
+        return !this.trainer && !this.partyTrainer;
+    }
+
+    /**
      * Epopee: the Trainer whose party rules ("scope": "party") reach this Pokémon, or null:
      * its folder ("Party" / "Box" of a Trainer), then its flags, then its owner's character
      * (see party.js). Moving the Pokémon to another folder or giving it to another player
@@ -565,7 +574,6 @@ class PTUPokemonActor extends PTUActor {
             finalCapabilities.intelligence = Math.max(1, base + (Number(this.system.modifiers?.capabilities?.intelligence) || 0));
         }
 
-        // TODO allow to add more naturewalks to an actor.
         for (const arrayCap of CONFIG.PTU.Capabilities.stringArray) {
             finalCapabilities[arrayCap] = speciesCapabilities[arrayCap]
         }

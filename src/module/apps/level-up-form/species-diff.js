@@ -77,7 +77,6 @@ function speciesDiff(from, to) {
     const capB = b.capabilities ?? {};
     add("PTU.SpeciesDiff.Capabilities", [
         ...Object.entries(NUMERIC_CAPABILITIES).flatMap(([key, label]) => changed(t(label), Number(capA[key]) || 0, Number(capB[key]) || 0)),
-        ...gainedAndLost(t("SPECIES.Naturewalk"), [capA.naturewalk ?? []].flat(), [capB.naturewalk ?? []].flat()),
         ...gainedAndLost(t("SPECIES.Other"), (capA.other ?? []).map(entryName), (capB.other ?? []).map(entryName))
     ]);
 
