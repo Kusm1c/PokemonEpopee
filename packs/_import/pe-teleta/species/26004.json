@@ -5,14 +5,27 @@
   "type": "species",
   "img": "/systems/pe/css/images/icons/dex_icon.png",
   "folder": "kcdAZ8VMzWiIxiTW",
+  "sort": 2600400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
   "system": {
+    "slug": "teleta-26004",
+    "number": 26004,
+    "form": "",
+    "source": {
+      "value": "PE"
+    },
     "schema": {
       "version": 0.119,
       "lastMigration": null
     },
     "dexentry": "Ses tentacules de mousse se dressent comme des tours, couronnés de fruits charnus qui attirent les Pokémon à bonne distance.\n\nHôte attentionné ou prédateur patient selon son tempérament, il aime rassembler autour de lui une petite colonie. Ceux qui y vivent ne savent pas toujours à quoi ils ont affaire.",
-    "number": 26004,
-    "form": "",
+    "types": [
+      "Ghost",
+      "Grass"
+    ],
     "stats": {
       "hp": 10,
       "atk": 7,
@@ -21,76 +34,98 @@
       "spdef": 9,
       "spd": 4
     },
-    "types": [
-      "Ghost",
-      "Grass"
-    ],
-    "abilities": {
-      "basic": [
-        {
-          "slug": "water-compaction",
-          "uuid": "Compendium.pe.abilities.Item.UoP8VTwpwnwj3rfd"
-        }
-      ],
-      "advanced": [
-        {
-          "slug": "harvest",
-          "uuid": "Compendium.pe.abilities.Item.7OIO6iaquGxiMRvw"
-        },
-        {
-          "slug": "seed-sower",
-          "uuid": "Compendium.pe.abilities.Item.Nngt4ivwqsvnXksS"
-        },
-        {
-          "slug": "arena-trap",
-          "uuid": "Compendium.pe.abilities.Item.X2YtNsIATMTDMR6o"
-        }
-      ],
-      "high": [
-        {
-          "slug": "absorb-force",
-          "uuid": "Compendium.pe.abilities.Item.KjHj0iWe2S1gs9m6"
-        }
-      ]
-    },
-    "evolutions": [
-      {
-        "uuid": "Compendium.pe.species.Item.JkNOAHd4EobqdSPx",
-        "slug": "teleta-26003",
-        "level": 1,
-        "other": {
-          "restrictions": []
-        }
+    "skills": {
+      "acrobatics": {
+        "value": 1,
+        "modifier": 0,
+        "type": "body"
       },
-      {
-        "uuid": "Compendium.pe.species.Item.MG3JIO2iCQ9rg87K",
-        "slug": "teleta-26004",
-        "level": 42,
-        "other": {
-          "restrictions": []
-        }
+      "athletics": {
+        "value": 4,
+        "modifier": 0,
+        "type": "body"
+      },
+      "charm": {
+        "value": 4,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "combat": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "command": {
+        "value": 3,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "generalEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "medicineEd": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "occultEd": {
+        "value": 3,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "pokemonEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "techEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "focus": {
+        "value": 3,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "guile": {
+        "value": 4,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "intimidate": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "intuition": {
+        "value": 3,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "perception": {
+        "value": 4,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "stealth": {
+        "value": 4,
+        "modifier": 10,
+        "type": "body"
+      },
+      "survival": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "dexterity": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
       }
-    ],
-    "size": {
-      "height": 1.3,
-      "weight": 250,
-      "sizeClass": "Medium",
-      "weightClass": 6
     },
-    "breeding": {
-      "genderRatio": 50,
-      "eggGroups": [
-        "Indeterminate"
-      ],
-      "hatchRate": -1
-    },
-    "diet": [
-      "Nullivore"
-    ],
-    "habitats": [
-      "Cave",
-      "Forest"
-    ],
     "capabilities": {
       "overland": 4,
       "swim": 2,
@@ -128,6 +163,54 @@
         {
           "slug": "sprouter",
           "uuid": "Compendium.pe.capabilities.Item.dXGH5wmq6ZNADuye"
+        }
+      ]
+    },
+    "size": {
+      "height": 1.3,
+      "weight": 250,
+      "sizeClass": "Medium",
+      "weightClass": 6
+    },
+    "breeding": {
+      "genderRatio": 50,
+      "eggGroups": [
+        "Indeterminate"
+      ],
+      "hatchRate": -1
+    },
+    "diet": [
+      "Nullivore"
+    ],
+    "habitats": [
+      "Cave",
+      "Forest"
+    ],
+    "abilities": {
+      "basic": [
+        {
+          "slug": "water-compaction",
+          "uuid": "Compendium.pe.abilities.Item.UoP8VTwpwnwj3rfd"
+        }
+      ],
+      "advanced": [
+        {
+          "slug": "harvest",
+          "uuid": "Compendium.pe.abilities.Item.7OIO6iaquGxiMRvw"
+        },
+        {
+          "slug": "seed-sower",
+          "uuid": "Compendium.pe.abilities.Item.Nngt4ivwqsvnXksS"
+        },
+        {
+          "slug": "arena-trap",
+          "uuid": "Compendium.pe.abilities.Item.X2YtNsIATMTDMR6o"
+        }
+      ],
+      "high": [
+        {
+          "slug": "absorb-force",
+          "uuid": "Compendium.pe.abilities.Item.KjHj0iWe2S1gs9m6"
         }
       ]
     },
@@ -402,111 +485,28 @@
         }
       ]
     },
-    "skills": {
-      "acrobatics": {
-        "value": 1,
-        "modifier": 0,
-        "type": "body"
+    "evolutions": [
+      {
+        "uuid": "Compendium.pe.species.Item.JkNOAHd4EobqdSPx",
+        "slug": "teleta-26003",
+        "level": 1,
+        "other": {
+          "restrictions": []
+        }
       },
-      "athletics": {
-        "value": 4,
-        "modifier": 0,
-        "type": "body"
-      },
-      "charm": {
-        "value": 4,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "combat": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
-      },
-      "command": {
-        "value": 3,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "generalEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "medicineEd": {
-        "value": 2,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "occultEd": {
-        "value": 3,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "pokemonEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "techEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "focus": {
-        "value": 3,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "guile": {
-        "value": 4,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "intimidate": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
-      },
-      "intuition": {
-        "value": 3,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "perception": {
-        "value": 4,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "stealth": {
-        "value": 4,
-        "modifier": 10,
-        "type": "body"
-      },
-      "survival": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
-      },
-      "dexterity": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
+      {
+        "uuid": "Compendium.pe.species.Item.MG3JIO2iCQ9rg87K",
+        "slug": "teleta-26004",
+        "level": 42,
+        "other": {
+          "restrictions": []
+        }
       }
-    },
-    "slug": "teleta-26004",
-    "rules": [],
-    "source": {
-      "value": "PE"
-    },
-    "keywords": []
+    ],
+    "keywords": [],
+    "rules": []
   },
   "effects": [],
-  "sort": 2600400,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
   "_stats": {
     "systemId": "pe",
     "coreVersion": "14.368"

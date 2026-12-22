@@ -360,7 +360,7 @@ export const PTUCONFIG = {
     documentClass: PTUUser
   },
   Capabilities: {
-    numericNonMovement: ["highJump", "longJump", "jump", "power", "intelligence", "humanSpeak", "weightClass", "throwingRange"],
+    numericNonMovement: ["highJump", "longJump", "jump", "power", "intelligence", "weightClass", "throwingRange"],
     stringArray: ["naturewalk", "other"],
   }
 }

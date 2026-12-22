@@ -603,8 +603,9 @@
                                     <div class="w-100">{{localize group.labelKey}}</div>
                                 </div>
                                 {{#each group.skills as |s|}}
-                                <div class="d-flex flex-row {{s.key}} align-items-center w-100">
-                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} align-self-center">
+                                <div class="d-flex flex-row {{s.key}} align-items-center w-100" data-pe-tip-row>
+                                    <template>{{> "systems/pe/static/templates/partials/move-tip.hbs" s.tip}}</template>
+                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} pe-preview align-self-center">
                                         <label class="resource-label">{{localize s.labelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 pr-1 center-text center-self">
@@ -617,7 +618,7 @@
                                         modOrigins=s.valueOrigins
                                         disabled=true}}
                                     </div>
-                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} center-text center-self">
+                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} pe-preview center-text center-self">
                                         <label class="resource-label">{{localize s.rankLabelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 center-text center-self">
@@ -630,7 +631,7 @@
                                         modOrigins=s.modifierOrigins
                                         disabled=true}}
                                     </div>
-                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor center-text rollable center-self"
+                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor center-text rollable pe-preview center-self"
                                         data-roll="{{s.rollFormula}}"
                                         data-skill="{{s.key}}">
                                         <i class="fas fa-dice-d20"></i>
@@ -758,12 +759,7 @@
                             <span class="pe-help pe-aptitude"><label class="pl-1" for="system.capabilities.{{apt.key}}">{{apt.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=apt.tip}}</template></span>
                         </div>
                         <div class="fb-15 p-1 center-text">
-                            {{#if apt.flag}}
-                            <input type="text" value="{{apt.valueLabel}}" disabled />
-                            {{else}}
-                            <input type="number" name="system.capabilities.{{apt.key}}" value="{{apt.value}}"
-                                disabled />
-                            {{/if}}
+                            <span class="pe-help pe-aptitude"><input type="number" name="system.capabilities.{{apt.key}}" value="{{apt.value}}" disabled /><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=apt.tip}}</template></span>
                         </div>
                         {{/each}}
                         {{!-- Size and weight categories of the species. The token takes its size from the size
@@ -774,7 +770,7 @@
                                 <span class="pe-help pe-aptitude"><label class="pl-1">{{size.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=size.tip}}</template></span>
                             </div>
                             <div class="fb-65 p-1">
-                                <input type="text" value="{{size.value}} · {{size.note}}" disabled />
+                                <span class="pe-help pe-aptitude"><input type="text" value="{{size.value}}" disabled /><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=size.tip}}</template></span>
                             </div>
                         </div>
                         <div class="fb-100 d-flex flex-row align-items-center">
@@ -782,7 +778,7 @@
                                 <span class="pe-help pe-aptitude"><label class="pl-1">{{weight.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=weight.tip}}</template></span>
                             </div>
                             <div class="fb-65 p-1">
-                                <input type="text" value="{{weight.value}}{{#if weight.note}} · {{weight.note}}{{/if}}" disabled />
+                                <span class="pe-help pe-aptitude"><input type="text" value="{{weight.value}}" disabled /><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=weight.tip}}</template></span>
                             </div>
                         </div>
                         {{/with}}
@@ -795,8 +791,11 @@
                                 {{/if}}
                             </div>
                             <div class="fb-65 p-1">
-                                <input type="text" name="system.capabilities.naturewalk"
-                                    value="{{actor.system.capabilities.naturewalk}}" disabled />
+                                {{#if epopee.aptitudes.naturewalk}}
+                                <span class="pe-help pe-aptitude"><input type="text" name="system.capabilities.naturewalk" value="{{actor.system.capabilities.naturewalk}}" disabled /><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=epopee.aptitudes.naturewalk.tip}}</template></span>
+                                {{else}}
+                                <input type="text" name="system.capabilities.naturewalk" value="{{actor.system.capabilities.naturewalk}}" disabled />
+                                {{/if}}
                             </div>
                         </div>
                     </div>
@@ -1188,26 +1187,15 @@
                             modOrigins=(getProperty actor.origins "system.modifiers.damageReduction.special.mod")}}
                         </div>
                     </div>
-                </div>
-
-                <div class="swsh-box w-100 mb-2 pe-apt-overrides">
+                    <div class="pe-apt-overrides">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
-                        <b>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Title"}}</b>
+                        <span class="pe-help pe-aptitude"><b>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Title"}}</b><template><div class="pe-aptitude-tip"><div class="pe-apt-desc">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hint"}}</div></div></template></span>
                     </div>
-                    <div class="pe-apt-hint">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hint"}}</div>
                     <div class="swsh-body mt-1 mb-1" style="display: block;">
                         {{#each epopee.aptitudes.overrides.rows as |row|}}
                         <div class="pe-apt-override-row{{#unless row.owned}} pe-apt-unowned{{/unless}}">
                             <label for="system.modifiers.capabilities.{{row.key}}"><b>{{row.label}}</b></label>
-                            {{#if row.select}}
-                            <select name="system.modifiers.capabilities.{{row.key}}" data-dtype="Number">
-                                <option value="0" {{#if row.choiceSpecies}}selected{{/if}}>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.HumanSpeakSpecies"}}</option>
-                                <option value="1" {{#if row.choiceYes}}selected{{/if}}>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.HumanSpeakYes"}}</option>
-                                <option value="-1" {{#if row.choiceNo}}selected{{/if}}>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.HumanSpeakNo"}}</option>
-                            </select>
-                            {{else}}
                             <input type="number" step="1" name="system.modifiers.capabilities.{{row.key}}" value="{{row.manual}}" data-dtype="Number" />
-                            {{/if}}
                             <span class="pe-apt-total">{{#if row.rules}}<span class="pe-apt-rules">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Rules" value=row.rules}}</span> {{/if}}= <b>{{row.totalText}}</b></span>
                             <span class="pe-apt-reset">{{#if row.hasManual}}<a class="aptitude-reset" data-key="{{row.key}}" title="{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Reset"}}"><i class="fas fa-times"></i></a>{{/if}}</span>
                         </div>
@@ -1220,6 +1208,7 @@
                         {{peLocalize "PTU.Epopee.Aptitudes.Mechanics.ShowAll"}}
                         {{#unless epopee.aptitudes.overrides.showAll}}{{#if epopee.aptitudes.overrides.hidden}}<span class="pe-apt-rules">({{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hidden" count=epopee.aptitudes.overrides.hidden}})</span>{{/if}}{{/unless}}
                     </label>
+                    </div>
                 </div>
 
                 {{#if (isGm)}}

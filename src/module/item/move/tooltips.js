@@ -50,7 +50,10 @@ function listenToAlt() {
 }
 
 function activatePreview(tag, theme) {
-    const content = tag.querySelector(":scope > template")?.innerHTML;
+    // Epopee: a row of idle zones (a skill's name, rank and roll) shares one template, held by the row
+    // (`data-pe-tip-row`), so the pointer on any of them opens the same recap.
+    const template = tag.querySelector(":scope > template") ?? tag.closest("[data-pe-tip-row]")?.querySelector(":scope > template");
+    const content = template?.innerHTML;
     if (!content) return false;
     listenToAlt();
     $(tag).tooltipster({

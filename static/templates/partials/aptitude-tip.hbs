@@ -1,7 +1,7 @@
 {{!-- Epopee: the tooltip every common Aptitude shares (actor/aptitudes.js builds `tip`). Only what it is
       filled with changes from one Aptitude to the next: its description, its table with the row of the
-      current value marked, and the roll that goes beyond it. Used inside the <template> of a `.pe-help`
-      element (item/move/tooltips.js opens it). --}}
+      current value marked, and the one line that says which roll goes beyond it. Used inside the <template>
+      of a `.pe-help` element (item/move/tooltips.js opens it), on the label and on the value. --}}
 <div class="pe-aptitude-tip">
     <div class="pe-apt-head">
         <span class="pe-apt-title">{{tip.title}}</span>
@@ -21,17 +21,5 @@
             {{#if tip.table.note}}<div class="pe-apt-note">{{tip.table.note}}</div>{{/if}}
         </div>
     {{/if}}
-    {{#if tip.rule}}<div class="pe-apt-rule">{{tip.rule}}</div>{{/if}}
-    {{#if tip.exert}}
-        <div class="pe-apt-exert">
-            <div class="pe-apt-subtitle">{{tip.exert.title}}</div>
-            <div><b>{{tip.exert.roll}}</b></div>
-            <div class="pe-apt-note">{{tip.exert.rule}}</div>
-            {{#if tip.exert.examples.length}}
-                <ul>
-                    {{#each tip.exert.examples}}<li>{{this}}</li>{{/each}}
-                </ul>
-            {{/if}}
-        </div>
-    {{/if}}
+    {{#if tip.beyond}}<div class="pe-apt-beyond">{{tip.beyond}}</div>{{/if}}
 </div>

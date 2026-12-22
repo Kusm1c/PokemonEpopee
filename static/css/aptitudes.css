@@ -5,6 +5,10 @@
 .pe-help.pe-aptitude > label {
     cursor: help;
 }
+/* A disabled field takes no pointer event: the tag around it gets them, so the value opens the tooltip too. */
+.pe-help.pe-aptitude input {
+    pointer-events: none;
+}
 
 /* The tooltip is wider than a tag's (item/move/tooltips.js gives it 320px at most). */
 .pe-tag-tooltip .pe-aptitude-tip {
@@ -31,14 +35,19 @@
     font-weight: bold;
 }
 .pe-aptitude-tip .pe-apt-desc,
-.pe-aptitude-tip .pe-apt-rule,
+.pe-aptitude-tip .pe-apt-beyond,
 .pe-aptitude-tip .pe-apt-note {
     margin: 3px 0;
 }
 .pe-aptitude-tip .pe-apt-note,
-.pe-aptitude-tip .pe-apt-rule {
+.pe-aptitude-tip .pe-apt-beyond {
     font-size: 11px;
     opacity: 0.85;
+}
+.pe-aptitude-tip .pe-apt-beyond {
+    margin-top: 5px;
+    padding-top: 3px;
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
 }
 .pe-aptitude-tip .pe-apt-subtitle {
     margin-top: 5px;
@@ -64,13 +73,6 @@
 }
 .pe-aptitude-tip .pe-apt-row.pe-apt-current .pe-apt-label {
     opacity: 1;
-}
-.pe-aptitude-tip ul {
-    margin: 2px 0 0;
-    padding-left: 16px;
-}
-.pe-aptitude-tip li {
-    margin: 1px 0;
 }
 
 /* Snippet of an Aptitude that is an item (the "other" Aptitudes). */
@@ -128,4 +130,17 @@
 }
 .pe-apt-overrides .pe-apt-override-row select {
     width: 110px;
+}
+
+/* The value of an Aptitude: the tag around the field fills its cell, so that the whole cell opens the tooltip. */
+.pe-help.pe-aptitude:has(> input) {
+    display: block;
+}
+
+/* Mechanics tab: the Aptitudes sit in the same box as the modifiers above them. */
+.pe-apt-overrides {
+    width: 100%;
+}
+.pe-apt-overrides > .swsh-header {
+    margin-top: 2px;
 }

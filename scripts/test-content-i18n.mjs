@@ -27,13 +27,25 @@ item = make("Mon souffle");
 i18n.applyContentI18n(item);
 assert.equal(item.name, "Mon souffle");
 
-// Another language falls back to English; a missing English text keeps the stored one.
+// Another language falls back to English, then to French; a text no language has keeps the stored one.
 game.i18n.lang = "de";
-item = make("Flamethrower", { effect: "Burns." });
+item = make("Flamethrower", { effect: "Burns.", db: 9 });
 i18n.applyContentI18n(item);
 assert.equal(item.name, "Flamethrower");
-assert.equal(item.system.effect, "Burns.");
+assert.equal(item.system.effect, "Brûle.");
+assert.equal(item.system.db, 9);
 game.i18n.lang = "fr";
+
+// A text the client's language leaves empty shows the first language that has one, English before French.
+const gaps = { fr: { name: "Pikachu", system: { research: { notes: "Notes FR", diet: "", care: "Soins FR" } } }, en: { name: "Pikachu", system: { research: { notes: "", diet: "Diet EN", care: "Care EN" } } } };
+const gappy = { name: "Pikachu", _source: { name: "Pikachu", flags: { pe: { i18n: gaps } } }, flags: { pe: { i18n: gaps } }, system: { research: { notes: "", diet: "", care: "", caution: "" } } };
+i18n.applyContentI18n(gappy);
+assert.deepEqual(gappy.system.research, { notes: "Notes FR", diet: "Diet EN", care: "Soins FR", caution: "" });
+assert.deepEqual(i18n.languageChain({ fr: {}, de: {}, en: {} }, "de"), ["de", "en", "fr"]);
+assert.deepEqual(i18n.languageChain({ es: {}, fr: {}, en: {} }, "fr"), ["fr", "en", "es"]);
+// An edit of a text shown from English goes back to English.
+assert.deepEqual(i18n.routeLocalizedUpdate(gappy, { "system.research.diet": "Diet EN 2", "system.research.notes": "Notes FR 2" }),
+    { "flags.pe.i18n.en.system.research.diet": "Diet EN 2", "flags.pe.i18n.fr.system.research.notes": "Notes FR 2" });
 
 // An edit goes to the language it was read in.
 item = make("Flamethrower", { effect: "Burns." });

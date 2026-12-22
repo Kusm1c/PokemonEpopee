@@ -7,6 +7,14 @@ import { sharedDex } from "../../apps/dex/shared-dex.js";
 import { hiddenElements } from "../../apps/species-visibility/visibility.js";
 import { asList, behaviorText, dietLabels, eggGroupLabels, habitatLabels, paragraphsHtml, typeLabel } from "./labels.js";
 import { describePredicate, stagePredicate } from "../../actor/pokemon/evolution.js";
+import { COMMON_APTITUDES, commonTip } from "../../actor/aptitudes.js";
+import { skillTip } from "../../skills/preview.js";
+import { DEFAULT_INTELLIGENCE } from "../../actor/pokemon/species-aptitudes.js";
+
+/** The common Aptitude whose tooltip a species field shares: both jumps read as the Saut. */
+const APTITUDE_OF = { highJump: "jump", longJump: "jump" };
+/** Stored numbers that are no longer Aptitude ranks: Human Speak is an "other" Aptitude (a `capability` item). */
+const RETIRED_CAPABILITIES = ["humanSpeak"];
 
 /**
  * Evolution predicate <-> the text of its field: simple statements comma-separated
@@ -140,11 +148,18 @@ class PTUSpeciesSheet extends PTUItemSheet {
         data.statTotal = data.statList.reduce((sum, stat) => sum + (Number(stat.value) || 0), 0);
         data.skillGroups = this._skillGroups(system.skills);
         data.movement = Object.entries(system.capabilities ?? {})
-            .filter(([key]) => !["other", "naturewalk"].includes(key))
+            .filter(([key]) => !["other", "naturewalk", ...RETIRED_CAPABILITIES].includes(key))
             .map(([key, value]) => {
                 const labelKey = `SPECIES.${key.charAt(0).toUpperCase()}${key.slice(1)}`;
                 const label = game.i18n.localize(labelKey);
-                return { key, value, label: label === labelKey ? formatSlug(key) : label };
+                const title = label === labelKey ? formatSlug(key) : label;
+                // The same tooltip as the Pokémon and Trainer sheets, on the label and on the value.
+                const definition = COMMON_APTITUDES.find((entry) => entry.key === (APTITUDE_OF[key] ?? key));
+                const number = Number(value) || 0;
+                // An Intelligence left at 0 is "Normal".
+                const shown = key === "intelligence" && !number ? DEFAULT_INTELLIGENCE : number;
+                const tip = definition && shown > 0 ? { ...commonTip(definition, shown), title } : null;
+                return { key, value, label: title, tip };
             });
         data.naturewalk = asList(system.capabilities?.naturewalk).join(", ");
         data.otherCapabilities = named(system.capabilities?.other);
@@ -281,7 +296,14 @@ class PTUSpeciesSheet extends PTUItemSheet {
                 rank,
                 rankLabel: localize(`PTU.Skill${rank.charAt(0).toUpperCase()}${rank.slice(1)}`),
                 value: skill?.value ?? 1,
-                modifier: skill?.modifier ?? 0
+                modifier: skill?.modifier ?? 0,
+                // The recap of the roll this rank and modifier give, on the idle zones of the row.
+                tip: skillTip({
+                    title: localize(`PTU.Skills.${key}`),
+                    rankLabel: localize(`PTU.Skill${rank.charAt(0).toUpperCase()}${rank.slice(1)}`),
+                    dice: skill?.value ?? 1,
+                    modifier: skill?.modifier ?? 0
+                })
             });
         }
         return groups.filter(group => group.skills.length);
@@ -407,6 +429,17 @@ class PTUSpeciesSheet extends PTUItemSheet {
         html.find('.item-list, .pe-zone-drop').on('dragleave', (event) => {
             event.preventDefault();
             event.currentTarget.classList.remove("dragover");
+        });
+
+        // The lists (Talents, Capacités, Aptitudes, évolutions) fold away: open by default, the ones
+        // closed by hand stay closed across renders.
+        this._closedLists ??= new Set();
+        html.find("details[data-list-key]").each((_, details) => {
+            details.open = !this._closedLists.has(details.dataset.listKey);
+            details.addEventListener("toggle", () => {
+                if (details.open) this._closedLists.delete(details.dataset.listKey);
+                else this._closedLists.add(details.dataset.listKey);
+            });
         });
 
         // Remember which sub-menus are open across renders.

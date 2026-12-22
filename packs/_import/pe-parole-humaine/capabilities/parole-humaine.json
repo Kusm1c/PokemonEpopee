@@ -1,0 +1,50 @@
+{
+  "_id": "peParoleHumain01",
+  "_key": "!items!peParoleHumain01",
+  "name": "Parole humaine",
+  "type": "capability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "origin": "",
+    "effect": "<p>Le Pokémon parle la langue des humains. Il tient une conversation sans télépathie ni traducteur, et peut parler à voix haute devant eux.</p><p>Parler n'est pas convaincre : un jet de Ruse, de Charme ou d'Intimidation reste nécessaire pour mentir, séduire ou menacer.</p>",
+    "snippet": "Parle la langue des humains.",
+    "rules": [],
+    "enabled": true,
+    "slug": "parole-humaine",
+    "schema": {
+      "version": 0.129,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "PE"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "uses": {
+      "spent": 0
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pe": {
+      "i18n": {
+        "fr": {
+          "name": "Parole humaine"
+        },
+        "en": {
+          "name": "Human Speech",
+          "system": {
+            "effect": "<p>The Pokémon speaks the language of humans. It can hold a conversation without telepathy or a translator, and speak aloud in front of them.</p><p>Speaking is not persuading: a Guile, Charm or Intimidate check is still needed to lie, charm or threaten.</p>",
+            "snippet": "Speaks the language of humans."
+          }
+        }
+      }
+    }
+  }
+}

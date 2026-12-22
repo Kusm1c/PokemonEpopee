@@ -108,8 +108,7 @@
   "SPECIES.HighJump": "High Jump",
   "SPECIES.LongJump": "Long Jump",
   "SPECIES.Power": "Power",
-  "SPECIES.Intelligence": "Intelligence (1-10, 0 = Normal)",
-  "SPECIES.HumanSpeak": "Human Speak (1 = yes)",
+  "SPECIES.Intelligence": "Intelligence",
   "SPECIES.Teleporter": "Teleporter",
   "SPECIES.Naturewalk": "Naturewalk",
   "SPECIES.Other": "Other Capabilities",
@@ -183,24 +182,17 @@
       },
         "Aptitudes": {
           "Title": "Aptitudes",
-          "NoRoll": "An Aptitude is a given: it applies with no roll and is not up for negotiation.",
-          "ExertTitle": "Going beyond",
-          "ExertRoll": "{skills} check",
-          "ExertRule": "Doing more than one's Aptitude is out of the ordinary: the GM asks for a skill check (a d20 per rank, +10 per rank) and sets the DC by how far it goes past the value above. Success is never a given.",
           "Scale": "Scale from 1 to {max}",
           "Yes": "Yes",
           "No": "No",
           "Mechanics": {
-            "Title": "Aptitudes: permanent modifiers",
+            "Title": "Aptitudes",
             "Hint": "The modifier is added to the Aptitude permanently (positive or negative), on top of the rules of items, Effects and Feats. Leave empty or at 0 to change nothing.",
             "ShowAll": "Show every Aptitude",
             "Hidden": "{count} Aptitude(s) not owned, hidden.",
             "Reset": "Remove the manual modifier",
             "Rules": "rules {value}",
-            "None": "No Aptitude owned.",
-            "HumanSpeakSpecies": "Per species",
-            "HumanSpeakYes": "Yes",
-            "HumanSpeakNo": "No"
+            "None": "No Aptitude owned."
           },
           "Size": {
             "Title": "Size",
@@ -211,13 +203,13 @@
             "Huge": "Huge",
             "Gigantic": "Gigantic",
             "Token": "{size} token",
-            "Desc": "The species' size category. It sizes the token by itself: nothing to set.",
+            "Desc": "Size category of the species. It sets the token size.",
             "Real": "Actual height: {height}."
           },
           "Weight": {
             "Title": "Weight",
             "Class": "Class {n}",
-            "Desc": "The species' weight category. It belongs to the species (a modifier does not change it).",
+            "Desc": "Weight category of the species (a modifier does not change it).",
             "Real": "Actual weight: {weight}."
           },
           "Table": {
@@ -284,61 +276,47 @@
           },
           "Common": {
             "overland": {
-              "Desc": "Distance the character walks with one movement action.",
-              "Ex1": "Covering more than {value} m with a single movement action (running start, sprint): Acrobatics check.",
-              "Ex2": "Holding that pace on slippery or cluttered ground without losing distance: Acrobatics check."
+              "Desc": "Describes the ability to move on the ground.",
+              "Beyond": "A distance beyond the Aptitude calls for an Acrobatics roll."
             },
             "swim": {
-              "Desc": "Distance the character swims with one movement action.",
-              "Ex1": "Swimming farther than {value} m with one movement action, or against a strong current: Athletics check.",
-              "Ex2": "Climbing up a waterfall or rapids: Athletics check."
+              "Desc": "Describes the ability to swim.",
+              "Beyond": "A distance beyond the Aptitude calls for an Athletics roll."
             },
             "sky": {
-              "Desc": "Distance the character flies with one movement action.",
-              "Ex1": "Flying farther than {value} m with one movement action (dive, tailwind): Acrobatics check.",
-              "Ex2": "Turning sharply or holding course in a strong wind: Acrobatics check."
+              "Desc": "Describes the ability to fly.",
+              "Beyond": "A distance beyond the Aptitude calls for an Acrobatics roll."
             },
             "levitate": {
-              "Desc": "Distance the character floats above the ground, without flying, with one movement action.",
-              "Ex1": "Floating farther than {value} m with one movement action: Acrobatics check.",
-              "Ex2": "Staying afloat above unstable ground or in a strong draft: Acrobatics check."
+              "Desc": "Describes the ability to levitate.",
+              "Beyond": "A distance beyond the Aptitude calls for an Acrobatics roll."
             },
             "burrow": {
-              "Desc": "Distance the character digs underground with one movement action.",
-              "Ex1": "Digging farther than {value} m with one movement action: Athletics check.",
-              "Ex2": "Digging through very hard ground (rock, ice): Athletics check."
+              "Desc": "Describes the ability to burrow.",
+              "Beyond": "A distance beyond the Aptitude calls for an Athletics roll."
             },
             "jump": {
-              "Desc": "Maximum height or length of a jump. A single value: the higher of the species' two, with no distinction between high and long jump.",
-              "Ex1": "Jumping higher or farther than {value} m: Acrobatics check.",
-              "Ex2": "Jumping from unstable footing or with no run-up: Acrobatics check."
+              "Desc": "Describes the ability to jump, in height and in length alike.",
+              "Beyond": "A jump farther or higher than the Aptitude calls for an Acrobatics roll."
             },
             "teleporter": {
-              "Desc": "Maximum distance of a teleport.",
-              "Ex1": "Teleporting beyond {value} m, or to a place out of sight: Focus check."
+              "Desc": "Describes the ability to teleport.",
+              "Beyond": "A distance beyond the Aptitude calls for a Focus roll."
             },
             "throwingRange": {
-              "Desc": "Distance the character throws an object.",
-              "Ex1": "Throwing an object beyond {value} m: Athletics check.",
-              "Ex2": "Throwing a heavy object the usual distance: Athletics check."
+              "Desc": "Describes the ability to throw an object.",
+              "Beyond": "A throw farther than the Aptitude calls for an Athletics roll."
             },
             "power": {
-              "Desc": "Raw strength, measured by the average load the character can carry (a little more if well trained). It is the GM's reference for what the character can push or how hard it hits. Fitting training can raise it, with the GM's approval.",
-              "Ex1": "Lifting, carrying or tearing free more than {kg} kg: Athletics check, DC by how far past the load it goes.",
-              "Ex2": "Pushing or pulling a mass too heavy for its carrying load: Athletics check."
+              "Desc": "Describes raw strength: the load carried on average.",
+              "Beyond": "A load beyond the Aptitude calls for an Athletics roll."
             },
             "intelligence": {
-              "Desc": "Ability to form a simple thought: the average expected of every member of the species. The higher it is, the more the character acts on its own, without waiting for its Trainer's command, and the greater a threat the species is to an average Trainer.",
-              "Ex1": "Carrying out a task that takes more thought than its level allows (following a plan, understanding a mechanism): Focus check.",
-              "Ex2": "Improvising a ploy or strategy beyond a mind of that level: Guile check."
-            },
-            "humanSpeak": {
-              "Desc": "The character speaks the human language: it holds a real conversation, with no telepathy or translator. A species only has it if its lore justifies it (creation-myth creatures, psychic or wishing spirits); the GM can grant it to or take it from an individual in the Mechanics tab.",
-              "Ex1": "Passing for a human on the phone or in a crowd, or lying convincingly: Guile check.",
-              "Ex2": "Imitating a specific person's voice, or speaking a language the character has never heard: Guile check."
+              "Desc": "Describes the ability to reason and act on one's own.",
+              "Beyond": "A task beyond this level calls for a Focus or Guile roll."
             },
             "naturewalk": {
-              "Desc": "The listed terrains are treated as normal terrain: they neither slow nor hinder the character."
+              "Desc": "The listed terrains do not slow or hinder the character."
             }
           }
         },
@@ -584,6 +562,18 @@
           }
         },
         "Preview": {
+          "SkillTitle": "{skill} roll",
+          "SkillDiceTitle": "Dice",
+          "SkillFlatTitle": "Flat bonus",
+          "SkillRank": "Rank {rank}",
+          "SkillDice": "Skill dice",
+          "SkillRankCap": "Capped at {max} dice",
+          "SkillPerRank": "+10 per die (rank {rank})",
+          "SkillModifier": "Skill modifier",
+          "SkillMin": "Minimum",
+          "SkillAverage": "Average",
+          "SkillMax": "Maximum",
+          "SkillFoot": "Bonuses added when the roll is made (Effects, Traits, options) are not counted here.",
           "AltDetails": "[ALT] Details",
           "AccuracyTitle": "Accuracy — {move}",
           "DamageTitle": "Damage — {move}",

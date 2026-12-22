@@ -1,14 +1,14 @@
 /**
  * Epopee: the Aptitudes (PTR "Capabilities") as the Pokémon and Trainer sheets show them.
  *
- * - the common Aptitudes (movement, Saut, throwing range, Puissance, Intelligence, Parole humaine), each
- *   with the data of a tooltip shared by all of them (partials/aptitude-tip.hbs);
+ * - the common Aptitudes (movement, Saut, throwing range, Puissance, Intelligence), each with the data of a
+ *   tooltip shared by all of them (partials/aptitude-tip.hbs), on the label and on the value alike. Human Speak
+ *   is not a rank: it is an "other" Aptitude (a `capability` item, like Aspirant or Traqueur);
  * - a Pokémon's size and weight categories, with the same tooltip;
  * - the manual, permanent modifiers of the Mechanics tab (`system.modifiers.capabilities.<key>`).
  *
- * The rule the tooltip states is the system's: an Aptitude is what the character does with no roll and
- * without negotiation. A skill roll means going beyond it, which is out of the ordinary. So each
- * Aptitude names the skill of that roll and gives examples (lang: PTU.Epopee.Aptitudes.Common.<key>).
+ * The tooltip is short: what the Aptitude describes, its scale and table, and one line saying which skill
+ * roll goes beyond it (lang: PTU.Epopee.Aptitudes.Common.<key>.Desc / .Beyond).
  *
  * Nothing here changes a value: `_calcCapabilities` (Pokémon) and `calculateTrainerCapabilities`
  * (Trainer) do. This only reads them.
@@ -19,35 +19,32 @@ const ROOT = "PTU.Epopee.Aptitudes";
 
 /**
  * The common Aptitudes, in display order.
- * `skills`: the skills whose roll goes beyond the Aptitude. `unit`: the value is a distance in metres.
- * `table`: the table the tooltip highlights the current value in. `scale`: the highest rank the scale
- * of the Aptitude lists (a value past it is still valid, the GM rules on it). `flag`: the Aptitude is
- * either there or not (value 1), with no rank.
+ * `unit`: the value is a distance in metres. `table`: the table the tooltip highlights the current value in.
+ * `scale`: the highest rank the scale of the Aptitude lists (a value past it is still valid, the GM rules on
+ * it): 15 for the movements and Puissance, 10 for Saut and Intelligence.
  */
 const COMMON_APTITUDES = Object.freeze([
-    { key: "overland", skills: ["acrobatics"], unit: "m", scale: 20 },
-    { key: "swim", skills: ["athletics"], unit: "m", scale: 20 },
-    { key: "sky", skills: ["acrobatics"], unit: "m", scale: 20 },
-    { key: "levitate", skills: ["acrobatics"], unit: "m", scale: 20 },
-    { key: "burrow", skills: ["athletics"], unit: "m", scale: 20 },
+    { key: "overland", unit: "m", scale: 15 },
+    { key: "swim", unit: "m", scale: 15 },
+    { key: "sky", unit: "m", scale: 15 },
+    { key: "levitate", unit: "m", scale: 15 },
+    { key: "burrow", unit: "m", scale: 15 },
     // One Saut for the height and the length: the higher of the two values of the species
     // (`jump`, worked out by Pokémon `_calcCapabilities` and `calculateTrainerCapabilities`).
-    { key: "jump", skills: ["acrobatics"], unit: "m", scale: 10 },
-    { key: "teleporter", skills: ["focus"], unit: "m" },
-    { key: "throwingRange", skills: ["athletics"], unit: "m" },
-    { key: "power", skills: ["athletics"], table: "power", scale: 20 },
-    { key: "intelligence", skills: ["focus", "guile"], table: "intelligence", scale: 10 },
-    // Pokémon only: set on the species sheet (`system.capabilities.humanSpeak`) or by the Mechanics tab.
-    { key: "humanSpeak", skills: ["guile"], flag: true }
+    { key: "jump", unit: "m", scale: 10 },
+    { key: "teleporter", unit: "m" },
+    { key: "throwingRange", unit: "m" },
+    { key: "power", table: "power", scale: 15 },
+    { key: "intelligence", table: "intelligence", scale: 10 }
 ]);
 
 /**
- * Puissance 1 to 20: the load, in kg, a character of that rank carries on average. Rank 20 is the
- * 4000 lb (1815 kg) the scale has always topped out at; each even rank is a step of the former
- * 10-rank scale (10, 50, 100, 200, 350, 500, 750, 1000, 2500, 4000 lb), the odd ranks sit between them.
+ * Puissance 1 to 15: the load, in kg, a character of that rank carries on average. Rank 15 is the 4000 lb
+ * (1815 kg) the scale has always topped out at. The ten steps of the former table (5, 23, 45, 90, 158, 227,
+ * 340, 455, 1135, 1815 kg) are all kept; five ranks (7, 11, 16, 64, 720 kg) fill its widest gaps.
  * Rounded, as the former table was.
  */
-const POWER_KG = Object.freeze([2, 5, 10, 23, 32, 45, 64, 90, 120, 158, 190, 227, 277, 340, 395, 455, 726, 1135, 1451, 1815]);
+const POWER_KG = Object.freeze([5, 7, 11, 16, 23, 45, 64, 90, 158, 227, 340, 455, 720, 1135, 1815]);
 /** Intelligence 1 to 10 (names and descriptions: lang `Table.intelligence`). */
 const INTELLIGENCE_RANKS = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 const SIZE_CLASSES = Object.freeze(["Tiny", "Small", "Medium", "Large", "Huge", "Gigantic"]);
@@ -57,18 +54,6 @@ const t = (path, data) => localize(`${ROOT}.${path}`, data);
 const hasKey = (path) => game.i18n.has(`${ROOT}.${path}`);
 const number = (value) => Number(value) || 0;
 const format = (value) => Number(value).toLocaleString(game.i18n.lang);
-
-/** "Acrobaties", "Concentration / Ruse". */
-function skillNames(skills) {
-    return skills.map((skill) => localize(`SKILL.${skill}`)).join(" / ");
-}
-
-/** The Aptitude's own examples (`Ex1`, `Ex2`...), with `{value}` and the like filled in. */
-function examplesOf(key, data) {
-    const examples = [];
-    for (let i = 1; hasKey(`Common.${key}.Ex${i}`); i++) examples.push(t(`Common.${key}.Ex${i}`, data));
-    return examples;
-}
 
 /**
  * The token footprint of each size class, in squares: the table of `tokenSize` (pokemon/species-helpers.js),
@@ -114,7 +99,6 @@ function tableOf(definition, value, label) {
 
 /** The text of the current value: "5 m", "Puissance 4 (90 kg)", "Intelligence 5 (Supérieur)". */
 function valueText(definition, value) {
-    if (definition.flag) return t("Yes");
     if (definition.unit === "m") return `${format(value)} m`;
     if (definition.table === "power") {
         const kg = POWER_KG[value - 1];
@@ -143,24 +127,25 @@ function commonTip(definition, value) {
         scale: definition.scale ? t("Scale", { max: definition.scale }) : "",
         desc: t(`Common.${definition.key}.Desc`, data),
         table: tableOf(definition, value, label),
-        rule: t("NoRoll"),
-        exert: {
-            title: t("ExertTitle"),
-            roll: t("ExertRoll", { skills: skillNames(definition.skills) }),
-            rule: t("ExertRule"),
-            examples: examplesOf(definition.key, data)
-        }
+        beyond: t(`Common.${definition.key}.Beyond`, data)
     };
 }
 
-/** Size and weight categories of a Pokémon's species, with their tooltip. Null without a species. */
+/**
+ * Size and weight of a Pokémon's species, with their tooltip. Null without a species.
+ * The row shows the real figure followed by the category in brackets: "0,8 m (1)", "22,7 kg (2)". The size
+ * category is its rank in the list (Minuscule 1 ... Gigantesque 6); the weight category is the class itself.
+ * The tooltip keeps the detail: the names, the token footprint and the tables.
+ */
 function physiqueOf(actor) {
     const size = actor.species?.system?.size;
     if (!size) return null;
 
     const sizeClass = SIZE_CLASSES.includes(size.sizeClass) ? size.sizeClass : "Medium";
+    const sizeRank = SIZE_CLASSES.indexOf(sizeClass) + 1;
     const weightClass = Number(size.weightClass) || 0;
     const real = (value, unit) => (Number(value) > 0 ? `${format(value)} ${unit}` : "");
+    const shown = (measure, rank) => [measure, rank ? `(${rank})` : ""].filter(Boolean).join(" ") || "—";
 
     const sizeLabel = t("Size.Title");
     const sizeName = t(`Size.${sizeClass}`);
@@ -170,16 +155,15 @@ function physiqueOf(actor) {
     return {
         size: {
             label: sizeLabel,
-            value: sizeName,
-            note: t("Size.Token", { size: footprint(sizeClass) }),
+            value: shown(real(size.height, "m"), sizeRank),
             tip: {
                 title: sizeLabel,
                 valueText: `${sizeName} · ${t("Size.Token", { size: footprint(sizeClass) })}`,
                 desc: [t("Size.Desc"), real(size.height, "m") && t("Size.Real", { height: real(size.height, "m") })].filter(Boolean).join(" "),
                 table: {
                     title: t("Table.size.Title"),
-                    rows: SIZE_CLASSES.map((name) => ({
-                        label: t(`Size.${name}`),
+                    rows: SIZE_CLASSES.map((name, index) => ({
+                        label: `${index + 1} · ${t(`Size.${name}`)}`,
                         text: t("Size.Token", { size: footprint(name) }),
                         current: name === sizeClass
                     })),
@@ -189,8 +173,7 @@ function physiqueOf(actor) {
         },
         weight: {
             label: weightLabel,
-            value: weightName,
-            note: real(size.weight, "kg"),
+            value: shown(real(size.weight, "kg"), weightClass),
             tip: {
                 title: weightLabel,
                 valueText: [weightName, weightClass ? t(`Table.weight.${weightClass}`) : ""].filter(Boolean).join(" · "),
@@ -221,8 +204,7 @@ function naturewalkOf(actor) {
         tip: {
             title: label,
             valueText: terrains.join(", "),
-            desc: t("Common.naturewalk.Desc"),
-            rule: t("NoRoll")
+            desc: t("Common.naturewalk.Desc")
         }
     };
 }
@@ -240,7 +222,6 @@ function overrideRows(actor, showAll) {
     for (const { key } of COMMON_APTITUDES) {
         // A Trainer has a throwing range, a Pokémon does not.
         if (key === "throwingRange" && actor.type === "pokemon") continue;
-        if (key === "humanSpeak" && actor.type !== "pokemon") continue;
 
         const manual = number(stored[key]);
         const total = number(actor.system.capabilities?.[key]);
@@ -249,14 +230,9 @@ function overrideRows(actor, showAll) {
             hidden++;
             continue;
         }
-        const rules = key === "humanSpeak" ? 0 : number(live[key]) - manual;
+        const rules = number(live[key]) - manual;
         rows.push({
-            // Human Speak is not a rank: Mechanics offers "per species / yes / no" (modifier 0 / 1 / -1).
-            select: key === "humanSpeak",
-            choiceSpecies: manual === 0,
-            choiceYes: manual > 0,
-            choiceNo: manual < 0,
-            totalText: key === "humanSpeak" ? t(total > 0 ? "Yes" : "No") : `${total}`,
+            totalText: `${total}`,
             key,
             label: localize(key),
             manual,
@@ -278,15 +254,13 @@ function prepareAptitudes(actor, { showAll = false } = {}) {
     const common = [];
     for (const definition of COMMON_APTITUDES) {
         if (definition.key === "throwingRange" && actor.type === "pokemon") continue;
-        if (definition.key === "humanSpeak" && actor.type !== "pokemon") continue;
         const value = number(actor.system.capabilities?.[definition.key]);
         if (value <= 0) continue;
         common.push({
             key: definition.key,
             label: localize(definition.key),
             value,
-            flag: !!definition.flag,
-            valueLabel: definition.flag ? t("Yes") : `${value}`,
+            valueLabel: `${value}`,
             tip: commonTip(definition, value)
         });
     }
@@ -308,4 +282,4 @@ function resetManualModifier(actor, key) {
     return actor.update({ [`system.modifiers.capabilities.-=${key}`]: null });
 }
 
-export { COMMON_APTITUDES, POWER_KG, INTELLIGENCE_RANKS, prepareAptitudes, resetManualModifier };
+export { COMMON_APTITUDES, POWER_KG, INTELLIGENCE_RANKS, prepareAptitudes, resetManualModifier, commonTip };

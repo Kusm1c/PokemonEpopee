@@ -577,14 +577,9 @@ class PTUPokemonActor extends PTUActor {
             finalCapabilities[cap] = speciesCapabilities[cap]
         }
 
-        // Epopee: Human Speak. Set on the species sheet (`system.capabilities.humanSpeak`); the Mechanics
-        // tab sets it (modifier 1) or removes it (-1) for one Pokémon.
-        {
-            const choice = Math.sign(Number(this.system.modifiers?.capabilities?.humanSpeak) || 0);
-            const speaks = choice > 0 || (choice === 0 && Number(speciesCapabilities.humanSpeak) > 0);
-            if (speaks) finalCapabilities.humanSpeak = 1;
-            else delete finalCapabilities.humanSpeak;
-        }
+        // Epopee: Human Speak is no longer a rank: it is an "other" Aptitude (a `capability` item, like Aspirant
+        // or Traqueur), listed in the species' `capabilities.other`. A stale `humanSpeak` number left in the
+        // species data is ignored (see the loop above).
 
         if(finalCapabilities["levitate"] === undefined) finalCapabilities["levitate"] = 0;
         if(finalCapabilities["sky"] === undefined) finalCapabilities["sky"] = 0;

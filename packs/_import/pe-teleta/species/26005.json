@@ -5,14 +5,26 @@
   "type": "species",
   "img": "/systems/pe/css/images/icons/dex_icon.png",
   "folder": "kcdAZ8VMzWiIxiTW",
+  "sort": 2600500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
   "system": {
+    "slug": "teleta-26005",
+    "number": 26005,
+    "form": "",
+    "source": {
+      "value": "PE"
+    },
     "schema": {
       "version": 0.119,
       "lastMigration": null
     },
     "dexentry": "Ce poisson a quitté la mer pour les courants aériens. Ses nageoires déployées lui servent d'ailes et ses yeux saillants jaugent les distances avec une précision redoutable.\n\nIl crache des traits d'air et de lumière sur ses proies sans ralentir son vol. Il communique avec les siens en allumant et en éteignant ses appendices lumineux.",
-    "number": 26005,
-    "form": "",
+    "types": [
+      "Flying"
+    ],
     "stats": {
       "hp": 4,
       "atk": 5,
@@ -21,86 +33,98 @@
       "spdef": 4,
       "spd": 9
     },
-    "types": [
-      "Flying"
-    ],
-    "abilities": {
-      "basic": [
-        {
-          "slug": "hustle",
-          "uuid": "Compendium.pe.abilities.Item.Fi2GT4YpvrH2Qa7l"
-        },
-        {
-          "slug": "sniper",
-          "uuid": "Compendium.pe.abilities.Item.tc2hu0HycAIRYAPk"
-        }
-      ],
-      "advanced": [
-        {
-          "slug": "beam-cannon",
-          "uuid": "Compendium.pe.abilities.Item.oQGRnCpDOKK3uJgc"
-        },
-        {
-          "slug": "targeting-system",
-          "uuid": "Compendium.pe.abilities.Item.91x5a2EES67f8P8A"
-        }
-      ],
-      "high": [
-        {
-          "slug": "windveiled",
-          "uuid": "Compendium.pe.abilities.Item.rTE4w4C9aplyiUtk"
-        }
-      ]
-    },
-    "evolutions": [
-      {
-        "uuid": "Compendium.pe.species.Item.cF4HahgpZMODx9s8",
-        "slug": "teleta-26005",
-        "level": 1,
-        "other": {
-          "restrictions": []
-        }
+    "skills": {
+      "acrobatics": {
+        "value": 4,
+        "modifier": 5,
+        "type": "body"
       },
-      {
-        "uuid": "Compendium.pe.species.Item.fR2uUZd35XRT0XbP",
-        "slug": "teleta-26006",
-        "level": 25,
-        "other": {
-          "restrictions": []
-        }
+      "athletics": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
       },
-      {
-        "uuid": "Compendium.pe.species.Item.F5vgjbVAsn6Prr6C",
-        "slug": "teleta-26007",
-        "level": 35,
-        "other": {
-          "restrictions": [
-            "Toucher 10 fois avec des Capacités Aura dans une même scène"
-          ]
-        }
+      "charm": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "combat": {
+        "value": 1,
+        "modifier": 0,
+        "type": "body"
+      },
+      "command": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "generalEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "medicineEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "occultEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "pokemonEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "techEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "focus": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "guile": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "intimidate": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "intuition": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "perception": {
+        "value": 3,
+        "modifier": 10,
+        "type": "mind"
+      },
+      "stealth": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "survival": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "dexterity": {
+        "value": 1,
+        "modifier": 0,
+        "type": "body"
       }
-    ],
-    "size": {
-      "height": 0.6,
-      "weight": 12,
-      "sizeClass": "Small",
-      "weightClass": 2
     },
-    "breeding": {
-      "genderRatio": 50,
-      "eggGroups": [
-        "Water 1",
-        "Water 2"
-      ],
-      "hatchRate": 10
-    },
-    "diet": [
-      "Carnivore"
-    ],
-    "habitats": [
-      "Mountain",
-      "Beach"
-    ],
     "capabilities": {
       "overland": 1,
       "swim": 2,
@@ -129,6 +153,55 @@
         {
           "slug": "glow",
           "uuid": "Compendium.pe.capabilities.Item.v4OOr4KlIO0DKw5r"
+        }
+      ]
+    },
+    "size": {
+      "height": 0.6,
+      "weight": 12,
+      "sizeClass": "Small",
+      "weightClass": 2
+    },
+    "breeding": {
+      "genderRatio": 50,
+      "eggGroups": [
+        "Water 1",
+        "Water 2"
+      ],
+      "hatchRate": 10
+    },
+    "diet": [
+      "Carnivore"
+    ],
+    "habitats": [
+      "Mountain",
+      "Beach"
+    ],
+    "abilities": {
+      "basic": [
+        {
+          "slug": "hustle",
+          "uuid": "Compendium.pe.abilities.Item.Fi2GT4YpvrH2Qa7l"
+        },
+        {
+          "slug": "sniper",
+          "uuid": "Compendium.pe.abilities.Item.tc2hu0HycAIRYAPk"
+        }
+      ],
+      "advanced": [
+        {
+          "slug": "beam-cannon",
+          "uuid": "Compendium.pe.abilities.Item.oQGRnCpDOKK3uJgc"
+        },
+        {
+          "slug": "targeting-system",
+          "uuid": "Compendium.pe.abilities.Item.91x5a2EES67f8P8A"
+        }
+      ],
+      "high": [
+        {
+          "slug": "windveiled",
+          "uuid": "Compendium.pe.abilities.Item.rTE4w4C9aplyiUtk"
         }
       ]
     },
@@ -492,111 +565,38 @@
         }
       ]
     },
-    "skills": {
-      "acrobatics": {
-        "value": 4,
-        "modifier": 5,
-        "type": "body"
+    "evolutions": [
+      {
+        "uuid": "Compendium.pe.species.Item.cF4HahgpZMODx9s8",
+        "slug": "teleta-26005",
+        "level": 1,
+        "other": {
+          "restrictions": []
+        }
       },
-      "athletics": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
+      {
+        "uuid": "Compendium.pe.species.Item.fR2uUZd35XRT0XbP",
+        "slug": "teleta-26006",
+        "level": 25,
+        "other": {
+          "restrictions": []
+        }
       },
-      "charm": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "combat": {
-        "value": 1,
-        "modifier": 0,
-        "type": "body"
-      },
-      "command": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "generalEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "medicineEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "occultEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "pokemonEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "techEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "focus": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "guile": {
-        "value": 2,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "intimidate": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
-      },
-      "intuition": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "perception": {
-        "value": 3,
-        "modifier": 10,
-        "type": "mind"
-      },
-      "stealth": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
-      },
-      "survival": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
-      },
-      "dexterity": {
-        "value": 1,
-        "modifier": 0,
-        "type": "body"
+      {
+        "uuid": "Compendium.pe.species.Item.F5vgjbVAsn6Prr6C",
+        "slug": "teleta-26007",
+        "level": 35,
+        "other": {
+          "restrictions": [
+            "Toucher 10 fois avec des Capacités Aura dans une même scène"
+          ]
+        }
       }
-    },
-    "slug": "teleta-26005",
-    "rules": [],
-    "source": {
-      "value": "PE"
-    },
-    "keywords": []
+    ],
+    "keywords": [],
+    "rules": []
   },
   "effects": [],
-  "sort": 2600500,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
   "_stats": {
     "systemId": "pe",
     "coreVersion": "14.368"

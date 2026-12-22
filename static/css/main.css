@@ -4504,14 +4504,14 @@ a.content-link img {
   background-color: #e06666aa;
 }
 .pe.sheet.gen8.actor.compact main.sheet-body .capability .skills .type--mind {
-  background-color: #ffe599aa;
+  background-color: #7ecb9aaa;
 }
 .pe.sheet.gen8.actor.compact
   main.sheet-body
   .capability
   .skills
   .type--spirit {
-  background-color: #93c47daa;
+  background-color: #7fb4e6aa;
 }
 .pe.sheet.gen8.actor.compact
   main.sheet-body
@@ -4847,10 +4847,10 @@ a.content-link img {
   background-color: #e06666aa;
 }
 .pe.sheet.gen8.actor main.sheet-body .stats .skills .type--mind {
-  background-color: #ffe599aa;
+  background-color: #7ecb9aaa;
 }
 .pe.sheet.gen8.actor main.sheet-body .stats .skills .type--spirit {
-  background-color: #93c47daa;
+  background-color: #7fb4e6aa;
 }
 .pe.sheet.gen8.actor main.sheet-body .stats .skills .skill--pathetic {
   background: #cfe2f3;

@@ -6,27 +6,54 @@
 
 /* ------------------------------------------------------------------ species sheet */
 
+/*
+ * One vertical scrollbar for the whole sheet: the body scrolls, and nothing inside it has a scrollbar
+ * or a height of its own, so every block is as tall as its content. The body is a grid so that the
+ * GM's column, which has its own background, stays as tall as the tab beside it.
+ */
 .sheet.item.species form.item-sheet.pe-species-sheet .pe-species-body {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    grid-auto-rows: auto;
+    flex: 1 1 auto;
     min-width: 0;
-    overflow: hidden;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .sheet.item.species .pe-species-tabs-content {
-    flex: 1 1 auto;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .sheet.item.species .pe-species-tabs-content > .tab.active {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     flex-direction: column;
-    overflow-y: auto;
+    overflow: visible;
     max-width: none;
     padding: 0.5rem 0.75rem 1rem;
     gap: 0.6rem;
+}
+
+/* Blocks are never squeezed, stretched or cropped: their height follows their content. */
+.sheet.item.species .pe-species-tabs-content > .tab.active > *,
+.sheet.item.species .pe-species-gm > * {
+    flex: 0 0 auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+.sheet.item.species textarea {
+    field-sizing: content;
+    min-height: 4.5em;
+    height: auto;
+    resize: none;
+    overflow: hidden;
 }
 
 /* Identity card */
@@ -327,7 +354,7 @@
     display: flex;
     flex-direction: column;
     border-radius: 6px;
-    overflow: hidden;
+    overflow: clip;
     border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
@@ -377,8 +404,8 @@
 }
 
 .pe-species-sheet .type--body { background-color: #e06666aa; }
-.pe-species-sheet .type--mind { background-color: #ffe599aa; }
-.pe-species-sheet .type--spirit { background-color: #93c47daa; }
+.pe-species-sheet .type--mind { background-color: #7ecb9aaa; }
+.pe-species-sheet .type--spirit { background-color: #7fb4e6aa; }
 .pe-species-sheet .skill--pathetic { background: #cfe2f3; }
 .pe-species-sheet .skill--untrained { background: #9fc5e8; }
 .pe-species-sheet .skill--novice { background: #6fa8dc; }
@@ -425,14 +452,44 @@
     grid-column: 1 / -1;
 }
 
+/* Lists (Talents, moves, Aptitudes, evolutions) fold away under their header. */
+.pe-species-sheet details.pe-species-list > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.pe-species-sheet details.pe-species-list > summary::-webkit-details-marker {
+    display: none;
+}
+
+.pe-species-sheet details.pe-species-list > summary::before {
+    content: "\f0da";
+    font-family: var(--font-awesome, "Font Awesome 6 Pro");
+    font-weight: 900;
+    width: 0.8em;
+    transition: transform 0.12s ease;
+}
+
+.pe-species-sheet details.pe-species-list[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.pe-species-sheet details.pe-species-list > summary h3 small {
+    font-weight: normal;
+    opacity: 0.7;
+}
+
 /* ------------------------------------------------------------------ GM column */
 
 .sheet.item.species .pe-species-gm {
-    flex: 0 0 300px;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    overflow-y: auto;
+    overflow: visible;
+    width: 300px;
     padding: 0.5rem 0.6rem 1rem;
     background: #2f3b2c;
     color: #ecf1e8;
@@ -461,25 +518,30 @@
     color: #222;
 }
 
+/* The move a wild one always knows: a label, then the move as a chip (a dashed drop zone). */
 .sheet.item.species .pe-species-gm .pe-gm-guaranteed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
     border: 1px dashed rgba(245, 215, 122, 0.5);
     border-radius: 6px;
-    padding: 0.35rem 0.5rem;
+    padding: 0.3rem 0.5rem;
 }
 
 .sheet.item.species .pe-species-gm .pe-gm-guaranteed.dragover {
     background: rgba(245, 215, 122, 0.18);
 }
 
-.sheet.item.species .pe-species-gm .pe-gm-guaranteed ul {
-    list-style: none;
-    margin: 0.25rem 0;
-    padding: 0;
+.sheet.item.species .pe-species-gm .pe-gm-guaranteed-label {
+    color: #f5d77a;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: help;
 }
 
-.sheet.item.species .pe-species-gm .pe-gm-guaranteed li {
-    display: flex;
-    justify-content: space-between;
+.sheet.item.species .pe-species-gm .pe-gm-chip {
+    display: inline-flex;
     align-items: center;
     gap: 0.3rem;
 }

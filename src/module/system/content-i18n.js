@@ -9,8 +9,9 @@
  *   flags.pe.i18nMachine = ["en.name", "fr.system.dexentry", ...]  // machine translations to review
  *
  * At data preparation the block of the client's language is laid over the item, so every
- * sheet, list, tooltip and chat card shows it. A language other than French falls back
- * to English. Edits made in a sheet go back to the block they came from.
+ * sheet, list, tooltip and chat card shows it. A text the client's language leaves empty shows the first
+ * language that has one, field by field: English, then French, then any other block in the order it was
+ * entered (see `languageChain`). Edits made in a sheet go back to the block they came from.
  *
  * Compendium indexes are localised the same way and keep every name of an entry, so the
  * compendium sidebar, the Items directory, Quick Insert and the compendium browser find an
@@ -26,6 +27,18 @@ function contentLang() {
     return LANGS.includes(lang) ? lang : "en";
 }
 
+/**
+ * The languages to read a text in, best first: the client's, then English, then French, then any other
+ * block of the item in the order it was entered.
+ * @param {object} block `flags.pe.i18n`
+ * @param {string} [lang] the client's language
+ * @returns {string[]}
+ */
+function languageChain(block, lang = contentLang()) {
+    const chain = [lang, "en", "fr", ...Object.keys(block ?? {})];
+    return chain.filter((key, index) => chain.indexOf(key) === index && isPlainObject(block?.[key]));
+}
+
 function i18nOf(data) {
     const block = data?.flags?.pe?.i18n;
     return block && typeof block === "object" ? block : null;
@@ -36,7 +49,11 @@ function localizedName(data, lang = contentLang()) {
     const block = i18nOf(data);
     const base = data?.peBaseName ?? data?._source?.name ?? data?.name ?? "";
     if (!block) return base;
-    return block[lang]?.name || block.en?.name || block.fr?.name || base;
+    for (const key of languageChain(block, lang)) {
+        const name = block[key]?.name;
+        if (typeof name === "string" && name.trim()) return name;
+    }
+    return base;
 }
 
 /** Every name a document or index entry answers to: stored, French and English. */
@@ -69,6 +86,38 @@ function layStrings(target, source) {
 }
 
 /**
+ * Lays over `target` the texts of a language chain: for each field, the first language of the chain that has
+ * a non-empty string there. A field no language fills keeps its stored value.
+ * @param {object} target `item.system`
+ * @param {object[]} sources the `system` blocks of the languages, best first
+ */
+function layChain(target, sources) {
+    if (!isPlainObject(target)) return;
+    const keys = new Set(sources.flatMap((source) => (isPlainObject(source) ? Object.keys(source) : [])));
+    for (const key of keys) {
+        const values = sources.map((source) => source?.[key]).filter((value) => value !== undefined);
+        if (values.some((value) => typeof value === "string")) {
+            const text = values.find((value) => typeof value === "string" && value.trim());
+            if (text !== undefined) target[key] = text;
+        }
+        const nested = values.filter(isPlainObject);
+        if (nested.length) {
+            if (!isPlainObject(target[key])) target[key] = {};
+            layChain(target[key], nested);
+        }
+    }
+}
+
+/** The first language of the chain that has a non-empty text at `path` (`system.research.diet`), or null. */
+function languageOf(block, path, lang = contentLang()) {
+    for (const key of languageChain(block, lang)) {
+        const value = foundry.utils.getProperty(block[key], path);
+        if (typeof value === "string" && value.trim()) return key;
+    }
+    return null;
+}
+
+/**
  * The name to show for a stored name. A copy on an actor may carry what it was given
  * ("Lance-Flammes (Feu) [Pyromane]"): the suffix stays. A name the user changed is kept.
  * @returns {string|null}
@@ -92,12 +141,11 @@ function localizedItemName(stored, block, loc) {
 function applyContentI18n(item) {
     const block = i18nOf(item);
     if (!block) return;
-    const lang = contentLang();
-    const loc = block[lang] ?? (lang === "en" ? null : block.en);
-    if (!loc) return;
-    const name = localizedItemName(item._source?.name ?? item.name, block, loc);
+    const chain = languageChain(block);
+    if (!chain.length) return;
+    const name = localizedItemName(item._source?.name ?? item.name, block, { name: localizedName(item) });
     if (name) item.name = name;
-    if (isPlainObject(loc.system) && isPlainObject(item.system)) layStrings(item.system, loc.system);
+    if (isPlainObject(item.system)) layChain(item.system, chain.map((key) => block[key]?.system));
 }
 
 /**
@@ -110,25 +158,26 @@ function applyContentI18n(item) {
 function routeLocalizedUpdate(item, flat) {
     const block = item?._source?.flags?.pe?.i18n;
     if (!isPlainObject(block)) return flat;
-    const lang = contentLang();
-    const loc = block[lang] ?? (lang === "en" ? null : block.en);
-    if (!loc) return flat;
-    const langKey = block[lang] ? lang : "en";
+    const chain = languageChain(block);
+    if (!chain.length) return flat;
     const out = {};
-    const shownName = localizedItemName(item._source?.name, block, loc);
+    const shownName = localizedItemName(item._source?.name, block, { name: localizedName({ flags: { pe: { i18n: block } }, _source: item._source, name: item._source?.name }) });
+    const nameLang = chain.find((key) => typeof block[key]?.name === "string" && block[key].name.trim()) ?? chain[0];
     for (const [key, value] of Object.entries(flat)) {
         if (key === "name") {
             // The name was shown localised: a change goes to the language block.
             if (shownName && value !== shownName) {
-                if (shownName === loc.name) out[`flags.pe.i18n.${langKey}.name`] = value;
+                if (shownName === block[nameLang]?.name) out[`flags.pe.i18n.${nameLang}.name`] = value;
                 else out.name = value; // a suffixed copy: the user rewrote the whole name
             }
             else if (!shownName) out.name = value;
             continue;
         }
-        const localized = key.startsWith("system.") ? foundry.utils.getProperty(loc, key) : undefined;
-        if (typeof localized === "string" && localized.trim()) {
-            if (value !== localized) out[`flags.pe.i18n.${langKey}.${key}`] = value;
+        // The text was shown from the first language of the chain that has one: the edit goes back to it.
+        const from = key.startsWith("system.") ? languageOf(block, key) : null;
+        if (from) {
+            const localized = foundry.utils.getProperty(block[from], key);
+            if (value !== localized) out[`flags.pe.i18n.${from}.${key}`] = value;
             continue;
         }
         out[key] = value;
@@ -330,6 +379,6 @@ function registerContentI18n() {
 }
 
 export {
-    LANGS, NAME_FIELDS, contentLang, i18nOf, localizedName, allNames, applyContentI18n,
+    LANGS, NAME_FIELDS, contentLang, languageChain, languageOf, i18nOf, localizedName, allNames, applyContentI18n,
     routeLocalizedUpdate, localizeEntry, localizePackIndex, namesForUuid, foldText, registerContentI18n
 };

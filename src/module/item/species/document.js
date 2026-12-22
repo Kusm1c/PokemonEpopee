@@ -1,6 +1,26 @@
 import { sluggify, findItemInCompendium } from '../../../util/misc.js';
 import { PTUItem } from '../index.js';
 
+/**
+ * The order of a species' `system` data, the same as the schema of `template.json` and as the lots
+ * (scripts/species/normalize-species-json.mjs): who it is first (slug, number, form), then its texts, what it
+ * looks like, its numbers, how it moves and breeds, and lastly what it learns. Keys not listed follow, in
+ * the order they were given.
+ */
+const SPECIES_SYSTEM_ORDER = Object.freeze([
+    "slug", "number", "form", "source", "sprite", "schema", "snippet", "dexentry", "research", "gameplay",
+    "types", "stats", "skills", "capabilities", "size", "breeding", "diet", "habitats",
+    "abilities", "moves", "evolutions", "keywords", "rules"
+]);
+
+/** A copy of a species' `system` with its keys in SPECIES_SYSTEM_ORDER. */
+function orderSpeciesSystem(system = {}) {
+    const ordered = {};
+    for (const key of SPECIES_SYSTEM_ORDER) if (key in system) ordered[key] = system[key];
+    for (const key of Object.keys(system)) if (!(key in ordered)) ordered[key] = system[key];
+    return ordered;
+}
+
 class PTUSpecies extends PTUItem {
     /**
      * The stable, untranslated slug that evolution lists and code refer to: "Roucool" is
@@ -35,9 +55,9 @@ class PTUSpecies extends PTUItem {
     }
 
     static async convertToPTUSpecies(speciesData, options = {}) {
-        const data = { type: "species", system: {}, img: "/systems/pe/static/css/images/icons/dex_icon.png", folder: "5Jvv9TXViaCrDerw", ...options };
+        // Epopee: the name comes first, then the type and the image; `system` is put in SPECIES_SYSTEM_ORDER at the end.
+        const data = { name: Handlebars.helpers.capitalize(speciesData._id), type: "species", img: "/systems/pe/static/css/images/icons/dex_icon.png", folder: "5Jvv9TXViaCrDerw", ...options, system: {} };
 
-        data.name = Handlebars.helpers.capitalize(speciesData._id);
         data.system.slug = sluggify(data.name);
         data.system.number = Number(speciesData.number);
 
@@ -169,9 +189,11 @@ class PTUSpecies extends PTUItem {
             };
         }
 
+        data.system = orderSpeciesSystem(data.system);
+
         if (options?.prepareOnly) return data;
         return Item.create(data);
     }
 }
 
-export { PTUSpecies }
+export { PTUSpecies, SPECIES_SYSTEM_ORDER, orderSpeciesSystem }

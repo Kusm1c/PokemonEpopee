@@ -547,8 +547,9 @@
                                     <div class="w-100">{{localize group.labelKey}}</div>
                                 </div>
                                 {{#each group.skills as |s|}}
-                                <div class="d-flex flex-row {{s.key}} align-items-center w-100">
-                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} align-self-center">
+                                <div class="d-flex flex-row {{s.key}} align-items-center w-100" data-pe-tip-row>
+                                    <template>{{> "systems/pe/static/templates/partials/move-tip.hbs" s.tip}}</template>
+                                    <div class="skill {{s.key}} fb-30 bgcolor key type--{{s.type}} pe-preview align-self-center">
                                         <label class="resource-label">{{localize s.labelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 pr-1 center-text center-self">
@@ -556,7 +557,7 @@
                                             path=s.valuePath value=s.value dtype="Number"
                                             mod=s.valueMod total=s.valueTotal modOrigins=s.valueOrigins}}
                                     </div>
-                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} center-text center-self">
+                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor skill--{{s.rank}} pe-preview center-text center-self">
                                         <label class="resource-label">{{localize s.rankLabelKey}}</label>
                                     </div>
                                     <div class="skill {{s.key}} fb-15 pl-1 center-text center-self">
@@ -564,7 +565,7 @@
                                             path=s.modifierPath value=s.modifierValue dtype="Number"
                                             mod=s.modifierMod total=s.modifierTotal modOrigins=s.modifierOrigins}}
                                     </div>
-                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor center-text rollable center-self"
+                                    <div class="skill {{s.key}} fb-20 align-self-center bgcolor center-text rollable pe-preview center-self"
                                         data-roll="{{s.rollFormula}}" data-skill="{{s.key}}">
                                         <i class="fas fa-dice-d20"></i>
                                         <label class="resource-label">{{s.rollFormula}}</label>
@@ -714,7 +715,7 @@
                                 <span class="pe-help pe-aptitude"><label class="pl-1" for="system.capabilities.{{apt.key}}">{{apt.label}}</label><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=apt.tip}}</template></span>
                             </div>
                             <div class="fb-15 p-1 center-text">
-                                <input type="number" name="system.capabilities.{{apt.key}}" value="{{apt.value}}" disabled />
+                                <span class="pe-help pe-aptitude"><input type="number" name="system.capabilities.{{apt.key}}" value="{{apt.value}}" disabled /><template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=apt.tip}}</template></span>
                             </div>
                         {{/each}}
                     </div>
@@ -1037,13 +1038,10 @@
                                 modOrigins=(getProperty actor.origins "system.modifiers.damageReduction.special.mod")}}
                         </div>
                     </div>
-                </div>
-
-                <div class="swsh-box w-100 mb-2 pe-apt-overrides">
+                    <div class="pe-apt-overrides">
                     <div class="swsh-header ball-themes {{ballStyle}} highlight pt-2 pb-2 center-text justify-content-center">
-                        <b>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Title"}}</b>
+                        <span class="pe-help pe-aptitude"><b>{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Title"}}</b><template><div class="pe-aptitude-tip"><div class="pe-apt-desc">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hint"}}</div></div></template></span>
                     </div>
-                    <div class="pe-apt-hint">{{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hint"}}</div>
                     <div class="swsh-body mt-1 mb-1" style="display: block;">
                         {{#each epopee.aptitudes.overrides.rows as |row|}}
                         <div class="pe-apt-override-row{{#unless row.owned}} pe-apt-unowned{{/unless}}">
@@ -1061,6 +1059,7 @@
                         {{peLocalize "PTU.Epopee.Aptitudes.Mechanics.ShowAll"}}
                         {{#unless epopee.aptitudes.overrides.showAll}}{{#if epopee.aptitudes.overrides.hidden}}<span class="pe-apt-rules">({{peLocalize "PTU.Epopee.Aptitudes.Mechanics.Hidden" count=epopee.aptitudes.overrides.hidden}})</span>{{/if}}{{/unless}}
                     </label>
+                    </div>
                 </div>
 
                 <div data-sheet-block="extra.options" class="swsh-box">

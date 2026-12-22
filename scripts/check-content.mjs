@@ -153,7 +153,7 @@ for (const e of checked) {
         }
         for (const [i, op] of (doc._ops ?? []).entries()) {
             if (typeof op.path !== "string" || !op.path) error(e, `opération ${i + 1} : path absent`);
-            if (!("set" in op)) error(e, `opération ${i + 1} : set absent`);
+            if (!("set" in op) && !("add" in op)) error(e, `opération ${i + 1} : set (ou add) absent`);
         }
         continue;
     }

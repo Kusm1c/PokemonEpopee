@@ -106,8 +106,7 @@
   "SPECIES.HighJump": "Saut en hauteur",
   "SPECIES.LongJump": "Saut en longueur",
   "SPECIES.Power": "Puissance",
-  "SPECIES.Intelligence": "Intelligence (1-10, 0 = Normal)",
-  "SPECIES.HumanSpeak": "Parole humaine (1 = oui)",
+  "SPECIES.Intelligence": "Intelligence",
   "SPECIES.Teleporter": "Téléportation",
   "SPECIES.Naturewalk": "Aisance",
   "SPECIES.Other": "Autres Aptitudes",
@@ -178,24 +177,17 @@
       },
         "Aptitudes": {
           "Title": "Aptitudes",
-          "NoRoll": "Une Aptitude est acquise : elle s'applique sans jet et ne se négocie pas.",
-          "ExertTitle": "Aller au-delà",
-          "ExertRoll": "Jet de {skills}",
-          "ExertRule": "Faire plus que son Aptitude sort de l'ordinaire : le MJ demande un jet de Compétence (un d20 par rang, +10 par rang) et fixe le DD d'après l'écart avec la valeur ci-dessus. La réussite n'est jamais acquise.",
           "Scale": "Échelle de 1 à {max}",
           "Yes": "Oui",
           "No": "Non",
           "Mechanics": {
-            "Title": "Aptitudes : modificateurs permanents",
+            "Title": "Aptitudes",
             "Hint": "Le modificateur s'ajoute à l'Aptitude de façon permanente (positif ou négatif), en plus des règles des objets, Effets et Traits. Laissez vide ou à 0 pour ne rien changer.",
             "ShowAll": "Afficher toutes les Aptitudes",
             "Hidden": "{count} Aptitude(s) non possédée(s) masquée(s).",
             "Reset": "Retirer le modificateur manuel",
             "Rules": "règles {value}",
-            "None": "Aucune Aptitude possédée.",
-            "HumanSpeakSpecies": "Selon l'espèce",
-            "HumanSpeakYes": "Oui",
-            "HumanSpeakNo": "Non"
+            "None": "Aucune Aptitude possédée."
           },
           "Size": {
             "Title": "Taille",
@@ -206,13 +198,13 @@
             "Huge": "Énorme",
             "Gigantic": "Gigantesque",
             "Token": "jeton {size}",
-            "Desc": "Catégorie de taille de l'espèce. Elle fixe d'elle-même la taille du jeton : aucun réglage à faire.",
+            "Desc": "Catégorie de taille de l'espèce, qui fixe la taille du jeton.",
             "Real": "Taille réelle : {height}."
           },
           "Weight": {
             "Title": "Poids",
             "Class": "Classe {n}",
-            "Desc": "Catégorie de poids de l'espèce, propre à l'espèce (un modificateur ne la change pas).",
+            "Desc": "Catégorie de poids de l'espèce (un modificateur ne la change pas).",
             "Real": "Poids réel : {weight}."
           },
           "Table": {
@@ -279,61 +271,47 @@
           },
           "Common": {
             "overland": {
-              "Desc": "Distance que le personnage parcourt à pied en une action de déplacement.",
-              "Ex1": "Parcourir plus de {value} m en une seule action de déplacement (course lancée, sprint) : jet d'Acrobaties.",
-              "Ex2": "Tenir cette allure sur un sol glissant ou encombré sans perdre de distance : jet d'Acrobaties."
+              "Desc": "Décrit la capacité de se déplacer au sol.",
+              "Beyond": "Une distance supérieure à l'Aptitude demande un jet d'Acrobaties."
             },
             "swim": {
-              "Desc": "Distance que le personnage parcourt à la nage en une action de déplacement.",
-              "Ex1": "Nager plus loin que {value} m en une action de déplacement, ou contre un fort courant : jet d'Athlétisme.",
-              "Ex2": "Remonter une chute d'eau ou des rapides : jet d'Athlétisme."
+              "Desc": "Décrit la capacité de nager.",
+              "Beyond": "Une distance supérieure à l'Aptitude demande un jet d'Athlétisme."
             },
             "sky": {
-              "Desc": "Distance que le personnage parcourt en vol en une action de déplacement.",
-              "Ex1": "Voler plus loin que {value} m en une action de déplacement (piqué, vent arrière) : jet d'Acrobaties.",
-              "Ex2": "Virer serré ou tenir sa trajectoire par grand vent : jet d'Acrobaties."
+              "Desc": "Décrit la capacité de voler.",
+              "Beyond": "Une distance supérieure à l'Aptitude demande un jet d'Acrobaties."
             },
             "levitate": {
-              "Desc": "Distance que le personnage parcourt en flottant au-dessus du sol, sans voler, en une action de déplacement.",
-              "Ex1": "Flotter plus loin que {value} m en une action de déplacement : jet d'Acrobaties.",
-              "Ex2": "Rester en lévitation au-dessus d'un sol instable ou dans un courant d'air fort : jet d'Acrobaties."
+              "Desc": "Décrit la capacité de léviter.",
+              "Beyond": "Une distance supérieure à l'Aptitude demande un jet d'Acrobaties."
             },
             "burrow": {
-              "Desc": "Distance que le personnage creuse sous terre en une action de déplacement.",
-              "Ex1": "Creuser plus loin que {value} m en une action de déplacement : jet d'Athlétisme.",
-              "Ex2": "Creuser dans un sol très dur (roche, glace) : jet d'Athlétisme."
+              "Desc": "Décrit la capacité de creuser.",
+              "Beyond": "Une distance supérieure à l'Aptitude demande un jet d'Athlétisme."
             },
             "jump": {
-              "Desc": "Hauteur ou longueur maximale d'un saut. Une seule valeur : la plus haute des deux de l'espèce, sans distinguer le saut en hauteur du saut en longueur.",
-              "Ex1": "Sauter plus haut ou plus loin que {value} m : jet d'Acrobaties.",
-              "Ex2": "S'élancer d'un appui instable ou sans élan : jet d'Acrobaties."
+              "Desc": "Décrit la capacité de sauter, en hauteur comme en longueur.",
+              "Beyond": "Un saut d'une distance ou d'une hauteur supérieure à l'Aptitude demande un jet d'Acrobaties."
             },
             "teleporter": {
-              "Desc": "Distance maximale d'une téléportation.",
-              "Ex1": "Se téléporter au-delà de {value} m, ou vers un endroit hors de vue : jet de Concentration."
+              "Desc": "Décrit la capacité de se téléporter.",
+              "Beyond": "Une distance supérieure à l'Aptitude demande un jet de Concentration."
             },
             "throwingRange": {
-              "Desc": "Distance à laquelle le personnage lance un objet.",
-              "Ex1": "Lancer un objet au-delà de {value} m : jet d'Athlétisme.",
-              "Ex2": "Lancer un objet lourd à la distance habituelle : jet d'Athlétisme."
+              "Desc": "Décrit la capacité de lancer un objet.",
+              "Beyond": "Un lancer plus lointain que l'Aptitude demande un jet d'Athlétisme."
             },
             "power": {
-              "Desc": "Force brute, mesurée par la charge moyenne que le personnage peut porter (un peu plus s'il est bien entraîné). C'est le repère du MJ pour ce qu'il peut pousser ou la force qu'il met dans ses coups. Un entraînement adapté peut la faire monter, avec l'accord du MJ.",
-              "Ex1": "Soulever, porter ou arracher plus de {kg} kg : jet d'Athlétisme, DD d'après l'écart avec la charge.",
-              "Ex2": "Pousser ou tirer une masse trop lourde pour sa charge portable : jet d'Athlétisme."
+              "Desc": "Décrit la force brute : la charge portée en moyenne.",
+              "Beyond": "Une charge supérieure à l'Aptitude demande un jet d'Athlétisme."
             },
             "intelligence": {
-              "Desc": "Aptitude à former une simple pensée : la moyenne attendue pour tous les membres de l'espèce. Plus elle est haute, plus le personnage agit de lui-même, sans attendre une commande de son Dresseur, et plus l'espèce est une menace pour un Dresseur moyen.",
-              "Ex1": "Mener une tâche qui demande plus de réflexion que son niveau ne le permet (suivre un plan, comprendre un mécanisme) : jet de Concentration.",
-              "Ex2": "Improviser une ruse ou une stratégie hors de portée d'un esprit de ce niveau : jet de Ruse."
-            },
-            "humanSpeak": {
-              "Desc": "Le personnage parle la langue humaine : il tient une vraie conversation, sans télépathie ni traducteur. Une espèce n'en dispose que si son histoire le justifie (créatures des mythes de la création, esprits psychiques ou souhaiteurs) ; le MJ peut l'accorder ou la retirer à un individu dans l'onglet Mécanique.",
-              "Ex1": "Se faire passer pour un humain au téléphone ou dans une foule, ou mentir de façon convaincante : jet de Ruse.",
-              "Ex2": "Imiter la voix d'une personne précise, ou s'exprimer dans une langue que le personnage n'a jamais entendue : jet de Ruse."
+              "Desc": "Décrit la capacité de raisonner et d'agir par soi-même.",
+              "Beyond": "Une tâche qui dépasse ce niveau demande un jet de Concentration ou de Ruse."
             },
             "naturewalk": {
-              "Desc": "Les terrains listés sont traités comme des terrains normaux : ils ne ralentissent ni ne gênent le personnage."
+              "Desc": "Les terrains listés ne ralentissent ni ne gênent le personnage."
             }
           }
         },
@@ -579,6 +557,18 @@
           }
         },
         "Preview": {
+          "SkillTitle": "Jet de {skill}",
+          "SkillDiceTitle": "Dés",
+          "SkillFlatTitle": "Bonus fixe",
+          "SkillRank": "Rang {rank}",
+          "SkillDice": "Dés de la compétence",
+          "SkillRankCap": "Plafond de {max} dés",
+          "SkillPerRank": "+10 par dé (rang {rank})",
+          "SkillModifier": "Modificateur de la compétence",
+          "SkillMin": "Minimum",
+          "SkillAverage": "Moyenne",
+          "SkillMax": "Maximum",
+          "SkillFoot": "Les bonus ajoutés au moment du jet (Effets, Traits, options) ne sont pas comptés ici.",
           "AltDetails": "[ALT] Détails",
           "AccuracyTitle": "Précision — {move}",
           "DamageTitle": "Dégâts — {move}",

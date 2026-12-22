@@ -188,15 +188,18 @@
                         {{#each skillGroups as |group|}}
                             <div class="pe-skill-group" style="background:{{group.colour}};">{{localize group.labelKey}}</div>
                             {{#each group.skills as |s|}}
-                                <div class="pe-skill-row">
-                                    <span class="name type--{{s.type}}">{{s.label}}</span>
-                                    <span class="rank skill--{{s.rank}}">{{s.rankLabel}}</span>
+                                {{!-- The recap of the roll (formula and range) opens on the idle zones of the row: the name
+                                      and the rank, and the dice and modifier too when they are not fields. --}}
+                                <div class="pe-skill-row" data-pe-tip-row>
+                                    <template>{{> "systems/pe/static/templates/partials/move-tip.hbs" s.tip}}</template>
+                                    <span class="name type--{{s.type}} pe-preview">{{s.label}}</span>
+                                    <span class="rank skill--{{s.rank}} pe-preview">{{s.rankLabel}}</span>
                                     {{#if ../../edit}}
                                         <input class="dice" name="system.skills.{{s.key}}.value" type="number" value="{{s.value}}" min="1"/>
                                         <input class="mod" name="system.skills.{{s.key}}.modifier" type="number" value="{{s.modifier}}" step="5"/>
                                     {{else}}
-                                        <span class="dice">{{s.value}}d20</span>
-                                        <span class="mod">{{#if s.modifier}}+{{s.modifier}}{{else}}—{{/if}}</span>
+                                        <span class="dice pe-preview">{{s.value}}d20</span>
+                                        <span class="mod pe-preview">{{#if s.modifier}}+{{s.modifier}}{{else}}—{{/if}}</span>
                                     {{/if}}
                                 </div>
                             {{/each}}
@@ -210,13 +213,15 @@
                     {{#if hide.capabilities}}<p class="pe-locked"><i class="fas fa-lock"></i> {{lockedText}}</p>{{else}}
                     <div class="pe-species-movement">
                         {{#each movement}}
-                            <div class="pe-species-move">
+                            {{!-- Same tooltip as the Pokémon and Trainer sheets, on the label and on the value. --}}
+                            <div class="pe-species-move{{#if tip}} pe-help pe-aptitude{{/if}}">
                                 <span class="label">{{label}}</span>
                                 {{#if ../edit}}
                                     <input name="system.capabilities.{{key}}" type="number" value="{{value}}" min="0"/>
                                 {{else}}
                                     <span class="value">{{value}}</span>
                                 {{/if}}
+                                {{#if tip}}<template>{{> "systems/pe/static/templates/partials/aptitude-tip.hbs" tip=tip}}</template>{{/if}}
                             </div>
                         {{/each}}
                     </div>
@@ -257,9 +262,10 @@
                         {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.MovesLevel") type="move" subtype="level" items=lists.level}}
                     </div>
                     <div class="fb-100 d-flex flex-column mb-2 drop-zone" data-zone="move" data-sub-zone="mastery">
-                        <div class="item-list-header mastery p-1">
+                      <details class="pe-species-list" data-list-key="list-move-mastery" open>
+                        <summary class="item-list-header mastery p-1">
                             <h3 class="title">{{localize "SPECIES.MovesTutor"}} <small>({{lists.mastery.length}})</small></h3>
-                        </div>
+                        </summary>
                         <ol class="item-list pl-1 mastery pe-mastery-list">
                             {{#each lists.mastery as |move|}}
                                 <li class="item move-item" data-item-type="move" data-item-subtype="mastery" data-item-uuid="{{move.uuid}}" data-item-slug="{{move.slug}}">
@@ -279,6 +285,7 @@
                         <div class="species-add p-1">
                             <input type="text" class="species-add-input" autocomplete="off" data-item-type="move" data-item-subtype="mastery" placeholder="{{peLocalize "PTU.Epopee.ItemList.AddByName"}}"/>
                         </div>
+                      </details>
                     </div>
                     <div class="fb-100 d-flex flex-column mb-2 drop-zone" data-zone="move" data-sub-zone="egg">
                         {{> systems/pe/static/templates/partials/species-item-partial.hbs title=(localize "SPECIES.MovesEgg") type="move" subtype="egg" items=lists.egg}}
@@ -310,19 +317,18 @@
             {{!-- ================================================= GAMEPLAY (MJ), every tab --}}
             <aside class="pe-species-gm">
                 <h3><i class="fas fa-mask"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Gameplay"}} <small>{{peLocalize "PTU.Epopee.SpeciesSheet.GmOnly"}}</small></h3>
+                {{!-- The move a wild one always knows: a label with its rule in a tooltip, the move as a chip. The
+                      "Règle sauvage" of the behaviour below says the same thing in words, so this is only the handle. --}}
                 <div class="pe-gm-guaranteed pe-zone-drop" data-zone="guaranteed">
-                    <b>{{peLocalize "PTU.Epopee.SpeciesSheet.Guaranteed"}}</b>
-                    <ul>
-                        {{#each gameplay.guaranteed as |move|}}
-                            <li class="guaranteed-item" data-item-uuid="{{move.uuid}}">
-                                <a class="content-link" data-uuid="{{move.uuid}}" data-link draggable="true"><i class="fas fa-burst"></i>{{move.name}}</a>
-                                <a class="item-control item-delete" title="{{peLocalize "PTU.Epopee.ItemList.Delete" type=(localize "TYPES.Item.move")}}"><i class="fas fa-xmark"></i></a>
-                            </li>
-                        {{else}}
-                            <li class="pe-empty">{{peLocalize "PTU.Epopee.SpeciesSheet.GuaranteedNone"}}</li>
-                        {{/each}}
-                    </ul>
-                    <p class="pe-hint">{{peLocalize "PTU.Epopee.SpeciesSheet.GuaranteedHint"}}</p>
+                    <span class="pe-gm-guaranteed-label pe-help" title="{{peLocalize "PTU.Epopee.SpeciesSheet.GuaranteedHint"}}"><i class="fas fa-bullseye"></i> {{peLocalize "PTU.Epopee.SpeciesSheet.Guaranteed"}}</span>
+                    {{#each gameplay.guaranteed as |move|}}
+                        <span class="guaranteed-item pe-gm-chip" data-item-uuid="{{move.uuid}}">
+                            <a class="content-link" data-uuid="{{move.uuid}}" data-link draggable="true"><i class="fas fa-burst"></i>{{move.name}}</a>
+                            <a class="item-control item-delete" title="{{peLocalize "PTU.Epopee.ItemList.Delete" type=(localize "TYPES.Item.move")}}"><i class="fas fa-xmark"></i></a>
+                        </span>
+                    {{else}}
+                        <span class="pe-empty">{{peLocalize "PTU.Epopee.SpeciesSheet.GuaranteedNone"}}</span>
+                    {{/each}}
                 </div>
                 <div class="pe-prose pe-gm-behavior">{{#if gameplay.html}}{{{gameplay.html}}}{{else}}<p class="pe-empty">{{peLocalize "PTU.Epopee.SpeciesSheet.GameplayEmpty"}}</p>{{/if}}</div>
                 <details class="pe-species-sub" data-key="gameplay">

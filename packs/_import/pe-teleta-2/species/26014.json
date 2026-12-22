@@ -5,14 +5,27 @@
   "type": "species",
   "img": "/systems/pe/css/images/icons/dex_icon.png",
   "folder": "kcdAZ8VMzWiIxiTW",
+  "sort": 2601400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
   "system": {
+    "slug": "teleta-26014",
+    "number": 26014,
+    "form": "",
+    "source": {
+      "value": "PE"
+    },
     "schema": {
       "version": 0.119,
       "lastMigration": null
     },
     "dexentry": "Cette araignée tend ses toiles là où dorment les autres Pokémon. Elle ne ferme jamais les yeux : on dit qu'elle veille sur les songes pris dans ses fils.\n\nPosée au centre de la toile, elle perçoit les rêves de ses voisins endormis. Elle reste méfiante et territoriale envers ceux qui s'approchent éveillés.",
-    "number": 26014,
-    "form": "",
+    "types": [
+      "Bug",
+      "Psychic"
+    ],
     "stats": {
       "hp": 4,
       "atk": 6,
@@ -21,9 +34,149 @@
       "spdef": 4,
       "spd": 3
     },
-    "types": [
-      "Bug",
-      "Psychic"
+    "skills": {
+      "acrobatics": {
+        "value": 3,
+        "modifier": 5,
+        "type": "body"
+      },
+      "athletics": {
+        "value": 1,
+        "modifier": 0,
+        "type": "body"
+      },
+      "charm": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "combat": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "command": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "generalEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "medicineEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "occultEd": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "pokemonEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "techEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "focus": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "guile": {
+        "value": 3,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "intimidate": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "intuition": {
+        "value": 3,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "perception": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "stealth": {
+        "value": 3,
+        "modifier": 10,
+        "type": "body"
+      },
+      "survival": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "dexterity": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      }
+    },
+    "capabilities": {
+      "overland": 4,
+      "swim": 2,
+      "sky": 0,
+      "levitate": 0,
+      "burrow": 0,
+      "highJump": 1,
+      "longJump": 2,
+      "power": 1,
+      "naturewalk": [
+        "Forest",
+        "Grassland"
+      ],
+      "other": [
+        {
+          "slug": "threaded",
+          "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
+        },
+        {
+          "slug": "underdog",
+          "uuid": "Compendium.pe.capabilities.Item.AIbbzjfDZix8YFkU"
+        },
+        {
+          "slug": "wallclimber",
+          "uuid": "Compendium.pe.capabilities.Item.pvTnoGYp0kBhHmMD"
+        },
+        {
+          "slug": "dream-reader",
+          "uuid": "Compendium.pe.capabilities.Item.aNw6a7gd5tSHEsa2"
+        }
+      ]
+    },
+    "size": {
+      "height": 0.5,
+      "weight": 8.5,
+      "sizeClass": "Small",
+      "weightClass": 1
+    },
+    "breeding": {
+      "genderRatio": 50,
+      "eggGroups": [
+        "Bug"
+      ],
+      "hatchRate": 7
+    },
+    "diet": [
+      "Carnivore"
+    ],
+    "habitats": [
+      "Forest",
+      "Rainforest"
     ],
     "abilities": {
       "basic": [
@@ -50,76 +203,6 @@
         {
           "slug": "ambush",
           "uuid": "Compendium.pe.abilities.Item.rlnJ3Qo2U9bHJWnW"
-        }
-      ]
-    },
-    "evolutions": [
-      {
-        "uuid": "Compendium.pe.species.Item.Tq7mWx2LpR9dKf4B",
-        "slug": "teleta-26014",
-        "level": 1,
-        "other": {
-          "restrictions": []
-        }
-      },
-      {
-        "uuid": "Compendium.pe.species.Item.Hn3vYc8ZsE5gJa6Q",
-        "slug": "teleta-26015",
-        "level": 22,
-        "other": {
-          "restrictions": []
-        }
-      }
-    ],
-    "size": {
-      "height": 0.5,
-      "weight": 8.5,
-      "sizeClass": "Small",
-      "weightClass": 1
-    },
-    "breeding": {
-      "genderRatio": 50,
-      "eggGroups": [
-        "Bug"
-      ],
-      "hatchRate": 7
-    },
-    "diet": [
-      "Carnivore"
-    ],
-    "habitats": [
-      "Forest",
-      "Rainforest"
-    ],
-    "capabilities": {
-      "overland": 4,
-      "swim": 2,
-      "highJump": 1,
-      "longJump": 2,
-      "power": 1,
-      "sky": 0,
-      "levitate": 0,
-      "burrow": 0,
-      "naturewalk": [
-        "Forest",
-        "Grassland"
-      ],
-      "other": [
-        {
-          "slug": "threaded",
-          "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
-        },
-        {
-          "slug": "underdog",
-          "uuid": "Compendium.pe.capabilities.Item.AIbbzjfDZix8YFkU"
-        },
-        {
-          "slug": "wallclimber",
-          "uuid": "Compendium.pe.capabilities.Item.pvTnoGYp0kBhHmMD"
-        },
-        {
-          "slug": "dream-reader",
-          "uuid": "Compendium.pe.capabilities.Item.aNw6a7gd5tSHEsa2"
         }
       ]
     },
@@ -447,111 +530,28 @@
         }
       ]
     },
-    "skills": {
-      "acrobatics": {
-        "value": 3,
-        "modifier": 5,
-        "type": "body"
+    "evolutions": [
+      {
+        "uuid": "Compendium.pe.species.Item.Tq7mWx2LpR9dKf4B",
+        "slug": "teleta-26014",
+        "level": 1,
+        "other": {
+          "restrictions": []
+        }
       },
-      "athletics": {
-        "value": 1,
-        "modifier": 0,
-        "type": "body"
-      },
-      "charm": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "combat": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
-      },
-      "command": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "generalEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "medicineEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "occultEd": {
-        "value": 2,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "pokemonEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "techEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "focus": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "guile": {
-        "value": 3,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "intimidate": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
-      },
-      "intuition": {
-        "value": 3,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "perception": {
-        "value": 2,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "stealth": {
-        "value": 3,
-        "modifier": 10,
-        "type": "body"
-      },
-      "survival": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
-      },
-      "dexterity": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
+      {
+        "uuid": "Compendium.pe.species.Item.Hn3vYc8ZsE5gJa6Q",
+        "slug": "teleta-26015",
+        "level": 22,
+        "other": {
+          "restrictions": []
+        }
       }
-    },
-    "slug": "teleta-26014",
-    "rules": [],
-    "source": {
-      "value": "PE"
-    },
-    "keywords": []
+    ],
+    "keywords": [],
+    "rules": []
   },
   "effects": [],
-  "sort": 2601400,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
   "_stats": {
     "systemId": "pe",
     "coreVersion": "14.368"

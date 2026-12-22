@@ -22,6 +22,8 @@
  *     always applies. A field already holding `set` counts as done, so re-running is safe.
  *     `"expect": null` means "still absent": it also matches a field that does not exist,
  *     which is how a lot adds a new field without overwriting one filled in Foundry since.
+ *     An operation `{"path": "system.capabilities.other", "add": {"slug": "...", "uuid": "..."}}` appends
+ *     that element to a list, unless one with the same `slug` is already there (then it counts as done).
  *
  * A journal page ("!journal.pages!<journal id>.<page id>", `_id` the page's) is accepted as a
  * patch only.
@@ -121,6 +123,24 @@ function applyOps(stored, ops, label) {
     const conflicts = [];
     for (const op of ops) {
         const current = getPath(stored, op.path);
+        if ("add" in op) {
+            // Append an element to a list, unless one with the same `slug` (or the same value) is already there.
+            // The field stays untouched when it is not a list; an absent one becomes a list of one.
+            if (current !== undefined && current !== null && !Array.isArray(current)) {
+                conflicts.push(`${label} : ${op.path} n'est pas une liste (laissé tel quel)`);
+                continue;
+            }
+            const list = Array.isArray(current) ? current : [];
+            const present = list.some((entry) => (op.add?.slug !== undefined ? entry?.slug === op.add.slug : sameValue(entry, op.add)));
+            if (present) {
+                done++;
+                continue;
+            }
+            setPath(stored, op.path, [...list, structuredClone(op.add)]);
+            changed = true;
+            applied++;
+            continue;
+        }
         if (sameValue(current, op.set)) {
             done++;
             continue;

@@ -13,6 +13,7 @@ import { SKILL_DIE_SIZE, SKILL_GROUPS, SKILL_GROUP_OVERRIDES, skillRank, skillRa
 import { hpFragment } from "../statuses/roll.js";
 import { commonMoveAccess } from "../moves/common.js";
 import { localize } from "../i18n.js";
+import { skillTip } from "../skills/preview.js";
 
 /**
  * Per-stat Fragments and MdS gauge state.
@@ -101,7 +102,16 @@ function prepareSkillGroups(actor) {
             modifierValue: skill.modifier?.value,
             modifierMod: skill.modifier?.mod,
             modifierTotal: skill.modifier?.total,
-            modifierOrigins: foundry.utils.getProperty(origins, `system.skills.${key}.modifier.mod`)
+            modifierOrigins: foundry.utils.getProperty(origins, `system.skills.${key}.modifier.mod`),
+            // The recap of the roll (formula, range, where each part comes from), shown on the row's idle zones.
+            tip: skillTip({
+                title: game.i18n.localize(`PTU.Skills.${slug}`),
+                rankLabel: game.i18n.localize(`PTU.Skill${rank.toString().capitalize()}`),
+                dice: skill.value?.total,
+                modifier: skill.modifier?.total,
+                actor,
+                key
+            })
         };
 
         const group = SKILL_GROUP_OVERRIDES[key] ?? skill.type;

@@ -5,14 +5,27 @@
   "type": "species",
   "img": "/systems/pe/css/images/icons/dex_icon.png",
   "folder": "kcdAZ8VMzWiIxiTW",
+  "sort": 2600100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
   "system": {
+    "slug": "teleta-26001",
+    "number": 26001,
+    "form": "",
+    "source": {
+      "value": "PE"
+    },
     "schema": {
       "version": 0.119,
       "lastMigration": null
     },
     "dexentry": "Ce bernacle vit accroché à un petit radeau qu'il tresse lui-même avec des algues, des débris végétaux et de la matière organique. Il ne s'en sépare presque jamais.\n\nMéfiant, il attaque la main qui touche son flotteur mais ne poursuit personne sur la terre ferme. Une fois détaché, il se laisse porter par le courant jusqu'à trouver un nouveau point d'ancrage.",
-    "number": 26001,
-    "form": "",
+    "types": [
+      "Water",
+      "Grass"
+    ],
     "stats": {
       "hp": 5,
       "atk": 5,
@@ -21,9 +34,147 @@
       "spdef": 7,
       "spd": 4
     },
-    "types": [
-      "Water",
-      "Grass"
+    "skills": {
+      "acrobatics": {
+        "value": 1,
+        "modifier": 0,
+        "type": "body"
+      },
+      "athletics": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "charm": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "combat": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "command": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "generalEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "medicineEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "occultEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "pokemonEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "techEd": {
+        "value": 1,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "focus": {
+        "value": 3,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "guile": {
+        "value": 2,
+        "modifier": 0,
+        "type": "mind"
+      },
+      "intimidate": {
+        "value": 2,
+        "modifier": 0,
+        "type": "body"
+      },
+      "intuition": {
+        "value": 2,
+        "modifier": 0,
+        "type": "spirit"
+      },
+      "perception": {
+        "value": 3,
+        "modifier": 5,
+        "type": "mind"
+      },
+      "stealth": {
+        "value": 3,
+        "modifier": 5,
+        "type": "body"
+      },
+      "survival": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      },
+      "dexterity": {
+        "value": 3,
+        "modifier": 0,
+        "type": "body"
+      }
+    },
+    "capabilities": {
+      "overland": 2,
+      "swim": 4,
+      "sky": 0,
+      "levitate": 0,
+      "burrow": 0,
+      "highJump": 1,
+      "longJump": 1,
+      "power": 2,
+      "naturewalk": [
+        "Ocean",
+        "Wetlands"
+      ],
+      "other": [
+        {
+          "slug": "fountain",
+          "uuid": "Compendium.pe.capabilities.Item.ut911FJQTWb21u98"
+        },
+        {
+          "slug": "gilled",
+          "uuid": "Compendium.pe.capabilities.Item.Sr5UjqsO8FydTuNw"
+        },
+        {
+          "slug": "underdog",
+          "uuid": "Compendium.pe.capabilities.Item.AIbbzjfDZix8YFkU"
+        }
+      ]
+    },
+    "size": {
+      "height": 0.5,
+      "weight": 31,
+      "sizeClass": "Small",
+      "weightClass": 3
+    },
+    "breeding": {
+      "genderRatio": 50,
+      "eggGroups": [
+        "Water 1",
+        "Water 3"
+      ],
+      "hatchRate": 10
+    },
+    "diet": [
+      "Herbivore"
+    ],
+    "habitats": [
+      "Beach",
+      "Ocean",
+      "Marsh"
     ],
     "abilities": {
       "basic": [
@@ -50,74 +201,6 @@
         {
           "slug": "vicious",
           "uuid": "Compendium.pe.abilities.Item.jcSbKPK6sXljvB4l"
-        }
-      ]
-    },
-    "evolutions": [
-      {
-        "uuid": "Compendium.pe.species.Item.ZGnXMq7X6HWu7M1J",
-        "slug": "teleta-26001",
-        "level": 1,
-        "other": {
-          "restrictions": []
-        }
-      },
-      {
-        "uuid": "Compendium.pe.species.Item.6staOhiNSmqEAEAx",
-        "slug": "teleta-26002",
-        "level": 39,
-        "other": {
-          "restrictions": []
-        }
-      }
-    ],
-    "size": {
-      "height": 0.5,
-      "weight": 31,
-      "sizeClass": "Small",
-      "weightClass": 3
-    },
-    "breeding": {
-      "genderRatio": 50,
-      "eggGroups": [
-        "Water 1",
-        "Water 3"
-      ],
-      "hatchRate": 10
-    },
-    "diet": [
-      "Herbivore"
-    ],
-    "habitats": [
-      "Beach",
-      "Ocean",
-      "Marsh"
-    ],
-    "capabilities": {
-      "overland": 2,
-      "swim": 4,
-      "sky": 0,
-      "levitate": 0,
-      "burrow": 0,
-      "highJump": 1,
-      "longJump": 1,
-      "power": 2,
-      "naturewalk": [
-        "Ocean",
-        "Wetlands"
-      ],
-      "other": [
-        {
-          "slug": "fountain",
-          "uuid": "Compendium.pe.capabilities.Item.ut911FJQTWb21u98"
-        },
-        {
-          "slug": "gilled",
-          "uuid": "Compendium.pe.capabilities.Item.Sr5UjqsO8FydTuNw"
-        },
-        {
-          "slug": "underdog",
-          "uuid": "Compendium.pe.capabilities.Item.AIbbzjfDZix8YFkU"
         }
       ]
     },
@@ -480,111 +563,28 @@
         }
       ]
     },
-    "skills": {
-      "acrobatics": {
-        "value": 1,
-        "modifier": 0,
-        "type": "body"
+    "evolutions": [
+      {
+        "uuid": "Compendium.pe.species.Item.ZGnXMq7X6HWu7M1J",
+        "slug": "teleta-26001",
+        "level": 1,
+        "other": {
+          "restrictions": []
+        }
       },
-      "athletics": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
-      },
-      "charm": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "combat": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
-      },
-      "command": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "generalEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "medicineEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "occultEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "pokemonEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "techEd": {
-        "value": 1,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "focus": {
-        "value": 3,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "guile": {
-        "value": 2,
-        "modifier": 0,
-        "type": "mind"
-      },
-      "intimidate": {
-        "value": 2,
-        "modifier": 0,
-        "type": "body"
-      },
-      "intuition": {
-        "value": 2,
-        "modifier": 0,
-        "type": "spirit"
-      },
-      "perception": {
-        "value": 3,
-        "modifier": 5,
-        "type": "mind"
-      },
-      "stealth": {
-        "value": 3,
-        "modifier": 5,
-        "type": "body"
-      },
-      "survival": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
-      },
-      "dexterity": {
-        "value": 3,
-        "modifier": 0,
-        "type": "body"
+      {
+        "uuid": "Compendium.pe.species.Item.6staOhiNSmqEAEAx",
+        "slug": "teleta-26002",
+        "level": 39,
+        "other": {
+          "restrictions": []
+        }
       }
-    },
-    "slug": "teleta-26001",
-    "rules": [],
-    "source": {
-      "value": "PE"
-    },
-    "keywords": []
+    ],
+    "keywords": [],
+    "rules": []
   },
   "effects": [],
-  "sort": 2600100,
-  "ownership": {
-    "default": 0
-  },
-  "flags": {},
   "_stats": {
     "systemId": "pe",
     "coreVersion": "14.368"

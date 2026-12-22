@@ -1,0 +1,772 @@
+[
+  {
+    "_key": "!items!SFSI1cxkR05poyw6",
+    "_id": "SFSI1cxkR05poyw6",
+    "name": "Mewtwo",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!zSkBKwzQzN1aLa0P",
+    "_id": "zSkBKwzQzN1aLa0P",
+    "name": "Méga-Mewtwo X",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!Z4DqTHvELT9SDKot",
+    "_id": "Z4DqTHvELT9SDKot",
+    "name": "Méga-Mewtwo Y",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!FYhHsV9BRatX7zQH",
+    "_id": "FYhHsV9BRatX7zQH",
+    "name": "Mew",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!udNZ8jzykxsEp7k3",
+    "_id": "udNZ8jzykxsEp7k3",
+    "name": "Lugia",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!oSAw9atmluB5XTJs",
+    "_id": "oSAw9atmluB5XTJs",
+    "name": "Ho-Oh",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!a52YwM9CKgGtMshY",
+    "_id": "a52YwM9CKgGtMshY",
+    "name": "Latias",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!V57EXUW2tLFOMujs",
+    "_id": "V57EXUW2tLFOMujs",
+    "name": "Méga-Latias",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!nL8Lsj7XRDPm8rpW",
+    "_id": "nL8Lsj7XRDPm8rpW",
+    "name": "Latios",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!AAk0zQbXntSIp02Q",
+    "_id": "AAk0zQbXntSIp02Q",
+    "name": "Méga-Latios",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!MLQODMYyTrdhKtRP",
+    "_id": "MLQODMYyTrdhKtRP",
+    "name": "Kyogre",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!D1lX6nxPVLGxUJ21",
+    "_id": "D1lX6nxPVLGxUJ21",
+    "name": "Primo-Kyogre",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!1BHuKlnwiuY92LZh",
+    "_id": "1BHuKlnwiuY92LZh",
+    "name": "Groudon",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!HkPe3fKle9E1jp4M",
+    "_id": "HkPe3fKle9E1jp4M",
+    "name": "Primo-Groudon",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!x5tjdXkIlPs9M6CS",
+    "_id": "x5tjdXkIlPs9M6CS",
+    "name": "Méga-Rayquaza",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!x2Lg4pt0YcqaNeQj",
+    "_id": "x2Lg4pt0YcqaNeQj",
+    "name": "Rayquaza",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!YNiwwnDAbpQMzJKW",
+    "_id": "YNiwwnDAbpQMzJKW",
+    "name": "Créhelf",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!qbyOLNYANzqCWpJA",
+    "_id": "qbyOLNYANzqCWpJA",
+    "name": "Créfollet",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!XBFS8vuLkuh3M3RA",
+    "_id": "XBFS8vuLkuh3M3RA",
+    "name": "Créfadet",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!hAsomOlWqymbKz6e",
+    "_id": "hAsomOlWqymbKz6e",
+    "name": "Dialga",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!iGHOjwJMUvS0NlFy",
+    "_id": "iGHOjwJMUvS0NlFy",
+    "name": "Dialga (Forme Originelle)",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!kbRQvAfs9BWrk7nV",
+    "_id": "kbRQvAfs9BWrk7nV",
+    "name": "Palkia",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!7ZDem3DGK7vBzFJ4",
+    "_id": "7ZDem3DGK7vBzFJ4",
+    "name": "Palkia (Forme Originelle)",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!qUwJZNvKAWd8Y9DR",
+    "_id": "qUwJZNvKAWd8Y9DR",
+    "name": "Giratina (Forme Alternative)",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!Eaf1DI70URO9bHfb",
+    "_id": "Eaf1DI70URO9bHfb",
+    "name": "Giratina (Forme Originelle)",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!TLHT26ZX5UmoyVZH",
+    "_id": "TLHT26ZX5UmoyVZH",
+    "name": "Arceus",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!xW7Myh58wz0Pi0sf",
+    "_id": "xW7Myh58wz0Pi0sf",
+    "name": "Reshiram",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!TDoR4cNtLQ3ts22a",
+    "_id": "TDoR4cNtLQ3ts22a",
+    "name": "Zekrom",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!r0mKujRIxStNo8FM",
+    "_id": "r0mKujRIxStNo8FM",
+    "name": "Kyurem Blanc",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!4cg6ktB2a02gDY5W",
+    "_id": "4cg6ktB2a02gDY5W",
+    "name": "Kyurem Noir",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!Hl2GJjii4G0tLDIn",
+    "_id": "Hl2GJjii4G0tLDIn",
+    "name": "Kyurem Normal",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!iv4FgR31nUrJRpv7",
+    "_id": "iv4FgR31nUrJRpv7",
+    "name": "Xerneas",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!UcLiFGXTP0jIsYk8",
+    "_id": "UcLiFGXTP0jIsYk8",
+    "name": "Méga-Yveltal",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!Xk5BX9u0U0ClbqJa",
+    "_id": "Xk5BX9u0U0ClbqJa",
+    "name": "Yveltal",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!jftyjQPtYskme7M0",
+    "_id": "jftyjQPtYskme7M0",
+    "name": "Zygarde (Forme 10 %)",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!iqz4Z0oq6I3ZMEzu",
+    "_id": "iqz4Z0oq6I3ZMEzu",
+    "name": "Zygarde (Forme 50 %)",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!li4DWNMhGxOQrjUs",
+    "_id": "li4DWNMhGxOQrjUs",
+    "name": "Zygarde (Forme Parfaite)",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!JnIexhzlP4uWcETu",
+    "_id": "JnIexhzlP4uWcETu",
+    "name": "Diancie",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!YjRrZ4ZANH5fiyME",
+    "_id": "YjRrZ4ZANH5fiyME",
+    "name": "Méga-Diancie",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!QAUxFV2raCCHWsHU",
+    "_id": "QAUxFV2raCCHWsHU",
+    "name": "Hoopa Déchaîné",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!DjkdBOl24GsOBDeD",
+    "_id": "DjkdBOl24GsOBDeD",
+    "name": "Hoopa Enchaîné",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!AYmAUADUnNN4ml7F",
+    "_id": "AYmAUADUnNN4ml7F",
+    "name": "Solgaleo",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!UXCzqI0GbDOSYNyU",
+    "_id": "UXCzqI0GbDOSYNyU",
+    "name": "Lunala",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!1ebrIrHVKTAmQsY4",
+    "_id": "1ebrIrHVKTAmQsY4",
+    "name": "Magearna",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!L0Lek1gt7LdBVF40",
+    "_id": "L0Lek1gt7LdBVF40",
+    "name": "Zacian Héros Aguerri",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!IF8OEXlsOG66MFza",
+    "_id": "IF8OEXlsOG66MFza",
+    "name": "Zacian Épée Suprême",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!y8Bq6nvALxaAdkYJ",
+    "_id": "y8Bq6nvALxaAdkYJ",
+    "name": "Zamazenta Bouclier Suprême",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!H2SF571dpuyoMgcI",
+    "_id": "H2SF571dpuyoMgcI",
+    "name": "Zamazenta Héros Aguerri",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!GtJCQmJhGGEpzv02",
+    "_id": "GtJCQmJhGGEpzv02",
+    "name": "Éthernatos",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!d4bozHKgocOiJibK",
+    "_id": "d4bozHKgocOiJibK",
+    "name": "Éthernatos Infinimax",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!O93cDAL5oDUBZgOJ",
+    "_id": "O93cDAL5oDUBZgOJ",
+    "name": "Sylveroy",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!2HANLIyxwrGI62q4",
+    "_id": "2HANLIyxwrGI62q4",
+    "name": "Sylveroy Cavalier d'Effroi",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!dO9F22ohpWFtFNhU",
+    "_id": "dO9F22ohpWFtFNhU",
+    "name": "Sylveroy Cavalier du Froid",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!Y9tKT3qYHYqBbvSm",
+    "_id": "Y9tKT3qYHYqBbvSm",
+    "name": "Koraidon",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  },
+  {
+    "_key": "!items!g6SQnFWoLH4WHh23",
+    "_id": "g6SQnFWoLH4WHh23",
+    "name": "Miraidon",
+    "_ops": [
+      {
+        "path": "system.capabilities.other",
+        "add": {
+          "slug": "parole-humaine",
+          "uuid": "Compendium.pe.capabilities.Item.peParoleHumain01"
+        }
+      }
+    ]
+  }
+]

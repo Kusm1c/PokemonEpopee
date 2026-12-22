@@ -1,5 +1,7 @@
-<div class="item-list-header {{subtype}} p-1">
-    <h3 class="title">{{title}}</h3>
+{{!-- Epopee: each list folds away (open by default; the ones closed by hand stay closed, item/species/sheet.js). --}}
+<details class="pe-species-list" data-list-key="list-{{type}}-{{subtype}}" open>
+<summary class="item-list-header {{subtype}} p-1">
+    <h3 class="title">{{title}} <small>({{items.length}})</small></h3>
     {{#if (is subtype "level")}}
         <div class="move-level"><b>{{localize "PTU.Level"}}</b></div>
     {{/if}}
@@ -16,7 +18,7 @@
             <span class="readable">{{localize "ITEM.AddButton"}}</span>
         </a> --}}
     </div>
-</div>
+</summary>
 
 <ol class="item-list pl-1 {{subtype}}">
     {{#each items as | item |}}
@@ -70,3 +72,4 @@
 <div class="species-add p-1">
     <input type="text" class="species-add-input" autocomplete="off" data-item-type="{{type}}" data-item-subtype="{{subtype}}" placeholder="{{peLocalize "PTU.Epopee.ItemList.AddByName"}}"/>
 </div>
+</details>

@@ -805,12 +805,16 @@
       "free": false
     },
     "species": {
+      "slug": "",
+      "number": -1,
+      "form": "",
+      "sprite": { "default": "", "shiny": "" },
       "schema": {
         "version": null,
         "lastMigration": null
       },
-      "dexentry": "",
       "snippet": "",
+      "dexentry": "",
       "research": {
         "source": "",
         "key": "",
@@ -830,9 +834,7 @@
         "guaranteedMoves": [],
         "generated": false
       },
-      "number": -1,
-      "form": "",
-      "sprite": { "default": "", "shiny": "" },
+      "types": ["Untyped"],
       "stats": {
         "hp": 0,
         "atk": 0,
@@ -840,46 +842,6 @@
         "spatk": 0,
         "spdef": 0,
         "spd": 0
-      },
-      "types": ["Untyped"],
-      "abilities": {
-        "basic": [],
-        "advanced": [],
-        "high": []
-      },
-      "evolutions": [],
-      "size": {
-        "height": 0,
-        "weight": 0,
-        "sizeClass": "",
-        "weightClass": 0
-      },
-      "breeding": {
-        "genderRatio": 0.0,
-        "eggGroups": [],
-        "hatchRate": 0
-      },
-      "diet": [],
-      "habitats": [],
-      "capabilities": {
-        "overland": 0,
-        "sky": 0,
-        "swim": 0,
-        "levitate": 0,
-        "burrow": 0,
-        "highJump": 0,
-        "longJump": 0,
-        "power": 0,
-        "intelligence": 0,
-        "humanSpeak": 0,
-        "naturewalk": [],
-        "other": []
-      },
-      "moves": {
-        "level": [],
-        "machine": [],
-        "egg": [],
-        "tutor": []
       },
       "skills": {
         "dexterity": { "value": 2, "modifier": 0, "type": "body" },
@@ -969,7 +931,44 @@
           "type": "body"
         }
       },
-      "slug": "",
+      "capabilities": {
+        "overland": 0,
+        "sky": 0,
+        "swim": 0,
+        "levitate": 0,
+        "burrow": 0,
+        "highJump": 0,
+        "longJump": 0,
+        "power": 0,
+        "intelligence": 0,
+        "naturewalk": [],
+        "other": []
+      },
+      "size": {
+        "height": 0,
+        "weight": 0,
+        "sizeClass": "",
+        "weightClass": 0
+      },
+      "breeding": {
+        "genderRatio": 0.0,
+        "eggGroups": [],
+        "hatchRate": 0
+      },
+      "diet": [],
+      "habitats": [],
+      "abilities": {
+        "basic": [],
+        "advanced": [],
+        "high": []
+      },
+      "moves": {
+        "level": [],
+        "machine": [],
+        "egg": [],
+        "tutor": []
+      },
+      "evolutions": [],
       "rules": []
     },
     "reference": {
