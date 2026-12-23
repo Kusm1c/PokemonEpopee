@@ -18,6 +18,7 @@ import { getSpeciesImages, speciesStages, stageLabel, tokenSize } from "./specie
 import { activateMoveTooltips } from "../../item/move/tooltips.js";
 import { activateFolds } from "../sheet/folds.js";
 import { prepareAptitudes, resetManualModifier } from "../aptitudes.js";
+import { assignLivingWeaponMove, openLivingWeapon } from "./living-weapon.js";
 
 export class PTUPokemonSheet extends PTUActorSheet {
 	/** @override */
@@ -176,7 +177,9 @@ export class PTUPokemonSheet extends PTUActorSheet {
 			skillsFirst: this.actor.getFlag("pe", "skillsFirst") === true,
 			statuses: this._prepareStatusCount(),
 			// Common Aptitudes with their tooltip, size and weight categories, Mechanics rows.
-			aptitudes: prepareAptitudes(this.actor, { showAll: this._showAllAptitudes })
+			aptitudes: prepareAptitudes(this.actor, { showAll: this._showAllAptitudes }),
+			// Arme Vivante: Capacities still to choose (the tag of the Aptitude and the banner of the sheet).
+			livingWeaponPending: this.actor.livingWeaponPending
 		};
 	}
 
@@ -609,6 +612,13 @@ export class PTUPokemonSheet extends PTUActorSheet {
 		});
 		html.find('.rollable.save').click(this._onSaveRoll.bind(this));
 
+		// Arme Vivante: the icon of the Aptitude, its tag and the banner open the choice of Capacities.
+		html.find('.pe-living-weapon-open').click((event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			return openLivingWeapon(this.actor);
+		});
+
 		// Add Inventory Item
 		html.find('.item-create').click(this._onItemCreate.bind(this));
 
@@ -768,6 +778,15 @@ export class PTUPokemonSheet extends PTUActorSheet {
 				const itemData = item.toObject();
 				itemData.system = { ...itemData.system, heldSlot };
 				return this._onDropItemCreate(itemData);
+			}
+		}
+
+		// Epopee: a Capacity of this Pokémon dropped on its Arme Vivante Aptitude takes a place of the Living Weapon.
+		if (event.target?.closest?.("[data-living-weapon]")) {
+			const moved = await Item.implementation.fromDropData(data);
+			if (moved?.type === "move" && this.actor.items.has(moved.id)) {
+				await assignLivingWeaponMove(this.actor, moved);
+				return false;
 			}
 		}
 

@@ -396,6 +396,12 @@
                             </div>
                         </div>
                     </div>
+                    {{#if epopee.livingWeaponPending}}
+                    <a class="swsh-body center-text pt-1 pb-1 pe-living-weapon-open pe-pending-banner"
+                        data-tooltip="{{localize "PTU.Epopee.LivingWeapon.Action"}}">
+                        {{peLocalize "PTU.Epopee.LivingWeapon.Pending" n=epopee.livingWeaponPending}}
+                    </a>
+                    {{/if}}
                 </div>
 
                 <div class="pe-pair">

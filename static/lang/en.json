@@ -1959,6 +1959,37 @@
           "evolutionNames": "A stage of the line keeps \"???\" until it reaches this level itself."
         }
       },
+      "LivingWeapon": {
+        "Title": "Living Weapon: {name}",
+        "Slot": {
+          "base": "Basic",
+          "quality": "Quality",
+          "complex": "Complex"
+        },
+        "Select": "Choose a Move",
+        "Locked": "Locked",
+        "LockedFrom": "From {name}",
+        "LockedSpecies": "Unavailable for {name}",
+        "Clear": "Remove",
+        "List": "Moves",
+        "ListHint": "Drag a Move into a slot, or click it.",
+        "NoCapacity": "No Move available.",
+        "Natural": "Natural",
+        "Technical": "Technical",
+        "Submit": "Confirm",
+        "Left": "{n} empty slot(s)",
+        "Lost": "{move} is no longer known.",
+        "Missing": "{name} has no Living Weapon Aptitude.",
+        "NotEligible": "{move} cannot be chosen: a Natural or Technical Move is required.",
+        "Tag": "To choose",
+        "TagHint": "Living Weapon: Moves of the Wielder to choose.",
+        "Action": "Choose the Living Weapon's Moves",
+        "Wielder": "Wielder",
+        "NoWielder": "None",
+        "WielderHint": "The Wielder receives the chosen Moves, named after the Living Weapon and the Pokémon. Characters you own or observe.",
+        "SyncDenied": "The Moves could not be given to {name}: insufficient permissions.",
+        "Pending": "Living Weapon: {n} Move(s) to choose."
+      },
       "Apps": {
         "JsonFiles": "JSON Files",
         "Dex": {

@@ -26,6 +26,7 @@ import { PokedexHooks } from "./pokedex.js";
 import { SnippetTooltipHooks } from "./snippet-tooltips.js";
 import { ContentI18nHooks } from "./content-i18n.js";
 import { MassApplyEffectHooks } from "./mass-apply-effect.js";
+import { LivingWeaponHooks } from "./living-weapon.js";
 
 export const PtuHooks = {
     listen() {
@@ -58,7 +59,8 @@ export const PtuHooks = {
             PokedexHooks,
             SnippetTooltipHooks,
             ContentI18nHooks,
-            MassApplyEffectHooks
+            MassApplyEffectHooks,
+            LivingWeaponHooks
         ]
         for(const listener of listeners) listener.listen();
     }

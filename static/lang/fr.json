@@ -1949,6 +1949,37 @@
           "evolutionNames": "Un stade de la lignée garde « ??? » tant qu'il n'a pas lui-même atteint ce seuil."
         }
       },
+      "LivingWeapon": {
+        "Title": "Arme Vivante : {name}",
+        "Slot": {
+          "base": "Base",
+          "quality": "Qualité",
+          "complex": "Complexe"
+        },
+        "Select": "Choisir une Capacité",
+        "Locked": "Verrouillé",
+        "LockedFrom": "Dès {name}",
+        "LockedSpecies": "Indisponible pour {name}",
+        "Clear": "Retirer",
+        "List": "Capacités",
+        "ListHint": "Glissez une Capacité dans un emplacement, ou cliquez dessus.",
+        "NoCapacity": "Aucune Capacité disponible.",
+        "Natural": "Naturelle",
+        "Technical": "Technique",
+        "Submit": "Valider",
+        "Left": "{n} emplacement(s) vide(s)",
+        "Lost": "{move} n'est plus connue.",
+        "Missing": "{name} n'a pas l'Aptitude Arme Vivante.",
+        "NotEligible": "{move} ne peut pas être choisie : Capacité naturelle ou technique requise.",
+        "Tag": "À choisir",
+        "TagHint": "Arme Vivante : Capacités du Porteur à choisir.",
+        "Action": "Choisir les Capacités de l'Arme Vivante",
+        "Wielder": "Porteur",
+        "NoWielder": "Aucun",
+        "WielderHint": "Le Porteur reçoit les Capacités choisies, nommées d'après l'Arme Vivante et le Pokémon. Personnages que vous possédez ou observez.",
+        "SyncDenied": "Les Capacités n'ont pas pu être données à {name} : droits insuffisants.",
+        "Pending": "Arme Vivante : {n} Capacité(s) à choisir."
+      },
       "Apps": {
         "JsonFiles": "Fichiers JSON",
         "Dex": {

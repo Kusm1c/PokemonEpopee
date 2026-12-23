@@ -14,6 +14,7 @@ import { genderKey } from "./evolution.js";
 import { applyFatiguePenalty } from "../fatigue.js";
 import { ignoresParalysisInitiative } from "../../combat/turn-order.js";
 import { DEFAULT_INTELLIGENCE } from "./species-aptitudes.js";
+import { livingWeaponPending, scheduleLivingWeaponCheck } from "./living-weapon.js";
 
 class PTUPokemonActor extends PTUActor {
 
@@ -40,6 +41,14 @@ class PTUPokemonActor extends PTUActor {
 
     get moves() {
         return this.itemTypes.move.filter(m => !m.system.isStruggle);
+    }
+
+    /**
+     * Epopee: Capacities of the Living Weapon (Arme Vivante) still to choose. 0 without the Aptitude,
+     * and for a wild Pokémon, which has no Wielder (living-weapon.js).
+     */
+    get livingWeaponPending() {
+        return livingWeaponPending(this);
     }
 
     /** @override */
@@ -829,6 +838,9 @@ class PTUPokemonActor extends PTUActor {
         const ids = [...new Set(toRemove)].filter(id => this.items.has(id));
         if (ids.length > 0) await this.deleteEmbeddedDocuments("Item", ids);
         if (toAdd.length > 0) await this.createEmbeddedDocuments("Item", toAdd);
+
+        // Epopee: a new species or a Capacity left behind changes the places of the Living Weapon.
+        scheduleLivingWeaponCheck(this);
     }
 }
 

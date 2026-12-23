@@ -9,6 +9,7 @@ import { fixAssetPath } from "../../util/asset-paths.js";
 import { GrantItemRuleElement } from "../rules/rule-element/grant-item/rule-element.js";
 import { allNames, applyContentI18n, foldText, normalizeItemTexts } from "../system/content-i18n.js";
 import { refusesStatus } from "../environment/rules.js";
+import { isLivingWeaponSlug } from "../actor/pokemon/living-weapon-slots.js";
 
 class PTUItem extends Item {
 
@@ -60,6 +61,24 @@ class PTUItem extends Item {
 
     get hasAutomation() {
         return this.rules.length > 0 && this.rules.some((rule) => !rule.ignored);
+    }
+
+    /** Epopee: the Living Weapon (Arme Vivante) Aptitude of a Pokémon: its icon opens the choice of Capacities. */
+    get livingWeaponActive() {
+        return this.type === "capability" && this.actor?.type === "pokemon" && isLivingWeaponSlug(this.slug);
+    }
+
+    /** Epopee: the character that wields this Living Weapon, or null. */
+    get livingWeaponWielder() {
+        const uuid = this.livingWeaponActive ? this.flags?.pe?.livingWeaponWielder : null;
+        if (!uuid) return null;
+        try { return fromUuidSync(uuid, { strict: false }) ?? null; }
+        catch { return null; }
+    }
+
+    /** Epopee: Capacities of the Living Weapon still to choose (0 on any other item). */
+    get livingWeaponPending() {
+        return this.livingWeaponActive ? (this.actor.livingWeaponPending ?? 0) : 0;
     }
 
     get realId() {

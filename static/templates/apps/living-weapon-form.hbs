@@ -1,0 +1,72 @@
+<form class="ball-themes {{ballStyle}} gradient container-fluid lw-form" autocomplete="off" onsubmit="return false">
+    {{#if missing}}
+        <p class="center-text p-2">{{message}}</p>
+    {{else}}
+    <div class="d-flex flex-column h-100">
+        <div class="d-flex flex-row justify-content-center header-bar ball-themes {{ballStyle}} highlight">
+            <h3 class="fb-100 center-text">{{name}}</h3>
+        </div>
+
+        <div class="d-flex flex-row justify-content-center mt-2 mb-2">
+            <div class="avatar fb-30">
+                <img src="{{img}}" alt="">
+            </div>
+        </div>
+
+        <div class="d-flex flex-row align-items-center mb-2 lw-wielder" style="gap: 8px;" title="{{text.wielderHint}}">
+            <label class="fb-30" for="lw-wielder">{{text.wielder}}</label>
+            <select id="lw-wielder" class="lw-wielder-select fb-70">
+                {{#each wielders}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+        </div>
+
+        <div class="d-flex flex-row justify-content-evenly center-text abilities mb-1">
+            {{#each slots as |slot|}}
+            <div class="d-flex flex-column abilities-column">
+                <div class="d-flex flex-row justify-content-center p-1 header-bar ball-themes {{../ballStyle}} highlight">
+                    <span>{{slot.label}}</span>
+                </div>
+                <div class="d-flex flex-row justify-content-center mb-1 ability-header lw-slot{{#if slot.locked}} locked{{/if}}" data-zone="{{slot.key}}">
+                    <div class="border {{#if slot.locked}}locked{{else}}select{{/if}}">
+                        {{#if slot.move}}
+                            <div class="lw-move" data-slug="{{slot.move.slug}}" data-from="{{slot.key}}">
+                                <img src="{{slot.move.img}}" alt="">
+                                <span class="lw-name">{{slot.move.name}}</span>
+                            </div>
+                            <a class="lw-clear" data-zone="{{slot.key}}" title="{{../text.clear}}"><i class="fas fa-xmark"></i></a>
+                        {{else if slot.locked}}
+                            <span class="linked-item locked">{{../text.locked}}</span>
+                        {{else}}
+                            <span class="linked-item select">{{../text.select}}</span>
+                        {{/if}}
+                    </div>
+                </div>
+                {{#if slot.reason}}<div class="lw-reason">{{slot.reason}}</div>{{/if}}
+                {{#if slot.note}}<div class="lw-reason lw-lost">{{slot.note}}</div>{{/if}}
+            </div>
+            {{/each}}
+        </div>
+
+        <div class="d-flex flex-row justify-content-center header-bar ball-themes {{ballStyle}} highlight">
+            <h3>{{text.list}}</h3>
+        </div>
+        <div class="lw-list" data-zone="list">
+            {{#each moves as |move|}}
+                <div class="lw-move" data-slug="{{move.slug}}" data-from="">
+                    <img src="{{move.img}}" alt="">
+                    <span class="lw-name">{{move.name}}</span>
+                    <small class="pe-muted">{{#if move.technical}}{{../text.technical}}{{else}}{{../text.natural}}{{/if}}</small>
+                </div>
+            {{else}}
+                <p class="pe-muted center-text mb-0">{{text.none}}</p>
+            {{/each}}
+        </div>
+        <p class="pe-muted center-text mt-1 mb-1">{{text.listHint}}</p>
+
+        <div class="d-flex flex-row align-items-center mt-auto" style="gap: 8px;">
+            {{#if text.left}}<span class="lw-left fb-50">{{text.left}}</span>{{/if}}
+            <button type="button" class="lw-submit">{{text.submit}}</button>
+        </div>
+    </div>
+    {{/if}}
+</form>

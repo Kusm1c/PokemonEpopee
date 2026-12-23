@@ -144,3 +144,77 @@
 .pe-apt-overrides > .swsh-header {
     margin-top: 2px;
 }
+
+/* Epopee: Arme Vivante (Living Weapon). The tag and the banner say Capacities are still to choose; the
+   window (apps/living-weapon-form) borrows the places and frames of the level-up window's Abilities. */
+
+.pe-pending-banner {
+    display: block;
+    background: #e8b923;
+    color: #000;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+.pe-pending-tag {
+    background: #e8b923;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pe.living-weapon .lw-slot.dragover,
+.pe.living-weapon .lw-list.dragover {
+    background: #ffffff66;
+    border-radius: 10px;
+}
+.pe.living-weapon .lw-move {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    cursor: grab;
+    text-align: left;
+}
+.pe.living-weapon .lw-move img {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border: none;
+}
+.pe.living-weapon .lw-name {
+    max-width: 125px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pe.living-weapon .lw-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 0.5rem;
+}
+.pe.living-weapon .lw-list .lw-move {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+}
+.pe.living-weapon .lw-clear {
+    align-self: center;
+    margin-left: 4px;
+    cursor: pointer;
+}
+.pe.living-weapon .lw-reason {
+    padding: 0 0.25rem;
+    font-size: 11px;
+    opacity: 0.85;
+}
+.pe.living-weapon .lw-lost {
+    color: #c0392b;
+    opacity: 1;
+}
+.pe.living-weapon .lw-submit {
+    flex: 1;
+}

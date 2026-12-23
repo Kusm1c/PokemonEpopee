@@ -107,8 +107,14 @@
     <ol class="item-list pl-1" {{#if category}}data-category="{{category}}"{{/if}}>
         {{#each items as | item |}}
             {{#unless (and item.grantedBySameType (notEqual type "condition"))}}
-        <li class="item {{item.type}}-item {{#if (is item.active false)}}disabled{{/if}}{{#if (usageExhausted item)}} usage-exhausted{{/if}}" data-item-id="{{item._id}}" data-actor-id="{{item.parent.id}}">
-                    {{#if item.rollable}}
+        <li class="item {{item.type}}-item {{#if (is item.active false)}}disabled{{/if}}{{#if (usageExhausted item)}} usage-exhausted{{/if}}" data-item-id="{{item._id}}" data-actor-id="{{item.parent.id}}"{{#if item.livingWeaponActive}} data-living-weapon="true"{{/if}}>
+                    {{#if item.livingWeaponActive}}
+                        {{!-- Epopee: Arme Vivante. Its action icon opens the choice of Capacities; a Capacity dropped on the row takes a place. --}}
+                        <div class="item-icon rollable pe-living-weapon-open">
+                            <img class="icon" src="{{item.img}}" title="{{item.name}} ({{localize (concat "TYPES.Item." item.type)}})"/>
+                            <img class="dice" src="/icons/svg/d20.svg" title="{{localize "PTU.Epopee.LivingWeapon.Action"}}">
+                        </div>
+                    {{else if item.rollable}}
                         <div class="item-icon rollable">
                             <img class="icon" src="{{item.img}}" title="{{item.name}} ({{localize (concat "TYPES.Item." item.type)}})"/>
                             <img class="dice" src="/icons/svg/d20.svg" title="{{peLocalize "PTU.Epopee.ItemList.Roll" name=item.name}}">
@@ -131,6 +137,17 @@
                             {{#unless (usageUnlimited item)}}
                                 <div class="tag shadowless item-usage" data-tooltip="{{frequencyText item.system.frequency}}">{{usageLabel item}}</div>
                             {{/unless}}
+                            {{#if item.livingWeaponPending}}
+                                {{!-- Epopee: Arme Vivante, Capacities still to choose. --}}
+                                <div class="tag shadowless pe-living-weapon-open pe-pending-tag" data-tooltip="{{localize "PTU.Epopee.LivingWeapon.TagHint"}}">
+                                    <i class="fas fa-triangle-exclamation"></i> {{localize "PTU.Epopee.LivingWeapon.Tag"}}
+                                </div>
+                            {{/if}}
+                            {{#if item.livingWeaponWielder}}
+                                <div class="tag shadowless" data-tooltip="{{localize "PTU.Epopee.LivingWeapon.Wielder"}}">
+                                    <i class="fas fa-user"></i> {{item.livingWeaponWielder.name}}
+                                </div>
+                            {{/if}}
                             {{#if item.isOverriden}}
                                 <div class="tag shadowless tooltip" title="{{peLocalize "PTU.Epopee.ItemList.ConditionOverridden"}}">
                                     <i class="fa-solid fa-lock"></i>

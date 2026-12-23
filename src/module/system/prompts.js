@@ -14,6 +14,8 @@ import { localize } from "../i18n.js";
 const CONFIRM = "pe.confirm";
 const STATUS_ROLLS = "pe.statusRolls";
 const LEVEL_UP = "pe.levelUp";
+const LIVING_WEAPON = "pe.livingWeapon";
+const LIVING_WEAPON_SYNC = "pe.livingWeaponSync";
 
 /**
  * The user to show an automatic pop-up about an actor to. Among several connected owners:
@@ -102,8 +104,24 @@ function registerPromptQueries() {
         await actor?.update(changes);
         return !!actor;
     };
+
+    // The choice of the Living Weapon's Capacities opens on the owner's client.
+    CONFIG.queries[LIVING_WEAPON] = async ({ actorUuid }) => {
+        // Loaded on demand: the window pulls in the application classes.
+        const { openLivingWeapon } = await import("../actor/pokemon/living-weapon.js");
+        const actor = await fromUuid(actorUuid);
+        if (actor) await openLivingWeapon(actor);
+        return !!actor;
+    };
+
+    // The Wielder is written on by the GM's client: a player may only observe it.
+    CONFIG.queries[LIVING_WEAPON_SYNC] = async ({ pokemonUuid }) => {
+        const { syncLivingWeapon } = await import("../actor/pokemon/living-weapon.js");
+        await syncLivingWeapon(pokemonUuid);
+        return true;
+    };
 }
 
 const Prompts = { listen: registerPromptQueries };
 
-export { promptUserFor, queryUser, confirmAs, Prompts, STATUS_ROLLS, LEVEL_UP };
+export { promptUserFor, queryUser, confirmAs, Prompts, STATUS_ROLLS, LEVEL_UP, LIVING_WEAPON, LIVING_WEAPON_SYNC };
