@@ -27,4 +27,5 @@ export { Migration126Rules } from './126-rules.js';
 export { Migration127Rules } from './127-rules.js';
 export { Migration128AssetsSlugs } from './128-assets-slugs.js';
 export { Migration129AbilityTiers } from './129-ability-tiers.js';
-
+export { Migration130Moves } from './130-moves.js';
+export { Migration131Talents } from './131-talents.js';

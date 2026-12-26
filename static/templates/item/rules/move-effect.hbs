@@ -1,0 +1,124 @@
+<p class="pe-rule-summary"><i class="fas fa-bolt"></i> {{summary}}</p>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.MomentHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Moment"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.on">{{#each whens as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+        <span>{{peLocalize "PTU.Epopee.MoveRules.On"}}</span><input type="number" name="system.rules.{{index}}.range" value="{{rule.range}}" min="1" max="100" step="5" placeholder="{{peLocalize "PTU.Epopee.MoveRules.Always"}}"/><span>+</span>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.MoveRules.Recipient"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.affects">{{#each whos as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>{{#if nearby}}<span>{{peLocalize "PTU.Epopee.MoveRules.Within"}}</span><input type="number" min="1" name="system.rules.{{index}}.radius" value="{{rule.radius}}" placeholder="1"/><span>m</span>{{/if}}
+    </div>
+</div>
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.MoveRules.Status"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.status"><option value="">—</option>{{#each statuses as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.StagesHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Stages"}}</label>
+    <div class="pe-rule-stages">
+        {{#each stages as |s|}}<label>{{s.label}}<input type="number" min="-12" max="12" step="1" name="system.rules.{{../index}}.stages.{{s.stat}}" value="{{s.value}}" placeholder="0"/></label>{{/each}}
+        <label>{{peLocalize "PTU.Epopee.MoveRules.Rounds"}}<input type="number" min="0" name="system.rules.{{index}}.rounds" value="{{rule.rounds}}" placeholder="∞"/></label>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.HpHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Hp"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.hp" value="{{rule.hp}}" placeholder="50, -25, @user.level"/><select name="system.rules.{{index}}.hpUnit">{{#each hpUnits as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </div>
+</div>
+<details class="pe-rule-more"{{#if more}} open{{/if}}>
+<summary>{{peLocalize "PTU.Epopee.MoveRules.More"}}</summary>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.BonusesHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Bonuses"}}</label>
+    <div class="pe-rule-stages">
+        {{#each bonuses as |b|}}<label>{{b.label}}<input type="number" step="1" name="system.rules.{{../index}}.bonuses.{{b.key}}" value="{{b.value}}" placeholder="0"/></label>{{/each}}
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.HpHint"}}">{{peLocalize "PTU.Epopee.MoveRules.TempHp"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.tempHp" value="{{rule.tempHp}}"/><select name="system.rules.{{index}}.tempHpUnit">{{#each tempHpUnits as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.CureHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Cure"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select multiple size="4" name="system.rules.{{index}}.cure">{{#each cures as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.MoveRules.Clear"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.clearStages"><option value="">—</option>{{#each clears as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.TradeHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Trades"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.trade"><option value="">—</option>{{#each trades as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>{{#if rule.trade}}<select multiple size="3" name="system.rules.{{index}}.tradeStats">{{#each tradeStats as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>{{/if}}
+    </div>
+</div>
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.MoveRules.Types"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.typeChange"><option value="">—</option>{{#each typeChanges as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select><select name="system.rules.{{index}}.type"><option value="">—</option>{{#each types as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.EffectHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Effect"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.uuid" value="{{rule.uuid}}" placeholder="{{peLocalize "PTU.Epopee.MoveRules.DropHere"}}"/>{{#if granted}}<a class="content-link" data-uuid="{{granted.uuid}}"><img src="{{granted.img}}" style="height:1.2em;border:none;"/> {{granted.name}}</a>{{/if}}
+    </div>
+</div>
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.MoveRules.Ends"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.endEnvironment"><option value="">—</option>{{#each ends as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.HazardHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Hazard"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <select name="system.rules.{{index}}.hazard"><option value="">—</option>{{#each hazards as |o|}}<option value="{{o.value}}"{{#if o.selected}} selected{{/if}}>{{o.label}}</option>{{/each}}</select><input type="number" min="1" name="system.rules.{{index}}.hazardCount" value="{{rule.hazardCount}}" placeholder="1"/>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.NoteHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Note"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.note" value="{{rule.note}}"/>
+    </div>
+</div>
+</details>
+<details class="pe-rule-more"{{#if advanced}} open{{/if}}>
+<summary>{{peLocalize "PTU.Epopee.MoveRules.Conditions"}}</summary>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.ChoiceGroupHint"}}">{{peLocalize "PTU.Epopee.MoveRules.ChoiceGroup"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.choice" value="{{rule.choice}}"/><label>{{peLocalize "PTU.Epopee.MoveRules.Optional"}} <input type="checkbox" name="system.rules.{{index}}.optional" {{checked rule.optional}}/></label><label>{{peLocalize "PTU.Epopee.MoveRules.Random"}} <input type="checkbox" name="system.rules.{{index}}.random" {{checked rule.random}}/></label><label>{{peLocalize "PTU.Epopee.MoveRules.IgnoreImmunity"}} <input type="checkbox" name="system.rules.{{index}}.ignoreImmunity" {{checked rule.ignoreImmunity}}/></label>
+    </div>
+</div>
+    <div class="form-group">
+        <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.ChanceHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Chance"}}</label>
+        <input type="text" name="system.rules.{{index}}.chance" value="{{rule.chance}}" placeholder="30 + @user.level - @target.level"/>
+    </div>
+    <div class="form-group">
+        <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.ConditionHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Condition"}}</label>
+        <div class="attached-input">
+            <button type="button" class="attachment" data-action="toggle-predicate">{{#if tagList}}{{peLocalize "PTU.Epopee.Rules.Multiple"}}{{else}}{{peLocalize "PTU.Epopee.Rules.Complex"}}{{/if}}</button>
+            {{#if tagList}}
+                <input type="text" class="pe-tagify predicate-list" name="system.rules.{{index}}.predicate" value="{{predicate}}" data-dtype="JSON"/>
+            {{else}}
+                <input type="text" name="system.rules.{{index}}.predicate" value="{{predicate}}"/>
+            {{/if}}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.QuestionHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Prompt"}}</label>
+        <input type="text" name="system.rules.{{index}}.label" value="{{question}}"/>
+    </div>
+</details>

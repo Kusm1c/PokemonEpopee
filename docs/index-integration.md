@@ -82,7 +82,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 |---|---|
 | Champs de chaque type d'objet / d'acteur | `template.json` |
 | Liste des compendiums, dossiers | `system.json` (`packs`, `packFolders`) |
-| Extraire, compiler, importer un lot | `scripts/pack-tools/pack.ps1`, `run-cli.mjs`, `import-docs.mjs` (documents, marqueurs `_delete`, correctifs `_ops`) ; `docs/guide-capacites.md` §5 |
+| Extraire, compiler, importer un lot | `scripts/pack-tools/pack.ps1`, `run-cli.mjs`, `import-docs.mjs` (documents, journaux avec leurs pages, marqueurs `_delete`, correctifs `_ops`) ; `docs/guide-capacites.md` §5 |
 | Passage au d100 (conversion, migration) | `src/module/migration/d100.js`, `migration/migrations/116-d100.js` ; lot `packs/_import/pe-d100` |
 | Esquive (ESQ) au lieu des évasions de PTR, textes au d100, règles fausses, bonus de précision | `migration/migrations/117-esquive.js`, `118-accuracy.js` (table `migration/data/accuracy-118.js`), `119-rules.js` (table `migration/data/rules-119.js`), `120-rules.js` (table `migration/data/rules-120.js`), `121-rules.js` (table `migration/data/rules-121.js`), `126-rules.js` (table `migration/data/rules-126.js`, effets secondaires, lot `pe-effets-secondaires`), `127-rules.js` (table `migration/data/rules-127.js`, critiques et portées d'effet, lot `pe-critique-portee`), tables générées avec le lot ; lots `packs/_import/pe-v3` (son README liste les valeurs et les Capacités), `pe-motivation-atout` et `pe-bdd-choix` |
 | Capacités à précision 20 après le d100 | `docs/integration/d100-precision-20.md` |
@@ -94,6 +94,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Ce que les joueurs voient d'une espèce non scannée | réglage monde `pe.speciesVisibility`, menu « Fiches d'espèce non scannées » : `src/module/apps/species-visibility/` |
 | Fusion CT/CS → Capacités de Maîtrise (données) | `scripts/species/build-mastery-lot.mjs` → lot `pe-maitrise` |
 | Vérifier un lot (structure + lexique) | `node scripts/check-content.mjs <dossier> --existing packs/_source/<pack>` |
+| Livre de règles (joueurs et MJ) | chapitres `docs/livre-de-regles/NN-*.md`, tableaux calculés depuis le code entre `<!-- gen:nom -->` et `<!-- /gen -->` ; `node scripts/livre/build.mjs` met à jour les tableaux et écrit le lot `packs/_import/pe-livre-regles` (journal) ; tableaux `scripts/livre/tables.mjs`, HTML `markdown.mjs` ; tests `scripts/test-livre.mjs` ; questions ouvertes `docs/livre-de-regles/a-trancher.md` |
 | Capacités communes (Lutte, Garde, Réaction) | `src/module/moves/common.js` |
 | Rattachement Trait ↔ Classe | `src/module/item/feat/document.js:20` (`_preCreate`, par `sluggify(system.class)`) |
 | Numéro d'un Trait de Classe (« 01a - ») | `src/module/item/feat/numbering.js` (`stripTraitNumber`) ; guide de rédaction 1.3 |
@@ -118,6 +119,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Modifier un champ (`ActiveEffectLike`) | `rule-element/ae-like.js` (modes, phases) |
 | PV temporaires (`TempHP`) | `rule-element/temp-hp.js` (`onCreate`, `removeOnDelete`) |
 | Option de jet (`RollOption`) | `rule-element/roll-option.js` (`toggleable` : case de la fenêtre de jet, `toggleFor` ; choix de Base de Dégâts : guide de rédaction 6.9 ; `domain` accepte `{item\|id}`) ; cases proposées et ajoutées au jet : `system/check/check.js` (`collectToggles`, `applyToggles`), `dialogs/dialog.js` (`CheckDialog`), taux de critique recalculé : `attack.js` (`applyToggles`) |
+| Capacités et Talents automatisés (`MoveEffect`, `MoveVariant`, `MoveDamageBase`, `MassApplyEffect`) | `docs/guide-automatiser-une-capacite.md` (§5 Talents, §6 côté code) ; `rule-element/move-effect.js`, `src/module/moves/outcomes.js`, `variants.js`, `damage-base.js` ; Talents, schéma 0.131 : `migration/migrations/131-talents.js` (table `migration/data/talents-131.js`), lots `pe-talents-auto` puis `pe-capacites-auto-2` ; tests `scripts/test-move-effects.mjs`, `scripts/test-move-rules.mjs` |
 | Prédicats (`and`, `or`, `gte`…) | `src/module/system/predication.js` |
 | Préparation des synthetics | `src/module/actor/base.js:388` (`prepareSynthetics`) ; `src/module/rules/helpers.js` (`extractModifiers`, `extractApplyEffects`) |
 | Cycle création / suppression des règles | `src/module/item/base.js:214` (`createDocuments` → `preCreate`), `:340` (`_onCreate` → `onCreate`) |
@@ -149,6 +151,7 @@ Classé du plus coûteux au moins coûteux à comprendre.
 | Ordre du tour (placements, Distorsion, Après Vous…) | `src/module/combat/turn-order.js` (pur), `turn-actions.js` (`flags.pe.turnAction`, relais MJ), `document.js`, `tracker.js` ; `docs/initiative-ordre-du-tour.md` ; migration 0.125 ; tests `scripts/test-turn-order.mjs` |
 | Durées et expiration des effets | `src/module/item/effect-types/base.js` |
 | Statuts, Pièges, Manteaux : effets par résultat | `src/module/statuses/definitions.js` (bandes Aucune → Complète par slug de condition, ex. `burned`, `flame-dance`, `mist-coat`), seuils et constantes `config.js`, calculs purs `roll.js`, `apply-effect.js`, `duration.js` ; tests `scripts/test-status-engine.mjs` |
+| Statut déjà présent quand on le repose | `src/module/statuses/definitions.js` (`whenReapplied` : prolongé, intensité +1 ou inchangé), appelé par `item/base.js` (`createDocuments`), comparaison par slug |
 | Jets de statut (début du tour) | `src/module/statuses/engine.js` (`runStatusResistances` : pop-up de sacrifice d'Actions, un jet par statut, PV appliqués en dégâts fixes ; appelé par `combat/combatant.js` `startTurn`) ; fenêtre de jet `src/module/system/check/status.js` (`PTUStatusCheck`, selectors `status-check`, `status-<slug>-check`, options `status:<slug>`, `status:kind:<kind>`, `status:sacrifice:<action>`) ; boutons de fiche `src/module/statuses/sheet-buttons.js` (en-tête « Jets de statut » et « Rappel », dé de la liste des statuts dans `partials/item-display-partial.hbs`) ; lien « Passer tous les statuts » dans la pop-up |
 | Résultat du dernier jet de statut (malus de compétence de Paralysie, Peur) | `flags.pe.status.band` écrit par `engine.js` ; option de jet `status:<slug>:<bande>` posée par `item/effect-types/condition/document.js` (`prepareActorData`) |
 | Statistique divisée par 2 (Paralysie : Vitesse) | `system.stats.<stat>.halved` (+1 par division, règle `ActiveEffectLike` `add`) lu par `actor/helpers.js` (`calculateStatTotal`, avant `preStage`) ; tests `scripts/test-stat-halving.mjs` |

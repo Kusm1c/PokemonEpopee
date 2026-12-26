@@ -218,3 +218,26 @@
 .pe.living-weapon .lw-submit {
     flex: 1;
 }
+
+/* Arme Vivante: the Wielders in the window, and what the unfolded Aptitude lists under its description. */
+.pe.living-weapon .lw-wielder {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: #ffffff88;
+}
+.pe.living-weapon .lw-wielder-remove {
+    cursor: pointer;
+}
+.pe-living-weapon-summary ul {
+    margin: 0;
+    padding-left: 1.2em;
+}
+.pe-living-weapon-summary .pe-pending-tag {
+    display: inline-block;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 11px;
+}

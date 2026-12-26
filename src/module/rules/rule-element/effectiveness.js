@@ -44,12 +44,17 @@ class EffectivenessRuleElement extends RuleElementPTU {
         }
 
         function isValidType(type) {
-            return Object.keys(CONFIG.PTU.data.typeEffectiveness).includes(type.capitalize());
+            // Epopee: Armurbaston, Coque Armure - immune to critical hits, which land as plain hits.
+            return type === "critical-hit" || Object.keys(CONFIG.PTU.data.typeEffectiveness).includes(type.capitalize());
         }
 
         if(!isValidType(resolvedType)) {
             return this.failValidation("Type must be a valid type");
         }
+
+        // Epopee: a Talent whose text says "Defensive" is ignored by Brise Moule (`self:ignores:defensive`
+        // on the attacker, read by IWRData#test).
+        const isDefensive = this.item.type === "ability" && /d[eé]fensi[fv]/i.test(String(this.item.system.effect ?? ""));
 
         const construct = (options = {}) => {
             if(this.ignored) return null;
@@ -60,9 +65,9 @@ class EffectivenessRuleElement extends RuleElementPTU {
             if(!test) return null;
             if(resolvedValue === 1) return null;
 
-            if(resolvedValue === 0) return new ImmunityData({type: resolvedType, source: this.item.uuid});
+            if(resolvedValue === 0) return new ImmunityData({type: resolvedType, source: this.item.uuid, isDefensive});
             if(resolvedValue > 1) return new WeaknessData({type: resolvedType, value: resolvedValue, source: this.item.uuid});
-            if(resolvedValue < 1) return new ResistanceData({type: resolvedType, value: resolvedValue, source: this.item.uuid});
+            if(resolvedValue < 1) return new ResistanceData({type: resolvedType, value: resolvedValue, source: this.item.uuid, isDefensive});
 
             return null;
         } 
@@ -71,4 +76,4 @@ class EffectivenessRuleElement extends RuleElementPTU {
     }
 }
 
-export { EffectivenessRuleElement }
+export { EffectivenessRuleElement }

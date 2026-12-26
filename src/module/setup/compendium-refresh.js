@@ -81,6 +81,8 @@ function grantOf(item) {
 
 /** A copy against its compendium entry, or null (no source, or another type). */
 async function compare(item, cache = new Map()) {
+    // Epopee: a copy of a Pokémon's Capacity held by a Wielder (Arme Vivante) follows the Pokémon, not the compendium.
+    if (item.flags?.pe?.livingWeaponFrom) return null;
     const current = item.toObject();
     const uuid = sourceUuidOf(current);
     if (!uuid) return null;
@@ -162,8 +164,8 @@ function ask({ title, content, label, width = 460, render }, read) {
 /*  Preview                                      */
 /* -------------------------------------------- */
 
-const COLUMNS = ["name", "description", "img", "data"];
-const GRID = "display:grid;grid-template-columns:1fr 70px 90px 60px 90px;gap:6px;align-items:center;";
+const COLUMNS = ["name", "description", "img", "data", "rules"];
+const GRID = "display:grid;grid-template-columns:1fr 70px 90px 60px 70px 90px;gap:6px;align-items:center;";
 
 const escape = (text) => foundry.utils.escapeHTML(String(text ?? ""));
 
@@ -219,7 +221,7 @@ async function choose(entries) {
             <div style="${GRID}padding-right:12px;"><span></span>${head}</div>
             <div style="max-height:55vh;overflow-y:auto;margin-bottom:8px;">${entries.map(previewRow).join("")}</div>`,
         label: localize(`${K}.Apply`),
-        width: 760,
+        width: 840,
         render: (html) => html.find("input[data-all]").on("change", (event) => {
             const { all } = event.currentTarget.dataset;
             html.find(`input[data-column="${all}"]`).prop("checked", event.currentTarget.checked);
@@ -259,6 +261,25 @@ async function refreshItem(item) {
     return review([{ ...entry, owner: item.actor?.name ?? localize(`${K}.WorldItems`) }]);
 }
 
+/**
+ * "Rétablir les règles d'origine", in the Rules tab: the automations of the compendium entry come
+ * back, edited, removed or switched off as they may be. The choices made stay.
+ */
+async function restoreRules(item) {
+    const current = item.toObject();
+    const latest = await latestSource(sourceUuidOf(current), new Map());
+    if (!latest || latest.type !== current.type) return ui.notifications.warn(localize("PTU.Epopee.Notify.RefreshNoSource"));
+    const rules = mergedRules(current.system?.rules, latest.system?.rules, current.flags?.pe?.rulesSelections, { restore: true });
+    const sure = await foundry.applications.api.DialogV2.confirm({
+        window: { title: localize("PTU.Epopee.Rules.Restore") },
+        content: `<p>${localize("PTU.Epopee.Rules.RestoreConfirm", { name: escape(item.name), before: current.system?.rules?.length ?? 0, after: rules.length })}</p>`,
+        rejectClose: false
+    });
+    if (!sure) return;
+    await item.update({ "system.rules": rules, "flags.pe.synced.rules": fingerprint(latest).rules });
+    ui.notifications.info(localize("PTU.Epopee.Rules.Restored", { name: item.name }));
+}
+
 /** The dialog behind the macro: choose what, preview, apply. GM only. */
 async function refreshItems() {
     if (!game.user.isGM) return ui.notifications.warn(localize(`${K}.GmOnly`));
@@ -289,4 +310,4 @@ async function refreshItems() {
     return review(entries);
 }
 
-export { refreshItems, refreshItem, sourceFingerprint };
+export { refreshItems, refreshItem, restoreRules, sourceFingerprint };

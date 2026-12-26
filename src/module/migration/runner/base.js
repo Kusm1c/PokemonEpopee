@@ -12,7 +12,7 @@ class MigrationRunnerBase {
     migrations = []
 
     /** Must be the version of the newest migration: scripts/test-schema-version.mjs checks it. */
-    static LATEST_SCHEMA_VERSION = 0.129;
+    static LATEST_SCHEMA_VERSION = 0.131;
     static MINIMUM_SAFE_VERSION = 0.103;
     static RECOMMENDED_SAFE_VERSION = 0.115;
 

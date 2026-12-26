@@ -1,0 +1,904 @@
+[
+  {
+    "_id": "BHmRIX70tqHROfdN",
+    "_key": "!items!BHmRIX70tqHROfdN",
+    "name": "Double Team",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peCapReflet00001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "mcLo2BLQjcZr88Ar",
+    "_key": "!items!mcLo2BLQjcZr88Ar",
+    "name": "Laser Focus",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peCapAffilage001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "4JCuFulwE1TXGhPW",
+    "_key": "!items!4JCuFulwE1TXGhPW",
+    "name": "Lock-On",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peCapVerrouil001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "xxRjav6kNCLkivvr",
+    "_key": "!items!xxRjav6kNCLkivvr",
+    "name": "Clairvoyance",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peCapClairvoy001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ODezCmXA3509k122",
+    "_key": "!items!ODezCmXA3509k122",
+    "name": "Odor Sleuth",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peCapClairvoy001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "LaxMwhFm3DWDndFz",
+    "_key": "!items!LaxMwhFm3DWDndFz",
+    "name": "Miracle Eye",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peCapOeilMirac01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "sc65MsNIR00dmyTY",
+    "_key": "!items!sc65MsNIR00dmyTY",
+    "name": "Heal Block",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "uuid": "Compendium.pe.effects.Item.peCapAntiSoin001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "eCOJtyZUqhNjsilK",
+    "_key": "!items!eCOJtyZUqhNjsilK",
+    "name": "Psychic Noise",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "uuid": "Compendium.pe.effects.Item.peCapAntiSoin001",
+            "note": "Pendant 2 tours."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "fDc6STMtfRenewU6",
+    "_key": "!items!fDc6STMtfRenewU6",
+    "name": "Fling",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "@ask",
+            "label": "Base de Dégâts de l'objet lancé"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Si0MaGpUCvDBY8Gd",
+    "_key": "!items!Si0MaGpUCvDBY8Gd",
+    "name": "Brouhaha",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "around",
+            "radius": 5,
+            "cure": [
+              "sleep",
+              "bad-sleep"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "cure": [
+              "sleep",
+              "bad-sleep"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "bg7PRJBIZOfUUSNJ",
+    "_key": "!items!bg7PRJBIZOfUUSNJ",
+    "name": "Psych Up",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "trade": "copy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "A3qcXER3bYBzXmhN",
+    "_key": "!items!A3qcXER3bYBzXmhN",
+    "name": "Guard Swap",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "trade": "swap",
+            "tradeStats": [
+              "def",
+              "spdef"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "hbvOBUXRYWouyVQG",
+    "_key": "!items!hbvOBUXRYWouyVQG",
+    "name": "Power Swap",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "trade": "swap",
+            "tradeStats": [
+              "atk",
+              "spatk"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "WTWYhB6hi3Ya4U9i",
+    "_key": "!items!WTWYhB6hi3Ya4U9i",
+    "name": "Topsy-Turvy",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "trade": "invert"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "6NCNSvv65Rcn6LR0",
+    "_key": "!items!6NCNSvv65Rcn6LR0",
+    "name": "Power Split",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "bonuses": {
+              "atk": -5,
+              "spatk": -5
+            }
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "bonuses": {
+              "damage": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "5PQpYzqHEb08H6eL",
+    "_key": "!items!5PQpYzqHEb08H6eL",
+    "name": "Guard Split",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "bonuses": {
+              "def": -5,
+              "spdef": -5
+            }
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "bonuses": {
+              "reduction": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "HJ9mlowj9RAtfbWf",
+    "_key": "!items!HJ9mlowj9RAtfbWf",
+    "name": "Botte Sucrette",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "bonuses": {
+              "damage": -5
+            },
+            "rounds": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "GVdOLqamIf4d7wJU",
+    "_key": "!items!GVdOLqamIf4d7wJU",
+    "name": "Lunge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "bonuses": {
+              "damage": -5
+            },
+            "rounds": 1,
+            "optional": true,
+            "label": "Utilisée à la fin d'une manœuvre Sprint, après 3 m en ligne droite ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "fm4wwdVZiUeL6yFQ",
+    "_key": "!items!fm4wwdVZiUeL6yFQ",
+    "name": "Riposte",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-2*@ask",
+            "hpUnit": "flat",
+            "label": "PV perdus à cause de l'attaque Physique"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "d4NM08zV3rXXoINS",
+    "_key": "!items!d4NM08zV3rXXoINS",
+    "name": "Psycho Shift",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "burned",
+            "predicate": [
+              "self:condition:burned",
+              {
+                "not": "target:condition:burned"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "burned"
+            ],
+            "predicate": [
+              "self:condition:burned",
+              {
+                "not": "target:condition:burned"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "paralysis",
+            "predicate": [
+              "self:condition:paralysis",
+              {
+                "not": "target:condition:paralysis"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "paralysis"
+            ],
+            "predicate": [
+              "self:condition:paralysis",
+              {
+                "not": "target:condition:paralysis"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "poisoned",
+            "predicate": [
+              "self:condition:poisoned",
+              {
+                "not": "target:condition:poisoned"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "poisoned"
+            ],
+            "predicate": [
+              "self:condition:poisoned",
+              {
+                "not": "target:condition:poisoned"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "badly-poisoned",
+            "predicate": [
+              "self:condition:badly-poisoned",
+              {
+                "not": "target:condition:badly-poisoned"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "badly-poisoned"
+            ],
+            "predicate": [
+              "self:condition:badly-poisoned",
+              {
+                "not": "target:condition:badly-poisoned"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "frostbite",
+            "predicate": [
+              "self:condition:frostbite",
+              {
+                "not": "target:condition:frostbite"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "frostbite"
+            ],
+            "predicate": [
+              "self:condition:frostbite",
+              {
+                "not": "target:condition:frostbite"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "frozen",
+            "predicate": [
+              "self:condition:frozen",
+              {
+                "not": "target:condition:frozen"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "frozen"
+            ],
+            "predicate": [
+              "self:condition:frozen",
+              {
+                "not": "target:condition:frozen"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "sleep",
+            "predicate": [
+              "self:condition:sleep",
+              {
+                "not": "target:condition:sleep"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "sleep"
+            ],
+            "predicate": [
+              "self:condition:sleep",
+              {
+                "not": "target:condition:sleep"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "confused",
+            "predicate": [
+              "self:condition:confused",
+              {
+                "not": "target:condition:confused"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "confused"
+            ],
+            "predicate": [
+              "self:condition:confused",
+              {
+                "not": "target:condition:confused"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "infatuation",
+            "predicate": [
+              "self:condition:infatuation",
+              {
+                "not": "target:condition:infatuation"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "infatuation"
+            ],
+            "predicate": [
+              "self:condition:infatuation",
+              {
+                "not": "target:condition:infatuation"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "rage",
+            "predicate": [
+              "self:condition:rage",
+              {
+                "not": "target:condition:rage"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "rage"
+            ],
+            "predicate": [
+              "self:condition:rage",
+              {
+                "not": "target:condition:rage"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "fear",
+            "predicate": [
+              "self:condition:fear",
+              {
+                "not": "target:condition:fear"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "fear"
+            ],
+            "predicate": [
+              "self:condition:fear",
+              {
+                "not": "target:condition:fear"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "suppressed",
+            "predicate": [
+              "self:condition:suppressed",
+              {
+                "not": "target:condition:suppressed"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "cure": [
+              "suppressed"
+            ],
+            "predicate": [
+              "self:condition:suppressed",
+              {
+                "not": "target:condition:suppressed"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "JV9D80kHWzifgoYH",
+    "_key": "!items!JV9D80kHWzifgoYH",
+    "name": "Flame Burst",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "Les personnages adjacents à la cible perdent 5 PV."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "oaad2J3TCzr2MNOa",
+    "_key": "!items!oaad2J3TCzr2MNOa",
+    "name": "Grudge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "suppressed",
+            "note": "Jusqu'à la fin de la rencontre ; un rappel ou Reprendre son souffle n'y change rien."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "9zRZCZ8Y0hF61lBO",
+    "_key": "!items!9zRZCZ8Y0hF61lBO",
+    "name": "Engulf",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "seeded",
+              "trapped",
+              "stuck"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "cure": [
+              "seeded",
+              "trapped",
+              "stuck"
+            ],
+            "note": "Détruit les Pièges dans le Cône."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "lh8CZDIXVYVWsbCF",
+    "_key": "!items!lh8CZDIXVYVWsbCF",
+    "name": "Throat Chop",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "La cible ne peut plus utiliser de Capacité Son pendant ses 2 prochains tours."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "YG7EABDKQsFjDi8E",
+    "_key": "!items!YG7EABDKQsFjDi8E",
+    "name": "Smack Down",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "La cible en vol est plaquée au sol et perd Vol et Lévitation pendant 3 tours."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "cu9K3c625G2F54lh",
+    "_key": "!items!cu9K3c625G2F54lh",
+    "name": "Thief",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "Prend l'Objet Tenu de la cible, si le lanceur n'en tient pas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "VCxGumWgpdoxEx9T",
+    "_key": "!items!VCxGumWgpdoxEx9T",
+    "name": "Pluck",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "Prend l'Objet Tenu de la cible, si le lanceur n'en tient pas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Ys1GdaKIZDiaptNB",
+    "_key": "!items!Ys1GdaKIZDiaptNB",
+    "name": "Implore",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "Prend l'Objet Tenu de la cible, si le lanceur n'en tient pas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "wXMLKSFvWlsa0ee6",
+    "_key": "!items!wXMLKSFvWlsa0ee6",
+    "name": "Knock Off",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "Un Objet Tenu ou un Accessoire de la cible, au choix, tombe au sol."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "SU7t0kTAUe6uRJin",
+    "_key": "!items!SU7t0kTAUe6uRJin",
+    "name": "U-Turn",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "note": "Rappelé immédiatement dans sa Ball ; un autre Pokémon peut être envoyé."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ltI3ruaEiyhlwPjj",
+    "_key": "!items!ltI3ruaEiyhlwPjj",
+    "name": "Change-Éclair",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "note": "Rappelé immédiatement dans sa Ball ; un autre Pokémon peut être envoyé."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Hu61b2V3edzwrS1L",
+    "_key": "!items!Hu61b2V3edzwrS1L",
+    "name": "Flip Turn",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "affects": "user",
+            "note": "Rappelé immédiatement dans sa Ball ; un autre Pokémon peut être envoyé."
+          }
+        ]
+      }
+    ]
+  }
+]

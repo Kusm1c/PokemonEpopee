@@ -15,6 +15,7 @@ class IWRData {
 
     get typeLabel() {
         const label = game.i18n.localize(`PTU.Type.${this.type}`);
+        if (this.type === "critical-hit") return game.i18n.localize("PTU.Epopee.Modifiers.CriticalHit");
         return label.startsWith("PTU.Type.") ? Handlebars.helpers.capitalize(this.type) : label;
     }
 
@@ -46,8 +47,8 @@ class IWRData {
 }
 
 class ImmunityData extends IWRData {
-    constructor({type, source}) {
-        super({type, value: 0, source})
+    constructor({type, source, isDefensive = false}) {
+        super({type, value: 0, source, isDefensive})
     }
 
     /** @overwrite */
@@ -88,4 +89,4 @@ globalThis.IWR = {
     ImmunityData,
     WeaknessData,
     ResistanceData
-}
+}

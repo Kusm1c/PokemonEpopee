@@ -161,7 +161,13 @@
     "EphemeralEffect": "Ephemeral Effect",
     "ActionPoint": "AP Consumption",
     "ApplyEffect": "Apply Effect",
-    "ResetUses": "Reset Uses"
+    "ResetUses": "Reset Uses",
+    "LivingWeapon": "Living Weapon",
+    "MassApplyEffect": "Mass Apply Effect",
+    "RemoveEffect": "Remove Effect",
+    "MoveEffect": "Move Effect",
+    "MoveVariant": "Move Variant",
+    "MoveDamageBase": "Computed Damage Base"
   },
   "PTU": {
     "Epopee": {
@@ -1725,7 +1731,14 @@
         "Slug": "Slug",
         "RegenerateSlug": "(Re)generate Slug",
         "Enabled": "Enabled",
-        "DeleteRule": "Delete Rule"
+        "DeleteRule": "Delete Rule",
+        "SwitchOn": "Rule ignored: click to switch it on",
+        "SwitchOff": "Ignore this rule",
+        "CopyRule": "Duplicate the rule",
+        "Restore": "Restore the original rules",
+        "RestoreHint": "Takes the compendium's rules back, edited, removed or ignored ones included",
+        "RestoreConfirm": "Restore the original rules of {name}? Its {before} rule(s) will be replaced by the {after} of the compendium. Choices already made are kept.",
+        "Restored": "{name}: original rules restored."
       },
       "Modifiers": {
           "AttackFragment": "{stat}: Fragment of {value} (Moderate)",
@@ -1765,7 +1778,10 @@
         "ColdWeather": "Cold Weather",
         "CombatStage": "CS {stat} ({stages})",
         "EsquiveStages": "Esquive (ESQ) CS {dice}: {total}",
-        "SaveCheck": "Save Check Mod"
+        "SaveCheck": "Save Check Mod",
+        "DamageCap": "Sturdy (half of max HP)",
+        "CriticalHit": "Critical hit",
+        "MoveImmunity": "Immune to this Move"
       },
       "Chat": {
         "TargetDc": "{name}'s {dc}",
@@ -1984,9 +2000,22 @@
         "Tag": "To choose",
         "TagHint": "Living Weapon: Moves of the Wielder to choose.",
         "Action": "Choose the Living Weapon's Moves",
+        "LockedRule": "Limited by the rule",
+        "Wielders": "Wielders",
+        "AddWielder": "Add a Wielder…",
+        "RemoveWielder": "Remove this Wielder",
+        "Capacities": "Capacities given",
+        "NoWielder": "No Wielder",
+        "WielderHint": "Each Wielder gets a copy of the chosen Capacities, named after the Living Weapon and the Pokémon. Characters you own or observe.",
+        "Rule": {
+          "Slots": "Places",
+          "SlotsHint": "1 to 3. Empty: by evolutionary stage (Honedge 1, Doublade 2, Aegislash 3).",
+          "SlotsAuto": "by stage",
+          "Wielders": "Wielders",
+          "WieldersHint": "UUIDs of the actors that get the Capacities, one per line.",
+          "Unknown": "not found"
+        },
         "Wielder": "Wielder",
-        "NoWielder": "None",
-        "WielderHint": "The Wielder receives the chosen Moves, named after the Living Weapon and the Pokémon. Characters you own or observe.",
         "SyncDenied": "The Moves could not be given to {name}: insufficient permissions.",
         "Pending": "Living Weapon: {n} Move(s) to choose."
       },
@@ -2260,7 +2289,8 @@
             "name": "Name",
             "description": "Description",
             "img": "Image",
-            "data": "Values and rules"
+            "data": "Values",
+            "rules": "Rules"
           },
           "State": {
             "custom": "rewritten",
@@ -2367,6 +2397,233 @@
         "ally": "Ally|Support",
         "sonic": "Sonic|Sound",
         "reckless": "Risky"
+      },
+      "MoveRules": {
+        "Category": {
+          "Physical": "Physical",
+          "Special": "Special",
+          "Status": "Status"
+        },
+        "When": {
+          "hit": "When it hits",
+          "use": "When it is used (hit or miss)",
+          "miss": "When it hits no one",
+          "struck": "When its bearer is hit",
+          "activate": "When the Ability is used (button on its card)",
+          "turn-start": "At the start of its bearer's turn",
+          "turn-end": "At the end of its bearer's turn",
+          "enter": "When its bearer enters the fight"
+        },
+        "Who": {
+          "target": "Target",
+          "user": "User",
+          "allies": "Allies within {n} m",
+          "foes": "Foes within {n} m",
+          "around": "Everyone within {n} m",
+          "bearer": "Bearer",
+          "attacker": "Attacker"
+        },
+        "Stat": {
+          "atk": "ATK",
+          "def": "DEF",
+          "spatk": "SP. ATK",
+          "spdef": "SP. DEF",
+          "spd": "SPD",
+          "precision": "ACC",
+          "esquive": "EVA",
+          "highest": "best stat",
+          "moveAttack": "the Move's ATK",
+          "moveDefense": "the Move's DEF"
+        },
+        "AttackStat": {
+          "highest": "The better of ATK / SP. ATK",
+          "atk": "User's ATK",
+          "def": "User's DEF",
+          "spatk": "User's SP. ATK",
+          "spdef": "User's SP. DEF",
+          "spd": "User's SPD",
+          "target-atk": "Target's ATK",
+          "target-spatk": "Target's SP. ATK"
+        },
+        "Unit": {
+          "max": "% of max HP",
+          "current": "% of current HP",
+          "damage": "% of the damage dealt",
+          "tick": "Tick(s) of HP",
+          "fragment": "HP Fragment(s)",
+          "flat": "HP"
+        },
+        "CureGroup": {
+          "all": "Every status",
+          "persistent": "Persistent statuses"
+        },
+        "ClearStages": {
+          "all": "Every combat stage cleared",
+          "raised": "Raised stages cleared",
+          "lowered": "Lowered stages cleared"
+        },
+        "Preset": {
+          "category": "Physical or Special",
+          "type": "Any Type",
+          "user-type": "One of the user's Types",
+          "weather": "Follows the Weather (automatic)",
+          "terrain": "Follows the Terrain (automatic)",
+          "custom": "My own list…"
+        },
+        "Moment": "When",
+        "MomentHint": "\"On N+\": lowest accuracy d100 result. Empty: always.",
+        "On": "on",
+        "Always": "always",
+        "Recipient": "To whom",
+        "Status": "Status",
+        "Stages": "Stages",
+        "StagesHint": "Combat stages gained or lost. \"Rounds\" empty: until the end of the encounter.",
+        "Rounds": "Rounds",
+        "Hp": "HP",
+        "HpHint": "Positive: heals. Negative: HP lost. A formula works too: @user.level, @target.hp, 2d6…",
+        "TempHp": "Temporary HP",
+        "Cure": "Cures",
+        "CureHint": "Ctrl + click for several statuses.",
+        "Clear": "Clears stages",
+        "Effect": "Effect, Weather, Terrain",
+        "DropHere": "Drop it here",
+        "EffectHint": "An Effect of the compendium. A Weather, Terrain or Zone goes through the GM's window.",
+        "Hazard": "Hazard or Wall",
+        "HazardHint": "Placed with the mouse, a click per square. Right click or Escape: stop.",
+        "Note": "Reminder",
+        "NoteHint": "Shown on the card: what the table does by hand.",
+        "More": "Other effects",
+        "Conditions": "Choice and conditions",
+        "ChoiceGroup": "Pick one",
+        "ChoiceGroupHint": "Same text on several rules: the player picks one. The text is the question.",
+        "Optional": "Ask first",
+        "IgnoreImmunity": "Ignore immunities",
+        "Condition": "Condition",
+        "ConditionHint": "Predicate, for instance: target:types:fire, self:condition:burned, move:type:water, weather:sunny, terrain:grassy, target:hp:half, target:ko.",
+        "Prompt": "Question",
+        "VariantPrompt": "Which variant?",
+        "Variants": "Variants",
+        "VariantsHint": "A ready-made list, or your own.",
+        "SameBase": "Same DB",
+        "ChoiceLabel": "Name of the choice",
+        "SameType": "Same Type",
+        "SameCategory": "Same Category",
+        "SameRange": "Same range",
+        "SameStat": "Usual stat",
+        "AddChoice": "Add a choice",
+        "Behaviour": "Options",
+        "BehaviourHint": "Automatic: the first choice whose condition is met, no question. Once and for all: the first pick is kept.",
+        "KeepOption": "May stay as it is",
+        "Auto": "Automatic",
+        "Remember": "Once and for all",
+        "Settled": "Settled choice",
+        "SettledHint": "Always this variant, no question. Empty: the player is asked.",
+        "Formula": "Formula",
+        "FormulaHint": "@user. or @target. followed by: level, hp, hpMax, hpPercent, hpLostPercent, atk, def, spatk, spdef, spd, mdsUp, mdsDown, weight, loyalty. Dice and min(), max(), floor() accepted.",
+        "Steps": "Steps",
+        "StepsHint": "\"from = DB\", separated by commas. Empty: the formula is the DB.",
+        "Limits": "Limits",
+        "Unchanged": "As it is",
+        "Nothing": "Nothing",
+        "OptionalPrompt": "Apply this effect?",
+        "Empty": "Does nothing yet",
+        "HpText": "{value} {unit}",
+        "TempHpText": "{value} {unit} as temporary HP",
+        "CureText": "cures {statuses}",
+        "ComputedBase": "DB {value}{detail}",
+        "StageEffect": "Effect: {move}",
+        "DefenseStat": {
+          "def": "Against DEF",
+          "spdef": "Against SP. DEF"
+        },
+        "TypeChange": {
+          "add": "gains the {type} Type",
+          "set": "becomes {type}",
+          "lose": "loses the {type} Type"
+        },
+        "TypeChangeName": {
+          "add": "Gains the Type",
+          "set": "Becomes the Type",
+          "lose": "Loses the Type"
+        },
+        "TypeChoose": "of choice",
+        "Types": "Types",
+        "WhichType": "Which Type?",
+        "Random": "At random",
+        "Chance": "Odds (d100)",
+        "ChanceHint": "Rolls 1d100 apart: the effect happens on this result or lower. A number or a formula.",
+        "SameDefense": "Usual defense",
+        "EndEnvironment": {
+          "weather": "The Weather clears",
+          "field": "The Terrain ends",
+          "all": "Weather, Terrain and Zones end"
+        },
+        "Ends": "Ends",
+        "AskValue": "Value:",
+        "QuestionHint": "Shown when the formula has @ask in it: a number only the table knows (damage taken, fainted allies…).",
+        "Undo": "Undo",
+        "Undone": "Undone",
+        "UndoNotAuthor": "Only the card's author and the GM can undo it.",
+        "PickSquare": "{move}: click square {n} of {count} (right click to stop).",
+        "OtherScene": "A hazard is asked for on another scene than the one shown.",
+        "DropEffect": "Only an Effect or a status can be dropped here.",
+        "Chat": {
+          "Environment": "{effect} asked of the GM",
+          "Immune": "{name} is immune: {status}",
+          "StagesCleared": "{name}: combat stages cleared",
+          "Cured": "{name} is cured: {statuses}",
+          "HpImmune": "{name} is immune to this Type",
+          "Healed": "{name} regains {n} HP",
+          "Lost": "{name} loses {n} HP",
+          "FullHp": "{name} is already at full HP",
+          "TempHp": "{name} has {n} temporary HP",
+          "Hazard": "{n} × {hazard}",
+          "Gains": "{name}: {effect}",
+          "Drawn": "At random: {result}",
+          "Luck": "{name}: {roll} on the d100, {chance} or lower was needed",
+          "StagesBlocked": "{name}: Stage unchanged ({stats})",
+          "HpGuarded": "{name} does not lose these HP",
+          "MoveImmune": "{name} is immune to {move}",
+          "HealBlocked": "{name} cannot regain HP"
+        },
+        "WhoName": {
+          "target": "Target (or attacker)",
+          "user": "User (or bearer)",
+          "allies": "Allies around",
+          "foes": "Foes around",
+          "around": "Everyone around"
+        },
+        "Bonus": {
+          "precision": "ACC (flat)",
+          "esquive": "EVA (flat)",
+          "reduction": "Damage Reduction",
+          "damage": "Damage",
+          "crit": "Critical range",
+          "effectRange": "Effect Range",
+          "initiative": "Initiative",
+          "skills": "Skills",
+          "movement": "Movement",
+          "atk": "ATK (flat)",
+          "spatk": "SP. ATK (flat)",
+          "spdef": "SP. DEF (flat)",
+          "spd": "SPD (flat)",
+          "def": "DEF (flat)"
+        },
+        "Within": "within",
+        "Bonuses": "Flat bonuses",
+        "BonusesHint": "Carried by the same Effect as the Combat Stages, for as long (“Rounds”). ACC, EVA, critical range and Effect Range in d100 points.",
+        "TypeOfMove": "that of the Move used",
+        "GateTitle": "{item}",
+        "GateText": "{name} can use <b>{item}</b> ({left} left). Use it?",
+        "AnswerEffect": "Effect: Answer to lowered Stages",
+        "Counted": "{actor} uses {name}: one use counted.",
+        "Trade": {
+          "copy": "The user copies the target's Stages",
+          "swap": "User and target swap their Stages",
+          "invert": "The target's Stages are turned over"
+        },
+        "Trades": "Stage trade",
+        "TradeHint": "No stat picked: all of them."
       },
       "MultiStrike": {
         "Hit": "Hit {index}/{max}"
@@ -3217,6 +3474,10 @@
         "FlankingDetection": {
           "Name": "Flanking Detection",
           "Hint": "Automatically apply flanking for attacks."
+        },
+        "MoveEffects": {
+          "Name": "Automatic move effects",
+          "Hint": "Apply the \"Move Effect\" rules: statuses, stages, HP… Off: everything by hand."
         },
         "AutoFaint": {
           "Name": "Auto-Faint",

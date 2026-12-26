@@ -15,6 +15,8 @@ import { TokenLightForm } from "./token-light-form.js"
 import { TokenNameForm } from "./token-name-form.js"
 import { TypeOverwriteForm } from "./type-overwrite-form.js"
 import { MassApplyEffectForm } from "./mass-apply-effect-form.js"
+import { LivingWeaponForm } from "./living-weapon-form.js"
+import { MoveDamageBaseForm, MoveEffectForm, MoveVariantForm } from "./move-rule-forms.js"
 
 const RULE_ELEMENT_FORMS = {
     GrantItem: GrantItemForm,
@@ -33,6 +35,10 @@ const RULE_ELEMENT_FORMS = {
     TypeOverwrite: TypeOverwriteForm,
     ActionPoint: ActionPointForm,
     MassApplyEffect: MassApplyEffectForm,
+    LivingWeapon: LivingWeaponForm,
+    MoveEffect: MoveEffectForm,
+    MoveVariant: MoveVariantForm,
+    MoveDamageBase: MoveDamageBaseForm,
 }
 
 export { RULE_ELEMENT_FORMS, RuleElementForm}

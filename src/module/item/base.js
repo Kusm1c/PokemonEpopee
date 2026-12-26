@@ -1,15 +1,17 @@
 import { localizedTypeImage } from "../types/images.js";
 import { sourceUuidOf } from "../system/compendium-sync.js";
 import { frequencyLabel } from "./move/labels.js";
+import { parseFrequency } from "../usage/frequency.js";
 import { RuleElements } from "../rules/index.js";
 import { localize } from "../i18n.js";
 import { processGrantDeletions } from "../rules/rule-element/grant-item/helper.js";
+import { statusDefinition, whenReapplied } from "../statuses/definitions.js";
 import { sluggify } from "../../util/misc.js"
 import { fixAssetPath } from "../../util/asset-paths.js";
 import { GrantItemRuleElement } from "../rules/rule-element/grant-item/rule-element.js";
 import { allNames, applyContentI18n, foldText, normalizeItemTexts } from "../system/content-i18n.js";
 import { refusesStatus } from "../environment/rules.js";
-import { isLivingWeaponSlug } from "../actor/pokemon/living-weapon-slots.js";
+import { isLivingWeaponSlug, LIVING_WEAPON_RULE } from "../actor/pokemon/living-weapon-slots.js";
 
 class PTUItem extends Item {
 
@@ -63,17 +65,10 @@ class PTUItem extends Item {
         return this.rules.length > 0 && this.rules.some((rule) => !rule.ignored);
     }
 
-    /** Epopee: the Living Weapon (Arme Vivante) Aptitude of a Pokémon: its icon opens the choice of Capacities. */
+    /** Epopee: the Living Weapon (Arme Vivante) Aptitude of a Pokémon (it has the rule, or the slug): its icon opens the choice of Capacities. */
     get livingWeaponActive() {
-        return this.type === "capability" && this.actor?.type === "pokemon" && isLivingWeaponSlug(this.slug);
-    }
-
-    /** Epopee: the character that wields this Living Weapon, or null. */
-    get livingWeaponWielder() {
-        const uuid = this.livingWeaponActive ? this.flags?.pe?.livingWeaponWielder : null;
-        if (!uuid) return null;
-        try { return fromUuidSync(uuid, { strict: false }) ?? null; }
-        catch { return null; }
+        return this.type === "capability" && this.actor?.type === "pokemon"
+            && (isLivingWeaponSlug(this.slug) || (this.system?.rules ?? []).some((rule) => rule?.key === LIVING_WEAPON_RULE));
     }
 
     /** Epopee: Capacities of the Living Weapon still to choose (0 on any other item). */
@@ -96,7 +91,17 @@ class PTUItem extends Item {
     get usable() {
         // A Talent or an object that changes the turn order, or an object with its own
         // action (Carapace Mue), is used from its chat card.
-        return !!(this.flags?.pe?.turnAction || this.flags?.pe?.useAction);
+        return !!(this.flags?.pe?.turnAction || this.flags?.pe?.useAction || this.activates || this.countsUses);
+    }
+
+    /** Epopee: a Talent with a limited frequency and nothing automated: its button only counts the use. */
+    get countsUses() {
+        return this.type === "ability" && !parseFrequency(this.system.frequency).unlimited;
+    }
+
+    /** Epopee: does it do something when it is used (a MoveEffect rule, "activate": Intimidation)? */
+    get activates() {
+        return this.type !== "move" && (this.system.rules ?? []).some((r) => r?.key === "MoveEffect" && r.on === "activate" && !r.ignored);
     }
 
     get range() {
@@ -310,9 +315,14 @@ class PTUItem extends Item {
             const item = new CONFIG.Item.documentClass(source, { parent: actor });
 
             if (item.type === "condition") {
-                const existing = actor.itemTypes.condition.find(c => c.slug === sluggify(item.name.replaceAll(/\d/g, '')));
-                if (existing) {
-                    if (existing.system.value.isValued) existing.increase();
+                // Epopee: a status is known by its slug ("burned"), not by its name, which is French now
+                // ("Brûlure"): compared by name, a second Brûlure was added to the first.
+                const isStatus = item.isInHUD || !!statusDefinition(item.slug);
+                const slug = isStatus ? item.slug : sluggify(item.name.replaceAll(/\d/g, ''));
+                const existing = actor.itemTypes.condition.find(c => c.slug === slug);
+                const outcome = existing ? whenReapplied(slug, !!existing.system.value.isValued) : null;
+                if (existing && outcome !== "extend") {
+                    if (outcome === "increase") existing.increase();
                     continue;
                 }
             }
@@ -479,9 +489,24 @@ class PTUItem extends Item {
             const { useShedShell } = await import("../statuses/shed-shell.js");
             return useShedShell(this, options);
         }
-        if (!this.flags?.pe?.turnAction) return;
+        if (!this.flags?.pe?.turnAction) return this.activates || this.countsUses ? this.activate(options) : undefined;
         const { runTurnAction } = await import("../combat/turn-actions.js");
         return runTurnAction(this, { targets: options.targets ?? [...game.user.targets] });
+    }
+
+    /** Epopee: use a Talent (Intimidation, Hydratation) on the user's targets: its "activate" rules, one use spent. */
+    async activate({ targets = [...game.user.targets] } = {}) {
+        const { canUse, spendUse } = await import("../usage/engine.js");
+        if (!canUse(this)) return;
+        if (!this.activates) {
+            await spendUse(this);
+            return ui.notifications.info(localize("PTU.Epopee.MoveRules.Counted", { name: this.name, actor: this.actor.name }));
+        }
+        const { runMoveEffects } = await import("../moves/outcomes.js");
+        const done = await runMoveEffects({ actor: this.actor, move: this, on: "activate", targets: targets.map((t) => ({ actor: t?.actor ?? t })).filter((t) => t.actor) });
+        // Nothing happened (no target, a choice left): nothing is spent.
+        if (done) await spendUse(this);
+        else ui.notifications.warn(game.i18n.localize("PTU.Notifications.NoEffect"));
     }
 
     async sendToChat() {

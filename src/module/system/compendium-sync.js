@@ -30,6 +30,12 @@ function sourceUuidOf(item) {
 /* -------------------------------------------- */
 
 const isChoiceSet = (rule) => /(^|\.)ChoiceSet$/.test(String(rule?.key));
+
+/**
+ * Fields a rule holds that belong to the copy, not to the compendium: what a person or the game wrote there
+ * (the Capacities and Wielders of an Arme Vivante). An update keeps them.
+ */
+const OWN_FIELDS = { LivingWeapon: ["slots", "moves", "wielders"], MoveVariant: ["selection"] };
 const hasValue = (value) => value !== undefined && value !== null && value !== "";
 
 /** The rules of the copy that was chosen or set when it was created, matched to the compendium's. */
@@ -45,8 +51,9 @@ function ownRule(current, rule, nth) {
  * @param {object[]} current  the copy's rules
  * @param {object[]} latest   the compendium's rules
  * @param {object} [selections] `flags.pe.rulesSelections`, when the rule lost its choice
+ * @param {{restore?: boolean}} [options] restore: a rule switched off by hand is switched on again
  */
-function mergedRules(current, latest, selections = {}) {
+function mergedRules(current, latest, selections = {}, { restore = false } = {}) {
     const seen = {};
     return (latest ?? []).filter(rule => !rule.removeUponCreate).map(rule => {
         const key = String(rule.key);
@@ -63,7 +70,10 @@ function mergedRules(current, latest, selections = {}) {
         if (merged.rollOption && String(own?.rollOption ?? "").startsWith(`${merged.rollOption}:`)) {
             merged.rollOption = own.rollOption;
         }
-        if (own?.ignored && !hasValue(merged.selection)) merged.ignored = true;
+        for (const field of OWN_FIELDS[key] ?? []) {
+            if (own?.[field] !== undefined) merged[field] = own[field];
+        }
+        if (!restore && own?.ignored && (!hasValue(merged.selection) || key === "MoveVariant")) merged.ignored = true;
         return merged;
     });
 }
@@ -188,6 +198,7 @@ const GROUPS = {
     img: ["img"]
 };
 const TEXT_FIELDS = Object.values(GROUPS).flat();
+GROUPS.rules = ["rules"];
 const RANK = { clean: 0, unknown: 1, custom: 2 };
 
 const groupOf = (field) => Object.keys(GROUPS).find(group => GROUPS[group].includes(field)) ?? "data";
@@ -201,9 +212,21 @@ function hash(text) {
     return (value >>> 0).toString(36);
 }
 
+/**
+ * What the rules say, whatever was chosen when the copy was made: two copies with the same key have
+ * the same automation. A rule written, edited or removed by hand changes it.
+ */
+function rulesKey(rules) {
+    return JSON.stringify(normal((rules ?? []).filter(rule => !rule?.removeUponCreate).map(rule => {
+        const { selection, flag, rollOption, ignored, label, ...rest } = rule ?? {};
+        for (const field of OWN_FIELDS[rest.key] ?? []) delete rest[field];
+        return rest;
+    })) ?? []);
+}
+
 /** The compendium's texts, kept on a copy (`flags.pe.synced`) to tell later what was rewritten. */
 function fingerprint(latest) {
-    return Object.fromEntries(TEXT_FIELDS.map(field => [field, hash(valueOf(latest, field))]));
+    return { ...Object.fromEntries(TEXT_FIELDS.map(field => [field, hash(valueOf(latest, field))])), rules: hash(rulesKey(latest.system?.rules)) };
 }
 
 /**
@@ -225,6 +248,12 @@ function changeGroups(current, latest, merged, fields) {
         const entry = groups[group] ??= { fields: [], state: "clean" };
         entry.fields.push(field);
         if (group === "data") continue;
+        if (group === "rules") {
+            // Automations edited by hand are the copy's own: proposed, not ticked.
+            const own = rulesKey(current.system?.rules);
+            if (own !== rulesKey(latest.system?.rules)) entry.state = synced?.rules === undefined ? "unknown" : synced.rules === hash(own) ? "clean" : "custom";
+            continue;
+        }
 
         let value = valueOf(current, field);
         if (field === "name" && suffix && value.toLowerCase().endsWith(suffix.toLowerCase())) value = value.slice(0, -suffix.length);
@@ -235,21 +264,25 @@ function changeGroups(current, latest, merged, fields) {
         else if (String(value ?? "").trim()) state = "unknown";
         if (RANK[state] > RANK[entry.state]) entry.state = state;
     }
-    if (groups.data && brokenChoice(merged.system.rules)) groups.data.state = "choice";
+    if (groups.rules && brokenChoice(merged.system.rules)) groups.rules.state = "choice";
     for (const [group, entry] of Object.entries(groups)) {
-        entry.selected = group === "data" ? entry.state !== "choice" : entry.state === "clean";
+        // Rules never recorded are taken as untouched, as they always were ; a text is not.
+        entry.selected = group === "data" ? true : group === "rules" ? ["clean", "unknown"].includes(entry.state) : entry.state === "clean";
     }
     return groups;
 }
 
 /**
  * The update of a copy, limited to the columns ticked.
- * @param {Set<string>} selected among "name", "description", "img", "data"
+ * @param {Set<string>} selected among "name", "description", "img", "data", "rules"
  * @returns {{name: string, img: string, system: object}|null} null when nothing is ticked
  */
 function selectedData(current, latest, merged, selected, { sluggify }) {
     if (!selected.size) return null;
     const system = selected.has("data") ? { ...merged.system } : { ...current.system };
+
+    const rules = selected.has("rules") ? merged.system.rules : current.system?.rules;
+    if (rules !== undefined) system.rules = rules;
 
     const texts = selected.has("description") ? merged.system : current.system;
     for (const field of GROUPS.description) {
@@ -265,4 +298,4 @@ function selectedData(current, latest, merged, selected, { sluggify }) {
     return { name, img: selected.has("img") ? merged.img : current.img, system };
 }
 
-export { sourceUuidOf, mergeFromCompendium, mergedRules, changedFields, keptKeys, fingerprint, changeGroups, selectedData };
+export { sourceUuidOf, mergeFromCompendium, mergedRules, changedFields, keptKeys, fingerprint, rulesKey, hash, changeGroups, selectedData };

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {
     LIVING_WEAPON_SLOTS, isLivingWeaponSlug, slotCount, resolveSlots, slotsToFlag, assignSlot, firstFreeSlot,
-    wielderMoveName, planSync
+    wielderMoveName, planSync, LIVING_WEAPON_RULE, ruleSlotCount, cleanWielders, movesOfRule, ruleIndex, patchRules, signatureOf
 } from "../src/module/actor/pokemon/living-weapon-slots.js";
 
 let failures = 0;
@@ -99,7 +99,7 @@ await test("sync: nothing on the Wielder yet, everything is created", () => {
 
 await test("sync: a second run changes nothing", () => {
     const plan = planSync([want("base", "a")], [have("1", "base", "a")]);
-    assert.deepEqual(plan, { create: [], rename: [], remove: [] });
+    assert.deepEqual(plan, { create: [], rename: [], remove: [], refresh: [] });
 });
 
 await test("sync: a changed Capacity replaces the copy; a removed one takes its copy off", () => {
@@ -117,6 +117,73 @@ await test("sync: a renamed Pokémon renames the copies", () => {
 
 await test("sync: not the Wielder any more (nothing desired), every copy leaves", () => {
     assert.deepEqual(planSync([], [have("1", "base", "a"), have("2", "quality", "b")]).remove, ["1", "2"]);
+});
+
+await test("rule: the number of places is the rule's own when it sets one, else the stage's", () => {
+    assert.deepEqual(ruleSlotCount({}, 2), { count: 2, fixed: false });
+    assert.deepEqual(ruleSlotCount({ slots: null }, 3), { count: 3, fixed: false });
+    assert.deepEqual(ruleSlotCount({ slots: 1 }, 3), { count: 1, fixed: true });
+    assert.deepEqual(ruleSlotCount({ slots: "2" }, 1), { count: 2, fixed: true });
+    assert.deepEqual(ruleSlotCount({ slots: 9 }, 1), { count: 3, fixed: true });
+    assert.deepEqual(ruleSlotCount({ slots: 0 }, 2), { count: 2, fixed: false });
+    assert.deepEqual(ruleSlotCount({ slots: "" }, 9), { count: 3, fixed: false });
+});
+
+await test("rule: Wielders are text, trimmed, once each", () => {
+    assert.deepEqual(cleanWielders([" Actor.a ", "Actor.b", "Actor.a", "", 5, null]), ["Actor.a", "Actor.b"]);
+    assert.deepEqual(cleanWielders(undefined), []);
+    assert.deepEqual(cleanWielders("Actor.a"), []);
+});
+
+await test("rule: the Capacities named, one entry per place", () => {
+    assert.deepEqual(movesOfRule({ moves: { base: "coupe", quality: " ", other: "x" } }), { base: "coupe", quality: null, complex: null });
+    assert.deepEqual(movesOfRule(undefined), { base: null, quality: null, complex: null });
+});
+
+await test("rule: patching keeps the other rules and fields, and creates the rule when missing", () => {
+    const other = { key: "FlatModifier", value: 1 };
+    const created = patchRules([other], { moves: { base: "a" }, wielders: ["Actor.a"] });
+    assert.equal(created.length, 2);
+    assert.deepEqual(created[0], other);
+    assert.deepEqual(created[1], { key: LIVING_WEAPON_RULE, moves: { base: "a" }, wielders: ["Actor.a"] });
+    assert.equal(ruleIndex(created), 1);
+
+    const rules = [{ key: LIVING_WEAPON_RULE, slots: 2, wielders: ["Actor.a"] }, other];
+    const patched = patchRules(rules, { moves: { base: "b" } });
+    assert.deepEqual(patched[0], { key: LIVING_WEAPON_RULE, slots: 2, wielders: ["Actor.a"], moves: { base: "b" } });
+    assert.deepEqual(rules[0], { key: LIVING_WEAPON_RULE, slots: 2, wielders: ["Actor.a"] }, "the original is not touched");
+    assert.deepEqual(patchRules(undefined, { wielders: [] }), [{ key: LIVING_WEAPON_RULE, wielders: [] }]);
+});
+
+await test("signature: equal content, whatever the order of keys; another content, another signature", () => {
+    assert.equal(signatureOf({ a: 1, b: { c: [1, 2], d: "x" } }), signatureOf({ b: { d: "x", c: [1, 2] }, a: 1 }));
+    assert.notEqual(signatureOf({ a: 1 }), signatureOf({ a: 2 }));
+    assert.notEqual(signatureOf({ a: [1, 2] }), signatureOf({ a: [2, 1] }));
+});
+
+await test("sync: a Capacity edited on the Pokémon refreshes its copy, and only that one", () => {
+    const sig = (slot, slug, signature, name = `${slug} [AV - P]`) => ({ slot, slug, name, signature });
+    const desired = [sig("base", "a", "NEW"), sig("quality", "b", "same")];
+    const existing = [{ id: "1", ...sig("base", "a", "OLD") }, { id: "2", ...sig("quality", "b", "same") }];
+    const plan = planSync(desired, existing);
+    assert.deepEqual(plan.refresh.map((entry) => entry.id), ["1"]);
+    assert.equal(plan.refresh[0].want.signature, "NEW");
+    assert.deepEqual({ create: plan.create, remove: plan.remove, rename: plan.rename }, { create: [], remove: [], rename: [] });
+});
+
+await test("sync: a refresh also carries a new name; a copy without a stored signature is refreshed once", () => {
+    const desired = [{ slot: "base", slug: "a", name: "a [AV - New]", signature: "S" }];
+    const plan = planSync(desired, [{ id: "1", slot: "base", slug: "a", name: "a [AV - Old]", signature: "S0" }]);
+    assert.equal(plan.refresh.length, 1);
+    assert.equal(plan.rename.length, 0);
+    assert.equal(planSync(desired, [{ id: "1", slot: "base", slug: "a", name: "a [AV - New]" }]).refresh.length, 1);
+});
+
+await test("sync: several Wielders each get the same plan", () => {
+    const desired = [{ slot: "base", slug: "a", name: "a [AV - P]", signature: "S" }];
+    const plans = ["x", "y"].map(() => planSync(desired, []));
+    assert.deepEqual(plans[0], plans[1]);
+    assert.equal(plans[0].create.length, 1);
 });
 
 if (failures) { console.error(`\n${failures} test(s) failed`); process.exit(1); }

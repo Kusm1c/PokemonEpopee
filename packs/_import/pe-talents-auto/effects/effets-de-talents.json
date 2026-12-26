@@ -1,0 +1,1545 @@
+[
+  {
+    "_id": "peTalResist00001",
+    "_key": "!items!peTalResist00001",
+    "name": "Effet : Résistance d'un cran",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Résiste d'un cran de plus à l'attaque en cours. Posé le temps du jet par un Talent.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "ActiveEffectLike",
+          "mode": "add",
+          "path": "system.modifiers.resistanceSteps.mod",
+          "value": 1,
+          "predicate": [],
+          "phase": "applyAEs",
+          "priority": null
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-résistance-dun-cran",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Résistance d'un cran",
+            "system": {
+              "effect": "<p>Résiste d'un cran de plus à l'attaque en cours. Posé le temps du jet par un Talent.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: One Step More Resistant",
+            "system": {
+              "effect": "<p>Resists the current attack one step further. Put for the roll by an Ability.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalReducSE0001",
+    "_key": "!items!peTalReducSE0001",
+    "name": "Effet : Réduction de dégâts 5",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>+5 de Réduction de dégâts contre l'attaque en cours. Posé le temps du jet par un Talent.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "ActiveEffectLike",
+          "mode": "add",
+          "path": "system.modifiers.damageReduction.physical.mod",
+          "value": 5,
+          "predicate": [],
+          "phase": "applyAEs",
+          "priority": null
+        },
+        {
+          "key": "ActiveEffectLike",
+          "mode": "add",
+          "path": "system.modifiers.damageReduction.special.mod",
+          "value": 5,
+          "predicate": [],
+          "phase": "applyAEs",
+          "priority": null
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-réduction-de-dégâts-5",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Réduction de dégâts 5",
+            "system": {
+              "effect": "<p>+5 de Réduction de dégâts contre l'attaque en cours. Posé le temps du jet par un Talent.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Damage Reduction 5",
+            "system": {
+              "effect": "<p>+5 Damage Reduction against the current attack. Put for the roll by an Ability.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalImmunAtk001",
+    "_key": "!items!peTalImmunAtk001",
+    "name": "Effet : Attaque sans effet",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>L'attaque en cours n'a aucun effet. Posé le temps du jet par un Talent.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:attack",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-attaque-sans-effet",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Attaque sans effet",
+            "system": {
+              "effect": "<p>L'attaque en cours n'a aucun effet. Posé le temps du jet par un Talent.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Unaffected",
+            "system": {
+              "effect": "<p>The current attack has no effect. Put for the roll by an Ability.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalMojo0000001",
+    "_key": "!items!peTalMojo0000001",
+    "name": "Effet : Mojo",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Pas d'immunité aux Capacités Spectre pour l'attaque en cours.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "self:immunity-blocked:ghost",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-mojo",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Mojo",
+            "system": {
+              "effect": "<p>Pas d'immunité aux Capacités Spectre pour l'attaque en cours.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Mojo",
+            "system": {
+              "effect": "<p>No immunity to Ghost-Type Moves for the current attack.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalFloraVoile1",
+    "_key": "!items!peTalFloraVoile1",
+    "name": "Effet : Flora-Voile",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Les MdS ne peuvent pas être baissées par un autre personnage (Talent Flora-Voile à 5 m ou moins). Posé et retiré automatiquement.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:stages",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-flora-voile",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Flora-Voile",
+            "system": {
+              "effect": "<p>Les MdS ne peuvent pas être baissées par un autre personnage (Talent Flora-Voile à 5 m ou moins). Posé et retiré automatiquement.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Flower Veil",
+            "system": {
+              "effect": "<p>Combat Stages cannot be lowered by someone else (Flower Veil Ability within 5 m). Applied and removed automatically.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalAromaVoile1",
+    "_key": "!items!peTalAromaVoile1",
+    "name": "Effet : Aroma-Voile",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Immunisé à la Confusion, à la Rage et à la Répression (Talent Aroma-Voile à 1 m ou moins). Posé et retiré automatiquement.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:status:confused",
+          "predicate": []
+        },
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:status:rage",
+          "predicate": []
+        },
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:status:suppressed",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-aroma-voile",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Aroma-Voile",
+            "system": {
+              "effect": "<p>Immunisé à la Confusion, à la Rage et à la Répression (Talent Aroma-Voile à 1 m ou moins). Posé et retiré automatiquement.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Aroma Veil",
+            "system": {
+              "effect": "<p>Immune to Confusion, Rage and Suppression (Aroma Veil Ability within 1 m). Applied and removed automatically.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalTension0001",
+    "_key": "!items!peTalTension0001",
+    "name": "Effet : Tension",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Les MdS ne peuvent pas augmenter, et aucun Bonus de Nourriture ne peut être utilisé, pendant 1 manche.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "stages:no-raise",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-tension",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": 1,
+        "unit": "rounds",
+        "expiry": "turn-end"
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Tension",
+            "system": {
+              "effect": "<p>Les MdS ne peuvent pas augmenter, et aucun Bonus de Nourriture ne peut être utilisé, pendant 1 manche.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Unnerve",
+            "system": {
+              "effect": "<p>Combat Stages cannot be raised and no Food Buff can be traded in, for 1 full round.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalSoinPoison1",
+    "_key": "!items!peTalSoinPoison1",
+    "name": "Effet : Soin Poison",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Tant qu'il est Empoisonné, récupère un Tick de PV au début de chaque tour au lieu d'en perdre. À la fin de la rencontre, l'Empoisonnement est guéri.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:hp-loss:poisoned",
+          "predicate": []
+        },
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:hp-loss:badly-poisoned",
+          "predicate": []
+        },
+        {
+          "key": "MoveEffect",
+          "on": "turn-start",
+          "affects": "user",
+          "hp": 1,
+          "hpUnit": "tick",
+          "predicate": [
+            {
+              "or": [
+                "self:condition:poisoned",
+                "self:condition:badly-poisoned"
+              ]
+            }
+          ]
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-soin-poison",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": 0,
+        "unit": "encounter",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Soin Poison",
+            "system": {
+              "effect": "<p>Tant qu'il est Empoisonné, récupère un Tick de PV au début de chaque tour au lieu d'en perdre. À la fin de la rencontre, l'Empoisonnement est guéri.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Poison Heal",
+            "system": {
+              "effect": "<p>While Poisoned, regains a Tick of Hit Points at the start of each turn instead of losing any. At the end of the encounter, the Poison is cured.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalDebutCalme1",
+    "_key": "!items!peTalDebutCalme1",
+    "name": "Effet : Début Calme",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Pendant 3 manches : Attaque et Vitesse divisées par 2, 10 de Réduction de dégâts.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "ActiveEffectLike",
+          "mode": "add",
+          "path": "system.stats.atk.halved",
+          "value": 1,
+          "predicate": [],
+          "phase": "applyAEs",
+          "priority": null
+        },
+        {
+          "key": "ActiveEffectLike",
+          "mode": "add",
+          "path": "system.stats.spd.halved",
+          "value": 1,
+          "predicate": [],
+          "phase": "applyAEs",
+          "priority": null
+        },
+        {
+          "key": "ActiveEffectLike",
+          "mode": "add",
+          "path": "system.modifiers.damageReduction.physical.mod",
+          "value": 10,
+          "predicate": [],
+          "phase": "applyAEs",
+          "priority": null
+        },
+        {
+          "key": "ActiveEffectLike",
+          "mode": "add",
+          "path": "system.modifiers.damageReduction.special.mod",
+          "value": 10,
+          "predicate": [],
+          "phase": "applyAEs",
+          "priority": null
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-début-calme",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": 3,
+        "unit": "rounds",
+        "expiry": "turn-end"
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Début Calme",
+            "system": {
+              "effect": "<p>Pendant 3 manches : Attaque et Vitesse divisées par 2, 10 de Réduction de dégâts.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Slow Start",
+            "system": {
+              "effect": "<p>For 3 rounds: Attack and Speed are halved, 10 Damage Reduction.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peTalAuraDragon1",
+    "_key": "!items!peTalAuraDragon1",
+    "name": "Effet : Aura de Type (Dragon)",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/types2/DragonIC_Icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>+5 aux jets de dégâts des Capacités Dragon (allié à 3 m ou moins). Posé et retiré automatiquement.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selectors": [
+            "dragon-damage"
+          ],
+          "value": 5,
+          "predicate": [],
+          "hideIfDisabled": false
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-aura-de-type-dragon",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Aura de Type (Dragon)",
+            "system": {
+              "effect": "<p>+5 aux jets de dégâts des Capacités Dragon (allié à 3 m ou moins). Posé et retiré automatiquement.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Type Aura (Dragon)",
+            "system": {
+              "effect": "<p>+5 to Damage Rolls with Dragon-Type Moves (ally within 3 m). Applied and removed automatically.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peCapAffilage001",
+    "_key": "!items!peCapAffilage001",
+    "name": "Effet : Affilage",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>La prochaine attaque est d'office un Coup Critique. Retiré une fois cette attaque résolue.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selectors": [
+            "crit-range"
+          ],
+          "value": 95,
+          "predicate": [],
+          "hideIfDisabled": false
+        },
+        {
+          "key": "RemoveEffect",
+          "selectors": [
+            "attack-resolved"
+          ],
+          "effect": "effet-affilage"
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-affilage",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "encounter",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Affilage",
+            "system": {
+              "effect": "<p>La prochaine attaque est d'office un Coup Critique. Retiré une fois cette attaque résolue.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Laser Focus",
+            "system": {
+              "effect": "<p>The next attack is automatically a Critical Hit. Removed once that attack is resolved.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peCapVerrouil001",
+    "_key": "!items!peCapVerrouil001",
+    "name": "Effet : Verrouillage",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>La prochaine attaque contre la cible verrouillée ne peut pas rater (+200 au jet de précision). Retiré une fois cette attaque résolue.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selectors": [
+            "attack-roll"
+          ],
+          "value": 200,
+          "predicate": [],
+          "hideIfDisabled": false
+        },
+        {
+          "key": "RemoveEffect",
+          "selectors": [
+            "attack-resolved"
+          ],
+          "effect": "effet-verrouillage"
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-verrouillage",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "encounter",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Verrouillage",
+            "system": {
+              "effect": "<p>La prochaine attaque contre la cible verrouillée ne peut pas rater (+200 au jet de précision). Retiré une fois cette attaque résolue.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Lock-On",
+            "system": {
+              "effect": "<p>The next attack against the Locked-On target cannot miss (+200 to its Accuracy Roll). Removed once that attack is resolved.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peCapReflet00001",
+    "_key": "!items!peCapReflet00001",
+    "name": "Effet : Reflet",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>3 utilisations : +10 en Précision pour une attaque (case à cocher au jet), ou +10 en Esquive (ESQ) contre une attaque (à annoncer). À retirer après la troisième.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selectors": [
+            "attack-roll"
+          ],
+          "value": 10,
+          "predicate": [
+            "manual"
+          ],
+          "hideIfDisabled": true,
+          "label": "Reflet — dépenser une utilisation ?"
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-reflet",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "encounter",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Reflet",
+            "system": {
+              "effect": "<p>3 utilisations : +10 en Précision pour une attaque (case à cocher au jet), ou +10 en Esquive (ESQ) contre une attaque (à annoncer). À retirer après la troisième.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Double Team",
+            "system": {
+              "effect": "<p>3 uses: +10 Accuracy for one attack (box to tick on the roll), or +10 Evasion against one attack (say it aloud). Remove it after the third.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peCapClairvoy001",
+    "_key": "!items!peCapClairvoy001",
+    "name": "Effet : Clairvoyance",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Jusqu'à la fin du tour, les Capacités Normal et Combat touchent les cibles Spectre.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "EphemeralEffect",
+          "affects": "target",
+          "selectors": [
+            "damage-received"
+          ],
+          "uuid": "Compendium.pe.effects.Item.DPNrJia61YZEPPwJ",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-clairvoyance",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": 1,
+        "unit": "rounds",
+        "expiry": "turn-end"
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Clairvoyance",
+            "system": {
+              "effect": "<p>Jusqu'à la fin du tour, les Capacités Normal et Combat touchent les cibles Spectre.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Foresight",
+            "system": {
+              "effect": "<p>Until the end of the turn, Normal and Fighting-Type Moves affect Ghost-Type targets.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peCapOeilMirac01",
+    "_key": "!items!peCapOeilMirac01",
+    "name": "Effet : Œil Miracle",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Jusqu'à la fin du tour, les Capacités Psy touchent les cibles Ténèbres.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "EphemeralEffect",
+          "affects": "target",
+          "selectors": [
+            "damage-received"
+          ],
+          "uuid": "Compendium.pe.effects.Item.peCapOeilMirac02",
+          "predicate": [
+            "move:type:psychic"
+          ]
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-œil-miracle",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": 1,
+        "unit": "rounds",
+        "expiry": "turn-end"
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Œil Miracle",
+            "system": {
+              "effect": "<p>Jusqu'à la fin du tour, les Capacités Psy touchent les cibles Ténèbres.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Miracle Eye",
+            "system": {
+              "effect": "<p>Until the end of the turn, Psychic-Type Moves affect Dark-Type targets.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peCapOeilMirac02",
+    "_key": "!items!peCapOeilMirac02",
+    "name": "Effet : Immunité Ténèbres levée",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Pas d'immunité aux Capacités Psy pour l'attaque en cours.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "self:immunity-blocked:psychic",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-immunité-ténèbres-levée",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "unlimited",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Immunité Ténèbres levée",
+            "system": {
+              "effect": "<p>Pas d'immunité aux Capacités Psy pour l'attaque en cours.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Dark Immunity Lifted",
+            "system": {
+              "effect": "<p>No immunity to Psychic-Type Moves for the current attack.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "peCapAntiSoin001",
+    "_key": "!items!peCapAntiSoin001",
+    "name": "Effet : Anti-Soin",
+    "type": "effect",
+    "img": "systems/pe/static/css/images/icons/effect_icon.png",
+    "system": {
+      "origin": "",
+      "effect": "<p>Ne peut récupérer ni PV ni PV temporaires. Prend fin s'il est rappelé ou s'il Reprend son souffle.</p>",
+      "snippet": "",
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "immunity:heal",
+          "predicate": []
+        }
+      ],
+      "enabled": true,
+      "slug": "effet-anti-soin",
+      "schema": {
+        "version": 0.131,
+        "lastMigration": null
+      },
+      "referenceEffect": "",
+      "source": {
+        "value": "PE"
+      },
+      "stackSlugs": false,
+      "keywords": [],
+      "uses": {
+        "spent": 0
+      },
+      "level": {
+        "value": 1
+      },
+      "duration": {
+        "value": -1,
+        "unit": "encounter",
+        "expiry": null
+      },
+      "start": {
+        "value": 0,
+        "initiative": null
+      },
+      "target": null,
+      "tokenIcon": {
+        "show": true
+      },
+      "badge": null,
+      "context": null
+    },
+    "effects": [],
+    "folder": "HTNFGIxy9zsCONjI",
+    "sort": 0,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "pe": {
+        "showInTokenPanel": false,
+        "i18n": {
+          "fr": {
+            "name": "Effet : Anti-Soin",
+            "system": {
+              "effect": "<p>Ne peut récupérer ni PV ni PV temporaires. Prend fin s'il est rappelé ou s'il Reprend son souffle.</p>"
+            }
+          },
+          "en": {
+            "name": "Effect: Heal Block",
+            "system": {
+              "effect": "<p>Cannot gain Hit Points nor Temporary Hit Points. Ends when recalled or on Taking a Breather.</p>"
+            }
+          }
+        },
+        "i18nMachine": {
+          "names": [],
+          "texts": [
+            "en.system.effect"
+          ]
+        }
+      }
+    }
+  }
+]

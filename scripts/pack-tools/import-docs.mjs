@@ -25,8 +25,10 @@
  *     An operation `{"path": "system.capabilities.other", "add": {"slug": "...", "uuid": "..."}}` appends
  *     that element to a list, unless one with the same `slug` is already there (then it counts as done).
  *
- * A journal page ("!journal.pages!<journal id>.<page id>", `_id` the page's) is accepted as a
- * patch only.
+ * A journal is an entry ("!journal!<id>") whose `pages` holds the ids of its pages, and one
+ * document per page ("!journal.pages!<journal id>.<page id>", `_id` the page's). The entry names
+ * every page it has: a page it no longer names is deleted with it. A page alone can be patched, or
+ * replaced when its journal already names it.
  *
  * A file may hold a single document or an array of documents.
  *
@@ -156,6 +158,23 @@ function applyOps(stored, ops, label) {
     return { changed, applied, done, conflicts };
 }
 
+/** What a document's key says it is: `kind` "items", "folders", "journal" or "page", its id, a page's journal. */
+function readKey(key) {
+    const page = /^!journal\.pages!([^.!]+)\.([^.!]+)$/.exec(key ?? "");
+    if (page) return { kind: "page", journal: page[1], id: page[2] };
+    const entry = /^!(items|folders|journal)!([^.!]+)$/.exec(key ?? "");
+    return entry ? { kind: entry[1], id: entry[2] } : null;
+}
+
+/** `pages` of a journal, as ids. Anything else (embedded pages) is refused: Foundry would not find them. */
+function pageIds(doc, label) {
+    const pages = doc.pages ?? [];
+    if (!Array.isArray(pages) || pages.some((id) => typeof id !== "string")) {
+        throw new Error(`${label} : « pages » doit être la liste des identifiants des pages.`);
+    }
+    return pages;
+}
+
 /**
  * Leave the pack in a state that is safe to commit: every write flushed into .ldb tables,
  * every merge finished, no file the MANIFEST does not know.
@@ -204,24 +223,25 @@ export async function importDocs(source, pack, { log = true, dryRun = false } = 
         const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
         return (Array.isArray(parsed) ? parsed : [parsed]).map((doc) => ({ file, doc }));
     }).map(({ file, doc }) => {
-        const isPagePatch = typeof doc._key === "string" && doc._key.startsWith("!journal.pages!") && Array.isArray(doc._ops);
-        if (typeof doc._key !== "string" || !(isPagePatch || /^!(items|folders)!/.test(doc._key))) {
-            throw new Error(`${path.basename(file)} : _key absent ou non géré (« ${doc._key} »).`);
-        }
-        const id = doc._key.split(isPagePatch ? "." : "!").at(-1);
-        if (id !== doc._id) throw new Error(`${path.basename(file)} : _key et _id ne correspondent pas.`);
+        const target = readKey(doc._key);
+        if (!target) throw new Error(`${path.basename(file)} : _key absent ou non géré (« ${doc._key} »).`);
+        if (target.id !== doc._id) throw new Error(`${path.basename(file)} : _key et _id ne correspondent pas.`);
         for (const field of EMBEDDED) {
+            if (field === "pages" && target.kind === "journal") {
+                pageIds(doc, path.basename(file));
+                continue;
+            }
             if (Array.isArray(doc[field]) && doc[field].length > 0) {
                 throw new Error(`${path.basename(file)} : documents embarqués (${field}) non gérés par import.`);
             }
         }
-        return { file, doc };
+        return { file, doc, target };
     });
 
-    const keys = new Set();
+    const keys = new Map();
     for (const { file, doc } of docs) {
         if (keys.has(doc._key)) throw new Error(`${path.basename(file)} : clé ${doc._key} en double dans la source.`);
-        keys.add(doc._key);
+        keys.set(doc._key, doc);
     }
 
     const db = new ClassicLevel(pack, { keyEncoding: "utf8", valueEncoding: "json" });
@@ -233,11 +253,42 @@ export async function importDocs(source, pack, { log = true, dryRun = false } = 
     const conflicts = [];
     const missing = [];
     try {
+        // A journal and its pages go together: a page nobody names is invisible, a named page that
+        // does not exist breaks the journal.
+        const writes = (doc) => !doc._delete && !Array.isArray(doc._ops);
+        for (const { file, doc, target } of docs) {
+            if (!writes(doc)) continue;
+            if (target.kind === "journal") {
+                for (const id of pageIds(doc, path.basename(file))) {
+                    const key = `!journal.pages!${doc._id}.${id}`;
+                    const inLot = keys.get(key);
+                    if (inLot ? inLot._delete : !(await has(db, key))) throw new Error(`${path.basename(file)} : page ${id} absente du lot et du pack.`);
+                }
+            }
+            if (target.kind === "page") {
+                const key = `!journal!${target.journal}`;
+                const inLot = keys.get(key);
+                const journal = inLot && writes(inLot) ? inLot : (await has(db, key)) ? await db.get(key) : null;
+                if (!journal?.pages?.includes(target.id)) throw new Error(`${path.basename(file)} : le journal ${target.journal} ne nomme pas la page ${target.id}.`);
+            }
+        }
+
         const batch = db.batch();
-        for (const { doc } of docs) {
+        for (const { doc, target } of docs) {
             const key = doc._key;
             const label = `${key} (${doc.name ?? ""})`;
             const exists = await has(db, key);
+
+            // The pages a journal had and no longer names (all of them when it is deleted).
+            if (target.kind === "journal" && exists && !Array.isArray(doc._ops)) {
+                const kept = new Set(doc._delete ? [] : doc.pages ?? []);
+                for (const id of (await db.get(key)).pages ?? []) {
+                    const pageKey = `!journal.pages!${doc._id}.${id}`;
+                    if (kept.has(id) || keys.get(pageKey)?._delete || !(await has(db, pageKey))) continue;
+                    batch.del(pageKey);
+                    deleted.push(`${pageKey} (page de ${doc.name ?? doc._id})`);
+                }
+            }
 
             if (doc._delete === true) {
                 if (exists) {

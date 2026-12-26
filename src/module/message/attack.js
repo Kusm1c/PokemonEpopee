@@ -64,7 +64,7 @@ class AttackMessagePTU extends ChatMessagePTU {
                         // The accuracy d20 goes along, for effects that need "18+".
                         .click(async () => {
                             const item = this.attack.item;
-                            const done = await item.use({ targets: this.targets, rollResult: this.context?.rollResult ?? null });
+                            const done = await item.use({ targets: this.targets, rollResult: this.context?.rollResult ?? null, rollOptions: this.context?.options ?? [] });
                             // A swap clicked twice would swap back. A refused one keeps its button.
                             if (done === true && item.flags?.pe?.turnAction && this.isOwner) await this.update({ "flags.pe.resolved": true });
                         })

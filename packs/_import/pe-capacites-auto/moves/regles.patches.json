@@ -1,0 +1,7034 @@
+[
+  {
+    "_id": "iQXpUEYL3sawCfvM",
+    "_key": "!items!iQXpUEYL3sawCfvM",
+    "name": "Acupression",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 2
+            },
+            "choice": "1d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 2
+            },
+            "choice": "1d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": 2
+            },
+            "choice": "1d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spdef": 2
+            },
+            "choice": "1d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": 2
+            },
+            "choice": "1d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "precision": 2
+            },
+            "choice": "1d6",
+            "random": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "gcoAHdQBZ3kEoZxA",
+    "_key": "!items!gcoAHdQBZ3kEoZxA",
+    "name": "Aeroblast",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:crit:even",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "dwh3b1xgiSd2QRLe",
+    "_key": "!items!dwh3b1xgiSd2QRLe",
+    "name": "All-Out Pummeling",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ywYeIhxlrHb9gOP1",
+    "_key": "!items!ywYeIhxlrHb9gOP1",
+    "name": "Aqua Ring",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "aqua-ring",
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QzP3iamQFsN5S4FS",
+    "_key": "!items!QzP3iamQFsN5S4FS",
+    "name": "Aromathérapie",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "burned"
+            ],
+            "choice": "Quel statut soigner ?"
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "paralysis"
+            ],
+            "choice": "Quel statut soigner ?"
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "poisoned",
+              "badly-poisoned"
+            ],
+            "choice": "Quel statut soigner ?"
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "frozen",
+              "frostbite"
+            ],
+            "choice": "Quel statut soigner ?"
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "sleep",
+              "bad-sleep"
+            ],
+            "choice": "Quel statut soigner ?"
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "confused"
+            ],
+            "choice": "Quel statut soigner ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kyClgL4mFoL9WQQJ",
+    "_key": "!items!kyClgL4mFoL9WQQJ",
+    "name": "Arrogance",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "2+2*@user.mdsUp",
+            "max": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Z9tjXj4nBSUehY0J",
+    "_key": "!items!Z9tjXj4nBSUehY0J",
+    "name": "Atom Split",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "TqoaCRNjoH4lGBj4",
+    "_key": "!items!TqoaCRNjoH4lGBj4",
+    "name": "Bâillement",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "La cible s'endort à la fin de son prochain tour."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "RKyKtJkj75j2CNJF",
+    "_key": "!items!RKyKtJkj75j2CNJF",
+    "name": "Bain de Smog",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "clearStages": "all"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "e2FzQAiHpLJio4Dm",
+    "_key": "!items!e2FzQAiHpLJio4Dm",
+    "name": "Barreling Charge [CR]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:deplace",
+            "toggleable": true,
+            "label": "BDD 11 (au lieu de 6) — le lanceur s'est déplacé (Shift) avant d'utiliser cette Capacité"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-barreling-charge--cr",
+            "label": "BDD 11",
+            "predicate": [
+              "move:bdd:deplace"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          }
+        ],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:deplace",
+            "toggleable": true,
+            "label": "BDD 11 (au lieu de 6) — le lanceur s'est déplacé (Shift) avant d'utiliser cette Capacité"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-barreling-charge--cr",
+            "label": "BDD 11",
+            "predicate": [
+              "move:bdd:deplace"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/4",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "psMC6ud42v6sIi7K",
+    "_key": "!items!psMC6ud42v6sIi7K",
+    "name": "Behemoth Bash",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "10+2*@target.mdsUp",
+            "max": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "o4Kb9IJL7ydqSXlq",
+    "_key": "!items!o4Kb9IJL7ydqSXlq",
+    "name": "Behemoth Blade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "10+2*@target.mdsUp",
+            "max": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "RsodOe0rHPu1aOd3",
+    "_key": "!items!RsodOe0rHPu1aOd3",
+    "name": "Black Hole Eclipse",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "tQZ26ks3zliMsGTJ",
+    "_key": "!items!tQZ26ks3zliMsGTJ",
+    "name": "Bleed!",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "La cible perd un Tick de PV au début de ses 3 prochains tours."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PvmLk3AU04nOjH4x",
+    "_key": "!items!PvmLk3AU04nOjH4x",
+    "name": "Block",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "stuck"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "trapped"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "7ljNeJrRpucuLTSr",
+    "_key": "!items!7ljNeJrRpucuLTSr",
+    "name": "Blockhaus",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "poisoned",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "0O8zxiWRIe44KHHU",
+    "_key": "!items!0O8zxiWRIe44KHHU",
+    "name": "Bloom Doom",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "YWFFDr5Ul470Pnyp",
+    "_key": "!items!YWFFDr5Ul470Pnyp",
+    "name": "Bluff",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "flinch",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "FLwCZdF58DeyPcpS",
+    "_key": "!items!FLwCZdF58DeyPcpS",
+    "name": "Body Press",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Avec la DÉF",
+                "attackStat": "def"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PyKNQmVYYDDxeL5J",
+    "_key": "!items!PyKNQmVYYDDxeL5J",
+    "name": "Bombe Aimant",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.O00WEaCeKskK8vY4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "0OG6qacE7JQqxM5a",
+    "_key": "!items!0OG6qacE7JQqxM5a",
+    "name": "Boule Élek",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-max(0,@user.spd-@target.spd)",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "VxO7N8CbFaW3889w",
+    "_key": "!items!VxO7N8CbFaW3889w",
+    "name": "Boutefeu",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:fire"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+            "range": "90",
+            "value": "",
+            "affects": "target",
+            "even": false
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:fire"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.NA1Vn8A2h6JIIUhj",
+            "range": "90",
+            "value": "",
+            "affects": "target",
+            "even": false
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "SahvKAgxHSXkU2rv",
+    "_key": "!items!SahvKAgxHSXkU2rv",
+    "name": "Brave Bird",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qNmmSuKBaM0usZkQ",
+    "_key": "!items!qNmmSuKBaM0usZkQ",
+    "name": "Breackneck Blitz",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kvvdzOdMFvhMbQga",
+    "_key": "!items!kvvdzOdMFvhMbQga",
+    "name": "Brouillard",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "smokescreen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uaOHYAjzdGsqGBJ0",
+    "_key": "!items!uaOHYAjzdGsqGBJ0",
+    "name": "Brume",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "mist"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "rRDYGhi3S5FyQzJD",
+    "_key": "!items!rRDYGhi3S5FyQzJD",
+    "name": "Burning Bulwark",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "burned",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "wOCEsETMOUitqMNf",
+    "_key": "!items!wOCEsETMOUitqMNf",
+    "name": "Caboche-Kaboum",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uabUdNDKH4LCcTZI",
+    "_key": "!items!uabUdNDKH4LCcTZI",
+    "name": "Calcination",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -1,
+            "hpUnit": "tick",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ZUObOjSakgrvkfXJ",
+    "_key": "!items!ZUObOjSakgrvkfXJ",
+    "name": "Camouflage",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "typeChange": "set",
+            "type": "choose"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.77fEVlIy87KrANwC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qRvLgOrsmdXEsBsU",
+    "_key": "!items!qRvLgOrsmdXEsBsU",
+    "name": "Chargeur",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.v3QyNdZYDVwlG2tY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "vLQ09xPUCBX9tbq6",
+    "_key": "!items!vLQ09xPUCBX9tbq6",
+    "name": "Chilly Reception",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvClimNeige01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "VZKr97dAK3WrtSlz",
+    "_key": "!items!VZKr97dAK3WrtSlz",
+    "name": "Comeuppance",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@ask",
+            "hpUnit": "flat",
+            "label": "Dégâts subis depuis la déclaration"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "M9ta8DsMH0IAjxRk",
+    "_key": "!items!M9ta8DsMH0IAjxRk",
+    "name": "Continental Crush",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uQ8GRD9yi4beR4PP",
+    "_key": "!items!uQ8GRD9yi4beR4PP",
+    "name": "Conversion",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "typeChange": "set",
+            "type": "choose"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "DjzWocI8timWVMgG",
+    "_key": "!items!DjzWocI8timWVMgG",
+    "name": "Conversion 2",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "typeChange": "set",
+            "type": "choose"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ipcKQa1ol92iECrl",
+    "_key": "!items!ipcKQa1ol92iECrl",
+    "name": "Corkscrew Crash",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "p0iM1RDltUvk0TPy",
+    "_key": "!items!p0iM1RDltUvk0TPy",
+    "name": "Corrupt",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": -2,
+              "def": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": -2,
+              "spatk": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": -2,
+              "spdef": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": -2,
+              "spd": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": -2,
+              "spatk": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": -2,
+              "spdef": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": -2,
+              "spd": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": -2,
+              "spdef": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": -2,
+              "spd": -2
+            },
+            "choice": "2d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spdef": -2,
+              "spd": -2
+            },
+            "choice": "2d6",
+            "random": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "0KazDGc9T8CETH5f",
+    "_key": "!items!0KazDGc9T8CETH5f",
+    "name": "Coup d'Jus",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "70",
+            "value": "",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "70",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.v3QyNdZYDVwlG2tY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "VifDfSlrUGTQG0vg",
+    "_key": "!items!VifDfSlrUGTQG0vg",
+    "name": "Coup Varia-Type",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "type",
+            "label": "Type de l'objet tenu ?",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "foVUAPgmU09qFHrb",
+    "_key": "!items!foVUAPgmU09qFHrb",
+    "name": "Croc Fatal",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "hpUnit": "current"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Bcv2CeJg9qU1q0Cb",
+    "_key": "!items!Bcv2CeJg9qU1q0Cb",
+    "name": "Croissance",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.ZRme14ZKXtdxknem"
+          }
+        ],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.ZRme14ZKXtdxknem"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 1,
+              "spatk": 1
+            },
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "not": "weather:sunny"
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 2,
+              "spatk": 2
+            },
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              "weather:sunny"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "dPI3rHeZ29iP10x9",
+    "_key": "!items!dPI3rHeZ29iP10x9",
+    "name": "Danse Éveil",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "user-type",
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "pTKgq3wdnW37gx71",
+    "_key": "!items!pTKgq3wdnW37gx71",
+    "name": "Dark Void",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "sleep"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "6CxHDY1wKBeVb26e",
+    "_key": "!items!6CxHDY1wKBeVb26e",
+    "name": "Defensive Charm",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 1
+            },
+            "choice": "La plus basse des deux"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spdef": 1
+            },
+            "choice": "La plus basse des deux"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 1,
+              "spdef": 1
+            },
+            "choice": "La plus basse des deux"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qmduvRZ9fs3R2Mrt",
+    "_key": "!items!qmduvRZ9fs3R2Mrt",
+    "name": "Defog [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "endEnvironment": "weather"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kk0YB27tlJxekFNQ",
+    "_key": "!items!kk0YB27tlJxekFNQ",
+    "name": "Déluge Causti-Toxique",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "7sMVSFGaJax6lWuM",
+    "_key": "!items!7sMVSFGaJax6lWuM",
+    "name": "Dépit",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "JJzbmEnsVa1QCx5V",
+    "_key": "!items!JJzbmEnsVa1QCx5V",
+    "name": "Destruction",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QFCfi7J86ldekgUT",
+    "_key": "!items!QFCfi7J86ldekgUT",
+    "name": "Devastating Drake",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "AVg7omn9VOzv0724",
+    "_key": "!items!AVg7omn9VOzv0724",
+    "name": "Dig",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ActiveEffectLike",
+            "predicate": [],
+            "mode": "add",
+            "phase": "applyAEs",
+            "path": "system.modifiers.capabilities.burrow",
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "tN8mJsaydjHVwmg7",
+    "_key": "!items!tN8mJsaydjHVwmg7",
+    "name": "Dispel",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "clearStages": "all",
+            "cure": [
+              "all"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "5P4ZKecoBzCd8vh5",
+    "_key": "!items!5P4ZKecoBzCd8vh5",
+    "name": "Dive",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ActiveEffectLike",
+            "predicate": [],
+            "mode": "add",
+            "phase": "applyAEs",
+            "path": "system.modifiers.capabilities.swim",
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "5uflMkbQzHKQDVBS",
+    "_key": "!items!5uflMkbQzHKQDVBS",
+    "name": "Double Décharge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "typeChange": "lose",
+            "type": "Electric"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "7Gi57ZcOWjyjhU0A",
+    "_key": "!items!7Gi57ZcOWjyjhU0A",
+    "name": "Double-Edge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XQAbXq62SPrixIKK",
+    "_key": "!items!XQAbXq62SPrixIKK",
+    "name": "Draco-Rage",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "EphemeralEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.IK1rQX84Oel7pChQ",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "EphemeralEffect",
+            "predicate": [],
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.IK1rQX84Oel7pChQ",
+            "affects": "target"
+          },
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "G4qhZQPeTbsEKn1C",
+    "_key": "!items!G4qhZQPeTbsEKn1C",
+    "name": "Dragon Energy",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "15-floor(@user.hpLostPercent/10)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ghDIsYuAYNsFHXVa",
+    "_key": "!items!ghDIsYuAYNsFHXVa",
+    "name": "Drain Life",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Dr7Eh1TGQHwQcreV",
+    "_key": "!items!Dr7Eh1TGQHwQcreV",
+    "name": "Drain Punch",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "8BihXjkV4RVUcbMf",
+    "_key": "!items!8BihXjkV4RVUcbMf",
+    "name": "Draining Kiss",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "hGvLkFzRbc1D0FX0",
+    "_key": "!items!hGvLkFzRbc1D0FX0",
+    "name": "Dream Eater",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "xvlIeKiRq4xU64Xz",
+    "_key": "!items!xvlIeKiRq4xU64Xz",
+    "name": "Dynamax Cannon",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "10+2*@target.mdsUp",
+            "max": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qQGrbuuO6EcG6b7c",
+    "_key": "!items!qQGrbuuO6EcG6b7c",
+    "name": "Earthquake",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.gneJRPErFFv5Kz3g"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "HhQrSZjCBL95D1zV",
+    "_key": "!items!HhQrSZjCBL95D1zV",
+    "name": "Éclair",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "80",
+            "value": "",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "80",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.v3QyNdZYDVwlG2tY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "idhhi7YJRDHnUUMR",
+    "_key": "!items!idhhi7YJRDHnUUMR",
+    "name": "Éclair Fou",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/4",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "gjrrxDeAFMHxQZVd",
+    "_key": "!items!gjrrxDeAFMHxQZVd",
+    "name": "Eerie Spell",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "disabled",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "AZOdMOvyaPYtEXOQ",
+    "_key": "!items!AZOdMOvyaPYtEXOQ",
+    "name": "Effort",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@ask",
+            "hpUnit": "tick",
+            "label": "Nombre de Blessures du lanceur"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "l7sqm6Fyaz6kQL9A",
+    "_key": "!items!l7sqm6Fyaz6kQL9A",
+    "name": "Électacle",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "90",
+            "value": "",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "90",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "L7FUH6KfecCPRKxB",
+    "_key": "!items!L7FUH6KfecCPRKxB",
+    "name": "Empal’Korne",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@target.hp",
+            "hpUnit": "flat",
+            "chance": "30 + @user.level - @target.level"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "3MnTvYAhInGZLcdW",
+    "_key": "!items!3MnTvYAhInGZLcdW",
+    "name": "Encornebois",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Ma0Yb0fLx263208P",
+    "_key": "!items!Ma0Yb0fLx263208P",
+    "name": "Entrave",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "tznEQ6f9wvEo7To4",
+    "_key": "!items!tznEQ6f9wvEo7To4",
+    "name": "Entropic Wasting [CR]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "max(0,1-@target.hp)",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Mmjh1FNVMsGEYklr",
+    "_key": "!items!Mmjh1FNVMsGEYklr",
+    "name": "Éruption",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "15-floor(@user.hpLostPercent/10)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "xAO18rDS7MeuEeKh",
+    "_key": "!items!xAO18rDS7MeuEeKh",
+    "name": "Essorage",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "12-floor(@target.hpLostPercent/10)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "flHTqqQtYzPLBLBg",
+    "_key": "!items!flHTqqQtYzPLBLBg",
+    "name": "Expanding Force",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampPsy001",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uZ5eUCeStPObSEHj",
+    "_key": "!items!uZ5eUCeStPObSEHj",
+    "name": "Explosion",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kUP8Q61AlJVMSbMb",
+    "_key": "!items!kUP8Q61AlJVMSbMb",
+    "name": "Explosion [F&S Playtest]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "BqG5FGEWjcBkx83u",
+    "_key": "!items!BqG5FGEWjcBkx83u",
+    "name": "Fairy Jinx",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": -2
+            },
+            "choice": "Statistique",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": -2
+            },
+            "choice": "Statistique",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": -2
+            },
+            "choice": "Statistique",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spdef": -2
+            },
+            "choice": "Statistique",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": -2
+            },
+            "choice": "Statistique",
+            "random": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "8DDzgAiA10o0y92R",
+    "_key": "!items!8DDzgAiA10o0y92R",
+    "name": "Fairy Lock",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "trapped"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "slowed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "DfuvLNHQ0TBVgPN4",
+    "_key": "!items!DfuvLNHQ0TBVgPN4",
+    "name": "Faux-Chage",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "max(0,1-@target.hp)",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "RjTMjxxZSdIu2xZL",
+    "_key": "!items!RjTMjxxZSdIu2xZL",
+    "name": "Fell Stinger",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 2
+            },
+            "affects": "user",
+            "predicate": [
+              "target:ko"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "eKo8Aq43yTIs1tus",
+    "_key": "!items!eKo8Aq43yTIs1tus",
+    "name": "Feu Envieux",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "burned",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "L0dp4EW2HVwYI8kd",
+    "_key": "!items!L0dp4EW2HVwYI8kd",
+    "name": "Final Gambit",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp",
+            "hpUnit": "flat"
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "FewUYoJG43VJnop2",
+    "_key": "!items!FewUYoJG43VJnop2",
+    "name": "First Impression",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "flinch",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "MzIkDdU7OvL0zkBW",
+    "_key": "!items!MzIkDdU7OvL0zkBW",
+    "name": "Fission Burst",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "YSxU9QCnB3OBqtgh",
+    "_key": "!items!YSxU9QCnB3OBqtgh",
+    "name": "Fissure",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@target.hp",
+            "hpUnit": "flat",
+            "chance": "30 + @user.level - @target.level"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.gneJRPErFFv5Kz3g"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "jP4gj54mNm9WVCYn",
+    "_key": "!items!jP4gj54mNm9WVCYn",
+    "name": "Flamme Croix",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:contexte",
+            "toggleable": true,
+            "label": "BDD 13 (au lieu de 10) — Flamme Croix a été utilisée ce tour-ci ou au tour précédent"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-contexte",
+            "label": "BDD 13",
+            "predicate": [
+              "move:bdd:contexte"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "YKgO82Ma9kKBf4xk",
+    "_key": "!items!YKgO82Ma9kKBf4xk",
+    "name": "Flamme Ultime",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "typeChange": "lose",
+            "type": "Fire"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "joekwsOGEcyJt9BB",
+    "_key": "!items!joekwsOGEcyJt9BB",
+    "name": "Flash",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.v4OOr4KlIO0DKw5r"
+          }
+        ],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.v4OOr4KlIO0DKw5r"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "precision": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "zPCkyhq4uUs9FnXd",
+    "_key": "!items!zPCkyhq4uUs9FnXd",
+    "name": "Floral Healing",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 66,
+            "predicate": [
+              "terrain:grassy"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "predicate": [
+              {
+                "not": "terrain:grassy"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "RbJl3olTkx9gV3Jy",
+    "_key": "!items!RbJl3olTkx9gV3Jy",
+    "name": "Flower Shield",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 2
+            },
+            "predicate": [
+              "target:types:grass"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "TA3fevwvHn8PJHEI",
+    "_key": "!items!TA3fevwvHn8PJHEI",
+    "name": "Fly",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ActiveEffectLike",
+            "predicate": [],
+            "mode": "add",
+            "phase": "applyAEs",
+            "path": "system.modifiers.capabilities.sky",
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "CQtEgSitXIFDpydm",
+    "_key": "!items!CQtEgSitXIFDpydm",
+    "name": "Flying Press",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Combat",
+                "type": "Fighting"
+              },
+              {
+                "label": "Vol",
+                "type": "Flying"
+              }
+            ],
+            "label": "Quel Type ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "eDoJBVQq7jDkuMp7",
+    "_key": "!items!eDoJBVQq7jDkuMp7",
+    "name": "Fouet Lianes",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ckL9G6vvS6TUl57i",
+    "_key": "!items!ckL9G6vvS6TUl57i",
+    "name": "Foul Play",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Avec l'ATQ de la cible",
+                "attackStat": "target:atk"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "jtmrf8Dol8bkamvO",
+    "_key": "!items!jtmrf8Dol8bkamvO",
+    "name": "Frappe Atlas",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.level",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "sMByqeVz0Wq8Ybby",
+    "_key": "!items!sMByqeVz0Wq8Ybby",
+    "name": "Frustration",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "6+2*@ask",
+            "max": 12,
+            "label": "Nombre de fois touché depuis la fin de son dernier tour"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "6kuhizFCS1FujdDi",
+    "_key": "!items!6kuhizFCS1FujdDi",
+    "name": "Frustration [F&S Playtest]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "10-@user.loyalty"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "tkATQl42vxqWDfjd",
+    "_key": "!items!tkATQl42vxqWDfjd",
+    "name": "Frustration+",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "2*@ask",
+            "max": 12,
+            "label": "Pokémon non K.O. avec Weary"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "B2GvG1iCkwKFX02n",
+    "_key": "!items!B2GvG1iCkwKFX02n",
+    "name": "Fulgurayon",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": 1
+            },
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "KqLVnz96kGfAWYtg",
+    "_key": "!items!KqLVnz96kGfAWYtg",
+    "name": "Fulmifer",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@ask",
+            "hpUnit": "flat",
+            "label": "Dégâts directs subis depuis le début de la manche"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "NDaELrAqYhhYIDtR",
+    "_key": "!items!NDaELrAqYhhYIDtR",
+    "name": "G-Max Befuddle",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "poisoned"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "paralysis"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "sleep"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "SFmZhpOIMDavCi6D",
+    "_key": "!items!SFmZhpOIMDavCi6D",
+    "name": "G-Max Depletion",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "2uQV2AXsAUnaxbDO",
+    "_key": "!items!2uQV2AXsAUnaxbDO",
+    "name": "G-Max Finale",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 2,
+            "hpUnit": "tick",
+            "affects": "user",
+            "on": "use",
+            "tempHp": 2,
+            "tempHpUnit": "tick"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "yGs5kulOeY5C5uu3",
+    "_key": "!items!yGs5kulOeY5C5uu3",
+    "name": "G-Max Gravitas",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvZoneGravit1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "bPTaPFC6ptkQPeJ1",
+    "_key": "!items!bPTaPFC6ptkQPeJ1",
+    "name": "G-Max Replenish",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "tempHp": 2,
+            "tempHpUnit": "tick"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "nU18EwUPSjDox8uj",
+    "_key": "!items!nU18EwUPSjDox8uj",
+    "name": "G-Max Resonance",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "aurora-veil"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Hh2NMG3rG9cpzb9H",
+    "_key": "!items!Hh2NMG3rG9cpzb9H",
+    "name": "G-Max Smite",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "confused"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "stuck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PbgJk2qb0fzY4qKE",
+    "_key": "!items!PbgJk2qb0fzY4qKE",
+    "name": "G-Max Steelsurge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "rock-trap",
+            "hazardCount": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "nB5iu7C9PavX9YYR",
+    "_key": "!items!nB5iu7C9PavX9YYR",
+    "name": "G-Max Stonesurge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "rock-trap",
+            "hazardCount": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "RcBZ1aZTOfSP0JrD",
+    "_key": "!items!RcBZ1aZTOfSP0JrD",
+    "name": "G-Max Stun Shock",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "poisoned"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "paralysis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "2HGj8woIybpHY9KS",
+    "_key": "!items!2HGj8woIybpHY9KS",
+    "name": "G-Max Wind Rage",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "endEnvironment": "weather"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "x2qjM7e0qtI08oBl",
+    "_key": "!items!x2qjM7e0qtI08oBl",
+    "name": "Genesis Shackles",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "slowed"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "trapped"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "o6wife5VrFBFZDkn",
+    "_key": "!items!o6wife5VrFBFZDkn",
+    "name": "Genesis Supernova",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampPsy001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "mGvVlposKAYCa15m",
+    "_key": "!items!mGvVlposKAYCa15m",
+    "name": "Giga-Sangsue",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "KQPkuhqygFNFZAZg",
+    "_key": "!items!KQPkuhqygFNFZAZg",
+    "name": "Gigavolt Havoc",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Gzp2WLwXl00fkJ2a",
+    "_key": "!items!Gzp2WLwXl00fkJ2a",
+    "name": "Gliss’Herbe",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampHerb01",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ltef9Qa7iTb0LMow",
+    "_key": "!items!ltef9Qa7iTb0LMow",
+    "name": "Griffe Funeste",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "poisoned",
+            "range": 70,
+            "choice": "1d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "status": "paralysis",
+            "range": 70,
+            "choice": "1d6",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "status": "fear",
+            "range": 70,
+            "choice": "1d6",
+            "random": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "NLKKuA9UYvXTh1ug",
+    "_key": "!items!NLKKuA9UYvXTh1ug",
+    "name": "Guardian of Alola",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -75,
+            "hpUnit": "current"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "S2QaHHvWM8VKI4ZU",
+    "_key": "!items!S2QaHHvWM8VKI4ZU",
+    "name": "Guillotine",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@target.hp",
+            "hpUnit": "flat",
+            "chance": "30 + @user.level - @target.level"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "jn8ej4sQ6o2PuUJx",
+    "_key": "!items!jn8ej4sQ6o2PuUJx",
+    "name": "Gyroballe",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-max(0,@target.spd-@user.spd)",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "VLm7zzseLy7ohyEh",
+    "_key": "!items!VLm7zzseLy7ohyEh",
+    "name": "Half-Life",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "hpUnit": "current"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "xOwF6QzLLB5POWAK",
+    "_key": "!items!xOwF6QzLLB5POWAK",
+    "name": "Haze",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "clearStages": "all"
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "clearStages": "all"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "IeLVMhoSWyAuznBv",
+    "_key": "!items!IeLVMhoSWyAuznBv",
+    "name": "Head Smash",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "c68ct6JUUpPfIe1J",
+    "_key": "!items!c68ct6JUUpPfIe1J",
+    "name": "Headlong Rush",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": -1,
+              "spdef": -1
+            },
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "v8vXs3oV4YimX2AZ",
+    "_key": "!items!v8vXs3oV4YimX2AZ",
+    "name": "Heal Bell",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "persistent"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "KSxmShLI0Gh8slev",
+    "_key": "!items!KSxmShLI0Gh8slev",
+    "name": "Heal Order",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "nqcLxXATvTYyFTCs",
+    "_key": "!items!nqcLxXATvTYyFTCs",
+    "name": "Heal Pulse",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "MDyKPjGyVmPQz2Fm",
+    "_key": "!items!MDyKPjGyVmPQz2Fm",
+    "name": "Healing Wish",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 100,
+            "cure": [
+              "all"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "y6M9QbXfZQV59puS",
+    "_key": "!items!y6M9QbXfZQV59puS",
+    "name": "Herblast",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QyDgi8hL1jQLLhld",
+    "_key": "!items!QyDgi8hL1jQLLhld",
+    "name": "Hidden Power",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "type",
+            "label": "Type tiré au sort (1d20)",
+            "remember": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "3UQ4JHBBipOJg72d",
+    "_key": "!items!3UQ4JHBBipOJg72d",
+    "name": "High Jump Kick",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -25,
+            "on": "miss",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "T6SNXR2DfM41dAF9",
+    "_key": "!items!T6SNXR2DfM41dAF9",
+    "name": "Hold Hands",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "tempHp": 3,
+            "tempHpUnit": "tick"
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "tempHp": 3,
+            "tempHpUnit": "tick"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Lrp6HuVSBm9YBtPh",
+    "_key": "!items!Lrp6HuVSBm9YBtPh",
+    "name": "Hug",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "COoxWe9Dls2woRk8",
+    "_key": "!items!COoxWe9Dls2woRk8",
+    "name": "Hydro Steam",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Soleil : BDD 12",
+                "damageBase": 12,
+                "predicate": [
+                  "weather:sunny"
+                ]
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "gzoemLPnSliRsEyv",
+    "_key": "!items!gzoemLPnSliRsEyv",
+    "name": "Hydro Vortex",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PFaCa35ZgPNe15DY",
+    "_key": "!items!PFaCa35ZgPNe15DY",
+    "name": "Hyperspace Fury",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": -1
+            },
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PljheBBLgIqBu5GY",
+    "_key": "!items!PljheBBLgIqBu5GY",
+    "name": "Ice Spinner",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "endEnvironment": "field"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "0aRQSkvDsrJ7ZUhx",
+    "_key": "!items!0aRQSkvDsrJ7ZUhx",
+    "name": "Inferno Overdrive",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "EtMJxpeRejyIoJXV",
+    "_key": "!items!EtMJxpeRejyIoJXV",
+    "name": "Inspire",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 2
+            },
+            "choice": "Quelle statistique ?"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 2
+            },
+            "choice": "Quelle statistique ?"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": 2
+            },
+            "choice": "Quelle statistique ?"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spdef": 2
+            },
+            "choice": "Quelle statistique ?"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": 2
+            },
+            "choice": "Quelle statistique ?"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "precision": 2
+            },
+            "choice": "Quelle statistique ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Zi3FxQffHkS00SRL",
+    "_key": "!items!Zi3FxQffHkS00SRL",
+    "name": "Jugement",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "type",
+            "label": "De quel Type ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "X5S085dhT6JG9Top",
+    "_key": "!items!X5S085dhT6JG9Top",
+    "name": "Jump Kick",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -25,
+            "on": "miss",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "9hLYoVcrTZHP4lg4",
+    "_key": "!items!9hLYoVcrTZHP4lg4",
+    "name": "Kokiyarme",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:poison"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.299X6pActAV8ITz7",
+            "range": "80",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "gte": [
+                "{actor|system.stats.atk.total}",
+                "{actor|system.stats.spatk.total}"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-damage",
+            "value": "@actor.system.stats.atk.total - @actor.system.stats.spatk.total"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:poison"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.299X6pActAV8ITz7",
+            "range": "80",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "FlatModifier",
+            "predicate": {
+              "gte": [
+                "{actor|system.stats.atk.total}",
+                "{actor|system.stats.spatk.total}"
+              ]
+            },
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-damage",
+            "value": "@actor.system.stats.atk.total - @actor.system.stats.spatk.total"
+          },
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Avec la meilleure ATQ",
+                "attackStat": "highest"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "3U2zGFwFkqRHlIMq",
+    "_key": "!items!3U2zGFwFkqRHlIMq",
+    "name": "Lame en Peine",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "WbalFtt8gIJ4VTUq",
+    "_key": "!items!WbalFtt8gIJ4VTUq",
+    "name": "Land's Wrath",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.gneJRPErFFv5Kz3g"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "xe1I5wGhlScXmUBj",
+    "_key": "!items!xe1I5wGhlScXmUBj",
+    "name": "Laser Pulse",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Feu",
+                "type": "Fire"
+              },
+              {
+                "label": "Glace",
+                "type": "Ice"
+              },
+              {
+                "label": "Électrik",
+                "type": "Electric"
+              }
+            ],
+            "random": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "jwGAWj2BOOFkAqIi",
+    "_key": "!items!jwGAWj2BOOFkAqIi",
+    "name": "Last Respects",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "5+4*@ask",
+            "max": 25,
+            "label": "Alliés K.O. dans l'équipe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "IqR2d6OPYZMNbYYl",
+    "_key": "!items!IqR2d6OPYZMNbYYl",
+    "name": "Leech Life",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "mXQ81wk2OhYjqpjx",
+    "_key": "!items!mXQ81wk2OhYjqpjx",
+    "name": "Life Dew",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "L0bIqzozC7ec4O3T",
+    "_key": "!items!L0bIqzozC7ec4O3T",
+    "name": "Light of Ruin",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/2",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "hwvJGhwdnp1n7VAE",
+    "_key": "!items!hwvJGhwdnp1n7VAE",
+    "name": "Light That Burns The Sky",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "UMrn1csxFsoMatFC",
+    "_key": "!items!UMrn1csxFsoMatFC",
+    "name": "Lilliputh.",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.fMjX7EV6NN5Iu5a5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "dOMKjZx7flfPZTtV",
+    "_key": "!items!dOMKjZx7flfPZTtV",
+    "name": "Low Kick",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "2*@target.weight"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Zp4K6bBn1nKPGlYZ",
+    "_key": "!items!Zp4K6bBn1nKPGlYZ",
+    "name": "Lunar Blessing",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "cure": [
+              "all"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "lOXkHZxzBuguOE5D",
+    "_key": "!items!lOXkHZxzBuguOE5D",
+    "name": "Lunar Dance",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 100,
+            "cure": [
+              "all"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knt0OMiu43zyVNL4",
+    "_key": "!items!knt0OMiu43zyVNL4",
+    "name": "Magic Powder",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "typeChange": "add",
+            "type": "Psychic",
+            "rounds": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "TvQ1jJr71rELMuTc",
+    "_key": "!items!TvQ1jJr71rELMuTc",
+    "name": "Magné-Contrôle",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 1,
+              "spdef": 1
+            },
+            "choice": "+1 ou -1 ?"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": -1,
+              "spdef": -1
+            },
+            "choice": "+1 ou -1 ?"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.O00WEaCeKskK8vY4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Rgd3Ev4mWj8aldu1",
+    "_key": "!items!Rgd3Ev4mWj8aldu1",
+    "name": "Magnitude",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "5+1d6"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.gneJRPErFFv5Kz3g"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "tx9xc6m8Z6bTqBcv",
+    "_key": "!items!tx9xc6m8Z6bTqBcv",
+    "name": "Maléfice Sylvain",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "typeChange": "add",
+            "type": "Grass",
+            "rounds": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "KpVwW9htBLemeOUW",
+    "_key": "!items!KpVwW9htBLemeOUW",
+    "name": "Max Flare",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvClimSoleil1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "JLdFWKl3pC3wVfrY",
+    "_key": "!items!JLdFWKl3pC3wVfrY",
+    "name": "Max Geyser",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvClimPluie01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qr4KlUjcvrFdScPt",
+    "_key": "!items!qr4KlUjcvrFdScPt",
+    "name": "Max Hailstorm",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvClimNeige01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "lIwYU1hqCPrX5zoL",
+    "_key": "!items!lIwYU1hqCPrX5zoL",
+    "name": "Max Lightning",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampElec01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ycYkRXu14KK2j9rZ",
+    "_key": "!items!ycYkRXu14KK2j9rZ",
+    "name": "Max Mindstorm",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampPsy001"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "RgdTyKyjjMdmsTMx",
+    "_key": "!items!RgdTyKyjjMdmsTMx",
+    "name": "Max Overgrowth",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampHerb01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "atMYeO9JzM3FPlJl",
+    "_key": "!items!atMYeO9JzM3FPlJl",
+    "name": "Max Starfall",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampBrum01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Fhb8C4BZrU4XH5ov",
+    "_key": "!items!Fhb8C4BZrU4XH5ov",
+    "name": "Medusa Ray",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "typeChange": "add",
+            "type": "Rock",
+            "rounds": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "9PVNtUbbwbRhZimy",
+    "_key": "!items!9PVNtUbbwbRhZimy",
+    "name": "Méga-Sangsue",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "hkz8RFVaUpDgYUKX",
+    "_key": "!items!hkz8RFVaUpDgYUKX",
+    "name": "Meltdown",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ofec7MWJjs5NFO9o",
+    "_key": "!items!ofec7MWJjs5NFO9o",
+    "name": "Métalaser",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "593WmN3YwcZ6vFs1",
+    "_key": "!items!593WmN3YwcZ6vFs1",
+    "name": "Milk Drink",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "70ikTYAJeGbsEN9K",
+    "_key": "!items!70ikTYAJeGbsEN9K",
+    "name": "Mirror Coat",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-2*@ask",
+            "hpUnit": "flat",
+            "label": "PV perdus à cause de l'attaque Spéciale"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "1Hbxuturhuv6k2wH",
+    "_key": "!items!1Hbxuturhuv6k2wH",
+    "name": "Misty Explosion",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampBrum01",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "gBjvziKyEyb7Jsnd",
+    "_key": "!items!gBjvziKyEyb7Jsnd",
+    "name": "Monte-Tension",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "uuid": "Compendium.pe.effects.Item.peEnvChampElec01",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qFDz0KwVYiC2MUFC",
+    "_key": "!items!qFDz0KwVYiC2MUFC",
+    "name": "Moonlight",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 66,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              "weather:sunny"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "or": [
+                  "weather:rainy",
+                  "weather:sandstorm",
+                  "weather:snowstorm"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "not": "weather:sunny"
+              },
+              {
+                "not": "weather:rainy"
+              },
+              {
+                "not": "weather:sandstorm"
+              },
+              {
+                "not": "weather:snowstorm"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "zUrh8yq6xkj8Ja3N",
+    "_key": "!items!zUrh8yq6xkj8Ja3N",
+    "name": "Morning Sun",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 66,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              "weather:sunny"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "or": [
+                  "weather:rainy",
+                  "weather:sandstorm",
+                  "weather:snowstorm"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "not": "weather:sunny"
+              },
+              {
+                "not": "weather:rainy"
+              },
+              {
+                "not": "weather:sandstorm"
+              },
+              {
+                "not": "weather:snowstorm"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "weEc5wlOZ5H7Tguh",
+    "_key": "!items!weEc5wlOZ5H7Tguh",
+    "name": "Mur Lumière",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "light-screen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "EigCDhohqYBr9X4G",
+    "_key": "!items!EigCDhohqYBr9X4G",
+    "name": "Mystical Power",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 1
+            },
+            "affects": "user",
+            "choice": "Votre statistique la plus haute"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 1
+            },
+            "affects": "user",
+            "choice": "Votre statistique la plus haute"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": 1
+            },
+            "affects": "user",
+            "choice": "Votre statistique la plus haute"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spdef": 1
+            },
+            "affects": "user",
+            "choice": "Votre statistique la plus haute"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": 1
+            },
+            "affects": "user",
+            "choice": "Votre statistique la plus haute"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "rkPaIX8nSuJmwQiC",
+    "_key": "!items!rkPaIX8nSuJmwQiC",
+    "name": "Natural Gift",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "type",
+            "label": "Type donné par la Baie ?"
+          },
+          {
+            "key": "MoveDamageBase",
+            "value": "@ask",
+            "label": "Base de Dégâts de la Baie"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QyiGaFwDJpjHdfnE",
+    "_key": "!items!QyiGaFwDJpjHdfnE",
+    "name": "Nature's Madness",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "hpUnit": "current"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qdo0BjH3z24bbnKM",
+    "_key": "!items!qdo0BjH3z24bbnKM",
+    "name": "Neverending Nightmare",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "l0VYJRDN4GADxkX2",
+    "_key": "!items!l0VYJRDN4GADxkX2",
+    "name": "Night Shade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.level",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "jh2qDsk9mirEzqvu",
+    "_key": "!items!jh2qDsk9mirEzqvu",
+    "name": "Nœud Herbe",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "2*@target.weight"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "0cYJPqDz5G2q3oLW",
+    "_key": "!items!0cYJPqDz5G2q3oLW",
+    "name": "Oblivion Wing",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 100,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "fYCIYwP3rgO9UDcX",
+    "_key": "!items!fYCIYwP3rgO9UDcX",
+    "name": "Offensive Charm",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 1
+            },
+            "choice": "ATQ ou ATQ SPÉ ?"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": 1
+            },
+            "choice": "ATQ ou ATQ SPÉ ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "rW6YqKNIilq1npZJ",
+    "_key": "!items!rW6YqKNIilq1npZJ",
+    "name": "Ondes Étranges",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "affects": "target",
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.x7UpUaDg110bXO0g",
+            "range": "1",
+            "value": ""
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "affects": "target",
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.x7UpUaDg110bXO0g",
+            "range": "1",
+            "value": ""
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.h9ZPDMNiqGTivW2f"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Q4vyTj8ohPd0IVak",
+    "_key": "!items!Q4vyTj8ohPd0IVak",
+    "name": "Order Up",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": 1
+            },
+            "affects": "user",
+            "choice": "Résultat du d3 (avec Nigirigon en bouche)"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "def": 1
+            },
+            "affects": "user",
+            "choice": "Résultat du d3 (avec Nigirigon en bouche)"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": 1
+            },
+            "affects": "user",
+            "choice": "Résultat du d3 (avec Nigirigon en bouche)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "DO1UIDQKBBUxPcTj",
+    "_key": "!items!DO1UIDQKBBUxPcTj",
+    "name": "Pain Split",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "(@user.hp-@target.hp)/4",
+            "hpUnit": "flat"
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "(@target.hp-@user.hp)/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "auckyPDvFlAeuhKr",
+    "_key": "!items!auckyPDvFlAeuhKr",
+    "name": "Parabocharge",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "3vdmhkXenPgplUwb",
+    "_key": "!items!3vdmhkXenPgplUwb",
+    "name": "Patience",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@ask",
+            "hpUnit": "flat",
+            "label": "Dégâts subis depuis la déclaration"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "sMsXqrBHIIsjAyh0",
+    "_key": "!items!sMsXqrBHIIsjAyh0",
+    "name": "Peignée",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kVqbY3ciBTeqHLxU",
+    "_key": "!items!kVqbY3ciBTeqHLxU",
+    "name": "Perish Song",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "Requiem 3 sur chaque cible et sur le lanceur : -1 au début de leur tour, K.O. à 0."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QSdcq7oLI22cO3NI",
+    "_key": "!items!QSdcq7oLI22cO3NI",
+    "name": "Photon Geyser",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Avec la meilleure ATQ",
+                "attackStat": "highest"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "FvTnYPJPje5PF7sJ",
+    "_key": "!items!FvTnYPJPje5PF7sJ",
+    "name": "Pico-Défense",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -1,
+            "hpUnit": "tick",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XklsarNBfkknbU8O",
+    "_key": "!items!XklsarNBfkknbU8O",
+    "name": "Piège de Roc",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "rock-trap",
+            "hazardCount": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "rYLmG0KWrwYOCkmR",
+    "_key": "!items!rYLmG0KWrwYOCkmR",
+    "name": "Pistolet à O",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.ut911FJQTWb21u98"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "GFnHPgKrM7fZd7LX",
+    "_key": "!items!GFnHPgKrM7fZd7LX",
+    "name": "Pollen Puff",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Attaquer"
+              },
+              {
+                "label": "Soigner un allié (1/scène)",
+                "damageBase": "--",
+                "category": "Status"
+              }
+            ],
+            "slug": "usage",
+            "label": "Attaque ou soin ?"
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "predicate": [
+              "move:variant:usage:soigner-un-allie-1-scene"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Y4a0mYc5kRDAzG1Y",
+    "_key": "!items!Y4a0mYc5kRDAzG1Y",
+    "name": "Poltergeist",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -1,
+            "hpUnit": "tick",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ogm2T1VniTYBKa6h",
+    "_key": "!items!ogm2T1VniTYBKa6h",
+    "name": "Possession",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Avec l'ATQ de la cible",
+                "attackStat": "target:atk"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "l4TzdGjtPZHycF5b",
+    "_key": "!items!l4TzdGjtPZHycF5b",
+    "name": "Powder Snow",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:ice"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.7F4dkJoDuD7wNcEK",
+            "range": "90",
+            "value": "",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:ice"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.7F4dkJoDuD7wNcEK",
+            "range": "90",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.O0LMo4PRnTk008ds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "6tEUiL2W8EBFwkEU",
+    "_key": "!items!6tEUiL2W8EBFwkEU",
+    "name": "Power Whip",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "94z8W0FoKrzOGZFS",
+    "_key": "!items!94z8W0FoKrzOGZFS",
+    "name": "Present",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "2*1d6"
+          },
+          {
+            "key": "MoveEffect",
+            "note": "Si le 1d6 a donné 1 : pas de dégâts, la cible récupère 20 PV."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "zDwVpqzROx6ATlaW",
+    "_key": "!items!zDwVpqzROx6ATlaW",
+    "name": "Presse",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "12-floor(@target.hpLostPercent/10)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "xIqfPGAh5sFKgaoE",
+    "_key": "!items!xIqfPGAh5sFKgaoE",
+    "name": "Prism Beam",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "user-type",
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "eDFWwKCjaJ7vNNbJ",
+    "_key": "!items!eDFWwKCjaJ7vNNbJ",
+    "name": "Protection",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "reflect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "cpRMxzdrs7dfFuC4",
+    "_key": "!items!cpRMxzdrs7dfFuC4",
+    "name": "Psyshock",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Contre la DÉF",
+                "defenseStat": "def"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "R099eAx5wWZUmY98",
+    "_key": "!items!R099eAx5wWZUmY98",
+    "name": "Psystrike",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Contre la DÉF",
+                "defenseStat": "def"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "EIPvcavZN9cZIXET",
+    "_key": "!items!EIPvcavZN9cZIXET",
+    "name": "Punishment",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "6+@target.mdsUp",
+            "max": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ZrK6brsGu1ycega5",
+    "_key": "!items!ZrK6brsGu1ycega5",
+    "name": "Purification",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "all"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "@ask",
+            "affects": "user",
+            "hpUnit": "tick",
+            "label": "Nombre de statuts retirés"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "2ky0KrGcz81tQ5X3",
+    "_key": "!items!2ky0KrGcz81tQ5X3",
+    "name": "Racines",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "roots",
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "fM5WQyilyABYub1f",
+    "_key": "!items!fM5WQyilyABYub1f",
+    "name": "Rage Powder",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "rage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qJILuzcs4SDgylfD",
+    "_key": "!items!qJILuzcs4SDgylfD",
+    "name": "Recover",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "5mzwk50c5ER1CUn9",
+    "_key": "!items!5mzwk50c5ER1CUn9",
+    "name": "Refresh",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "cure": [
+              "poisoned",
+              "badly-poisoned",
+              "burned",
+              "paralysis"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "srUwReOeuVGAPTa5",
+    "_key": "!items!srUwReOeuVGAPTa5",
+    "name": "Relâche",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "8*@ask",
+            "max": 24,
+            "label": "Compteurs de Stockage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Jr3ejdYJ7HorLE3M",
+    "_key": "!items!Jr3ejdYJ7HorLE3M",
+    "name": "Rending Spell",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -1,
+            "hpUnit": "tick",
+            "range": 75
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "P0JIeR4lnilvg7K8",
+    "_key": "!items!P0JIeR4lnilvg7K8",
+    "name": "Rest",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hp": 100,
+            "cure": [
+              "all"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "status": "sleep",
+            "on": "use",
+            "affects": "user",
+            "ignoreImmunity": true,
+            "note": "Se réveille à la fin de son tour, dans 2 manches."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "eRjK7eB733bE0D8o",
+    "_key": "!items!eRjK7eB733bE0D8o",
+    "name": "Retour",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "4+2*@ask",
+            "max": 12,
+            "label": "Nombre d’alliés ayant touché la cible depuis son dernier tour"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "wjtTPASd1lwZrmVX",
+    "_key": "!items!wjtTPASd1lwZrmVX",
+    "name": "Retrograde",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "clearStages": "all"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "w0lctNQkFwoMHqE1",
+    "_key": "!items!w0lctNQkFwoMHqE1",
+    "name": "Return [F&S Playtest]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "5+@user.loyalty"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ZfiKeomwzV8LtjDx",
+    "_key": "!items!ZfiKeomwzV8LtjDx",
+    "name": "Return+",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "2*@ask",
+            "max": 12,
+            "label": "Pokémon non K.O. avec Spirit"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ekstCWqmGpJSMLj1",
+    "_key": "!items!ekstCWqmGpJSMLj1",
+    "name": "Reversal",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "7+@ask",
+            "label": "Nombre de Blessures du lanceur"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Salty16LnyDcDddD",
+    "_key": "!items!Salty16LnyDcDddD",
+    "name": "Revival Blessing",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "@target.hpMax/2-@target.hp",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QtP0f7jbB5JpbHQu",
+    "_key": "!items!QtP0f7jbB5JpbHQu",
+    "name": "Rock Blast",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.M4cCdF20AGXHoFm7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uJIYs5b22o0rRX9s",
+    "_key": "!items!uJIYs5b22o0rRX9s",
+    "name": "Rock Wrecker",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.M4cCdF20AGXHoFm7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ytI4ym6JnQcVWGkM",
+    "_key": "!items!ytI4ym6JnQcVWGkM",
+    "name": "Roost",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user"
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "typeChange": "lose",
+            "type": "Flying",
+            "rounds": 1,
+            "predicate": [
+              "self:types:flying"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "GgdkAr3gDO6snP7r",
+    "_key": "!items!GgdkAr3gDO6snP7r",
+    "name": "Round",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "6+2*@ask",
+            "max": 12,
+            "label": "Autres utilisations de Chant Canon durant cette manche"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "WW47bPwUK1T7ti2d",
+    "_key": "!items!WW47bPwUK1T7ti2d",
+    "name": "Ruination",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "DkpT2ACVxH31hpo0",
+    "_key": "!items!DkpT2ACVxH31hpo0",
+    "name": "Rune Protect",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "rune-protect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "2fiXsBEXygM2MBgd",
+    "_key": "!items!2fiXsBEXygM2MBgd",
+    "name": "Savage Spinout",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "TH0lONdwoX3AjbPB",
+    "_key": "!items!TH0lONdwoX3AjbPB",
+    "name": "Searing Sunraze Smash",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "S0yow0ihIKbTGITY",
+    "_key": "!items!S0yow0ihIKbTGITY",
+    "name": "Secret Force",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Contre la DÉF",
+                "defenseStat": "def"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "pRAzp014mfFqRvKP",
+    "_key": "!items!pRAzp014mfFqRvKP",
+    "name": "Secret Sword",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Contre la DÉF",
+                "defenseStat": "def"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kxvFjyRtAzf99FIX",
+    "_key": "!items!kxvFjyRtAzf99FIX",
+    "name": "Sécrétion",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": -1
+            }
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XUMiKMGq7ROjfe9T",
+    "_key": "!items!XUMiKMGq7ROjfe9T",
+    "name": "Self-Destruct [F&S Playtest]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.hp-@user.hpMax/2",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "oSAdD4Q16nTId44h",
+    "_key": "!items!oSAdD4Q16nTId44h",
+    "name": "Selve Salvatrice",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "cure": [
+              "all"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "on": "use",
+            "affects": "user",
+            "cure": [
+              "all"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "J9Ov9mNZIFoUXm4m",
+    "_key": "!items!J9Ov9mNZIFoUXm4m",
+    "name": "Shadow Blast",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:crit:even",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "jNuZznhN6F3R36Me",
+    "_key": "!items!jNuZznhN6F3R36Me",
+    "name": "Shadow End",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "affects": "user",
+            "hpUnit": "current"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XPsTpx9TE3B3cyBh",
+    "_key": "!items!XPsTpx9TE3B3cyBh",
+    "name": "Shadow Half",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "hpUnit": "current"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "vjdd7pZpSg65GWJA",
+    "_key": "!items!vjdd7pZpSg65GWJA",
+    "name": "Shadow Lift",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "slowed"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "vulnerable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "g19b3alAuzMQr7Qs",
+    "_key": "!items!g19b3alAuzMQr7Qs",
+    "name": "Shadow Rush",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-crit-range",
+            "value": 10
+          }
+        ],
+        "set": [
+          {
+            "key": "FlatModifier",
+            "predicate": [],
+            "hideIfDisabled": false,
+            "selectors": "{item|id}-crit-range",
+            "value": 10
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/4",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "dwcRQgIBszpHjNpE",
+    "_key": "!items!dwcRQgIBszpHjNpE",
+    "name": "Shadow Shave",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "max(0,1-@target.hp)",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "teuroDno8HeBaqGD",
+    "_key": "!items!teuroDno8HeBaqGD",
+    "name": "Shadow Shed",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "clearStages": "all"
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "clearStages": "all"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Ffhgw9zm0AXHVFRF",
+    "_key": "!items!Ffhgw9zm0AXHVFRF",
+    "name": "Shattered Psyche",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "x1ZhU6upBIxfRmvy",
+    "_key": "!items!x1ZhU6upBIxfRmvy",
+    "name": "Shed Tail",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "on": "use",
+            "affects": "user"
+          },
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "note": "Le remplaçant arrive avec un Clonage (1/4 des PV max du lanceur + 1)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "enDcfNIF6u9ZPOkV",
+    "_key": "!items!enDcfNIF6u9ZPOkV",
+    "name": "Sheer Cold",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@target.hp",
+            "hpUnit": "flat",
+            "chance": "30 + @user.level - @target.level"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.O0LMo4PRnTk008ds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "pm2EKE895nk1HcXR",
+    "_key": "!items!pm2EKE895nk1HcXR",
+    "name": "Shield Bash",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Avec la DÉF",
+                "attackStat": "def"
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "GQ77dajKVTZN6OTQ",
+    "_key": "!items!GQ77dajKVTZN6OTQ",
+    "name": "Shore Up",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 66,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              "weather:sandstorm"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "or": [
+                  "weather:rainy",
+                  "weather:sunny",
+                  "weather:snowstorm"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "not": "weather:sunny"
+              },
+              {
+                "not": "weather:rainy"
+              },
+              {
+                "not": "weather:sandstorm"
+              },
+              {
+                "not": "weather:snowstorm"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "hP6wlI0unApyOP9E",
+    "_key": "!items!hP6wlI0unApyOP9E",
+    "name": "Slack Off",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PAuP48f24pXrdEft",
+    "_key": "!items!PAuP48f24pXrdEft",
+    "name": "Smelling Salts",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-paralysee",
+            "toggleable": true,
+            "label": "BDD 14 (au lieu de 7) — la cible est Paralysée (la Paralysie est guérie)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-smelling-salts",
+            "label": "BDD 14",
+            "predicate": [
+              "move:bdd:cible-paralysee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          }
+        ],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-paralysee",
+            "toggleable": true,
+            "label": "BDD 14 (au lieu de 7) — la cible est Paralysée (la Paralysie est guérie)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-smelling-salts",
+            "label": "BDD 14",
+            "predicate": [
+              "move:bdd:cible-paralysee"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 7
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "paralysis"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "sKWmTZ2uB6fKrhmo",
+    "_key": "!items!sKWmTZ2uB6fKrhmo",
+    "name": "Soak",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "typeChange": "add",
+            "type": "Water",
+            "rounds": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kJK4H8XRW4Yk4c1J",
+    "_key": "!items!kJK4H8XRW4Yk4c1J",
+    "name": "Soft-Boiled",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Oa9NuYFi7yvPQTIO",
+    "_key": "!items!Oa9NuYFi7yvPQTIO",
+    "name": "Solar Beam",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Climat défavorable : BDD 6",
+                "damageBase": 6,
+                "predicate": [
+                  {
+                    "or": [
+                      "weather:rainy",
+                      "weather:sandstorm",
+                      "weather:snowstorm"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "auto": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "91mEAdUJ7mTg3DbM",
+    "_key": "!items!91mEAdUJ7mTg3DbM",
+    "name": "Spacial Rend",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:crit:even",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "fE2BuVxFLhYDbTn1",
+    "_key": "!items!fE2BuVxFLhYDbTn1",
+    "name": "Sparkling Aria",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Infliger des dégâts"
+              },
+              {
+                "label": "Guérir la cible",
+                "damageBase": "--"
+              }
+            ],
+            "slug": "usage",
+            "label": "Dégâts ou soin ?"
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "burned",
+              "confused",
+              "infatuation",
+              "rage"
+            ],
+            "predicate": [
+              "move:variant:usage:guerir-la-cible"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "cnaybNPcq7GJeIv4",
+    "_key": "!items!cnaybNPcq7GJeIv4",
+    "name": "Speed Charm",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "cVvKcL3mPp6NRRPG",
+    "_key": "!items!cVvKcL3mPp6NRRPG",
+    "name": "Spider Web",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "stuck"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "trapped"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "nJnfeqvu1znRWtOl",
+    "_key": "!items!nJnfeqvu1znRWtOl",
+    "name": "Spikes",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "spikes",
+            "hazardCount": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "vOj9bt7G9I4GixBZ",
+    "_key": "!items!vOj9bt7G9I4GixBZ",
+    "name": "Sticky Web",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "sticky-web",
+            "hazardCount": 8
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.FgI0NCLyoQbTmVvh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "VTgi7fLjJYUtu8GT",
+    "_key": "!items!VTgi7fLjJYUtu8GT",
+    "name": "Stockpile",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.ZRme14ZKXtdxknem"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Gma6FE34GAXWT2Ib",
+    "_key": "!items!Gma6FE34GAXWT2Ib",
+    "name": "Stored Power",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "2+2*@user.mdsUp",
+            "max": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "v7BArKd17sdkD59s",
+    "_key": "!items!v7BArKd17sdkD59s",
+    "name": "Strength",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ActiveEffectLike",
+            "predicate": [],
+            "mode": "add",
+            "phase": "applyAEs",
+            "path": "system.modifiers.capabilities.power",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "SXOzsTxC6DllLznC",
+    "_key": "!items!SXOzsTxC6DllLznC",
+    "name": "Strength Sap",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "max(@target.atk,@target.spatk)",
+            "affects": "user",
+            "hpUnit": "flat"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "atk": -1
+            },
+            "choice": "La plus haute de la cible"
+          },
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spatk": -1
+            },
+            "choice": "La plus haute de la cible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "IGk8nNBogMKp3seI",
+    "_key": "!items!IGk8nNBogMKp3seI",
+    "name": "Substitute",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -25,
+            "on": "use",
+            "affects": "user"
+          },
+          {
+            "key": "MoveEffect",
+            "status": "substitute",
+            "on": "use",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PLwhQcxjLHm9O0YV",
+    "_key": "!items!PLwhQcxjLHm9O0YV",
+    "name": "Subzero Slammer",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QxP7ejwImsiqGXme",
+    "_key": "!items!QxP7ejwImsiqGXme",
+    "name": "Supersonic Skystrike",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "CbxiHzGex7oTghfX",
+    "_key": "!items!CbxiHzGex7oTghfX",
+    "name": "Swallow",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "on": "use",
+            "affects": "user",
+            "choice": "Compteurs de Stockage"
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user",
+            "choice": "Compteurs de Stockage"
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 100,
+            "on": "use",
+            "affects": "user",
+            "choice": "Compteurs de Stockage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "nJhqaS0PzJJ7w1pS",
+    "_key": "!items!nJhqaS0PzJJ7w1pS",
+    "name": "Sweet Scent",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.kxQazrYjhK3WLEXG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "zO24D3CxJw7guk2Y",
+    "_key": "!items!zO24D3CxJw7guk2Y",
+    "name": "Synthèse",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 66,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              "weather:sunny"
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 25,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "or": [
+                  "weather:rainy",
+                  "weather:sandstorm",
+                  "weather:snowstorm"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "on": "use",
+            "affects": "user",
+            "predicate": [
+              {
+                "not": "weather:sunny"
+              },
+              {
+                "not": "weather:rainy"
+              },
+              {
+                "not": "weather:sandstorm"
+              },
+              {
+                "not": "weather:snowstorm"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "oKd3bholSLtezIEv",
+    "_key": "!items!oKd3bholSLtezIEv",
+    "name": "Syrup Bomb",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": -1
+            }
+          },
+          {
+            "key": "MoveEffect",
+            "status": "slowed"
+          },
+          {
+            "key": "MoveEffect",
+            "note": "-1 MdS VIT au début de chacun des 3 prochains tours des cibles."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Vbx41b1x1ClrU2pj",
+    "_key": "!items!Vbx41b1x1ClrU2pj",
+    "name": "Tacle Feu",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "4+2*max(0,@user.weight-@target.weight)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "W3CQUsjZCf2VJUCz",
+    "_key": "!items!W3CQUsjZCf2VJUCz",
+    "name": "Tacle Lourd",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "4+2*max(0,@user.weight-@target.weight)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "rmDcfFfrdq5PgwF9",
+    "_key": "!items!rmDcfFfrdq5PgwF9",
+    "name": "Take Down",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Y2waMNTURZvKaaZA",
+    "_key": "!items!Y2waMNTURZvKaaZA",
+    "name": "Tar Shot",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "stages": {
+              "spd": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "wzhf7DsPhu0IdowN",
+    "_key": "!items!wzhf7DsPhu0IdowN",
+    "name": "Taurogne",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": [
+              {
+                "label": "Normal",
+                "type": "Normal"
+              },
+              {
+                "label": "Combat (Race Combative)",
+                "type": "Fighting"
+              },
+              {
+                "label": "Feu (Race Flamboyante)",
+                "type": "Fire"
+              },
+              {
+                "label": "Eau (Race Aquatique)",
+                "type": "Water"
+              }
+            ],
+            "label": "Quelle Forme ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "slDLn3tC9ILVyk3r",
+    "_key": "!items!slDLn3tC9ILVyk3r",
+    "name": "Techno Blast",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "type",
+            "label": "Type de l'objet tenu ?",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "FVlzfGTSiEYxEXY9",
+    "_key": "!items!FVlzfGTSiEYxEXY9",
+    "name": "Tectonic Rage",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "tNexDVIwrtPBsV0u",
+    "_key": "!items!tNexDVIwrtPBsV0u",
+    "name": "Telekinesis",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "slowed"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.bYwetISXI1HZMl3M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "wlsVm3f8L7L7r3jV",
+    "_key": "!items!wlsVm3f8L7L7r3jV",
+    "name": "Tempest",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "endEnvironment": "weather"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "IAFYzSRQGxZM1SSQ",
+    "_key": "!items!IAFYzSRQGxZM1SSQ",
+    "name": "Ténacité",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "max(0,1-@user.hp)",
+            "on": "use",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PVOl5xnPtVbzUzVm",
+    "_key": "!items!PVOl5xnPtVbzUzVm",
+    "name": "Tera Blast",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "type",
+            "label": "Téracristallisé : quel Type ?",
+            "optional": true
+          },
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Quelle Attaque est la plus haute ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "AXMNhbrXPIaoOCyl",
+    "_key": "!items!AXMNhbrXPIaoOCyl",
+    "name": "Terrain Pulse",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "terrain",
+            "damageBase": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "w3Z8v04DyDaJQvrZ",
+    "_key": "!items!w3Z8v04DyDaJQvrZ",
+    "name": "Titanic Slam",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": [],
+            "affects": "target",
+            "selectors": [
+              "{item|id}-damage-received"
+            ],
+            "uuid": "Compendium.pe.effects.Item.I2nVAxBFKDMe8EQt",
+            "even": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "y9WyqqBWO4tAaX8G",
+    "_key": "!items!y9WyqqBWO4tAaX8G",
+    "name": "Tonnerre",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "90",
+            "value": "",
+            "affects": "target"
+          }
+        ],
+        "set": [
+          {
+            "key": "ApplyEffect",
+            "predicate": {
+              "not": "target:types:electric"
+            },
+            "selectors": "{item|id}-damage-received",
+            "uuid": "Compendium.pe.effects.Item.bzZaLfYxVyKbJOCo",
+            "range": "90",
+            "value": "",
+            "affects": "target"
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.v3QyNdZYDVwlG2tY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XFAP16yE2fKZRExS",
+    "_key": "!items!XFAP16yE2fKZRExS",
+    "name": "Tornade",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-en-l-air",
+            "toggleable": true,
+            "label": "BDD 8 (au lieu de 4) — la cible est dans les airs suite à Rebond, Vol ou Chute Libre (la Portée est ignorée)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-tornade",
+            "label": "BDD 8",
+            "predicate": [
+              "move:bdd:cible-en-l-air"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 4
+          }
+        ],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-en-l-air",
+            "toggleable": true,
+            "label": "BDD 8 (au lieu de 4) — la cible est dans les airs suite à Rebond, Vol ou Chute Libre (la Portée est ignorée)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-tornade",
+            "label": "BDD 8",
+            "predicate": [
+              "move:bdd:cible-en-l-air"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 4
+          },
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.St6x6ofobU8ztcts"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "LyEh7DPaMxvOwU3G",
+    "_key": "!items!LyEh7DPaMxvOwU3G",
+    "name": "Toxic Spikes",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "toxic-spikes",
+            "hazardCount": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "LXUWTUZBdaXZcckb",
+    "_key": "!items!LXUWTUZBdaXZcckb",
+    "name": "Trick-or-Treat",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "typeChange": "add",
+            "type": "Ghost",
+            "rounds": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "IWDclyABMiQ3puo0",
+    "_key": "!items!IWDclyABMiQ3puo0",
+    "name": "Triplattaque",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "status": "paralysis",
+            "range": 80,
+            "choice": "1d3",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "status": "burned",
+            "range": 80,
+            "choice": "1d3",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "status": "frozen",
+            "range": 80,
+            "choice": "1d3",
+            "random": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "250CTkT6aRXGKT3x",
+    "_key": "!items!250CTkT6aRXGKT3x",
+    "name": "Twinkle Tackle",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "category",
+            "label": "Physique ou Spéciale ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "0tSaC3HxBUs2yleI",
+    "_key": "!items!0tSaC3HxBUs2yleI",
+    "name": "Vague Psy",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.level/2",
+            "hpUnit": "flat",
+            "choice": "1d4",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.level",
+            "hpUnit": "flat",
+            "choice": "1d4",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.level*1.5",
+            "hpUnit": "flat",
+            "choice": "1d4",
+            "random": true
+          },
+          {
+            "key": "MoveEffect",
+            "hp": "-@user.level*2",
+            "hpUnit": "flat",
+            "choice": "1d4",
+            "random": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "C70wtWRmVuXR7SGi",
+    "_key": "!items!C70wtWRmVuXR7SGi",
+    "name": "Voile Aurore",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "on": "use",
+            "affects": "user",
+            "hazard": "aurora-veil"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "N0EkteKIFV2WtAJ6",
+    "_key": "!items!N0EkteKIFV2WtAJ6",
+    "name": "Vol Magnétik",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.O00WEaCeKskK8vY4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "zEIiTcsXhPE8v0fF",
+    "_key": "!items!zEIiTcsXhPE8v0fF",
+    "name": "Vole-Vie",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": 50,
+            "affects": "user",
+            "hpUnit": "damage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "V1pFpn9cllBu4PPe",
+    "_key": "!items!V1pFpn9cllBu4PPe",
+    "name": "Volt Assaut",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -50,
+            "on": "miss",
+            "affects": "user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "i8Tk10Ud6ybLXxzE",
+    "_key": "!items!i8Tk10Ud6ybLXxzE",
+    "name": "Wake-Up Slap",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-endormie",
+            "toggleable": true,
+            "label": "BDD 10 (au lieu de 5) — la cible est Endormie (le Sommeil est guéri)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-wake-up-slap",
+            "label": "BDD 10",
+            "predicate": [
+              "move:bdd:cible-endormie"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          }
+        ],
+        "set": [
+          {
+            "key": "RollOption",
+            "domain": "{item|id}-attack",
+            "option": "move:bdd:cible-endormie",
+            "toggleable": true,
+            "label": "BDD 10 (au lieu de 5) — la cible est Endormie (le Sommeil est guéri)"
+          },
+          {
+            "key": "FlatModifier",
+            "slug": "bdd-wake-up-slap",
+            "label": "BDD 10",
+            "predicate": [
+              "move:bdd:cible-endormie"
+            ],
+            "hideIfDisabled": false,
+            "selectors": [
+              "{item|id}-damage-base"
+            ],
+            "value": 5
+          },
+          {
+            "key": "MoveEffect",
+            "cure": [
+              "sleep",
+              "bad-sleep"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "aQC3OZK3LUV4UHj2",
+    "_key": "!items!aQC3OZK3LUV4UHj2",
+    "name": "Water Sport",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "GrantItem",
+            "predicate": [],
+            "allowDuplicate": false,
+            "uuid": "Compendium.pe.capabilities.Item.ut911FJQTWb21u98"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Nwh51csVMKXOHWDp",
+    "_key": "!items!Nwh51csVMKXOHWDp",
+    "name": "Water Spout",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveDamageBase",
+            "value": "15-floor(@user.hpLostPercent/10)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XNmCCgclMJf0MP6C",
+    "_key": "!items!XNmCCgclMJf0MP6C",
+    "name": "Wave Crash",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "rBIPrDXPi37mBqNZ",
+    "_key": "!items!rBIPrDXPi37mBqNZ",
+    "name": "Weather Ball",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "weather",
+            "damageBase": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "GWZv0em5fcIPGnFo",
+    "_key": "!items!GWZv0em5fcIPGnFo",
+    "name": "Weather Ball [Weather Playtest]",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveVariant",
+            "choices": "weather",
+            "damageBase": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "IhG2cFq2x7jzUzg8",
+    "_key": "!items!IhG2cFq2x7jzUzg8",
+    "name": "Wish",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "note": "À la fin du prochain tour du lanceur : la cible récupère la moitié de ses PV maximum."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "EOjVWwZLa33n8M7P",
+    "_key": "!items!EOjVWwZLa33n8M7P",
+    "name": "Wood Hammer",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": "-@damage/3",
+            "affects": "user",
+            "hpUnit": "flat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "z4bTS82jAsTCqkaa",
+    "_key": "!items!z4bTS82jAsTCqkaa",
+    "name": "Wounding Strike",
+    "_ops": [
+      {
+        "path": "system.rules",
+        "expect": [],
+        "set": [
+          {
+            "key": "MoveEffect",
+            "hp": -1,
+            "hpUnit": "tick"
+          }
+        ]
+      }
+    ]
+  }
+]

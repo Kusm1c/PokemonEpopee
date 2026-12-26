@@ -1,4 +1,5 @@
 import { ownerActor } from "./inventory-sections.js";
+import { livingWeaponSummaryHtml } from "../pokemon/living-weapon.js";
 
 class ItemSummaryRenderer {
 
@@ -105,7 +106,9 @@ class ItemSummaryRenderer {
         const textContent = this._newLineToBreak(item.system.snippet ? item.system.snippet : item.system.effect).trim();
         const slice = textContent.indexOf('Effect:');
         const content = "<p>" + (slice > 0 ? textContent.slice(0, slice) + "</p><hr><p>" + textContent.slice(slice) : textContent) + "</p>"
-            + (item.referenceEffect ? `<hr><p>@UUID[${item.referenceEffect}]</p>` : "");
+            + (item.referenceEffect ? `<hr><p>@UUID[${item.referenceEffect}]</p>` : "")
+            // Epopee: the Living Weapon lists its Wielders and the Capacities it gives, as links.
+            + (item.livingWeaponActive ? livingWeaponSummaryHtml(item) : "");
 
         element.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {async: true})
         return element;

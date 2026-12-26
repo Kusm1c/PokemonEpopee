@@ -30,7 +30,7 @@
 import { localize } from "../i18n.js";
 import { emitSocket, onSocket } from "../travel/socket.js";
 import { hpFragment } from "../statuses/roll.js";
-import { STATUS_SLUGS, isGrounded } from "./rules.js";
+import { STATUS_SLUGS, hpLossGuarded, isGrounded } from "./rules.js";
 
 const SETTING = "weatherEffects";
 const KINDS = ["weather", "field", "zone"];
@@ -238,6 +238,8 @@ async function onTurnStart(combatant, combat, userId) {
         if (turnStart.exceptTypes?.some((t) => types.includes(t))) continue;
         // Sand Stream, Overcoat...: the roll options that spare an actor.
         if (turnStart.exceptOptions?.some((o) => actor.rollOptions?.all?.[o])) continue;
+        // Garde Magik, Permafrost.
+        if (turnStart.hp < 0 && hpLossGuarded(actor, "weather")) continue;
         const max = Number(actor.system.health?.max) || 0;
         const amount = hpFragment(max) * Math.abs(Number(turnStart.hp));
         if (!amount) continue;

@@ -4,6 +4,8 @@ import { DamageRoll } from "../system/damage/roll.js";
 import { ChatMessagePTU } from "./base.js";
 import { localize } from "../i18n.js";
 import { createItemsOn } from "../system/gm-relay.js";
+import { moveImmunity } from "../environment/rules.js";
+import { guardStageEffects, runMoveEffects, runReactions } from "../moves/outcomes.js";
 
 class DamageMessagePTU extends ChatMessagePTU {
 
@@ -188,7 +190,8 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
     const [effectiveness, multiplier] = getMAFromMode(mode);
 
     const originAttackOptions = message.flags.pe.attack ?? {};
-    const originItem = (await fromUuid(originAttackOptions.actor))?.items.get(originAttackOptions.id) ?? null;
+    // Epopee: the variant that was rolled, when there is one.
+    const originItem = message.item ?? (await fromUuid(originAttackOptions.actor))?.items.get(originAttackOptions.id) ?? null;
     const itemDomains = [];
     if (originItem) {
         itemDomains.push(
@@ -209,6 +212,9 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
         .filter(o => o.startsWith("self:"))
         .map(o => o.replace(/^self/, "origin"));
 
+    const struck = [];
+    // Epopee: the statuses this attack gives, for the Talents that answer them (Soufre, Synchro).
+    const inflicted = new Map();
     for (const token of targets) {
         if (!token.actor) continue;
 
@@ -245,7 +251,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             })
         ];
 
-        const applyEffectsTarget = Object.values([
+        const applyEffectsTarget = guardStageEffects(Object.values([
             ...await extractApplyEffects({
                 affects: "target",
                 origin: message.actor,
@@ -260,7 +266,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             const key = b.system?.slug || b.name;
             if (!a[key]) a[key] = b;
             return a;
-        }, {}));
+        }, {})), token.actor, message.actor);
 
         const contextClone = token.actor.getContextualClone(originRollOptions, ephemeralEffects);
         const applicationRollOptions = new Set([
@@ -278,6 +284,10 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
             skipIWR
         });
 
+        // Anti-Bruit, Envelocape, Garde Mystik: neither damage nor the rest, but its bearer still answers.
+        const untouched = !!moveImmunity(contextClone, applicationRollOptions);
+        struck.push({ actor: token.actor, damage: Number(contextClone.lastHpDamage) || 0, untouched, tags: token.outcome === "crit-hit" ? ["hit:critical"] : [] });
+
         // Epopee: a damaging move that moves its target in the turn order (Bash! on 70+).
         const { turnAction, turnThreshold } = message.item?.flags?.pe ?? {};
         if (turnAction && message.actor) {
@@ -292,8 +302,10 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
         // Epopee: Finis-le ! - the Trainer learns that the target is down to 10 % of its HP.
         if (damage.total > 0) await notifyFinishThem(message.actor, token.actor);
 
-        if (applyEffectsTarget.length > 0) {
+        if (applyEffectsTarget.length > 0 && !untouched) {
             const newItems = await createItemsOn(contextClone, applyEffectsTarget);
+            const statuses = newItems.filter((i) => i.type === "condition").map((i) => i.system?.slug ?? i.slug).filter(Boolean);
+            if (statuses.length) inflicted.set(token.actor.uuid, new Set(statuses));
             if (newItems.length > 0)
                 await ChatMessage.create({
                     content: await foundry.applications.handlebars.renderTemplate("systems/pe/static/templates/chat/damage/effects-applied.hbs", { target: contextClone, effects: newItems }),
@@ -303,7 +315,20 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
         }
     }
 
-    const applyEffectsOrigin = Object.values([
+    // Epopee: the MoveEffect rules. The user's part happens once per card, however many times its
+    // targets are applied one by one; only what depends on the damage (a drain) follows each.
+    if (struck.length && message.item?.type === "move") {
+        const accuracy = message.flags.pe.context?.accuracyRollResult ?? null;
+        await runMoveEffects({
+            actor: message.actor, move: message.item, on: "hit", targets: struck.filter((t) => !t.untouched), roll: accuracy,
+            options: messageRollOptions, skipUser: !!message.flags.pe.moveEffectsDone, inflicted
+        });
+        if (!message.flags.pe.moveEffectsDone && message.isOwner) await message.update({ "flags.pe.moveEffectsDone": true });
+        // Then those who were hit answer (Statik, Peau Dure, Motorisé).
+        await runReactions({ actor: message.actor, move: message.item, targets: struck, roll: accuracy, options: messageRollOptions, inflicted });
+    }
+
+    const applyEffectsOrigin = guardStageEffects(Object.values([
         ...await extractApplyEffects({
             affects: "origin",
             origin: message.actor,
@@ -320,7 +345,7 @@ async function applyDamageFromMessage({ message, targets, mode = "full", addend 
         const key = b.system?.slug || b.name;
         if (!a[key]) a[key] = b;
         return a;
-    }, {}));
+    }, {})), message.actor, message.actor);
 
     if (applyEffectsOrigin.length > 0) {
         const newItems = await createItemsOn(message.actor, applyEffectsOrigin);
@@ -413,4 +438,4 @@ async function shiftAdjustDamage(message, targets, mode) {
     }).render(true);
 }
 
-export { DamageMessagePTU, applyDamageFromMessage }
+export { DamageMessagePTU, applyDamageFromMessage }

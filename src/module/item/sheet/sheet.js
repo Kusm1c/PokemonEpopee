@@ -6,6 +6,9 @@ import { RULE_ELEMENT_FORMS, RuleElementForm } from "./rule-elements/index.js";
 import { activateBallListeners, ballTabData } from "./ball-tab.js";
 import { routeLocalizedUpdate } from "../../system/content-i18n.js";
 
+/** The rule offered first: what a move does, on a move. */
+const defaultRule = (item) => item.type === "move" ? "MoveEffect" : "ActiveEffectLike";
+
 class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
     /** @override */
     static get defaultOptions() {
@@ -46,6 +49,7 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
             return foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Poke[${this.item.uuid} noname]`, {async: true})
         })();
 
+        data.canRestoreRules = this.item.isOwned && this.item.isOwner && !!sourceUuidOf(this.item.toObject());
         const rules = this.item.toObject().system.rules ?? [];
         this.ruleElementForms = {};
         for(const [index, rule] of rules.entries()) {
@@ -66,7 +70,7 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
                 return { label: recognized ? label : game.i18n.localize("PTU.RuleElement.Unrecognized"), recognized}
             }),
             selection: {
-                selected: this.selectedRuleElementType,
+                selected: this.selectedRuleElementType ?? defaultRule(this.item),
                 types: sortStringRecord(
                     Object.keys(RuleElements.all).reduce(
                         (result, key) => foundry.utils.mergeObject(result, {[key]: `RULES.Types.${key}`}),
@@ -159,7 +163,7 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
         html.find('a.add-rule-element').click(async (event) => {
             await this._onSubmit(event);
             const rulesData = this.item.toObject().system.rules ?? [];
-            const key = this.selectedRuleElementType ?? "ActiveEffectLike"
+            const key = this.selectedRuleElementType ?? defaultRule(this.item)
             this.item.update({"system.rules": rulesData.concat({key})});
         });
 
@@ -171,6 +175,31 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
                 rulesData.splice(index, 1);
                 this.item.update({"system.rules": rulesData});
             }
+        });
+
+        // Epopee: a rule can be switched off, copied, and the compendium's brought back.
+        const ruleAt = async (event) => {
+            await this._onSubmit(event);
+            const rules = this.item.toObject().system.rules ?? [];
+            const index = Number(event.currentTarget.dataset.ruleIndex ?? NaN);
+            return rules[index] ? { rules, index } : null;
+        };
+        html.find('a.toggle-rule-element').click(async (event) => {
+            const { rules, index } = await ruleAt(event) ?? {};
+            if (!rules) return;
+            if (rules[index].ignored) delete rules[index].ignored;
+            else rules[index].ignored = true;
+            this.item.update({"system.rules": rules});
+        });
+        html.find('a.copy-rule-element').click(async (event) => {
+            const { rules, index } = await ruleAt(event) ?? {};
+            if (!rules) return;
+            rules.splice(index + 1, 0, foundry.utils.deepClone(rules[index]));
+            this.item.update({"system.rules": rules});
+        });
+        html.find('a.restore-rules').click(async () => {
+            const { restoreRules } = await import("../../setup/compendium-refresh.js");
+            await restoreRules(this.item);
         });
 
         const rulesSections = html.find(".rules .rule-body");

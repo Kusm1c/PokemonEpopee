@@ -167,7 +167,7 @@ const ORIGINS = [
                 "Acteur",
                 "Architecte",
                 "Auteur",
-                "Danceur",
+                "Danseur",
                 "Designer",
                 "Dessinateur",
                 "Mannequinat",
@@ -216,7 +216,7 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "1 Potions",
+                label: "1 Potion",
                 grant: { label: "Potion", lookup: "Potion", quantity: 1 }
             },
             {
@@ -298,15 +298,15 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Des poids que tu soulèves pour t'entrainer ou ton plan d'entrainement et de nutrition",
+                label: "Des poids que tu soulèves pour t'entraîner ou ton plan d'entraînement et de nutrition",
                 options: [
-                    { label: "Des poids que tu soulèves pour t'entrainer" },
-                    { label: "Ton plan d'entrainement et de nutrition" }
+                    { label: "Des poids que tu soulèves pour t'entraîner" },
+                    { label: "Ton plan d'entraînement et de nutrition" }
                 ]
             },
             {
                 // The source table lists "Anti-para" twice; the duplicate is dropped here.
-                label: "2 soin de statut au choix",
+                label: "2 soins de statut au choix",
                 options: [
                     { label: "Anti-para", lookup: "Paralyze Heal", quantity: 2 },
                     { label: "Antidote", lookup: "Antidote", quantity: 2 },
@@ -316,7 +316,7 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "1 Potions",
+                label: "1 Potion",
                 grant: { label: "Potion", lookup: "Potion", quantity: 1 }
             },
             {
@@ -601,9 +601,9 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Des vêtements de rechange facile à couper pour faire des bandages",
+                label: "Des vêtements de rechange faciles à couper pour faire des bandages",
                 options: [
-                    { label: "Des vêtements de rechange facile à couper pour faire des bandages" }
+                    { label: "Des vêtements de rechange faciles à couper pour faire des bandages" }
                 ]
             },
             {
@@ -704,15 +704,15 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Le badge de l'arène ou tu as travaillé ou un mystérieux foulard trouvé après un combat",
+                label: "Le badge de l'arène où tu as travaillé ou un mystérieux foulard trouvé après un combat",
                 options: [
-                    { label: "Le badge de l'arène ou tu as travaillé" },
+                    { label: "Le badge de l'arène où tu as travaillé" },
                     { label: "Un mystérieux foulard trouvé après un combat" }
                 ]
             },
             {
                 // The source table lists "Anti-para" twice; the duplicate is dropped here.
-                label: "2 soin de statut au choix ou 2 potions",
+                label: "2 soins de statut au choix ou 2 Potions",
                 options: [
                     { label: "Anti-para", lookup: "Paralyze Heal", quantity: 2 },
                     { label: "Antidote", lookup: "Antidote", quantity: 2 },
@@ -819,9 +819,9 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Des photos souvenir de tout les Pokémons avec qui tu as interagi",
+                label: "Des photos souvenirs de tous les Pokémon avec qui tu as interagi",
                 options: [
-                    { label: "Des photos souvenir de tout les Pokémons avec qui tu as interagi" }
+                    { label: "Des photos souvenirs de tous les Pokémon avec qui tu as interagi" }
                 ]
             },
             {
@@ -930,10 +930,10 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Un herbier que tu créés depuis longtemps ou une plume de tout les Pokémons oiseaux que tu as croisé",
+                label: "Un herbier que tu crées depuis longtemps ou une plume de tous les Pokémon oiseaux que tu as croisés",
                 options: [
-                    { label: "Un herbier que tu créés depuis longtemps" },
-                    { label: "Une plume de tout les Pokémons oiseaux que tu as croisé" }
+                    { label: "Un herbier que tu crées depuis longtemps" },
+                    { label: "Une plume de tous les Pokémon oiseaux que tu as croisés" }
                 ]
             },
             {
@@ -1032,14 +1032,14 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Un Cherch'objet un peu défectueux mais qui t'as bien servi par le passé",
+                label: "Un Cherch'objet un peu défectueux mais qui t'a bien servi par le passé",
                 options: [
-                    { label: "Un Cherch'objet un peu défectueux mais qui t'as bien servi par le passé" }
+                    { label: "Un Cherch'objet un peu défectueux mais qui t'a bien servi par le passé" }
                 ]
             },
             {
                 // The source table lists "Anti-para" twice; the duplicate is dropped here.
-                label: "1 baies soignant le statut au choix ou une Poképoupée",
+                label: "1 baie soignant le statut au choix ou une Poképoupée",
                 options: [
                     { label: "Baie Ceriz", lookup: "Cheri Berry" },
                     { label: "Baie Maron", lookup: "Chesto Berry" },
@@ -1115,9 +1115,9 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Quelques rations de survie qui ont vécu des jours meilleures",
+                label: "Quelques rations de survie qui ont vécu des jours meilleurs",
                 options: [
-                    { label: "Quelques rations de survie qui ont vécu des jours meilleures" }
+                    { label: "Quelques rations de survie qui ont vécu des jours meilleurs" }
                 ]
             },
             {
@@ -1222,9 +1222,9 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Un document à présenter aux représentant de la ville pour avoir une place confortable exclusive ou 10 000₽",
+                label: "Un document à présenter aux représentants de la ville pour avoir une place confortable exclusive ou 10 000₽",
                 options: [
-                    { label: "Un document à présenter aux représentant de la ville" },
+                    { label: "Un document à présenter aux représentants de la ville" },
                     { label: "10 000₽" }
                 ]
             },
@@ -1309,9 +1309,9 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Une arme peut être rouillée mais qui t'as bien servi par le passé",
+                label: "Une arme peut-être rouillée mais qui t'a bien servi par le passé",
                 options: [
-                    { label: "Une arme peut être rouillée mais qui t'as bien servi par le passé" }
+                    { label: "Une arme peut-être rouillée mais qui t'a bien servi par le passé" }
                 ]
             },
             {
@@ -1402,7 +1402,7 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "Un souvenir de chez toi ou un photo d'un lieu que tu veux absolument visiter un jour",
+                label: "Un souvenir de chez toi ou une photo d'un lieu que tu veux absolument visiter un jour",
                 options: [
                     { label: "Un souvenir de chez toi" },
                     { label: "Une photo d'un lieu que tu veux absolument visiter un jour" }
@@ -1420,7 +1420,7 @@ const ORIGINS = [
                 ]
             },
             {
-                label: "1 Potions",
+                label: "1 Potion",
                 grant: { label: "Potion", lookup: "Potion", quantity: 1 }
             },
             {
@@ -1607,7 +1607,7 @@ const ORIGINS = [
             ]
         },
         {
-            label: "3 Hyper Ball",
+            label: "3 Hyper Balls",
             grant: {label: "Hyper Ball", lookup: "Hyper Ball", quantity: 3}
         },
         {
@@ -1697,10 +1697,10 @@ const ORIGINS = [
         },
         {
 // The source table lists "Anti-para" twice; the duplicate is dropped here.
-            label: "3 Potions ou 2 Poképoupée",
+            label: "3 Potions ou 2 Poképoupées",
             options: [
                 {label: "Potion", lookup: "Potion", quantity: 3},
-                {label: "Poképoupée, quantity: 2"}
+                {label: "Poképoupée", quantity: 2}
             ]
         },
         {
@@ -1879,9 +1879,9 @@ const ORIGINS = [
             ]
         },
         {
-            label: "Un foulard permettant de te reconnaître comme membre ta religion",
+            label: "Un foulard permettant de te reconnaître comme membre de ta religion",
             options: [
-                { label: "Un foulard permettant de te reconnaître comme membre ta religion" }
+                { label: "Un foulard permettant de te reconnaître comme membre de ta religion" }
             ]
         },
         {
@@ -1893,7 +1893,7 @@ const ORIGINS = [
         },
         {
 // The source table lists "Anti-para" twice; the duplicate is dropped here.
-            label: "2 soin de statut au choix",
+            label: "2 soins de statut au choix",
             options: [
                 {label: "Anti-para", lookup: "Paralyze Heal", quantity: 2},
                 {label: "Antidote", lookup: "Antidote", quantity: 2},
@@ -1959,7 +1959,7 @@ const ORIGINS = [
         choices: [
         "Administrateur réseau",
         "Data scientist",
-        "Ingénieur autobile",
+        "Ingénieur automobile",
         "Ingénieur informatique",
         "Ingénieur en robotique",
         "Programmeur en cybersécurité"

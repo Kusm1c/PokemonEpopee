@@ -203,7 +203,9 @@ onSocket(ITEMS_EDIT, async ({ requestId, userId, gmId, actorUuid, operation, pay
     // Only on a character the requester owns, or whose owner shares the inventory.
     const requester = game.users.get(userId);
     const allowed = !!actor && !!requester
-        && (actor.testUserPermission(requester, "OWNER") || actor.getFlag("pe", "shareInventory") === true);
+        && (actor.testUserPermission(requester, "OWNER") || actor.getFlag("pe", "shareInventory") === true
+            // A move that cures, or clears MdS, takes conditions and Effects off anyone (moves/outcomes.js).
+            || (operation === "delete" && (payload ?? []).every(id => ["condition", "effect"].includes(actor.items.get(id)?.type))));
     let ok = false;
     if (allowed && Array.isArray(payload)) {
         if (operation === "update") {

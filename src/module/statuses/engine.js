@@ -33,6 +33,7 @@ import { combatStages, statForFormula } from "../combat-math/actor.js";
 import { fragment, mdsTerm } from "../combat-math/formula.js";
 import { PTUStatusCheck } from "../system/check/status.js";
 import { localize } from "../i18n.js";
+import { hpLossGuarded } from "../environment/rules.js";
 import { promptUserFor, queryUser, STATUS_ROLLS } from "../system/prompts.js";
 
 const K = "PTU.Epopee.Status";
@@ -278,7 +279,8 @@ async function runStatusResistances(actor, { event = null, silent = true, inPlay
                     durationTotal: condition.system.duration?.unit === "rounds" ? Number(condition.system.duration.value) : null,
                     durationRemaining: Number.isFinite(remaining) ? remaining : undefined
                 });
-                hpLoss += result.changes.hpLoss;
+                // Soin Poison, Ignifugé: this status takes no HP.
+                if (!hpLossGuarded(actor, definition.slug)) hpLoss += result.changes.hpLoss;
                 heal += result.changes.heal;
                 await applyConditionChanges(condition, result.changes, result.band);
                 return resultHtml({ definition, ...result });
@@ -288,6 +290,8 @@ async function runStatusResistances(actor, { event = null, silent = true, inPlay
         if (result) rolled += 1;
     }
 
+    // Garde Magik: no HP lost to a status.
+    if (hpLossGuarded(actor)) hpLoss = 0;
     const net = hpLoss - heal;
     const timeHowl = actor.conditions.active.some(c => c.slug === "time-howl");
     if (net !== 0 && !timeHowl) await actor.applyDamage({ damage: net, effectiveness: -1, skipIWR: true });
@@ -316,7 +320,7 @@ async function applyPendingStatusDamage(condition) {
     if (!actor || pending <= 0) return;
     await condition.update({ "flags.pe.status.pendingHpLoss": null });
     // Hurle-Temps: "Les PVs [...] de la victime ne peuvent changer."
-    if (actor.conditions.active.some(c => c.slug === "time-howl")) return;
+    if (actor.conditions.active.some(c => c.slug === "time-howl") || hpLossGuarded(actor) || hpLossGuarded(actor, condition.slug)) return;
     await actor.applyDamage({ damage: pending, effectiveness: -1, skipIWR: true });
 }
 

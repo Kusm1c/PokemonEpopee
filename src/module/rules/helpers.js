@@ -29,11 +29,20 @@ function extractDamageDice(deferredDice, selectors, options = {}) {
         .flatMap(d => d(options) ?? []);
 }
 
+/**
+ * Epopee: the options of a roll, with how effective the move is on this very target. The roll may
+ * have had several, and `move:super-effective` said only that one of them was weak to it.
+ */
+function againstTarget(options, { origin, target, item }) {
+    if (!item?.getRollOptionsWithTarget || origin === target) return [...options];
+    return [...[...options].filter((o) => o !== "move:super-effective" && o !== "move:not-very-effective"), ...item.getRollOptionsWithTarget(target)];
+}
+
 async function extractEphemeralEffects({ affects, origin, target, item, domains, options }) {
     if (!(origin && target)) return [];
 
     const [effectsFrom, effectsTo] = affects === "target" ? [origin, target] : [target, origin];
-    const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(effectsFrom, domains) ?? [])];
+    const fullOptions = [...againstTarget(options, { origin, target, item }), ...effectsTo.getSelfRollOptions(affects)];
     const resolvables = item?.type == "move" ? { move: item } : {};
     return (
         await Promise.all(
@@ -48,7 +57,7 @@ async function extractApplyEffects({ affects, origin, target, item, domains, opt
     if (!(origin && target)) return [];
 
     const [effectsFrom, effectsTo] = affects === "target" ? [origin, target] : [target, origin];
-    const fullOptions = [...options, ...effectsTo.getSelfRollOptions(affects), ...(item?.getRollOptionsWithTarget?.(effectsFrom, domains) ?? [])];
+    const fullOptions = [...againstTarget(options, { origin, target, item }), ...effectsTo.getSelfRollOptions(affects)];
     const resolvables = item?.type == "move" ? { move: item } : {};
     return (
         await Promise.all(

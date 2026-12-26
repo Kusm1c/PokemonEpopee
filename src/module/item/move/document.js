@@ -3,11 +3,14 @@ import { PTUCondition, PTUItem } from '../index.js';
 import { ALL_STATUS_DEFINITIONS } from '../../statuses/definitions.js';
 import { extractApplyEffects, extractRemoveEffects } from '../../rules/helpers.js';
 import { canUse, spendUse } from '../../usage/engine.js';
+import { localize } from "../../i18n.js";
 import { keywordKey } from '../../keywords/index.js';
 import { canonicalRange } from '../../keywords/tags.js';
 import { frequencyKey } from './labels.js';
 import { createItemsOn } from '../../system/gm-relay.js';
 import { moveAc } from './accuracy.js';
+import { chooseVariant } from '../../moves/variants.js';
+import { damageBaseRules, previewDamageBase } from '../../moves/damage-base.js';
 
 /** Contest styles, by their English and French names. */
 const CONTEST_STYLES = {
@@ -47,7 +50,7 @@ function uniqueEffects(effects) {
 class PTUMove extends PTUItem {
     get rollable() {
         // Epopee: a blank AC or Damage Base is none (Number("") would read it as 0).
-        return !(moveAc(this.system.ac) === null && moveAc(this.system.damageBase) === null);
+        return !(moveAc(this.system.ac) === null && !this.isDamaging);
     }
 
     get usable() {
@@ -130,7 +133,8 @@ class PTUMove extends PTUItem {
     }
 
     get isDamaging() {
-        return moveAc(this.system.damageBase) !== null;
+        // Epopee: a Damage Base worked out on use (MoveDamageBase rule) counts as one.
+        return moveAc(this.system.damageBase) !== null || damageBaseRules(this).length > 0;
     }
 
     /**
@@ -147,7 +151,7 @@ class PTUMove extends PTUItem {
     get damageBase() {
         if (!this.isDamaging) return null;
         const result = {
-            preStab: isNaN(Number(this.system.damageBase)) ? 0 : Number(this.system.damageBase),
+            preStab: previewDamageBase(this) ?? (isNaN(Number(this.system.damageBase)) ? 0 : Number(this.system.damageBase)),
             postStab: 0,
             isStab: false,
         }
@@ -167,6 +171,8 @@ class PTUMove extends PTUItem {
                 [`move:type:${sluggify(this.system.type)}`]: true,
                 [`move:category:${sluggify(this.system.category)}`]: true,
                 [`move:frequency:${sluggify(this.system.frequency)}`]: true,
+                // This very move is used ("move:<slug>" on an actor only says that it knows it).
+                [`move:slug:${this.slug}`]: true,
             },
         }
 
@@ -209,6 +215,14 @@ class PTUMove extends PTUItem {
     async use(options = {}) {
         if (this.isDamaging || frequencyKey(this.system.frequency) === "static") return;
 
+        // Epopee: a move with variants (MoveVariant rule) and no accuracy roll asks here; one that
+        // was rolled is already the variant picked then.
+        if (!this.rollable) {
+            const variant = await chooseVariant(this, { rollOptions: [...(this.actor?.getRollOptions() ?? []), ...this.getRollOptions("item")] });
+            if (!variant) return;
+            if (variant !== this) return variant.use(options);
+        }
+
         // Epopee: a move that changes the turn order (Après Vous, À la Queue...). Its use is
         // spent only if it can happen; one rolled for accuracy spent it on the roll.
         if (this.flags?.pe?.turnAction) {
@@ -229,10 +243,21 @@ class PTUMove extends PTUItem {
 
         // Only the targets the accuracy roll hit. Targets picked by hand carry no outcome
         // and are taken as hit, since nothing was rolled against them.
-        const targets = (options.targets ?? [...game.user.targets])
+        const hit = (options.targets ?? [...game.user.targets])
             .filter(t => !t?.outcome || HIT_OUTCOMES.includes(t.outcome));
 
         let didSomething = false;
+
+        // Epopee: Anti-Bruit and the like: the move does nothing to them, though they may answer it.
+        const { moveImmunity } = await import("../../environment/rules.js");
+        const attackOptions = [...this.actor.getRollOptions(["all", "attack"]), ...this.getRollOptions(["item", "attack"])];
+        const targets = hit.filter((t) => {
+            const actor = t?.actor ?? t;
+            if (actor?.uuid === this.actor.uuid || !moveImmunity(actor, attackOptions)) return true;
+            ui.notifications.info(localize("PTU.Epopee.MoveRules.Chat.MoveImmune", { name: actor.name, move: this.name }));
+            didSomething = true;
+            return false;
+        });
 
         // Epopee: a move a status gives its bearer (Nuée de Poudre: Détonation de Poudre)
         // names the status action it resolves; the status engine does the rest.
@@ -264,6 +289,17 @@ class PTUMove extends PTUItem {
             const recipients = this.range.includes("Self") ? [this.actor] : targets;
             results.push(...await this._applyReference(reference, recipients));
         }
+
+        // Epopee: the MoveEffect rules. With no accuracy roll, using the move is also its "use".
+        const { runMoveEffects, runReactions } = await import("../../moves/outcomes.js");
+        const moment = {
+            actor: this.actor, move: this, roll: options.rollResult ?? null, options: options.rollOptions ?? [],
+            targets: targets.map((t) => ({ actor: t?.actor ?? t })).filter((t) => t.actor instanceof CONFIG.PTU.Actor.documentClass),
+            inflicted: results.reduce((map, i) => i?.type === "condition" && i.actor ? map.set(i.actor.uuid, new Set([...map.get(i.actor.uuid) ?? [], i.system?.slug ?? i.slug])) : map, new Map())
+        };
+        if (await runMoveEffects({ ...moment, on: "hit" })) didSomething = true;
+        if (!this.rollable && await runMoveEffects({ ...moment, on: "use" })) didSomething = true;
+        if (await runReactions({ ...moment, targets: hit.map((t) => ({ actor: t?.actor ?? t })).filter((t) => t.actor instanceof CONFIG.PTU.Actor.documentClass) })) didSomething = true;
 
         if (results.length > 0) {
             const statements = results.map((effect) =>
@@ -298,11 +334,12 @@ class PTUMove extends PTUItem {
         if (typeof reference.apply === "function") return (await reference.apply(recipients, this.actor)) ?? [];
         if (!(reference instanceof CONFIG.PTU.Item.documentClass)) return [];
 
+        const { guardStageEffects } = await import("../../moves/outcomes.js");
         const created = [];
         for (const recipient of recipients) {
             const actor = recipient?.actor ?? recipient;
             if (!(actor instanceof CONFIG.PTU.Actor.documentClass)) continue;
-            created.push(...await createItemsOn(actor, [reference.toObject()]));
+            created.push(...await createItemsOn(actor, guardStageEffects([reference.toObject()], actor, this.actor)));
         }
         return created;
     }
@@ -332,22 +369,23 @@ class PTUMove extends PTUItem {
             `${sluggify(this.system.frequency)}-damage-${suffix}`
         ];
 
+        const { guardStageEffects } = await import("../../moves/outcomes.js");
         const created = [];
         for (const target of targets) {
             const actor = target?.actor ?? target;
             if (!(actor instanceof CONFIG.PTU.Actor.documentClass)) continue;
-            const effects = uniqueEffects(await extractApplyEffects({
+            const effects = guardStageEffects(uniqueEffects(await extractApplyEffects({
                 affects: "target", origin: this.actor, target: actor, item: this,
                 domains: ["damage-received", ...domainsFor("received")], options, roll
-            }));
+            })), actor, this.actor);
             // Through the GM when the user does not own the target (a player's move on an NPC).
             if (effects.length) created.push(...await createItemsOn(actor, effects));
         }
 
-        const own = uniqueEffects(await extractApplyEffects({
+        const own = guardStageEffects(uniqueEffects(await extractApplyEffects({
             affects: "origin", origin: this.actor, target: this.actor, item: this,
             domains: ["damage-dealt", ...domainsFor("dealt")], options, roll
-        }));
+        })), this.actor, this.actor);
         if (own.length) created.push(...await createItemsOn(this.actor, own));
 
         return created;
@@ -368,10 +406,16 @@ class PTUMove extends PTUItem {
      * @param {{hit?: boolean}} [outcome] whether the attack hit (default: it did)
      * @returns {Promise<object[]>} the created effect items
      */
-    async resolveUse({ hit = true } = {}) {
+    async resolveUse({ hit = true, targets = [], rollResult = null, rollOptions = [] } = {}) {
         if (!this.actor) return [];
+        const { runMoveEffects } = await import("../../moves/outcomes.js");
+        const moment = { actor: this.actor, move: this, targets, roll: rollResult, options: rollOptions };
+        await runMoveEffects({ ...moment, on: "use" });
+        if (!hit) await runMoveEffects({ ...moment, on: "miss", targets: [] });
+
         const options = this.actor.getRollOptions(["all", "attack"]);
-        const domains = [`${this.id}-resolved`, `${this.slug}-resolved`];
+        // "attack-resolved": any attack, for an Effect that lasts one ("the next attack": Affilage).
+        const domains = [`${this.id}-resolved`, `${this.slug}-resolved`, "attack-resolved"];
         if (!hit) domains.push(`${this.id}-missed`, `${this.slug}-missed`);
 
         // Counters first, so a move can drop one counter and gain another in one go.
@@ -403,4 +447,4 @@ class PTUMove extends PTUItem {
     }
 }
 
-export { PTUMove }
+export { PTUMove }

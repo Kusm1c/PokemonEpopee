@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { resolveTier, hpFragment, speedFragment, sleepPenalty, sacrificeBonus } from "../src/module/statuses/roll.js";
-import { STATUS_DEFINITIONS, TRAP_DEFINITIONS, COAT_DEFINITIONS, ALL_STATUS_DEFINITIONS, statusDefinition } from "../src/module/statuses/definitions.js";
+import { STATUS_DEFINITIONS, TRAP_DEFINITIONS, COAT_DEFINITIONS, ALL_STATUS_DEFINITIONS, statusDefinition, whenReapplied } from "../src/module/statuses/definitions.js";
 import { resolveStatusRoll, absorbByClone } from "../src/module/statuses/apply-effect.js";
 import { resolveDecay, resolveTrapDuration } from "../src/module/statuses/duration.js";
 import { SACRIFICE_ACTIONS, STATUS_TIERS } from "../src/module/statuses/config.js";
@@ -150,6 +150,16 @@ test("categories merge without collisions", () => {
     assert.equal(Object.keys(ALL_STATUS_DEFINITIONS).length, count);
     assert.equal(count, 10 + 15 + 9);
     assert.equal(statusDefinition("toString"), null);
+});
+
+test("a status the bearer has already is not a second copy", () => {
+    assert.equal(whenReapplied("burned", false), "keep");
+    assert.equal(whenReapplied("poisoned", true), "increase");
+    assert.equal(whenReapplied("sleep", true), "increase");
+    assert.equal(whenReapplied("secretion", false), "extend");
+    // The value of Clonage is the HP of the clone.
+    assert.equal(whenReapplied("substitute", true), "keep");
+    assert.equal(whenReapplied("vulnerable", false), "keep");
 });
 
 console.log("All status engine tests passed.");

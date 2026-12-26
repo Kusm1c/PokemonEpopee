@@ -1,0 +1,33 @@
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.FormulaHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Formula"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.value" value="{{rule.value}}" placeholder="2*@target.weight"/>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.StepsHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Steps"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="text" name="system.rules.{{index}}.steps" value="{{rule.steps}}" placeholder="0=20, 10=15, 35=8"/>
+    </div>
+</div>
+<div class="form-group">
+    <label class="short">{{peLocalize "PTU.Epopee.MoveRules.Limits"}}</label>
+    <div class="spaced-fields details-container-flex-row">
+        <input type="number" name="system.rules.{{index}}.min" value="{{rule.min}}" placeholder="min"/><input type="number" name="system.rules.{{index}}.max" value="{{rule.max}}" placeholder="max"/>
+    </div>
+</div>
+    <div class="form-group">
+        <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.ConditionHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Condition"}}</label>
+        <div class="attached-input">
+            <button type="button" class="attachment" data-action="toggle-predicate">{{#if tagList}}{{peLocalize "PTU.Epopee.Rules.Multiple"}}{{else}}{{peLocalize "PTU.Epopee.Rules.Complex"}}{{/if}}</button>
+            {{#if tagList}}
+                <input type="text" class="pe-tagify predicate-list" name="system.rules.{{index}}.predicate" value="{{predicate}}" data-dtype="JSON"/>
+            {{else}}
+                <input type="text" name="system.rules.{{index}}.predicate" value="{{predicate}}"/>
+            {{/if}}
+        </div>
+    </div>
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.MoveRules.QuestionHint"}}">{{peLocalize "PTU.Epopee.MoveRules.Prompt"}}</label>
+    <input type="text" name="system.rules.{{index}}.label" value="{{rule.label}}"/>
+</div>

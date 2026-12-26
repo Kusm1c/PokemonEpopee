@@ -27,6 +27,7 @@ import { SnippetTooltipHooks } from "./snippet-tooltips.js";
 import { ContentI18nHooks } from "./content-i18n.js";
 import { MassApplyEffectHooks } from "./mass-apply-effect.js";
 import { LivingWeaponHooks } from "./living-weapon.js";
+import { TalentHooks } from "./talents.js";
 
 export const PtuHooks = {
     listen() {
@@ -60,7 +61,8 @@ export const PtuHooks = {
             SnippetTooltipHooks,
             ContentI18nHooks,
             MassApplyEffectHooks,
-            LivingWeaponHooks
+            LivingWeaponHooks,
+            TalentHooks
         ]
         for(const listener of listeners) listener.listen();
     }

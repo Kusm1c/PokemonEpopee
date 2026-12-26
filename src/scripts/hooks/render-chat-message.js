@@ -1,5 +1,6 @@
 import { applyLevelGain } from "../../module/actor/pokemon/training.js";
 import { localize } from "../../module/i18n.js";
+import { activateUndo } from "../../module/moves/outcomes.js";
 
 /** Jet d'Entraînement: once a gain is taken, the card says which instead of the button. */
 function showTrainingGain($html, gain) {
@@ -13,6 +14,7 @@ export const RenderChatMessage = {
             if (!(message instanceof CONFIG.PTU.ChatMessage.documentClass)) return;
 
             const $html = $(html);
+            activateUndo(message, html);
 
             // Add tooltipster to tooltip tags
             $html.find('.tag.tooltip').tooltipster({

@@ -1,8 +1,9 @@
 import { localize } from "../../i18n.js";
-import { entryName } from "../../actor/pokemon/species-helpers.js";
 import { formatSlug } from "../../../util/misc.js";
 import { assignSlot, firstFreeSlot, resolveSlots, slotsToFlag } from "../../actor/pokemon/living-weapon-slots.js";
-import { livingWeaponState, livingWeaponWielderChoices, saveLivingWeapon } from "../../actor/pokemon/living-weapon.js";
+import {
+    livingWeaponLockReason, livingWeaponState, livingWeaponWielderChoices, saveLivingWeapon
+} from "../../actor/pokemon/living-weapon.js";
 
 const DRAG_TYPE = "pe-living-weapon-move";
 const KEY = "PTU.Epopee.LivingWeapon";
@@ -12,7 +13,7 @@ const KEY = "PTU.Epopee.LivingWeapon";
  * Ability choice of the level-up window: three places (Base, Quality, Complex), Capacities dragged
  * into them, the places the species does not have locked, with the reason below.
  *
- * The working choice lives in `this.choice` and is read again against the Pokémon's Capacities on
+ * The working choice lives in `this.choice` and `this.wielders` and is read again against the Pokémon's Capacities on
  * every render, so a Capacity removed meanwhile just leaves its place.
  */
 class LivingWeaponForm extends Application {
@@ -53,8 +54,8 @@ class LivingWeaponForm extends Application {
         this.choice = null;
         /** What a place named that the Pokémon no longer has, to say so once. */
         this.lost = {};
-        /** The Wielder picked (an actor's UUID, "" for none). Null until first read from the Aptitude. */
-        this.wielder = null;
+        /** The Wielders (actors' UUIDs). Null until first read from the Aptitude's rule. */
+        this.wielders = null;
 
         const refresh = (item) => { if (item?.parent === this.actor) this.render(false); };
         this._hooks = ["createItem", "updateItem", "deleteItem"].map((name) => [name, Hooks.on(name, refresh)]);
@@ -85,7 +86,7 @@ class LivingWeaponForm extends Application {
         const first = this.choice === null;
         const { slots } = resolveSlots({
             count: state.count,
-            assigned: first ? state.item.flags?.pe?.livingWeapon : this.choice,
+            assigned: first ? state.data.moves : this.choice,
             known: state.moves
         });
         if (first) this.lost = Object.fromEntries(slots.filter((slot) => slot.lost).map((slot) => [slot.key, slot.lost]));
@@ -102,7 +103,7 @@ class LivingWeaponForm extends Application {
         const bySlug = new Map(state.moves.map((move) => [move.slug, move]));
         const used = new Set(slots.map((slot) => slot.slug).filter(Boolean));
         const empty = slots.filter((slot) => !slot.locked && !slot.slug).length;
-        this.wielder ??= state.item.flags?.pe?.livingWeaponWielder ?? "";
+        this.wielders ??= [...state.data.wielders];
 
         return {
             name: this.actor.name,
@@ -112,18 +113,24 @@ class LivingWeaponForm extends Application {
                 ...slot,
                 label: localize(`${KEY}.Slot.${slot.key}`),
                 move: bySlug.get(slot.slug) ?? null,
-                // The stage that opens the place, else the species itself.
-                reason: !slot.locked ? "" : state.stages[slot.index]
-                    ? localize(`${KEY}.LockedFrom`, { name: entryName(state.stages[slot.index]) })
-                    : localize(`${KEY}.LockedSpecies`, { name: state.species.name }),
+                // The stage that opens the place, the rule that limits it, or the species that lacks it.
+                reason: livingWeaponLockReason(state, slot),
                 note: this.lost[slot.key] ? localize(`${KEY}.Lost`, { move: formatSlug(this.lost[slot.key]) }) : ""
             })),
             moves: state.moves.filter((move) => !used.has(move.slug)),
-            wielders: [{ value: "", label: localize(`${KEY}.NoWielder`) }, ...livingWeaponWielderChoices(state.item)]
-                .map((choice) => ({ ...choice, selected: choice.value === this.wielder })),
+            wielders: this.wielders.map((uuid) => {
+                let actor = null;
+                try { actor = fromUuidSync(uuid, { strict: false }); }
+                catch { actor = null; }
+                return { uuid, name: actor?.name ?? uuid, img: actor?.img ?? "", unknown: !actor };
+            }),
+            candidates: livingWeaponWielderChoices(state.item).filter((choice) => !this.wielders.includes(choice.value)),
             text: {
-                wielder: localize(`${KEY}.Wielder`),
+                wielders: localize(`${KEY}.Wielders`),
                 wielderHint: localize(`${KEY}.WielderHint`),
+                addWielder: localize(`${KEY}.AddWielder`),
+                removeWielder: localize(`${KEY}.RemoveWielder`),
+                noWielder: localize(`${KEY}.NoWielder`),
                 select: localize(`${KEY}.Select`),
                 locked: localize(`${KEY}.Locked`),
                 clear: localize(`${KEY}.Clear`),
@@ -150,8 +157,14 @@ class LivingWeaponForm extends Application {
         super.activateListeners($html);
         if (!this.actor.isOwner) return;
 
-        $html.find(".lw-wielder-select").on("change", (event) => {
-            this.wielder = event.currentTarget.value;
+        $html.find(".lw-wielder-add").on("change", (event) => {
+            const uuid = event.currentTarget.value;
+            if (uuid && !this.wielders.includes(uuid)) this.wielders.push(uuid);
+            this.render(false);
+        });
+        $html.find(".lw-wielder-remove").on("click", (event) => {
+            event.preventDefault();
+            this.wielders = this.wielders.filter((uuid) => uuid !== event.currentTarget.dataset.uuid);
             this.render(false);
         });
 
@@ -185,7 +198,7 @@ class LivingWeaponForm extends Application {
         $html.find(".lw-submit").on("click", async (event) => {
             event.preventDefault();
             const edit = this.#editable();
-            if (edit) await saveLivingWeapon(this.actor, edit.slots, { wielder: this.wielder ?? undefined });
+            if (edit) await saveLivingWeapon(this.actor, edit.slots, { wielders: this.wielders ?? undefined });
             return this.close();
         });
     }

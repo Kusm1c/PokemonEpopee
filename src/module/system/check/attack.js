@@ -140,6 +140,13 @@ class PTUAttackCheck extends PTUDiceCheck {
         return this;
     }
 
+    /** The faces of the d100 that crit ; every even one too with the option "move:crit:even" (Aéroblast). */
+    get critRange() {
+        const faces = critFaces(this.critMod);
+        if (!this.options.has("move:crit:even")) return faces;
+        return [...new Set([...faces, ...Array.from({ length: 50 }, (_, i) => (i + 1) * 2)])];
+    }
+
     /** The crit range of the roll: the crit range modifiers that apply, summed. */
     computeCritMod() {
         return Math.max(
@@ -166,7 +173,7 @@ class PTUAttackCheck extends PTUDiceCheck {
 
         for (const modifier of this.critRangeModifiers ?? []) modifier.test(this.options);
         this.critMod = this.computeCritMod();
-        const critRange = critFaces(this.critMod);
+        const critRange = this.critRange;
         for (const target of dcs?.targets?.values?.() ?? []) target.critRange = critRange;
     }
 
@@ -211,7 +218,7 @@ class PTUAttackCheck extends PTUDiceCheck {
         const dcs = await (async () => {
             const targets = new Map();
             // Accuracy results (on the d100) that crit: 95+, minus 5 per point of crit range.
-            const critRange = critFaces(this.critMod);
+            const critRange = this.critRange;
 
             /** @type {TargetContext[]} */
             const contexts = this._contexts.size > 0 ? this._contexts : [{ actor: this.actor, options: this.options, token: this.token }]
@@ -273,7 +280,8 @@ class PTUAttackCheck extends PTUDiceCheck {
                     // target's own level - like the defensive MdS dice on damage. Rolled now,
                     // once per target; the line shows the dice and what they rolled.
                     const evasion = mdsTerm(context.actor.system?.level?.current ?? 1, secondaryStages(context.actor, "esquive"));
-                    if (evasion.sign !== 0) {
+                    // Regard Vif, Inconscient on the attacker: the target's MdS of Esquive do not count.
+                    if (evasion.sign !== 0 && !this.options.has("self:ignores:stages") && !this.options.has("self:ignores:stages:esquive")) {
                         const roll = await new Roll(evasion.dice).evaluate();
                         target.statistic.push(new PTUModifier({
                             slug: "esquive-mds",
@@ -363,9 +371,13 @@ class PTUAttackCheck extends PTUDiceCheck {
         // now; one that hit is resolved by its damage roll (PTUDamageCheck#afterRoll). No
         // roll (dialog closed): nothing was used.
         if (this.rolls?.length && typeof this.item?.resolveUse === "function") {
-            const outcomes = Object.values(this.rolls[0]?.options?.outcomes ?? {});
+            const byActor = this.rolls[0]?.options?.outcomes ?? {};
+            const outcomes = Object.values(byActor);
             const hit = outcomes.some((o) => o === "hit" || o === "crit-hit");
-            if (!hit || !this.item.isDamaging) await this.item.resolveUse({ hit });
+            if (!hit || !this.item.isDamaging) await this.item.resolveUse({
+                hit, rollResult: this.rollResult ?? null, rollOptions: [...this.options],
+                targets: this.contexts.filter((c) => ["hit", "crit-hit"].includes(byActor[c.actor?.uuid])).map((c) => ({ actor: c.token?.actor ?? c.actor }))
+            });
         }
     }
 
@@ -499,4 +511,4 @@ class PTUAttackCheck extends PTUDiceCheck {
 
 }
 
-export { PTUAttackCheck }
+export { PTUAttackCheck }

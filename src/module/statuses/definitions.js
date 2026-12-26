@@ -274,4 +274,18 @@ function statusDefinition(slug) {
     return Object.hasOwn(ALL_STATUS_DEFINITIONS, slug ?? "") ? ALL_STATUS_DEFINITIONS[slug] : null;
 }
 
-export { STATUS_DEFINITIONS, TRAP_DEFINITIONS, COAT_DEFINITIONS, ALL_STATUS_DEFINITIONS, statusDefinition };
+/**
+ * What a condition does when its bearer has it already: no second copy, ever. The turns of a Trap that
+ * lengthens (Sécrétion) are added by PTUCondition#_preCreate, an intensity goes up by 1, the rest is
+ * left as it is - the clone of Clonage too, whose value is HP.
+ * @param {string} slug
+ * @param {boolean} valued the condition has a value
+ * @returns {"extend"|"increase"|"keep"}
+ */
+function whenReapplied(slug, valued = false) {
+    const definition = statusDefinition(slug);
+    if (definition?.trap?.extendsOnReapply) return "extend";
+    return valued && definition?.valueUnit !== "hp" ? "increase" : "keep";
+}
+
+export { STATUS_DEFINITIONS, TRAP_DEFINITIONS, COAT_DEFINITIONS, ALL_STATUS_DEFINITIONS, statusDefinition, whenReapplied };

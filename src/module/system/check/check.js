@@ -403,7 +403,7 @@ class PTUDiceCheck {
         if (type === "initiative") flags.core.initiativeRoll = true;
 
         const hitTags = context.hit ? [localize("PTU.Epopee.MultiStrike.Hit", context.hit)] : [];
-        const message = await this.createMessage({roll, rollMode, flags, type, extraTags: [...hitTags, ...rollCountTags(rollCount), ...toggleTags]});
+        const message = await this.createMessage({roll, rollMode, flags, type, extraTags: [...(this.item?.variantLabels ?? []), ...hitTags, ...rollCountTags(rollCount), ...toggleTags]});
 
         if (callback) {
             const msg = message instanceof ChatMessage ? message : new ChatMessage(message);
@@ -412,6 +412,8 @@ class PTUDiceCheck {
         }
 
         this.rolls = [roll];
+        // The die itself (the d100 of an accuracy roll), read by "on 70+" effects.
+        this.rollResult = result;
 
         return {
             rolls: this.rolls,

@@ -37,6 +37,13 @@ const AutomationSettingsConfig = {
         type: Boolean,
         default: true
     },
+    // Epopee: the MoveEffect rules (statuses, MdS, HP...). Off: everything by hand.
+    "moveEffects": {
+        name: "PTU.Settings.Automation.MoveEffects.Name",
+        hint: "PTU.Settings.Automation.MoveEffects.Hint",
+        type: Boolean,
+        default: true
+    },
     "autoFaint": {
         name: "PTU.Settings.Automation.AutoFaint.Name",
         hint: "PTU.Settings.Automation.AutoFaint.Hint",

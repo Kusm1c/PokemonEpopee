@@ -1,5 +1,5 @@
 import { sluggify } from "../../../util/misc.js";
-import { stageDiceModifier, statForFormula } from "../../combat-math/actor.js";
+import { combatStages, stageDiceModifier, statForFormula } from "../../combat-math/actor.js";
 import { attackTerm, isModerate, stabValue } from "../../combat-math/formula.js";
 import { PTUModifier, StatisticModifier } from "../../actor/modifiers.js";
 import { PTUMove } from "../../item/index.js";
@@ -7,6 +7,7 @@ import { DamageRoll } from "../damage/roll.js";
 import { PTUDiceCheck, eventToRollParams } from "./check.js";
 import { CheckDialog } from "./dialogs/dialog.js";
 import { localize } from "../../i18n.js";
+import { rollDamageBase } from "../../moves/damage-base.js";
 
 /** "ATQ — Fragment de 25 (Modéré)" or "ATQ 25 (Puissant)". */
 function attackStatLabel(stat, value, moderate) {
@@ -96,7 +97,7 @@ class PTUDamageCheck extends PTUDiceCheck {
             new PTUModifier({
                 slug: "damage-base",
                 label: localize("PTU.Epopee.Modifiers.DamageBase"),
-                modifier: this.item.damageBase.preStab,
+                modifier: this.computedBase?.value ?? this.item.damageBase.preStab,
             })
         ]
         // Stock PTR's STAB bumped the *damage base* when the move's type matched the
@@ -123,6 +124,11 @@ class PTUDamageCheck extends PTUDiceCheck {
             .filter((m) => !m.ignored)
             .reduce((total, m) => total + (Number(m.modifier) || 0), 0);
 
+        // Inconscient (Unaware): against its bearer, or by it, the MdS of the other side do not count.
+        // What the weather adds is not a MdS of the attacker, and stays.
+        const ignoredStages = this.targetOptions.has("target:ignores:stages");
+        const ownStages = (owner, stat) => stageDiceModifier(owner, stat, epopeeLevel, ignoredStages ? extraStages - combatStages(owner, stat) : extraStages);
+
         // Same Type Attack Bonus: only a move sharing one of the user's types gets it.
         // `damageBase.isStab` is PTR's own type match (move type among the actor's
         // types). Struggle is the exception - "STAB + 1d20" is its whole formula, and
@@ -144,8 +150,20 @@ class PTUDamageCheck extends PTUDiceCheck {
             }));
         }
 
+        // Epopee: a move that hits with another stat (MoveVariant rule, `attackStat`): Photo-Geyser,
+        // Big Splash, Tricherie. Same reckoning as its own: the Fragment, or all of it if Puissant.
+        const borrowed = this.borrowedStat();
         const option = this.targetOptions.find(o => o.startsWith("item:overwrite:attack"));
-        if (option) {
+        if (borrowed) {
+            const { owner, stat } = borrowed;
+            modifiers.push(new PTUModifier({
+                slug: "attack-overwrite",
+                label: attackStatLabel(stat, statForFormula(owner, stat), epopeeModerate),
+                modifier: attackTerm(statForFormula(owner, stat), epopeeModerate),
+            }));
+            diceModifiers.push(ownStages(owner, stat));
+        }
+        else if (option) {
             const stat = option.replace(/(item:overwrite:attack:)/, "");
             const value = this.actor.system.stats[stat]?.total ?? 0;
             modifiers.push(new PTUModifier({
@@ -165,7 +183,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                     label: attackStatLabel("atk", statForFormula(this.actor, "atk"), epopeeModerate),
                     modifier: attackTerm(statForFormula(this.actor, "atk"), epopeeModerate),
                 }));
-                diceModifiers.push(stageDiceModifier(this.actor, "atk", epopeeLevel, extraStages));
+                diceModifiers.push(ownStages(this.actor, "atk"));
                 if (this.actor.system.modifiers.damageBonus.physical?.total != 0) {
                     modifiers.push(new PTUModifier({
                         slug: "physical-damage-bonus",
@@ -180,7 +198,7 @@ class PTUDamageCheck extends PTUDiceCheck {
                     label: attackStatLabel("spatk", statForFormula(this.actor, "spatk"), epopeeModerate),
                     modifier: attackTerm(statForFormula(this.actor, "spatk"), epopeeModerate),
                 }));
-                diceModifiers.push(stageDiceModifier(this.actor, "spatk", epopeeLevel, extraStages));
+                diceModifiers.push(ownStages(this.actor, "spatk"));
                 if (this.actor.system.modifiers.damageBonus.special?.total != 0) {
                     modifiers.push(new PTUModifier({
                         slug: "special-damage-bonus",
@@ -215,6 +233,14 @@ class PTUDamageCheck extends PTUDiceCheck {
             ], { injectables: { move: this.item, item: this.item, actor: this.actor }, test: this.targetOptions })
         )
 
+        // Epopee: dice a critical hit alone adds (Sniper, "+3d10"): FlatModifier on `crit-damage-dice`.
+        this.critDiceModifiers = extractModifiers(this.actor.synthetics, [
+            "crit-damage-dice",
+            `${this.item.id}-crit-damage-dice`,
+            `${sluggify(this.item.system.category)}-crit-damage-dice`,
+            `${sluggify(this.item.system.type)}-crit-damage-dice`
+        ], { injectables: { move: this.item, item: this.item, actor: this.actor }, test: this.targetOptions });
+
         this.modifiers = modifiers;
         this.damageBaseModifiers = damageBaseModifiers;
         this.diceModifiers = diceModifiers;
@@ -247,9 +273,29 @@ class PTUDamageCheck extends PTUDiceCheck {
         return this;
     }
 
+    /** The stat a variant of the move hits with: {owner, stat}, or null for that of its category. */
+    borrowedStat() {
+        const wanted = this.item?.variantStat;
+        if (!wanted || this.item.system.isStruggle) return null;
+        const target = String(wanted).startsWith("target:") ? this.contexts[0]?.actor ?? null : null;
+        const owner = target ?? this.actor;
+        const key = String(wanted).replace(/^target:/, "");
+        const best = (stats) => stats.reduce((a, b) => statForFormula(owner, b) > statForFormula(owner, a) ? b : a);
+        const stat = key === "highest" ? best(["atk", "spatk"]) : key;
+        return ["atk", "def", "spatk", "spdef", "spd"].includes(stat) ? { owner, stat } : null;
+    }
+
+    /** What the MoveEffect rules of the move need to know of this roll (PTUMove#resolveUse). */
+    get resolution() {
+        return {
+            hit: true, rollResult: this.accuracyRollResult ?? null, rollOptions: [...this.options],
+            targets: this.contexts.map(c => ({ actor: c.token?.actor ?? c.actor }))
+        };
+    }
+
     /** The dice added to the Damage Base dice, one per slug: MdS, abilities... */
-    diceModifierParts() {
-        return this.diceModifiers.reduce((a, b) => {
+    diceModifierParts(modifiers = this.diceModifiers) {
+        return modifiers.reduce((a, b) => {
             if (!b.ignored && !a[b.slug]) a[b.slug] = b.value;
             return a;
         }, {});
@@ -388,6 +434,9 @@ class PTUDamageCheck extends PTUDiceCheck {
             for (const diceValue of Object.values(diceModifierParts)) {
                 critFullDiceString = appendDiceTerm(critFullDiceString, diceValue);
             }
+            for (const diceValue of Object.values(this.diceModifierParts(this.critDiceModifiers ?? []))) {
+                critFullDiceString = appendDiceTerm(critFullDiceString, diceValue);
+            }
         
             // Use the original damageBaseModifier value for critical hit calculation
             // This represents the damage base modifier that should be doubled
@@ -440,6 +489,8 @@ class PTUDamageCheck extends PTUDiceCheck {
             }
 
             const extraTags = number ? [localize("PTU.Epopee.MultiStrike.Hit", number)] : [];
+            if (this.computedBase) extraTags.push(localize("PTU.Epopee.MoveRules.ComputedBase", { value: this.computedBase.value, detail: this.computedBase.detail ? ` (${this.computedBase.detail})` : "" }));
+            extraTags.push(...(this.item.variantLabels ?? []));
             extraTags.push(...Object.entries(diceModifierParts).flatMap(([slug, mod]) => `${Handlebars.helpers.formatSlug(slug)} +${mod}`))
 
             const message = await this.createMessage({ roll, rollMode, flags, inverse: false, critRoll, type, extraTags });
@@ -470,7 +521,7 @@ class PTUDamageCheck extends PTUDiceCheck {
         await super.afterRoll();
         // A multi-strike move is resolved once, whatever the number of its hits.
         if ((this.hit?.index ?? 1) > 1) return;
-        if (this.rolls?.length && typeof this.item?.resolveUse === "function") await this.item.resolveUse();
+        if (this.rolls?.length && typeof this.item?.resolveUse === "function") await this.item.resolveUse(this.resolution);
     }
 
     /**
@@ -483,6 +534,9 @@ class PTUDamageCheck extends PTUDiceCheck {
         if (!Number.isNumeric(this.item?.damageBase?.preStab) || this.item.damageBase.preStab < 1) return;
 
         await this.prepareContexts(attackStatistic);
+
+        // Epopee: a Damage Base worked out from the user, the target or a die (MoveDamageBase rule).
+        this.computedBase = await rollDamageBase(this.item, { user: this.actor, target: this.contexts[0]?.actor ?? null, options: this.targetOptions });
 
         this.prepareModifiers();
         this.prepareStatistic();
@@ -500,4 +554,4 @@ class PTUDamageCheck extends PTUDiceCheck {
     }
 }
 
-export { PTUDamageCheck, appendDiceTerm }
+export { PTUDamageCheck, appendDiceTerm }

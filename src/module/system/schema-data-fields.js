@@ -64,7 +64,7 @@ class ResolvableValueField extends foundry.data.fields.DataField {
     /** @override */
     _cleanType(value) {
         if (typeof value === "string") return value.trim();
-        if (typeof value === "object" && Array.isArray(value.brackets)) {
+        if (value && typeof value === "object" && Array.isArray(value.brackets)) {
             value.field ??= "actor|system.level.total";
         }
 

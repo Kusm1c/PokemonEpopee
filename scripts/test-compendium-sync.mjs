@@ -5,7 +5,7 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sourceUuidOf, mergeFromCompendium, changedFields, fingerprint, changeGroups, selectedData } from "../src/module/system/compendium-sync.js";
+import { sourceUuidOf, mergeFromCompendium, mergedRules, changedFields, fingerprint, changeGroups, selectedData } from "../src/module/system/compendium-sync.js";
 
 const sluggify = (text) => text.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, "-").replace(/^-|-$/g, "");
 const merge = (current, latest) => mergeFromCompendium(current, latest, { sluggify });
@@ -164,7 +164,7 @@ test("a variant renamed by its player stays unticked", () => {
 test("a new choice the copy cannot answer leaves the rules unticked", () => {
     const latest = { ...skillEdge, system: { ...skillEdge.system, rules: [...skillEdge.system.rules, { key: "ChoiceSet", flag: "second", choices: [{ value: "a" }] }] } };
     const { groups } = variant(chosen("Compétence Basique (Intuition)"), latest);
-    assert.deepEqual([groups.data.state, groups.data.selected], ["choice", false]);
+    assert.deepEqual([groups.rules.state, groups.rules.selected], ["choice", false]);
 });
 
 test("choices follow their flag when the compendium reorders them; a roll option keeps its choice", () => {
@@ -183,4 +183,16 @@ test("a granted item gets its granter back in its name", () => {
     const merged = mergeFromCompendium(current, latest, { sluggify, granterName: "Sensibilité Élémentaire (Feu)" });
     assert.equal(merged.name, "Sensibilité Feu [Sensibilité Élémentaire (Feu)]");
     assert.equal(merged.system.slug, "sensibilité-feu");
+});
+
+test("an Arme Vivante keeps its own Capacities and Wielders when the rule is updated", () => {
+    const current = [{ key: "LivingWeapon", moves: { base: "coupe" }, wielders: ["Actor.a"], slots: 2 }];
+    const latest = [{ key: "LivingWeapon", label: "Arme Vivante" }];
+    const [rule] = mergedRules(current, latest);
+    assert.deepEqual(rule.moves, { base: "coupe" });
+    assert.deepEqual(rule.wielders, ["Actor.a"]);
+    assert.equal(rule.slots, 2);
+    assert.equal(rule.label, "Arme Vivante");
+    // A copy that had no such rule yet takes the compendium's, empty.
+    assert.deepEqual(mergedRules([], latest)[0], { key: "LivingWeapon", label: "Arme Vivante" });
 });

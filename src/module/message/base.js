@@ -1,3 +1,5 @@
+import { withVariant } from "../moves/variants.js";
+
 class ChatMessagePTU extends ChatMessage {
     constructor(data = {}, context = {}) {
         data.flags = foundry.utils.mergeObject(foundry.utils.expandObject(data.flags ?? {}), { core: {}, pe: {} });
@@ -87,7 +89,10 @@ class ChatMessagePTU extends ChatMessage {
         if (!actor?.system.attacks) return null;
 
         const attack = actor.system.attacks.get(this.flags.pe.attack.id);
-        return attack ?? null;
+        if (!attack) return null;
+        // Epopee: the variant of the move that was picked for this roll (MoveVariant rule).
+        const variant = withVariant(attack.item, this.flags.pe.context?.options);
+        return variant === attack.item ? attack : actor.prepareAttack(variant);
     }
 
     get token() {

@@ -138,7 +138,21 @@ class PTUCombatant extends Combatant {
             await actor.update(actorUpdates);
         }
 
+        await this.runTalents("turn-start");
+
         Hooks.callAll("pe.startTurn", this, encounter, game.user.id);
+    }
+
+    /** Epopee: the MoveEffect rules of the turn (Turbo, Lunatique) and of the entry in the fight. */
+    async runTalents(on) {
+        if (!this.actor || this.isDefeated) return;
+        try {
+            // Loaded on demand, like the status rolls above.
+            const { runMoveEffects } = await import("../moves/outcomes.js");
+            await runMoveEffects({ actor: this.actor, move: null, on });
+        } catch (error) {
+            console.error(`PokemonEpopee | Talents (${on}) failed:`, error);
+        }
     }
 
     async endTurn(options) {
@@ -152,6 +166,8 @@ class PTUCombatant extends Combatant {
                 await condition.onTurnEnd?.({ token: this.token });
             }
         }
+
+        if (!this.isBoss || (this.isPrimaryBossCombatant && !this.hasActed)) await this.runTalents("turn-end");
 
         await this.update({ "flags.pe.roundOfLastTurnEnd": round });
 
@@ -234,4 +250,4 @@ class PTUCombatant extends Combatant {
     }
 }
 
-export { PTUCombatant }
+export { PTUCombatant }

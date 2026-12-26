@@ -1,0 +1,37 @@
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.LivingWeapon.Rule.SlotsHint"}}">{{peLocalize "PTU.Epopee.LivingWeapon.Rule.Slots"}}</label>
+    <input type="number" min="1" max="3" name="system.rules.{{index}}.slots" value="{{rule.slots}}" placeholder="{{peLocalize "PTU.Epopee.LivingWeapon.Rule.SlotsAuto"}}"/>
+</div>
+
+{{#each slots as |slot|}}
+<div class="form-group">
+    <label class="short">{{peLocalize (concat "PTU.Epopee.LivingWeapon.Slot." slot.key)}}</label>
+    {{#if ../actor}}
+        <select name="system.rules.{{../index}}.moves.{{slot.key}}">
+            <option value=""></option>
+            {{#each slot.options as |option|}}<option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{option.label}}</option>{{/each}}
+        </select>
+    {{else}}
+        <input type="text" name="system.rules.{{../index}}.moves.{{slot.key}}" value="{{slot.value}}" placeholder="slug"/>
+    {{/if}}
+</div>
+{{/each}}
+
+<div class="form-group">
+    <label class="short" data-tooltip="{{peLocalize "PTU.Epopee.LivingWeapon.Rule.WieldersHint"}}">{{peLocalize "PTU.Epopee.LivingWeapon.Rule.Wielders"}}</label>
+    <textarea name="system.rules.{{index}}.wielders" rows="2" placeholder="Actor.xxxxxxxxxxxxxxxx">{{wieldersText}}</textarea>
+</div>
+{{#if wielders.length}}
+<div class="form-group">
+    <label class="short"></label>
+    <div class="d-flex flex-row flex-wrap" style="gap: 4px;">
+        {{#each wielders as |wielder|}}
+            {{#if wielder.name}}
+                <a class="content-link" data-uuid="{{wielder.uuid}}"><img src="{{wielder.img}}" style="height: 1.2em; border: none;"/> {{wielder.name}}</a>
+            {{else}}
+                <span class="pe-muted">{{wielder.uuid}} ({{peLocalize "PTU.Epopee.LivingWeapon.Rule.Unknown"}})</span>
+            {{/if}}
+        {{/each}}
+    </div>
+</div>
+{{/if}}

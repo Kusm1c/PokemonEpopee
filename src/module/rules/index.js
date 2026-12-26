@@ -17,6 +17,10 @@ import { ApplyEffectRuleElement } from "./rule-element/apply-effect.js";
 import { ResetUsesRuleElement } from "./rule-element/reset-uses.js";
 import { RemoveEffectRuleElement } from "./rule-element/remove-effect.js";
 import { MassApplyEffectRuleElement } from "./rule-element/mass-apply-effect.js";
+import { LivingWeaponRuleElement } from "./rule-element/living-weapon.js";
+import { MoveEffectRuleElement } from "./rule-element/move-effect.js";
+import { MoveVariantRuleElement } from "./rule-element/move-variant.js";
+import { MoveDamageBaseRuleElement } from "./rule-element/move-damage-base.js";
 
 class RuleElements {
     static builtin = {
@@ -38,6 +42,10 @@ class RuleElements {
         "RemoveEffect": RemoveEffectRuleElement,
         "ResetUses": ResetUsesRuleElement,
         "MassApplyEffect": MassApplyEffectRuleElement,
+        "LivingWeapon": LivingWeaponRuleElement,
+        "MoveEffect": MoveEffectRuleElement,
+        "MoveVariant": MoveVariantRuleElement,
+        "MoveDamageBase": MoveDamageBaseRuleElement,
     }
 
     static custom = {}

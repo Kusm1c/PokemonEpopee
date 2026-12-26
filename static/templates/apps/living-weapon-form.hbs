@@ -13,11 +13,25 @@
             </div>
         </div>
 
-        <div class="d-flex flex-row align-items-center mb-2 lw-wielder" style="gap: 8px;" title="{{text.wielderHint}}">
-            <label class="fb-30" for="lw-wielder">{{text.wielder}}</label>
-            <select id="lw-wielder" class="lw-wielder-select fb-70">
-                {{#each wielders}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+        <div class="lw-wielders mb-2" title="{{text.wielderHint}}">
+            <div class="d-flex flex-row align-items-center" style="gap: 6px; flex-wrap: wrap;">
+                <b>{{text.wielders}}</b>
+                {{#each wielders}}
+                    <span class="lw-wielder{{#if unknown}} pe-muted{{/if}}">
+                        {{#if img}}<img src="{{img}}" alt="" style="height: 1.3em; border: none;">{{/if}}
+                        {{name}}
+                        <a class="lw-wielder-remove" data-uuid="{{uuid}}" title="{{../text.removeWielder}}"><i class="fas fa-xmark"></i></a>
+                    </span>
+                {{else}}
+                    <span class="pe-muted">{{text.noWielder}}</span>
+                {{/each}}
+            </div>
+            {{#if candidates.length}}
+            <select class="lw-wielder-add mt-1 w-100">
+                <option value="">{{text.addWielder}}</option>
+                {{#each candidates}}<option value="{{value}}">{{label}}</option>{{/each}}
             </select>
+            {{/if}}
         </div>
 
         <div class="d-flex flex-row justify-content-evenly center-text abilities mb-1">

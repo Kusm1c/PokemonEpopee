@@ -156,7 +156,13 @@
     "EphemeralEffect": "Effet éphémère",
     "ActionPoint": "Consommation de PA",
     "ApplyEffect": "Appliquer l'effet",
-    "ResetUses": "Réinitialiser les usages"
+    "ResetUses": "Réinitialiser les usages",
+    "LivingWeapon": "Arme Vivante",
+    "MassApplyEffect": "Effet de masse",
+    "RemoveEffect": "Retirer un effet",
+    "MoveEffect": "Effet de Capacité",
+    "MoveVariant": "Variante de Capacité",
+    "MoveDamageBase": "Base de Dégâts calculée"
   },
   "PTU": {
     "Epopee": {
@@ -1715,7 +1721,14 @@
         "Slug": "Slug",
         "RegenerateSlug": "(Re)générer le slug",
         "Enabled": "Activé",
-        "DeleteRule": "Supprimer la règle"
+        "DeleteRule": "Supprimer la règle",
+        "SwitchOn": "Règle ignorée : cliquer pour l'activer",
+        "SwitchOff": "Ignorer cette règle",
+        "CopyRule": "Dupliquer la règle",
+        "Restore": "Rétablir les règles d'origine",
+        "RestoreHint": "Reprend les règles du compendium, y compris celles modifiées, supprimées ou ignorées",
+        "RestoreConfirm": "Rétablir les règles d'origine de {name} ? Ses {before} règle(s) seront remplacées par les {after} du compendium. Les choix déjà faits sont gardés.",
+        "Restored": "{name} : règles d'origine rétablies."
       },
       "Modifiers": {
           "AttackFragment": "{stat} : Fragment de {value} (Modéré)",
@@ -1755,7 +1768,10 @@
         "ColdWeather": "Temps froid",
         "CombatStage": "MdS {stat} ({stages})",
         "EsquiveStages": "MdS Esquive (ESQ) {dice} : {total}",
-        "SaveCheck": "Modificateur de test de sauvegarde"
+        "SaveCheck": "Modificateur de test de sauvegarde",
+        "DamageCap": "Fermeté (moitié des PV max)",
+        "CriticalHit": "Coup critique",
+        "MoveImmunity": "Immunisé à cette Capacité"
       },
       "Chat": {
         "TargetDc": "{dc} de {name}",
@@ -1974,9 +1990,22 @@
         "Tag": "À choisir",
         "TagHint": "Arme Vivante : Capacités du Porteur à choisir.",
         "Action": "Choisir les Capacités de l'Arme Vivante",
+        "LockedRule": "Limité par la règle",
+        "Wielders": "Porteurs",
+        "AddWielder": "Ajouter un Porteur…",
+        "RemoveWielder": "Retirer ce Porteur",
+        "Capacities": "Capacités données",
+        "NoWielder": "Aucun Porteur",
+        "WielderHint": "Chaque Porteur reçoit une copie des Capacités choisies, nommée d'après l'Arme Vivante et le Pokémon. Personnages que vous possédez ou observez.",
+        "Rule": {
+          "Slots": "Emplacements",
+          "SlotsHint": "1 à 3. Vide : selon le stade d'évolution (Monorpale 1, Dimoclès 2, Exagide 3).",
+          "SlotsAuto": "selon le stade",
+          "Wielders": "Porteurs",
+          "WieldersHint": "UUID des acteurs qui reçoivent les Capacités, un par ligne.",
+          "Unknown": "introuvable"
+        },
         "Wielder": "Porteur",
-        "NoWielder": "Aucun",
-        "WielderHint": "Le Porteur reçoit les Capacités choisies, nommées d'après l'Arme Vivante et le Pokémon. Personnages que vous possédez ou observez.",
         "SyncDenied": "Les Capacités n'ont pas pu être données à {name} : droits insuffisants.",
         "Pending": "Arme Vivante : {n} Capacité(s) à choisir."
       },
@@ -2250,7 +2279,8 @@
             "name": "Nom",
             "description": "Description",
             "img": "Image",
-            "data": "Valeurs et règles"
+            "data": "Valeurs",
+            "rules": "Règles"
           },
           "State": {
             "custom": "réécrit",
@@ -2362,6 +2392,233 @@
         "ally": "Soutien|Allié",
         "sonic": "Sonore|Son",
         "reckless": "Risky|Téméraire|Contrecoup"
+      },
+      "MoveRules": {
+        "Category": {
+          "Physical": "Physique",
+          "Special": "Spéciale",
+          "Status": "Statut"
+        },
+        "When": {
+          "hit": "Quand elle touche",
+          "use": "Quand elle est utilisée (touche ou rate)",
+          "miss": "Quand elle ne touche personne",
+          "struck": "Quand le porteur est touché",
+          "activate": "Quand le Talent est utilisé (bouton de sa carte)",
+          "turn-start": "Au début du tour du porteur",
+          "turn-end": "À la fin du tour du porteur",
+          "enter": "Quand le porteur entre en combat"
+        },
+        "Who": {
+          "target": "Cible",
+          "user": "Lanceur",
+          "allies": "Alliés à {n} m",
+          "foes": "Adversaires à {n} m",
+          "around": "Tous à {n} m",
+          "bearer": "Porteur",
+          "attacker": "Attaquant"
+        },
+        "Stat": {
+          "atk": "ATQ",
+          "def": "DÉF",
+          "spatk": "ATQ SPÉ",
+          "spdef": "DÉF SPÉ",
+          "spd": "VIT",
+          "precision": "PRÉ",
+          "esquive": "ESQ",
+          "highest": "meilleure stat",
+          "moveAttack": "ATQ de la Capacité",
+          "moveDefense": "DÉF de la Capacité"
+        },
+        "AttackStat": {
+          "highest": "La meilleure ATQ / ATQ SPÉ",
+          "atk": "ATQ du lanceur",
+          "def": "DÉF du lanceur",
+          "spatk": "ATQ SPÉ du lanceur",
+          "spdef": "DÉF SPÉ du lanceur",
+          "spd": "VIT du lanceur",
+          "target-atk": "ATQ de la cible",
+          "target-spatk": "ATQ SPÉ de la cible"
+        },
+        "Unit": {
+          "max": "% des PV max",
+          "current": "% des PV actuels",
+          "damage": "% des dégâts infligés",
+          "tick": "Tick(s) de PV",
+          "fragment": "Fragment(s) de PV",
+          "flat": "PV"
+        },
+        "CureGroup": {
+          "all": "Tous les statuts",
+          "persistent": "Statuts persistants"
+        },
+        "ClearStages": {
+          "all": "Toutes les MdS annulées",
+          "raised": "MdS positives annulées",
+          "lowered": "MdS négatives annulées"
+        },
+        "Preset": {
+          "category": "Physique ou Spéciale",
+          "type": "N'importe quel Type",
+          "user-type": "Un Type du lanceur",
+          "weather": "Selon le Climat (automatique)",
+          "terrain": "Selon le Champ (automatique)",
+          "custom": "Ma propre liste…"
+        },
+        "Moment": "Moment",
+        "MomentHint": "« Sur N+ » : résultat minimal du d100 de précision. Vide : toujours.",
+        "On": "sur",
+        "Always": "toujours",
+        "Recipient": "À qui",
+        "Status": "Statut",
+        "Stages": "MdS",
+        "StagesHint": "Modifications de Statistique gagnées ou perdues. « Manches » vide : jusqu'à la fin du combat.",
+        "Rounds": "Manches",
+        "Hp": "PV",
+        "HpHint": "Nombre positif : rend des PV. Négatif : en fait perdre. Une formule marche aussi : @user.level, @target.hp, 2d6, @ask (demande un nombre)…",
+        "TempHp": "PV temporaires",
+        "Cure": "Guérit",
+        "CureHint": "Ctrl + clic pour plusieurs statuts.",
+        "Clear": "Annule les MdS",
+        "Effect": "Effet, Climat, Champ",
+        "DropHere": "Glissez-le ici",
+        "EffectHint": "Un Effet du compendium. Un Climat, un Champ ou une Zone passe par la fenêtre du MJ.",
+        "Hazard": "Piège ou Mur",
+        "HazardHint": "Se pose à la souris, un clic par case. Clic droit ou Échap : arrêter.",
+        "Note": "Rappel",
+        "NoteHint": "Affiché sur la carte : ce que la table doit faire à la main.",
+        "More": "Autres effets",
+        "Conditions": "Choix et conditions",
+        "ChoiceGroup": "Au choix",
+        "ChoiceGroupHint": "Même texte sur plusieurs règles : le joueur en choisit une. Le texte sert de question.",
+        "Optional": "Demander avant",
+        "IgnoreImmunity": "Ignorer les immunités",
+        "Condition": "Condition",
+        "ConditionHint": "Prédicat, par exemple : target:types:fire, self:condition:burned, move:type:water, weather:sunny, terrain:grassy, target:hp:half, target:ko.",
+        "Prompt": "Question",
+        "VariantPrompt": "Quelle variante utiliser ?",
+        "Variants": "Variantes",
+        "VariantsHint": "Une liste toute prête, ou la vôtre.",
+        "SameBase": "BDD inchangée",
+        "ChoiceLabel": "Nom du choix",
+        "SameType": "Type inchangé",
+        "SameCategory": "Catégorie inchangée",
+        "SameRange": "Portée inchangée",
+        "SameStat": "Stat habituelle",
+        "AddChoice": "Ajouter un choix",
+        "Behaviour": "Options",
+        "BehaviourHint": "Automatique : le premier choix dont la condition est remplie, sans question. Une fois pour toutes : le premier choix est gardé.",
+        "KeepOption": "Peut rester telle quelle",
+        "Auto": "Automatique",
+        "Remember": "Une fois pour toutes",
+        "Settled": "Choix fixé",
+        "SettledHint": "Toujours cette variante, sans question. Vide : la question est posée.",
+        "Formula": "Formule",
+        "FormulaHint": "@user. ou @target. suivi de : level, hp, hpMax, hpPercent, hpLostPercent, atk, def, spatk, spdef, spd, mdsUp, mdsDown, weight, loyalty. Dés et min(), max(), floor() acceptés.",
+        "Steps": "Paliers",
+        "StepsHint": "« à partir de = BDD », séparés par des virgules. Vide : la formule donne la BDD.",
+        "Limits": "Limites",
+        "Unchanged": "Telle quelle",
+        "Nothing": "Rien",
+        "OptionalPrompt": "Appliquer cet effet ?",
+        "Empty": "Ne fait encore rien",
+        "HpText": "{value} {unit}",
+        "TempHpText": "{value} {unit} en PV temporaires",
+        "CureText": "guérit {statuses}",
+        "ComputedBase": "BDD {value}{detail}",
+        "StageEffect": "Effet : {move}",
+        "DefenseStat": {
+          "def": "Contre la DÉF",
+          "spdef": "Contre la DÉF SPÉ"
+        },
+        "TypeChange": {
+          "add": "gagne le Type {type}",
+          "set": "devient du Type {type}",
+          "lose": "perd le Type {type}"
+        },
+        "TypeChangeName": {
+          "add": "Gagne le Type",
+          "set": "Devient du Type",
+          "lose": "Perd le Type"
+        },
+        "TypeChoose": "au choix",
+        "Types": "Types",
+        "WhichType": "Quel Type ?",
+        "Random": "Au hasard",
+        "Chance": "Chances (d100)",
+        "ChanceHint": "Lance 1d100 à part : l'effet a lieu si le résultat est inférieur ou égal. Un nombre ou une formule.",
+        "SameDefense": "Défense habituelle",
+        "EndEnvironment": {
+          "weather": "Le Climat se dégage",
+          "field": "Le Champ disparaît",
+          "all": "Climat, Champ et Zones disparaissent"
+        },
+        "Ends": "Met fin à",
+        "AskValue": "Valeur :",
+        "QuestionHint": "Affichée quand la formule contient @ask : un nombre que seule la table connaît (dégâts subis, alliés K.O.…).",
+        "Undo": "Annuler",
+        "Undone": "Annulé",
+        "UndoNotAuthor": "Seuls l'auteur de la carte et le MJ peuvent l'annuler.",
+        "PickSquare": "{move} : cliquez la case {n} sur {count} (clic droit pour arrêter).",
+        "OtherScene": "Un piège est demandé sur une autre scène que celle affichée.",
+        "DropEffect": "Seuls un Effet ou un statut peuvent être déposés ici.",
+        "Chat": {
+          "Environment": "{effect} demandé au MJ",
+          "Immune": "{name} est immunisé : {status}",
+          "StagesCleared": "{name} : MdS annulées",
+          "Cured": "{name} est guéri : {statuses}",
+          "HpImmune": "{name} est immunisé à ce Type",
+          "Healed": "{name} récupère {n} PV",
+          "Lost": "{name} perd {n} PV",
+          "FullHp": "{name} a déjà tous ses PV",
+          "TempHp": "{name} a {n} PV temporaires",
+          "Hazard": "{n} × {hazard}",
+          "Gains": "{name} : {effect}",
+          "Drawn": "Au hasard : {result}",
+          "Luck": "{name} : {roll} au d100, il fallait {chance} ou moins",
+          "StagesBlocked": "{name} : MdS inchangée ({stats})",
+          "HpGuarded": "{name} ne perd pas ces PV",
+          "MoveImmune": "{name} est immunisé à {move}",
+          "HealBlocked": "{name} ne peut pas récupérer de PV"
+        },
+        "WhoName": {
+          "target": "Cible (ou attaquant)",
+          "user": "Lanceur (ou porteur)",
+          "allies": "Alliés autour",
+          "foes": "Adversaires autour",
+          "around": "Tous autour"
+        },
+        "Bonus": {
+          "precision": "PRÉ (fixe)",
+          "esquive": "ESQ (fixe)",
+          "reduction": "Réduction de dégâts",
+          "damage": "Dégâts",
+          "crit": "Taux de critique",
+          "effectRange": "Portée d'effet",
+          "initiative": "Initiative",
+          "skills": "Compétences",
+          "movement": "Déplacement",
+          "atk": "ATQ (fixe)",
+          "spatk": "ATQ SPÉ (fixe)",
+          "spdef": "DÉF SPÉ (fixe)",
+          "spd": "VIT (fixe)",
+          "def": "DÉF (fixe)"
+        },
+        "Within": "dans un rayon de",
+        "Bonuses": "Bonus fixes",
+        "BonusesHint": "Portés par le même Effet que les MdS, avec la même durée (« Manches »). PRÉ, ESQ, critique et portée d'effet en points de d100.",
+        "TypeOfMove": "celui de la Capacité utilisée",
+        "GateTitle": "{item}",
+        "GateText": "{name} peut utiliser <b>{item}</b> (reste {left}). L'activer ?",
+        "AnswerEffect": "Effet : Riposte aux baisses de MdS",
+        "Counted": "{actor} utilise {name} : une utilisation décomptée.",
+        "Trade": {
+          "copy": "Le lanceur copie les MdS de la cible",
+          "swap": "Lanceur et cible échangent leurs MdS",
+          "invert": "Les MdS de la cible s'inversent"
+        },
+        "Trades": "Échange de MdS",
+        "TradeHint": "Aucune stat choisie : toutes."
       },
       "MultiStrike": {
         "Hit": "Coup {index}/{max}"
@@ -3207,6 +3464,10 @@
         "FlankingDetection": {
           "Name": "Détection du flanc",
           "Hint": "Appliquer automatiquement le flanc aux attaques."
+        },
+        "MoveEffects": {
+          "Name": "Effets automatiques des Capacités",
+          "Hint": "Appliquer les règles « Effet de Capacité » : statuts, MdS, PV… Désactivé : tout se fait à la main."
         },
         "AutoFaint": {
           "Name": "K.O. automatique",

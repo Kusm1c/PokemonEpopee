@@ -1,3 +1,4 @@
+import { hpLossGuarded } from "./rules.js";
 import { HAZARD_DEFINITIONS } from "./definitions.js";
 import { localize } from "../i18n.js";
 import { confirmAs, promptUserFor } from "../system/prompts.js";
@@ -45,7 +46,9 @@ async function applyHazardEffect(token, tile) {
     const stacks = tile.flags.pe?.hazardStacks ?? 1;
     const updates = {};
 
-    if (definition.hpDamageFractionPerStack || definition.hpDamageFraction) {
+    // Garde Magik, Permafrost: the hazard still does the rest (MdS, poison).
+    const guarded = hpLossGuarded(actor, "hazard");
+    if (!guarded && (definition.hpDamageFractionPerStack || definition.hpDamageFraction)) {
         const fraction = definition.hpDamageFractionPerStack ? definition.hpDamageFractionPerStack * stacks : definition.hpDamageFraction;
         const fragment = Math.ceil((actor.system.health.max ?? 0) / 20);
         updates["system.health.value"] = Math.max(0, (actor.system.health.value ?? 0) - (fragment * fraction));
@@ -58,7 +61,7 @@ async function applyHazardEffect(token, tile) {
         }
     }
 
-    if (definition.damageFormula) {
+    if (!guarded && definition.damageFormula) {
         const roll = await new Roll(definition.damageFormula).evaluate();
         await roll.toMessage({
             speaker: ChatMessage.getSpeaker({ actor }),

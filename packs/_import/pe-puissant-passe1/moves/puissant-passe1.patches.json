@@ -1,0 +1,1075 @@
+[
+  {
+    "_id": "0O8zxiWRIe44KHHU",
+    "_key": "!items!0O8zxiWRIe44KHHU",
+    "name": "Bloom Doom",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "0aRQSkvDsrJ7ZUhx",
+    "_key": "!items!0aRQSkvDsrJ7ZUhx",
+    "name": "Inferno Overdrive",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "1f7iykGwU9JOvTkq",
+    "_key": "!items!1f7iykGwU9JOvTkq",
+    "name": "Menacing Moonraze Maelstrom",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "250CTkT6aRXGKT3x",
+    "_key": "!items!250CTkT6aRXGKT3x",
+    "name": "Twinkle Tackle",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Push",
+          "Dash",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Push",
+          "Dash",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "2fiXsBEXygM2MBgd",
+    "_key": "!items!2fiXsBEXygM2MBgd",
+    "name": "Savage Spinout",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Push",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Push",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "3qEqW2jYsPsa1THx",
+    "_key": "!items!3qEqW2jYsPsa1THx",
+    "name": "Lune Rouge",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1"
+        ],
+        "set": [
+          "Target 1",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "6qLthk5e2QnHsMe3",
+    "_key": "!items!6qLthk5e2QnHsMe3",
+    "name": "Eternabeam",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "8xkHkvTOHByyVMoq",
+    "_key": "!items!8xkHkvTOHByyVMoq",
+    "name": "V-Create",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "9x1hzghzTKAt0ycE",
+    "_key": "!items!9x1hzghzTKAt0ycE",
+    "name": "Splintered Stormshards",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Target 1"
+        ],
+        "set": [
+          "Smite",
+          "Target 1",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "CESTVeH4FVTwR18e",
+    "_key": "!items!CESTVeH4FVTwR18e",
+    "name": "Clangorous Soulblaze",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Sonic",
+          "Smite"
+        ],
+        "set": [
+          "Sonic",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "D74cXkXg5Ly3Bl4g",
+    "_key": "!items!D74cXkXg5Ly3Bl4g",
+    "name": "Hydro Cannon",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "FVlzfGTSiEYxEXY9",
+    "_key": "!items!FVlzfGTSiEYxEXY9",
+    "name": "Tectonic Rage",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Ffhgw9zm0AXHVFRF",
+    "_key": "!items!Ffhgw9zm0AXHVFRF",
+    "name": "Shattered Psyche",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "G4qhZQPeTbsEKn1C",
+    "_key": "!items!G4qhZQPeTbsEKn1C",
+    "name": "Dragon Energy",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [],
+        "set": [
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "GqkPwf1nlRMfhrZE",
+    "_key": "!items!GqkPwf1nlRMfhrZE",
+    "name": "Frenzy Plant",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust",
+          "Target 5"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Target 5",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "JJzbmEnsVa1QCx5V",
+    "_key": "!items!JJzbmEnsVa1QCx5V",
+    "name": "Destruction",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "JfUfttZb9KAdmkZY",
+    "_key": "!items!JfUfttZb9KAdmkZY",
+    "name": "Blast Burn",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "M9ta8DsMH0IAjxRk",
+    "_key": "!items!M9ta8DsMH0IAjxRk",
+    "name": "Continental Crush",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Mmjh1FNVMsGEYklr",
+    "_key": "!items!Mmjh1FNVMsGEYklr",
+    "name": "Éruption",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [],
+        "set": [
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "MzIkDdU7OvL0zkBW",
+    "_key": "!items!MzIkDdU7OvL0zkBW",
+    "name": "Fission Burst",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Nwh51csVMKXOHWDp",
+    "_key": "!items!Nwh51csVMKXOHWDp",
+    "name": "Water Spout",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [],
+        "set": [
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "O1N84KWpeTxC81YS",
+    "_key": "!items!O1N84KWpeTxC81YS",
+    "name": "Subduction",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PLwhQcxjLHm9O0YV",
+    "_key": "!items!PLwhQcxjLHm9O0YV",
+    "name": "Subzero Slammer",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "PiruGcShVrqS0l9V",
+    "_key": "!items!PiruGcShVrqS0l9V",
+    "name": "Roar of Time",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust",
+          "Spirit Surge"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Spirit Surge",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QFCfi7J86ldekgUT",
+    "_key": "!items!QFCfi7J86ldekgUT",
+    "name": "Devastating Drake",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "QxP7ejwImsiqGXme",
+    "_key": "!items!QxP7ejwImsiqGXme",
+    "name": "Supersonic Skystrike",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "RsodOe0rHPu1aOd3",
+    "_key": "!items!RsodOe0rHPu1aOd3",
+    "name": "Black Hole Eclipse",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "SBm1au1eqbK5aDVO",
+    "_key": "!items!SBm1au1eqbK5aDVO",
+    "name": "Pikachute Foudroyante",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "TH0lONdwoX3AjbPB",
+    "_key": "!items!TH0lONdwoX3AjbPB",
+    "name": "Searing Sunraze Smash",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Dash",
+          "Pass"
+        ],
+        "set": [
+          "Dash",
+          "Pass",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XUMiKMGq7ROjfe9T",
+    "_key": "!items!XUMiKMGq7ROjfe9T",
+    "name": "Self-Destruct [F&S Playtest]",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "XeMv97S7o4kIdMKw",
+    "_key": "!items!XeMv97S7o4kIdMKw",
+    "name": "Let's Snuggle Forever",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "Z9tjXj4nBSUehY0J",
+    "_key": "!items!Z9tjXj4nBSUehY0J",
+    "name": "Atom Split",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "bEO0La8wKHT6Nt2c",
+    "_key": "!items!bEO0La8wKHT6Nt2c",
+    "name": "Soul-Stealing 7-Star Strike",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "cEEVOPzzB7jyHlya",
+    "_key": "!items!cEEVOPzzB7jyHlya",
+    "name": "Pulverizing Pancake",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Dash",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Dash",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "cfEVhUqlfUCCL4FF",
+    "_key": "!items!cfEVhUqlfUCCL4FF",
+    "name": "10, 000, 000 Volt Thunderbolt",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Target 1"
+        ],
+        "set": [
+          "Smite",
+          "Target 1",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "dwh3b1xgiSd2QRLe",
+    "_key": "!items!dwh3b1xgiSd2QRLe",
+    "name": "All-Out Pummeling",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Push",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Push",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "gjJCmUqOke3rU4WR",
+    "_key": "!items!gjJCmUqOke3rU4WR",
+    "name": "Storm of Gold",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "gzoemLPnSliRsEyv",
+    "_key": "!items!gzoemLPnSliRsEyv",
+    "name": "Hydro Vortex",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "haIRDpNzPyONEstL",
+    "_key": "!items!haIRDpNzPyONEstL",
+    "name": "Prismatic Laser",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "hkz8RFVaUpDgYUKX",
+    "_key": "!items!hkz8RFVaUpDgYUKX",
+    "name": "Meltdown",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "hwvJGhwdnp1n7VAE",
+    "_key": "!items!hwvJGhwdnp1n7VAE",
+    "name": "Light That Burns The Sky",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ipcKQa1ol92iECrl",
+    "_key": "!items!ipcKQa1ol92iECrl",
+    "name": "Corkscrew Crash",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Pass",
+          "Dash",
+          "Smite"
+        ],
+        "set": [
+          "Pass",
+          "Dash",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "k2JKIlehFnlz2KvA",
+    "_key": "!items!k2JKIlehFnlz2KvA",
+    "name": "Stoked Sparksurfer",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [],
+        "set": [
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kUP8Q61AlJVMSbMb",
+    "_key": "!items!kUP8Q61AlJVMSbMb",
+    "name": "Explosion [F&S Playtest]",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "kk0YB27tlJxekFNQ",
+    "_key": "!items!kk0YB27tlJxekFNQ",
+    "name": "Déluge Causti-Toxique",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "o6wife5VrFBFZDkn",
+    "_key": "!items!o6wife5VrFBFZDkn",
+    "name": "Genesis Supernova",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "ofec7MWJjs5NFO9o",
+    "_key": "!items!ofec7MWJjs5NFO9o",
+    "name": "Métalaser",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qNmmSuKBaM0usZkQ",
+    "_key": "!items!qNmmSuKBaM0usZkQ",
+    "name": "Breackneck Blitz",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Dash",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Dash",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "qdo0BjH3z24bbnKM",
+    "_key": "!items!qdo0BjH3z24bbnKM",
+    "name": "Neverending Nightmare",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uCkpzq8pkcnUVBeh",
+    "_key": "!items!uCkpzq8pkcnUVBeh",
+    "name": "Shadow Devastation",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uJIYs5b22o0rRX9s",
+    "_key": "!items!uJIYs5b22o0rRX9s",
+    "name": "Rock Wrecker",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Dash",
+          "Exhaust",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Dash",
+          "Exhaust",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "uZ5eUCeStPObSEHj",
+    "_key": "!items!uZ5eUCeStPObSEHj",
+    "name": "Explosion",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "vGQ16mBHjuJiompG",
+    "_key": "!items!vGQ16mBHjuJiompG",
+    "name": "Sinister Arrow Raid",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Pass",
+          "Smite"
+        ],
+        "set": [
+          "Pass",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "wF9xz2PwFD77E3Fb",
+    "_key": "!items!wF9xz2PwFD77E3Fb",
+    "name": "Meteor Assault",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite",
+          "Exhaust"
+        ],
+        "set": [
+          "Smite",
+          "Exhaust",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "wOCEsETMOUitqMNf",
+    "_key": "!items!wOCEsETMOUitqMNf",
+    "name": "Caboche-Kaboum",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "x0MXMVhMcbU8zleX",
+    "_key": "!items!x0MXMVhMcbU8zleX",
+    "name": "Shadow Wrath",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Exhaust",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Exhaust",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "x2qjM7e0qtI08oBl",
+    "_key": "!items!x2qjM7e0qtI08oBl",
+    "name": "Genesis Shackles",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "xxw40XjWMrg39lKY",
+    "_key": "!items!xxw40XjWMrg39lKY",
+    "name": "Malicious Moonsault",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Target 1",
+          "Smite"
+        ],
+        "set": [
+          "Target 1",
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "zLwlE7U1UbssTSB6",
+    "_key": "!items!zLwlE7U1UbssTSB6",
+    "name": "Oceanic Operetta",
+    "_ops": [
+      {
+        "path": "system.keywords",
+        "expect": [
+          "Smite"
+        ],
+        "set": [
+          "Smite",
+          "Puissant"
+        ]
+      }
+    ]
+  }
+]

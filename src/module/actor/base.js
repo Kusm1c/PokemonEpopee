@@ -1,3 +1,4 @@
+import { chooseVariant, withVariant } from "../moves/variants.js";
 import { sluggify } from "../../util/misc.js";
 import { canonicalRange } from "../keywords/tags.js";
 import { hasKeyword } from "../keywords/index.js";
@@ -23,7 +24,7 @@ import { localize } from "../i18n.js";
 import { IWRData, ImmunityData, ResistanceData, WeaknessData, scaleTypeEffectiveness } from "./iwr.js";
 import { PTUModifier, StatisticModifier } from "./modifiers.js";
 import { actsBeforeTarget, ignoresParalysisInitiative } from "../combat/turn-order.js";
-import { isGrounded } from "../environment/rules.js";
+import { isGrounded, moveImmunity } from "../environment/rules.js";
 
 /** @typedef {import('../../module/rules/rule-element/base').RuleElementPTU} RuleElementPTU */
 
@@ -547,6 +548,8 @@ class PTUActor extends Actor {
 
         const defensiveStatKey = ignoresDefenses
             ? null
+            // Epopee: a move that hits another defense (MoveVariant rule, `defenseStat`): Choc Psy.
+            : ["def", "spdef"].includes(item?.variantDefense) ? item.variantDefense
             : item?.system.category == "Physical"
                 ? "def"
                 : item?.system.category == "Special"
@@ -554,7 +557,8 @@ class PTUActor extends Actor {
                     : null;
 
         const defensiveStageDice = await (async () => {
-            if (flatDamage || !defensiveStatKey) return 0;
+            // Inconscient (Unaware) on the attacker: the defender's MdS do not count.
+            if (flatDamage || !defensiveStatKey || rollOptions.has?.("origin:ignores:stages")) return 0;
             const term = mdsTerm(this.system.level?.current ?? 1, combatStages(this, defensiveStatKey));
             if (term.sign === 0) return 0;
             const roll = await new Roll(term.dice).evaluate();
@@ -635,9 +639,18 @@ class PTUActor extends Actor {
         // Les capacités Son ignorent le clone." The clone's HP are the condition's value.
         // Sonic moves (and Social ones, as their tag says) are read in any language.
         // A status' own damage (flat) is not an attack and goes to the bearer.
-        let damageToBearer = finalDamage;
+        // Epopee: Fermeté - no single source takes more than half of its bearer's maximum HP.
+        // The option comes from a RollOption rule ; Brise Moule ignores it.
+        const cap = this.rollOptions?.all?.["damage:cap:half"] && !rollOptions.has?.("origin:ignores:defensive")
+            ? Math.ceil((Number(health.max) || 0) / 2) : Infinity;
+        const cappedDamage = Math.min(finalDamage, cap);
+        if (cappedDamage < finalDamage) {
+            applications.push({ category: "damage-cap", type: localize("PTU.Epopee.Modifiers.DamageCap"), adjustment: cappedDamage - finalDamage });
+        }
+
+        let damageToBearer = cappedDamage;
         let cloneStatement = null;
-        const clone = !flatDamage && finalDamage > 0
+        const clone = !flatDamage && cappedDamage > 0
             ? this.conditions.active.find(c => c.slug === "substitute" && this.items.has(c.id))
             : null;
         const ignoresClone = clone ? ["sonic", "social"].find(key => hasKeyword(item?.system?.keywords ?? [], key)) : null;
@@ -647,16 +660,18 @@ class PTUActor extends Actor {
         }
         else if (clone) {
             const cloneHp = Math.max(0, Number(clone.system.value?.value) || 0);
-            const left = Math.max(0, cloneHp - finalDamage);
+            const left = Math.max(0, cloneHp - cappedDamage);
             damageToBearer = 0;
-            applications.push({ category: "clone", type: String(clone._source?.name ?? clone.name).replace(/ \d+$/, ""), adjustment: -1 * finalDamage });
+            applications.push({ category: "clone", type: String(clone._source?.name ?? clone.name).replace(/ \d+$/, ""), adjustment: -1 * cappedDamage });
             if (left <= 0) await clone.delete();
             else await clone.update({ "system.value.value": left });
-            cloneStatement = localize(left <= 0 ? "PTU.Epopee.Status.Chat.CloneBroken" : "PTU.Epopee.Status.Chat.CloneHit", { actor: this.link, hp: Math.min(cloneHp, finalDamage), left });
+            cloneStatement = localize(left <= 0 ? "PTU.Epopee.Status.Chat.CloneBroken" : "PTU.Epopee.Status.Chat.CloneHit", { actor: this.link, hp: Math.min(cloneHp, cappedDamage), left });
         }
 
         const hpUpdate = this.calculateHealthDelta(damageToBearer <= 0 ? damageToBearer : Math.max(1, damageToBearer));
         const hpDamage = hpUpdate.totalApplied;
+        // Read by the MoveEffect rules ("half the damage dealt"), message/damage.js.
+        this.lastHpDamage = hpDamage;
 
         const preUpdateSource = this.toObject();
 
@@ -814,6 +829,10 @@ class PTUActor extends Actor {
             ])
 
             // Step 1: Immunities
+            // Epopee: to a kind of move, whatever its type (Anti-Bruit, Envelocape, Garde Mystik).
+            const untouched = moveImmunity(this, formalDescription);
+            if (untouched) return [{ category: "immunity", type: localize("PTU.Epopee.Modifiers.MoveImmunity"), adjustment: -1 * reduced }];
+
             const immunity = immunities.find(i => i.test(formalDescription))
             if (immunity) {
                 return [{
@@ -834,7 +853,8 @@ class PTUActor extends Actor {
                 applications.push({
                     category: "immunity",
                     type: critImmunity.label,
-                    adjustment: -1 * (reduced - critImmuneTotal),
+                    // Epopee: what the critical added, and no more: the defenses are already taken off `reduced`.
+                    adjustment: -1 * (total - critImmuneTotal),
                 })
             }
 
@@ -1185,7 +1205,7 @@ class PTUActor extends Actor {
         })();
         if (rangeType) selectors.push(`${rangeType}-attack`);
 
-        const rollOptions = [...this.getRollOptions(selectors), ...attackRollOptions];
+        const rollOptions = [...this.getRollOptions(selectors), ...attackRollOptions, ...(move.variantOptions ?? [])];
 
         const statistic = new StatisticModifier(move.slug, modifiers)
 
@@ -1231,6 +1251,12 @@ class PTUActor extends Actor {
 
             if (!commonUnlocked()) return null;
 
+            // Epopee: "Physical or Special", "of the type of your choice" (MoveVariant rule): the
+            // player picks first, and the variant is rolled in place of the move.
+            const used = await chooseVariant(move, { rollOptions: [...rollOptions, ...[...(params.targets ?? game.user.targets)].flatMap((t) => t?.actor?.getSelfRollOptions("target") ?? [])] });
+            if (!used) return null;
+            if (used !== move) return this.prepareAttack(used).roll(params);
+
             const check = new PTUAttackCheck({
                 source: {
                     actor: this,
@@ -1259,6 +1285,10 @@ class PTUActor extends Actor {
         };
 
         action.damage = async (params = {}) => {
+            // Epopee: rolled from the card of a variant, whichever action the click went through.
+            const variant = withVariant(move, params.options);
+            if (variant !== move) return this.prepareAttack(variant).damage(params);
+
             const domains = selectors.map(s => s.replace("attack", "damage"));
             const accuracyRollResult = params.rollResult;
 

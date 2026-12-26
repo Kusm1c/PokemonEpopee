@@ -91,6 +91,10 @@ class ApplyEffectRuleElement extends RuleElementPTU {
                     return null;
                 }
 
+                // Écran Poudre: spared by what depends on the accuracy roll of a damaging move.
+                if (this.range && this.affects === "target" && [...(options.test ?? [])].includes("target:immunity:secondary")
+                    && ![...(options.test ?? [])].includes("move:category:status")) return null;
+
                 const effectRange = effectRangeBonus(this.actor, this.item, options.test);
 
                 if (this.range && (Number(options.roll) + effectRange) < Number(this.range)) {
@@ -110,4 +114,4 @@ class ApplyEffectRuleElement extends RuleElementPTU {
     }
 }
 
-export { ApplyEffectRuleElement, effectRangeBonus }
+export { ApplyEffectRuleElement, effectRangeBonus }

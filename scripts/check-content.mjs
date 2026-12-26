@@ -96,7 +96,7 @@ const folderIds = new Set(all.filter(isFolder).map((e) => `${e.pack}:${e.doc._id
 // ------------------------------------------------------------------ structure
 const RULE_KEYS = new Set(["ActiveEffectLike", "GrantItem", "RollOption", "ChoiceSet", "FlatModifier", "TokenImage",
     "TokenName", "TokenLight", "TemporarySpecies", "TypeOverwrite", "TempHP", "Effectiveness", "EphemeralEffect",
-    "ActionPoint", "ApplyEffect", "ResetUses"]);
+    "ActionPoint", "ApplyEffect", "ResetUses", "RemoveEffect", "MassApplyEffect", "LivingWeapon", "MoveEffect", "MoveVariant", "MoveDamageBase"]);
 const PATH_PREFIXES = ["system.modifiers.", "system.stats.", "system.skills.", "system.secondaryStats.", "system.spirit.",
     "flags.pe.", "{item|flags.pe.rulesSelections."];
 const PREREQ_RE = /^(?:1 Trait de "[^"]+"|[2-9] Traits de "[^"]+"|(?:Pitoyable|Non entraîné|Novice|Adepte|Expert|Maître) [\p{L} ]+?(?: ou [\p{L} ]+)?)$/u;
@@ -161,6 +161,8 @@ for (const e of checked) {
         if (doc._key !== `!folders!${doc._id}`) error(e, "_key ≠ !folders!<_id>");
         continue;
     }
+    // A journal and its pages: scripts/test-livre.mjs and import-docs.mjs check them.
+    if (/^!journal(\.pages)?!/.test(doc._key ?? "")) continue;
     if (!isItem(e)) { warn(e, "ni objet ni dossier"); continue; }
     if (doc._key !== `!items!${doc._id}`) error(e, "_key ≠ !items!<_id>");
     if (doc.folder && !folderIds.has(`${e.pack}:${doc.folder}`)) error(e, `dossier ${doc.folder} inexistant dans ${e.pack}`);
